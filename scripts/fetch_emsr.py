@@ -88,8 +88,21 @@ def main(argv=None):
     ap.add_argument("--hedef", default=None)
     ap.add_argument("--tur", default="GRA", help="urun tipi (GRA = hasar derecelendirme); 'hepsi' icin bos")
     ap.add_argument("--aoi", default=None)
+    ap.add_argument("--yerel", nargs="*", default=None,
+                    help="Hesapla elle indirilmis ZIP'ler (or. ~/Downloads/EMSR648_AOI*.zip): API yerine bunlari ac")
     a = ap.parse_args(argv)
     hedef = a.hedef or "data/{}".format(a.kod.lower())
+    if a.yerel:
+        for z in a.yerel:
+            ad = Path(z).name.rsplit(".", 1)[0]
+            veri = Path(z).read_bytes()
+            k = indir_ve_ac("file://" + ad + ".zip", hedef,
+                            get=lambda u, **kw: type("C", (), {"status_code": 200, "content": veri, "text": ""})())
+            print(" ", ad, "->", k, "|", len(list(k.rglob("*.shp"))), "shp")
+        kokler = sorted({str(f.parent.parent) for f in Path(hedef).rglob("*areaOfInterestA*.shp")})
+        for kok in kokler:  # run_emsr "<veri>/*<AOI>*/*.shp" kalibini arar
+            print("Dogrulama: LC_ALL=C python -m scripts.run_emsr AOI17 --veri", kok, "(beklenen 4270 m, R=25 4522 m)")
+        return 0
     try:
         akt = aktivasyon(a.kod)
     except ErisimHatasi as e:

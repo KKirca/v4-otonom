@@ -78,3 +78,8 @@ Son güncelleme: 2026-12-15
 - `web/app.py` (Flask) + `web/static/index.html` (Leaflet), `dr/senaryo.py` (EMSR + fay + sıvılaşma + belirsiz). Başlatma: `bash web/baslat.sh`. Açıklama: `docs/ACIKLAMA_ADIM_8.md`. Flask `disaster` ortamına kuruldu (3.1.3), environment.yml'e eklendi.
 - `tests/test_web.py` 8 test. Gerçek sunucu: AOI17 → kapalı 26, gecikmeli 686 (sıvılaşma 433), belirsiz 133; varsayılan A–B iki rota 4522 m. Chrome'da sayfa açılıp örnek rota çizildi.
 - Testler: `52 passed` (model testi CPU'da, eğitim GPU'yu kullanıyor). AOI17: 4270 m / R=25 4522 m.
+
+## 2026-12-15 — Adım 3 ek deneme (kullanıcı isteğiyle)
+- Eski portal (404), GDACS aynası (Request Rejected), HDX (0 kayıt), backend `?type=vectors` (404) da denendi; EMSR648 hiçbirinde açık değil. Durum: ATLANDI (otomatik indirme), hesaplama etkilenmiyor (AOI17 4270 / 4522 m).
+- `fetch_emsr --yerel <zip>` eklendi: hesapla elle indirilen ZIP'leri açar, `run_emsr` doğrulama komutunu yazar. Mevcut veriyle uçtan uca denendi: 4270 m / 4522 m.
+- Yapılacak (kullanıcı): rapidmapping.emergency.copernicus.eu'da hesapla EMSR648 AOI17 vektör ZIP'ini indirip `--yerel` ile çalıştırmak.

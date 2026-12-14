@@ -14,6 +14,11 @@
 | `GET .../backend/EMSR648/EMSR648_products.zip` ve tek ürün ZIP kalıpları | HTTP 404 `{"detail":"No Activation matches the given query."}` |
 | S3 kovası `rapidmapping-viewer/EMSR648/AOI17/...json` | HTTP 403 AccessDenied |
 
+| Eski portal `emergency.copernicus.eu/mapping/list-of-components/EMSR648` ve `/mapping/download/...` | HTTP 404 |
+| GDACS aynası `gdacs.org/contentdata/maps/copernicus/API/EQ/...` | "Request Rejected" |
+| HDX (data.humdata.org) `name:*emsr648*` | 0 kayıt |
+| Backend `.../EMSR648/AOI17/GRA_PRODUCT/...zip?type=vectors` | HTTP 404 "No Activation matches" |
+
 Yorum: EMSR648 (Türkiye depremi) aktivasyonu herkese açık listeden çıkarılmış; ayrıntısı oturum açmış kullanıcıya veriliyor. Bu bir hesap/erişim kısıtı; kurala göre adım atlandı.
 
 ## Ne yapıldı
@@ -33,6 +38,18 @@ Yorum: EMSR648 (Türkiye depremi) aktivasyonu herkese açık listeden çıkarıl
 - Kullanıcı arayüzü yerine **API**: Tekrarlanabilir. Tez savunmasında "veriyi şu komutla, şu sürümüyle aldım" denebilir.
 - Sadece **GRA** ürünü: Rota için bina hasar sınıfı (`damage_gra`: Destroyed / Damaged / Possibly damaged / No visible damage) gerekiyor; FEP (ilk tahmin) ve DEL (afet sınırı) ürünleri bina düzeyinde değil.
 - 403'te tekrar denememek: Kimlik eksikse 3 kez sormak sonucu değiştirmez, sadece süre kaybı.
+
+## Elle indirilen ZIP ile tamamlama (`--yerel`)
+
+Hesapla indirilen ZIP'ler aynı kodla açılıp doğrulanır:
+
+```bash
+LC_ALL=C python -m scripts.fetch_emsr EMSR648 --yerel ~/Downloads/EMSR648_AOI*_vector.zip --hedef data/emsr648_indirilen
+# ekrana yazılan komut, örn.:
+LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648_indirilen/EMSR648_AOI17_GRA_PRODUCT_r1_RTP01_v2_vector
+```
+
+Uçtan uca deneme (2026-12-15): mevcut `data/emsr648` AOI17 klasörü ZIP'lenip `--yerel` ile açıldı → 9 shp → `run_emsr` → `Hasarsiz rota: 4270 m`, `25,26,282,ACIK,4522,253,0`. Yani hesapla indirilen dosya aynıysa kabul ölçütü tek komutla sınanır.
 
 ## Sınırlamalar ve kullanıcının yapması gerekenler
 
