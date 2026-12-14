@@ -59,3 +59,9 @@ Son güncelleme: 2026-12-15
 ## Açık sorunlar
 - `run_emsr` yol ağını internetten (Overpass) çekiyor; sunucu dolu olunca 502 hatası veriyor, tekrar denemek gerekiyor.
 - Model testi (T6) henüz hiçbir bilgisayarda V4 ile çalıştırılmadı. Model dosyaları gelince çalıştırılacak.
+
+## 2026-12-15 — Adım 5: Sıvılaşma — TAMAM
+- Veri: USGS Ground Failure us6000jllz, Zhu 2017 → `data/sivilasma/`. `sivilasma_degerleri` (kenar boyunca en büyük), `sivilasma_geciktir` (eşik 0,10, gecikme = 1,0 × uzunluk; kapatmaz). Açıklama: `docs/ACIKLAMA_ADIM_5.md`.
+- AOI17 eşik 0,05 / 0,10 / 0,20 → 625 / 433 / 172 kenar (%28,2 / 19,5 / 7,8). Standart A→B rotası değişmedi (4270; EMSR ile 4522), rota riskli kenardan geçmiyor.
+- 100 rastgele çift (eşik 0,10): ort. uzama %0,85, rotadaki riskli km 0,246 → 0,188, 21 rota değişti.
+- Testler: `36 passed`. AOI17: 4270 m / R=25 4522 m.

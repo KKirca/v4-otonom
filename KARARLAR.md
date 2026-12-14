@@ -11,3 +11,7 @@ K-3 | 2026-11-27 | Kod Claude Code'da yazılır. Plan, karar ve araştırma Clau
 K-4 | 2026-12-15 | Overpass istekleri `dr/overpass.py` üzerinden: sunucu listesi (overpass-api.de, maps.mail.ru, kumi, private.coffee), sunucu başına 3 deneme, 5·2^i sn bekleme; önce OSMnx'in eski önbelleği. | overpass-api.de bu IP'yi kalıcı engelledi ve engeli HTTP 200 ile bildiriyor; OSMnx 504'te sınırsız bekliyor. | `load_graph`, tüm canlı harita indirmeleri
 
 K-5 | 2026-12-15 | Deprem günü haritası = OSM veritabanının 2023-02-05T00:00:00Z hâli (Overpass attic). Varsayılan hâlâ bugünkü harita (eski sonuçlar korunur). | AOI17'de yol sayısı 228 (2023-02-05) → 583 (bugün); depremden sonra eklenen yollar o gün bilinmiyordu. | `load_graph(tarih=)`, `run_emsr --tarih`
+
+K-6 | 2026-12-15 | Fay kırığı: kırığa R=20 m yakın kenar kapanır (`fay_kapat`). | Çizim ölçeği 1:1.500 (birkaç m), yol yarı genişliği ~5 m, deformasyon kuşağı; R=1/20/50 duyarlılığı raporlandı. R=0 çizgide kullanılamaz (buffer(0) boş). | `dr/katmanlar.py`, `scripts/run_fay.py`
+
+K-7 | 2026-12-15 | Sıvılaşma: eşik 0,10 (K-22 korundu), gecikme = 1,0 × kenar uzunluğu (yarı hız), kenar değeri = kenar boyunca en büyük piksel değeri. Kapatma yok. | AOI17'de 0,05 kenarların %28,2'sini işaretliyor (K-22'deki %34,9 bulgusuyla aynı mertebe). | `dr/katmanlar.py`, `scripts/run_sivilasma.py`

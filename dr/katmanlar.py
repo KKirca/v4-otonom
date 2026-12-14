@@ -45,3 +45,57 @@ def fay_mesafesi(G, cizgiler):
     from shapely.ops import unary_union
     e = ox.graph_to_gdfs(G, nodes=False)
     return float(e.distance(unary_union(cizgiler)).min())
+
+
+def sivilasma_degerleri(G, dosya=SIVILASMA_DOSYASI, adim=25.0):
+    """Her kenar icin sivilasma degeri: kenar boyunca her 'adim' metrede rasterdan okunan en buyuk deger.
+
+    Zhu 2017 (USGS Ground Failure): pikselde sivilasan alan orani (0-1). Raster EPSG:4326, ~460 m piksel.
+    En buyuk deger kullanilir (ihtiyatli): kenarin herhangi bir parcasi riskli piksele giriyorsa kenar risklidir.
+    Donus: {(u, v, k): deger}. Raster disi / NaN -> 0.
+    """
+    import rasterio
+    from pyproj import Transformer
+    tr = Transformer.from_crs(G.graph["crs"], "EPSG:4326", always_xy=True).transform
+    anahtar, xs, ys = [], [], []
+    for u, v, k, d in G.edges(keys=True, data=True):
+        geom = d.get("geometry")
+        if geom is None:
+            from shapely.geometry import LineString
+            geom = LineString([(G.nodes[u]["x"], G.nodes[u]["y"]), (G.nodes[v]["x"], G.nodes[v]["y"])])
+        n = max(2, int(np.ceil(geom.length / adim)) + 1)
+        for t in np.linspace(0, 1, n):
+            p = geom.interpolate(t, normalized=True)
+            anahtar.append((u, v, k))
+            xs.append(p.x)
+            ys.append(p.y)
+    lon, lat = tr(np.array(xs), np.array(ys))
+    with rasterio.open(dosya) as r:
+        x = r.read(1)
+        sat, sut = rasterio.transform.rowcol(r.transform, lon, lat)
+        sat, sut = np.asarray(sat), np.asarray(sut)
+        ic = (sat >= 0) & (sat < r.height) & (sut >= 0) & (sut < r.width)
+        deg = np.zeros(len(xs))
+        deg[ic] = x[sat[ic], sut[ic]]
+    deg = np.nan_to_num(deg, nan=0.0)
+    out = {}
+    for a, dv in zip(anahtar, deg):
+        if dv > out.get(a, -1.0):
+            out[a] = float(dv)
+    return out
+
+
+def sivilasma_geciktir(G, degerler, esik=0.10, carpan=1.0):
+    """Degeri esigi asan kenara 'carpan * uzunluk' metre esdeger gecikme ekler (kapatmaz).
+
+    carpan=1.0: arac o kenarda yari hizla gider (gecis suresi 2 kat -> ek maliyet = uzunluk).
+    Kenara 'liq' (deger) yazilir. Donus: etkilenen kenar sayisi.
+    """
+    n = 0
+    for (u, v, k), p in degerler.items():
+        d = G[u][v][k]
+        d["liq"] = p
+        if p > esik:
+            d["delay"] = d.get("delay", 0.0) + carpan * d["length"]
+            n += 1
+    return n
