@@ -17,6 +17,12 @@ Son güncelleme: 2026-12-15
 - Testler: `21 passed`. AOI17: 4270 m / R=25 4522 m (değişmedi).
 - Risk: tarihli veri yalnızca maps.mail.ru'dan alınabildi (ara ara 504).
 
+## 2026-12-15 — Adım 3: Copernicus otomatik indirme — ATLANDI (erişim kısıtı)
+- Neden: `public-activations/?code=EMSR648` → HTTP 403 "Authentication credentials were not provided." (3 deneme, üstel bekleme). EMSR648 açık listede yok (liste EMSR656'dan başlıyor). ZIP adresleri 404, S3 403.
+- Yine de `scripts/fetch_emsr.py` yazıldı; açık aktivasyonda çalıştı: EMSR656 AOI01 → 1 GRA ürünü, 8 shp. Açıklama: `docs/ACIKLAMA_ADIM_3.md`.
+- Testler: `26 passed`. AOI17: 4270 m / R=25 4522 m.
+- Yapılacak (kullanıcı): Copernicus hesabıyla EMSR648 erişimini denemek.
+
 ## Adım 1 "bitti" şartları
 - [x] Yusuf'un laptopunda ortam hazır: conda `disaster`, Python 3.11.15, torch 2.11.0+cu128, `torch.cuda.is_available()` = True, RTX 4060 8 GB (kaynak: 2026-11-27 tarama raporu)
 - [x] `pytest` kuruldu — taramada YOK çıkmıştı; Yusuf pip install pytest ile kurdu, 2026-11-27 test komutu çalıştı
