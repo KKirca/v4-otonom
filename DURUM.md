@@ -65,3 +65,11 @@ Son güncelleme: 2026-12-15
 - AOI17 eşik 0,05 / 0,10 / 0,20 → 625 / 433 / 172 kenar (%28,2 / 19,5 / 7,8). Standart A→B rotası değişmedi (4270; EMSR ile 4522), rota riskli kenardan geçmiyor.
 - 100 rastgele çift (eşik 0,10): ort. uzama %0,85, rotadaki riskli km 0,246 → 0,188, 21 rota değişti.
 - Testler: `36 passed`. AOI17: 4270 m / R=25 4522 m.
+
+## 2026-12-15 — Adım 7: "Emin değilim" — TAMAM
+- `dr/belirsiz.py`: belirsiz kenar işareti (maliyeti değiştirmez), en güvenli rota = grafın kopyasında belirsiz kenara κ×uzunluk (κ=3), aynı A*. `scripts/run_belirsiz.py`, `tests/test_belirsiz.py` (8 test). Açıklama: `docs/ACIKLAMA_ADIM_7.md`.
+- AOI17 (EMSR "Possibly damaged" = belirsiz, 133 kenar): A→B iki rota aynı (4522 m, 676 m'lik kaçınılmaz belirsiz kenar B'ye giden son yol).
+- 100 rastgele çift (κ=3): 26 rota değişti, ort. +64,1 m, belirsiz yol 88,3 → 33,0 m/rota. Örnek: 2650 m (919 m belirsiz) → 3644 m (0 m).
+- Model kalibrasyonu (eski 3 kanal, KATE-CD test): olasılık [0,2; 0,5) bandında gerçek hasar oranı 0,276.
+- Testler: `44 passed` (model testi CPU'da). AOI17: 4270 m / R=25 4522 m.
+- Adım 6 eğitimi arka planda sürüyor (Adım 7 önce bitirildi; Adım 6 sonucu ayrı bölümde).

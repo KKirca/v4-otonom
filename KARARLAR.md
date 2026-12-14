@@ -15,3 +15,5 @@ K-5 | 2026-12-15 | Deprem günü haritası = OSM veritabanının 2023-02-05T00:0
 K-6 | 2026-12-15 | Fay kırığı: kırığa R=20 m yakın kenar kapanır (`fay_kapat`). | Çizim ölçeği 1:1.500 (birkaç m), yol yarı genişliği ~5 m, deformasyon kuşağı; R=1/20/50 duyarlılığı raporlandı. R=0 çizgide kullanılamaz (buffer(0) boş). | `dr/katmanlar.py`, `scripts/run_fay.py`
 
 K-7 | 2026-12-15 | Sıvılaşma: eşik 0,10 (K-22 korundu), gecikme = 1,0 × kenar uzunluğu (yarı hız), kenar değeri = kenar boyunca en büyük piksel değeri. Kapatma yok. | AOI17'de 0,05 kenarların %28,2'sini işaretliyor (K-22'deki %34,9 bulgusuyla aynı mertebe). | `dr/katmanlar.py`, `scripts/run_sivilasma.py`
+
+K-8 | 2026-12-15 | "Belirsiz": model olasılığı [0,2; 0,5) veya EMSR "Possibly damaged". Maliyeti değiştirmez; en güvenli rota belirsiz kenara κ=3 × uzunluk ek ceza ile, grafın kopyasında, değişmeyen A* ile bulunur. | KATE-CD test kalibrasyonu: bu banttaki piksellerin %27,6'sı gerçekten hasarlı. | `dr/belirsiz.py`, web arayüzü
