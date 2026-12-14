@@ -23,6 +23,12 @@ Son güncelleme: 2026-12-15
 - Testler: `26 passed`. AOI17: 4270 m / R=25 4522 m.
 - Yapılacak (kullanıcı): Copernicus hesabıyla EMSR648 erişimini denemek.
 
+## 2026-12-15 — Adım 4: Fay hattı — TAMAM
+- Veri: USGS Reitman 2023 v1.1 `surface_rupture_lines` → `data/fay/` (ScienceBase'den indirildi). `dr/katmanlar.py` (`fay_kapat`, R=20 m), `scripts/run_fay.py`, `tests/test_fay.py` (5 test). Açıklama: `docs/ACIKLAMA_ADIM_4.md`.
+- AOI17: en yakın kırık yol ağına 890 m; kapanan kenar 0 (R=1/20/50); rota değişmedi (4270 / 4522 m).
+- AOI16: R=1/20/50 → 30/48/110 kenar kapandı. AOI A→B rotası fayı geçmiyor (6290 m, değişmedi). Fayın iki yakası (400 m) senaryosu: 1276 m → 3840 m.
+- Testler: `31 passed`. AOI17: 4270 m / R=25 4522 m.
+
 ## Adım 1 "bitti" şartları
 - [x] Yusuf'un laptopunda ortam hazır: conda `disaster`, Python 3.11.15, torch 2.11.0+cu128, `torch.cuda.is_available()` = True, RTX 4060 8 GB (kaynak: 2026-11-27 tarama raporu)
 - [x] `pytest` kuruldu — taramada YOK çıkmıştı; Yusuf pip install pytest ile kurdu, 2026-11-27 test komutu çalıştı
