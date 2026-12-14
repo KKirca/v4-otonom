@@ -1,7 +1,21 @@
 # DURUM
 
-**Aktif adım: 1 — Herkesin bilgisayarında çalışsın**
-Son güncelleme: 2026-11-27 (Yusuf'un laptop taraması sonrası)
+**Aktif adım: otonom çalışma (Adım 2–8), dal `v4-otonom`** — plan: `docs/PLAN_OTONOM.md`
+Son güncelleme: 2026-12-15
+
+## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
+- Adım 1 tamam sayıldı (kullanıcı notu): dosyalar Drive'da, checkpoint'ler `~/disaster_routing_V3/checkpoints`, tif'ler `~/disaster_routing_V3/inputs`.
+- `checkpoints/post_best.pth` ve `best_model.pth` V3'ten kopyalandı; `data/kate_cd` → `~/disaster_routing_V3/data/kate_cd` sembolik bağ. T6 artık çalışıyor: `T6 karolama | ayri: 0.5129 | mozaik: 0.5098 | fark: 0.0031`, `14 passed`.
+- overpass-api.de bu IP'yi kalıcı engelledi (cevap: "Your queries are permanently banned"). AOI17 önbellekten çalışıyor.
+- Fay (`data/fay/`) ve sıvılaşma (`data/sivilasma/`) verileri USGS'ten indirildi (bu laptopta yoktu).
+
+## 2026-12-15 — Adım 2: Deprem günü haritası — TAMAM
+- `load_graph(..., tarih="2023-02-05")` + `dr/overpass.py` (sunucu listesi, 3 deneme, 5·2^i sn bekleme, önbellek). Açıklama: `docs/ACIKLAMA_ADIM_2.md`.
+- AOI17: bugün 762 düğüm / 2219 kenar / 200,06 km; 2023-02-05: 397 / 1130 / 122,63 km. Fark 365 / 1089 / 77,42 km (`scripts.graf_karsilastir`).
+- Tarih kontrolü (AOI17 `way["highway"]`): 2023-02-05: 228, 2023-03-01: 384, 2024-01-01: 445, bugün: 583.
+- Deprem günü haritasında R=25: TEMİZLEME GEREKLİ (2 segment), 4391 m; bugünkü haritada AÇIK, 4522 m.
+- Testler: `21 passed`. AOI17: 4270 m / R=25 4522 m (değişmedi).
+- Risk: tarihli veri yalnızca maps.mail.ru'dan alınabildi (ara ara 504).
 
 ## Adım 1 "bitti" şartları
 - [x] Yusuf'un laptopunda ortam hazır: conda `disaster`, Python 3.11.15, torch 2.11.0+cu128, `torch.cuda.is_available()` = True, RTX 4060 8 GB (kaynak: 2026-11-27 tarama raporu)

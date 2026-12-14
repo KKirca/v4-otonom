@@ -2,9 +2,16 @@ import osmnx as ox
 import networkx as nx
 
 
-def load_graph(west, south, east, north):
+def load_graph(west, south, east, north, tarih=None):
     # OSMnx 2.x bbox sirasi: (bati, guney, dogu, kuzey)
-    G = ox.graph_from_bbox((west, south, east, north), network_type="drive")
+    # tarih=None: bugunku OSM (once OSMnx'in eski onbellegine bakilir, eski sonuclar degismez).
+    # tarih="2023-02-05": OSM veritabaninin o tarihteki hali (Adim 2).
+    # Istekler dr/overpass.py'den gecer: birden cok sunucu, sinirli ustel geri cekilme, onbellek.
+    from dr.overpass import overpass_yonlendir
+    with overpass_yonlendir(tarih):
+        G = ox.graph_from_bbox((west, south, east, north), network_type="drive")
+    if tarih is not None:
+        G.graph["osm_tarih"] = tarih
     # Enlem/boylam (derece) -> UTM (metre). Tum mesafe islemleri metrede yapilir.
     G = ox.project_graph(G)
     # Kirpma ve tek yonlu sokaklar kopuk adaciklar yaratir: sadece en buyuk guclu bagli bileseni tut.
