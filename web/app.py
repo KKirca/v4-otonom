@@ -1,0 +1,97 @@
+"""Adim 8: Yerel web arayuzu (Flask + Leaflet).
+
+Calistirma (proje kokunden):  LC_ALL=C python -m web.app   ->  http://127.0.0.1:5000
+Haritada iki noktaya tikla: mavi = en kisa rota, yesil = en guvenli rota.
+"""
+import os
+import threading
+
+from flask import Flask, jsonify, request, send_from_directory
+
+from dr.belirsiz import iki_rota
+from dr.routing import clearing_route
+from dr.senaryo import graf_ozet_kutusu, katman_geojson, rota_geojson
+
+AOI_LISTESI = ["AOI17", "AOI16", "AOI04"]
+TARIHLER = {"bugun": None, "2023-02-05": "2023-02-05"}
+
+
+def _varsayilan_senaryo(aoi, tarih):
+    from dr.senaryo import senaryo_kur
+    return senaryo_kur(aoi, tarih=tarih)
+
+
+def create_app(senaryo_fn=None):
+    app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), "static"))
+    senaryo_fn = senaryo_fn or _varsayilan_senaryo
+    onbellek, kilit = {}, threading.Lock()
+
+    def senaryo(aoi, tarih_ad):
+        if aoi not in AOI_LISTESI or tarih_ad not in TARIHLER:
+            raise ValueError("Bilinmeyen bolge veya tarih")
+        anahtar = (aoi, tarih_ad)
+        with kilit:
+            if anahtar not in onbellek:
+                onbellek[anahtar] = senaryo_fn(aoi, TARIHLER[tarih_ad])
+            return onbellek[anahtar]
+
+    def _nokta(ad):
+        try:
+            lat, lon = (float(x) for x in request.args[ad].split(","))
+        except (KeyError, ValueError):
+            raise ValueError("'{}' parametresi 'enlem,boylam' olmali".format(ad))
+        return lat, lon
+
+    @app.errorhandler(ValueError)
+    def _hata(e):
+        return jsonify({"hata": str(e)}), 400
+
+    @app.get("/")
+    def ana_sayfa():
+        return send_from_directory(app.static_folder, "index.html")
+
+    @app.get("/api/bolgeler")
+    def bolgeler():
+        return jsonify({"bolgeler": AOI_LISTESI, "tarihler": list(TARIHLER)})
+
+    @app.get("/api/senaryo")
+    def api_senaryo():
+        G, ozet = senaryo(request.args.get("aoi", "AOI17"), request.args.get("tarih", "bugun"))
+        return jsonify({"ozet": ozet, "kutu": graf_ozet_kutusu(G),
+                        "A": G.graph.get("varsayilan_A"), "B": G.graph.get("varsayilan_B"),
+                        "katmanlar": katman_geojson(G)})
+
+    @app.get("/api/rota")
+    def api_rota():
+        G, _ = senaryo(request.args.get("aoi", "AOI17"), request.args.get("tarih", "bugun"))
+        a, b = _nokta("a"), _nokta("b")
+        kut = graf_ozet_kutusu(G)
+        pay = 0.01
+        for lat, lon in (a, b):
+            if not (kut[0] - pay <= lat <= kut[2] + pay and kut[1] - pay <= lon <= kut[3] + pay):
+                raise ValueError("Nokta bolgenin disinda: {:.5f}, {:.5f}".format(lat, lon))
+        kappa = float(request.args.get("kappa", 3.0))
+        if not 0 <= kappa <= 100:
+            raise ValueError("kappa 0-100 arasinda olmali")
+        r = iki_rota(G, a, b, kappa=kappa)
+        out = {"kappa": kappa}
+        for ad in ("en_kisa", "en_guvenli"):
+            path, risk = r[ad]
+            out[ad] = None if path is None else {"geometri": rota_geojson(G, path), "risk": risk}
+        if r["en_kisa"][0] is None:  # acik rota yok: en az temizleme gerektiren rota
+            path, temizle = clearing_route(G, a, b)
+            out["temizleme"] = {"geometri": rota_geojson(G, path), "kapali_segment": len(temizle),
+                                "temizlenecek_m": round(sum(min(d["length"] for d in G[u][v].values())
+                                                            for u, v in temizle), 1)}
+        return jsonify(out)
+
+    return app
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=5000)
+    a = ap.parse_args()
+    print("Tarayicida acin: http://127.0.0.1:{}".format(a.port))
+    create_app().run(host="127.0.0.1", port=a.port, debug=False, threaded=True)

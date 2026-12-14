@@ -9,11 +9,17 @@ Deprem sonrası hasarlı yollardan kaçan rota bulma sistemi. V3'ün (github.com
 
 ```
 dr/          asıl kod (sistemin parçaları)
-  routing.py   yol ağını indir, yolları kapat/geciktir, A* ile rota bul
+  routing.py   yol ağını indir (bugün veya tarihli), yolları kapat/geciktir, A* ile rota bul
+  overpass.py  güvenli Overpass istekleri: sunucu listesi, üstel bekleme, önbellek, tarihli OSM
+  aoi.py       EMSR648 bölgeleri: kutu, A/B, hasar kuralları
+  katmanlar.py fay kırığı (kapatma) ve sıvılaşma (gecikme) katmanları
+  belirsiz.py  "emin değilim" katmanı, en kısa ve en güvenli rota
+  senaryo.py   tüm katmanları birleştirir (web arayüzü için)
   georef.py    model çıktısını haritaya yerleştir, güçlü/zayıf hasar ayır
   infer.py     büyük görüntüyü parçalara bölüp modele ver
   data.py      KATE-CD veri setini oku
   unet.py      model (U-Net)
+web/         yerel harita arayüzü (Flask + Leaflet)
 scripts/     çalıştırılan komutlar
   run_pipeline.py  görüntü + A/B noktası -> rota resmi
   run_emsr.py      uzman hasar haritası (EMSR648) ile rota
@@ -21,6 +27,13 @@ scripts/     çalıştırılan komutlar
   evaluate.py      iki modeli test setinde karşılaştır
   maxar_find.py    bir noktayı kapsayan Maxar görüntülerini listele
   maxar_crop.py    Maxar görüntüsünden kare kes
+  graf_karsilastir.py  bugünkü ve 2023-02-05 haritasını karşılaştır (Adım 2)
+  fetch_emsr.py    Copernicus ürünlerini API'den indir (Adım 3)
+  run_fay.py       fay kırığı raporu (Adım 4)
+  run_sivilasma.py sıvılaşma eşik duyarlılığı (Adım 5)
+  train_ebd.py     EBD + enkazsız Maxar ile yeniden eğitim (Adım 6)
+  negatif_kontrol.py  enkazsız/enkazlı Maxar tespit sayısı (Adım 6)
+  run_belirsiz.py  en kısa / en güvenli rota (Adım 7)
 tests/       otomatik kontroller (internetsiz)
 docs/arsiv_v3/   V3 kayıtları
 ```
@@ -46,6 +59,27 @@ mkdir -p data && cp -r ~/disaster-routing/data/emsr648 data/
 (EMSR648 zip'leri Copernicus'tan da indirilebilir; bkz. `docs/DOSYA_HARITASI.md`.)
 `tests/test_kurulum.py` bu verinin yerinde olup olmadığını kontrol eder. Veri başka bir klasördeyse: `DR_VERI_KOK=<klasör>` (içinde `emsr648` olmalı).
 
+## Harita arayüzü (komut satırı bilmeyenler için)
+
+1. Terminalde bir kez: `bash web/baslat.sh` (ya da dosya yöneticisinde `web/baslat.sh`'e çift tıklayıp "Çalıştır").
+2. Tarayıcı kendiliğinden açılır: http://127.0.0.1:5000 (açılmazsa bu adresi yazın).
+3. Sağdan bölgeyi seçin, haritada önce başlangıca (A) sonra varışa (B) tıklayın. Mavi = en kısa, yeşil kesikli = en güvenli rota.
+4. Kapatmak için terminalde Ctrl+C.
+
+İlk kez kurulumda Flask gerekir: `conda activate disaster && pip install flask`. Harita karoları için internet gerekir.
+
+## Ek veriler (Adım 4–6)
+
+```bash
+# Fay kırığı (USGS, Reitman ve ark. 2023, DOI 10.5066/P985I7U2) -> data/fay/
+mkdir -p data/fay && cd data/fay && curl -L -o rupture.zip "https://www.sciencebase.gov/catalog/file/get/644ad9afd34e45f6ddccf736?f=__disk__88%2F12%2F7b%2F88127bb5507bcaa47277b1d87553e0aefa86353a" && unzip rupture.zip && cd ../..
+# Sıvılaşma (USGS Ground Failure, Zhu 2017, olay us6000jllz) -> data/sivilasma/
+mkdir -p data/sivilasma && curl -L -o data/sivilasma/zhu_2017_general_model.tif "https://earthquake.usgs.gov/product/ground-failure/6000jllz_cloud/us/1681496767701/zhu_2017_general_model.tif"
+```
+
+EBD verisi `data/ebd_turkey/EARTHQUAKE-TURKEY/{images,masks}`, Kilis deprem öncesi Maxar karoları `data/maxar_tiles/*_pre_*.png`, bölme listeleri `data/splits/` (Kuzey'in laptopunda).
+Overpass notu: overpass-api.de bazı IP'leri engelliyor; `dr/overpass.py` otomatik olarak başka sunuculara geçer (K-4).
+
 ## Çalıştırma
 
 ```bash
@@ -55,7 +89,18 @@ LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648
 LC_ALL=C python -m scripts.run_pipeline --image inputs/<goruntu>.tif --a <enlem> <boylam> --b <enlem> <boylam>
 LC_ALL=C python -m scripts.train --mode post --seed 42
 LC_ALL=C python -m scripts.evaluate
+LC_ALL=C python -m scripts.graf_karsilastir AOI17               # Adım 2
+LC_ALL=C python -m scripts.run_emsr AOI17 --tarih 2023-02-05     # deprem günü haritasıyla
+LC_ALL=C python -m scripts.fetch_emsr EMSR648                    # Adım 3 (EMSR648 şu an hesap istiyor)
+LC_ALL=C python -m scripts.run_fay AOI17 AOI16                   # Adım 4
+LC_ALL=C python -m scripts.run_sivilasma AOI17                   # Adım 5
+LC_ALL=C python -m scripts.train_ebd --seed 1                    # Adım 6 (GPU, ~1 saat)
+LC_ALL=C python -m scripts.negatif_kontrol --ckpt checkpoints/ebd_post_seed1.pth
+LC_ALL=C python -m scripts.run_belirsiz AOI17 --kalibrasyon      # Adım 7
+LC_ALL=C python -m web.app                                       # Adım 8
 ```
+
+Her adımın ayrıntılı açıklaması (yöntem, neden, matematik, sınırlamalar): `docs/ACIKLAMA_ADIM_<N>.md`. Otonom çalışmanın özeti: `RAPOR_OTONOM.md`.
 
 KATE-CD verisi V3'te `data/kate_cd` klasöründen okunuyordu. Eski kodda verinin adı `CSCRS/kate-cd`. İndirme ve kaydetme için:
 `python -c "from datasets import load_dataset; load_dataset('CSCRS/kate-cd').save_to_disk('data/kate_cd')"`

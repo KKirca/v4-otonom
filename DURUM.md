@@ -73,3 +73,8 @@ Son güncelleme: 2026-12-15
 - Model kalibrasyonu (eski 3 kanal, KATE-CD test): olasılık [0,2; 0,5) bandında gerçek hasar oranı 0,276.
 - Testler: `44 passed` (model testi CPU'da). AOI17: 4270 m / R=25 4522 m.
 - Adım 6 eğitimi arka planda sürüyor (Adım 7 önce bitirildi; Adım 6 sonucu ayrı bölümde).
+
+## 2026-12-15 — Adım 8: Web harita arayüzü — TAMAM
+- `web/app.py` (Flask) + `web/static/index.html` (Leaflet), `dr/senaryo.py` (EMSR + fay + sıvılaşma + belirsiz). Başlatma: `bash web/baslat.sh`. Açıklama: `docs/ACIKLAMA_ADIM_8.md`. Flask `disaster` ortamına kuruldu (3.1.3), environment.yml'e eklendi.
+- `tests/test_web.py` 8 test. Gerçek sunucu: AOI17 → kapalı 26, gecikmeli 686 (sıvılaşma 433), belirsiz 133; varsayılan A–B iki rota 4522 m. Chrome'da sayfa açılıp örnek rota çizildi.
+- Testler: `52 passed` (model testi CPU'da, eğitim GPU'yu kullanıyor). AOI17: 4270 m / R=25 4522 m.
