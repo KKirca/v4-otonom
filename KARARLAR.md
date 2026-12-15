@@ -17,3 +17,5 @@ K-6 | 2026-12-15 | Fay kırığı: kırığa R=20 m yakın kenar kapanır (`fay_
 K-7 | 2026-12-15 | Sıvılaşma: eşik 0,10 (K-22 korundu), gecikme = 1,0 × kenar uzunluğu (yarı hız), kenar değeri = kenar boyunca en büyük piksel değeri. Kapatma yok. | AOI17'de 0,05 kenarların %28,2'sini işaretliyor (K-22'deki %34,9 bulgusuyla aynı mertebe). | `dr/katmanlar.py`, `scripts/run_sivilasma.py`
 
 K-8 | 2026-12-15 | "Belirsiz": model olasılığı [0,2; 0,5) veya EMSR "Possibly damaged". Maliyeti değiştirmez; en güvenli rota belirsiz kenara κ=3 × uzunluk ek ceza ile, grafın kopyasında, değişmeyen A* ile bulunur. | KATE-CD test kalibrasyonu: bu banttaki piksellerin %27,6'sı gerçekten hasarlı. | `dr/belirsiz.py`, web arayüzü
+
+K-9 | 2026-12-15 | Varsayılan hasar modeli eski `checkpoints/post_best.pth` olarak kalır; EBD + zor negatifle eğitilen `ebd_post_seed*.pth` kullanılmaz. | Yeni modeller KATE-CD test Dice 0,24–0,38 (eski 0,4898) aldı ve Maxar görüntülerinde hiç tespit vermedi (en büyük olasılık 0,000). Negatif kontrol ölçütünü hiçbir model geçmedi. | `dr/infer.load_model`, Adım 6

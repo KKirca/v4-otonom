@@ -83,3 +83,11 @@ Son güncelleme: 2026-12-15
 - Eski portal (404), GDACS aynası (Request Rejected), HDX (0 kayıt), backend `?type=vectors` (404) da denendi; EMSR648 hiçbirinde açık değil. Durum: ATLANDI (otomatik indirme), hesaplama etkilenmiyor (AOI17 4270 / 4522 m).
 - `fetch_emsr --yerel <zip>` eklendi: hesapla elle indirilen ZIP'leri açar, `run_emsr` doğrulama komutunu yazar. Mevcut veriyle uçtan uca denendi: 4270 m / 4522 m.
 - Yapılacak (kullanıcı): rapidmapping.emergency.copernicus.eu'da hesapla EMSR648 AOI17 vektör ZIP'ini indirip `--yerel` ile çalıştırmak.
+
+## 2026-12-15 — Adım 6: Türkiye verisiyle yeniden eğitim — KISMİ (ölçüt tutmadı)
+- `scripts/train_ebd.py`: KATE-CD + EBD (sınıf 3–4 pozitif) + EBD/KATE pre + Kilis Maxar pre zor negatifleri, BCE+Dice, artırma; 3 tohum sırayla, `checkpoints/ebd_post_seed{1,2,3}.pth` (eskilerin üzerine yazılmadı). Açıklama: `docs/ACIKLAMA_ADIM_6.md`.
+- KATE-CD test Dice (eşik 0,5): eski 0,4898 | seed1 0,2374 | seed2 0,2556 | seed3 0,3802. EBD test Dice: eski 0,0127, yeniler 0,0000.
+- Negatif kontrol: eski 2022'de 84 tespit (17 güçlü), 2023-02-11'de 69 (11 güçlü) → KALDI. Yeni modeller iki görüntüde de 0 tespit, en büyük olasılık 0,000 → KALDI (model Maxar'da kör).
+- Neden: Maxar yalnız negatif verildi, model "Maxar görünümü = hasarsız" kısayolunu öğrendi; yaklaşık 25. epoch'tan sonra çöküş oldu ve kayıp ortalamasına dayalı seçim kuralı çöküşü seçti.
+- Karar: varsayılan model eski `post_best.pth` olarak kaldı (`load_model` değişmedi).
+- Testler: `52 passed`. AOI17: 4270 m / R=25 4522 m.
