@@ -96,3 +96,4 @@ Son güncelleme: 2026-12-15
 - Otonom görev (Adım 2–8) bitti; özet `RAPOR_OTONOM.md`. Tüm iş `v4-otonom` dalında, origin'e gönderildi.
 - Açık işler: Adım 3 için EMSR648 ZIP'ini kullanıcı hesapla indirip `fetch_emsr --yerel` çalıştıracak; Adım 6 için seçim kuralını Dice'a çevirip Maxar'dan pozitif etiket eklemek (isteğe bağlı); `v4-otonom` → v4 birleştirmesi kullanıcıda.
 - Not: ara sırasında `nvidia-smi` "Driver/library version mismatch" verdi (sürücü güncellenmiş olabilir); GPU işinden önce bilgisayarı yeniden başlatmak gerekebilir.
+- Ayrı depo: çalışma kullanıcının isteğiyle özel depo https://github.com/KKirca/v4-otonom'a da gönderildi (main ve v4-otonom dalı; git remote adı `otonom`). Kopyalar: KKirca/disaster-routing ve Meyusun/disaster-routing'de `v4-otonom` dalı.
