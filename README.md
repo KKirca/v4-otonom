@@ -92,10 +92,12 @@ LC_ALL=C python -m scripts.evaluate
 LC_ALL=C python -m scripts.graf_karsilastir AOI17               # Adım 2
 LC_ALL=C python -m scripts.run_emsr AOI17 --tarih 2023-02-05     # deprem günü haritasıyla
 LC_ALL=C python -m scripts.fetch_emsr EMSR648                    # Adım 3 (EMSR648 şu an hesap istiyor)
+LC_ALL=C python -m scripts.fetch_emsr EMSR648 --yerel ~/Downloads/EMSR648_AOI*_vector.zip   # elle indirilen ZIP
 LC_ALL=C python -m scripts.run_fay AOI17 AOI16                   # Adım 4
 LC_ALL=C python -m scripts.run_sivilasma AOI17                   # Adım 5
 LC_ALL=C python -m scripts.train_ebd --seed 1                    # Adım 6 (GPU, ~1 saat)
 LC_ALL=C python -m scripts.negatif_kontrol --ckpt checkpoints/ebd_post_seed1.pth
+LC_ALL=C python -m scripts.model_karsilastir checkpoints/post_best.pth checkpoints/ebd_post_seed1.pth   # Adım 6 sonucu: eski model varsayılan (K-9)
 LC_ALL=C python -m scripts.run_belirsiz AOI17 --kalibrasyon      # Adım 7
 LC_ALL=C python -m web.app                                       # Adım 8
 ```
