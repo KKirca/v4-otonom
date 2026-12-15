@@ -91,3 +91,8 @@ Son güncelleme: 2026-12-15
 - Neden: Maxar yalnız negatif verildi, model "Maxar görünümü = hasarsız" kısayolunu öğrendi; yaklaşık 25. epoch'tan sonra çöküş oldu ve kayıp ortalamasına dayalı seçim kuralı çöküşü seçti.
 - Karar: varsayılan model eski `post_best.pth` olarak kaldı (`load_model` değişmedi).
 - Testler: `52 passed`. AOI17: 4270 m / R=25 4522 m.
+
+## 2026-12-15 — Ara (kaldığımız yer)
+- Otonom görev (Adım 2–8) bitti; özet `RAPOR_OTONOM.md`. Tüm iş `v4-otonom` dalında, origin'e gönderildi.
+- Açık işler: Adım 3 için EMSR648 ZIP'ini kullanıcı hesapla indirip `fetch_emsr --yerel` çalıştıracak; Adım 6 için seçim kuralını Dice'a çevirip Maxar'dan pozitif etiket eklemek (isteğe bağlı); `v4-otonom` → v4 birleştirmesi kullanıcıda.
+- Not: ara sırasında `nvidia-smi` "Driver/library version mismatch" verdi (sürücü güncellenmiş olabilir); GPU işinden önce bilgisayarı yeniden başlatmak gerekebilir.
