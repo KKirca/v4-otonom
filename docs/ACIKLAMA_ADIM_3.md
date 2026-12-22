@@ -1,8 +1,12 @@
-# Adım 3 — Uzman hasar haritasını otomatik indirme (ATLANDI: erişim kısıtı)
+# Adım 3 — Uzman hasar haritasını otomatik indirme (TAMAM (K-11, 2026-12-23))
 
 ## Durum
 
-**ATLANDI.** Kabul ölçütü ("indirilen veri mevcut `data/emsr648` ile aynı AOI17 sonucunu verir") sağlanamadı, çünkü EMSR648 artık herkese açık API'den indirilemiyor. İndirme modülü yazıldı ve **açık** bir aktivasyonda (EMSR656) gerçek API ile çalıştığı gösterildi.
+**TAMAM (K-11, 2026-12-23).** Yusuf orijinal ZIP'lerle denedi: hasarsız 4270 m, R=25 için 4522 m. Otomatik indirme hâlâ mümkün değil, veri elle indirilen ZIP'ten açılıyor.
+
+Not (Kuzey'in bilgisayarı, 2026-12-23): Kuzey Copernicus'a giriş yaptıktan sonra EMSR648 sayfası (mapping.emergency.copernicus.eu/activations/EMSR648/) açıldı. Vektör ZIP bağlantıları açık bir S3 adresine gidiyor (`https://cems-mapping-website.s3.eu-west-1.amazonaws.com/static/activations/EMSR648/<ad>_vector.zip`) ve `curl` ile girişsiz indi (HTTP 200; AOI04 7,07 MB, AOI16 0,48 MB, AOI17 v2 0,35 MB). `fetch_emsr --yerel ... --hedef data/emsr648_indirilen` ve `run_emsr AOI17 --veri data/emsr648_indirilen`: hasarsız 4270 m, R=10 4352 m, R=25 4522 m, R=40 4522 m. `fetch_emsr`'nin kullandığı eski API bu gece yeniden denenmedi; 15 Aralık'taki 403 kaydı duruyor. Bu S3 adresiyle otomatik indirme mümkün olabilir; bu ayrı bir karar.
+
+**İlk durum (2026-12-15): ATLANDI.** Kabul ölçütü ("indirilen veri mevcut `data/emsr648` ile aynı AOI17 sonucunu verir") sağlanamadı, çünkü EMSR648 artık herkese açık API'den indirilemiyor. İndirme modülü yazıldı ve **açık** bir aktivasyonda (EMSR656) gerçek API ile çalıştığı gösterildi.
 
 ## Ne denendi (2026-12-15, hepsi komut çıktısı)
 

@@ -31,6 +31,8 @@
 
 ## Adım 3: EMSR otomatik indirme (ATLANDI: otomatik indirme)
 
+Güncelleme 2026-12-23: TAMAM (K-11)
+
 - Neden atlandı: EMSR648 için Copernicus API "Authentication credentials were not provided" (403) dönüyor. Açık listede yok (liste EMSR656'dan başlıyor). Eski portal, GDACS, HDX ve ürün zip adresleri de kapalı.
 - Ne çalışıyor:
   - `scripts/fetch_emsr.py`, EMSR656 AOI01'den GRA ürününü indirip açtı.
