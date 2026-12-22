@@ -14,6 +14,7 @@ import argparse
 _ap = argparse.ArgumentParser()
 _ap.add_argument("aoi", nargs="?", default="AOI17")
 _ap.add_argument("--veri", default="data/emsr648", help="EMSR648 GIS paketinin acildigi klasor")
+_ap.add_argument("--tarih", default=None, help="OSM tarihi, or. 2023-02-05 (Adim 2). Verilmezse bugunku OSM.")
 _args = _ap.parse_args()
 AOI = _args.aoi
 root = os.path.expanduser(_args.veri)
@@ -28,7 +29,7 @@ W, S, E, N = load("areaOfInterestA").total_bounds
 A = (S + 0.15 * (N - S), W + 0.15 * (E - W))
 B = (N - 0.15 * (N - S), E - 0.15 * (E - W))
 print(AOI, "| A (enlem, boylam):", [round(x, 5) for x in A], "| B:", [round(x, 5) for x in B])
-G0 = load_graph(W, S, E, N)
+G0 = load_graph(W, S, E, N, tarih=_args.tarih)
 crs = G0.graph["crs"]
 blocks = load("builtUpA").to_crs(crs)
 print("Dugum:", len(G0.nodes), "| kenar:", len(G0.edges), "| blok:", len(blocks))
@@ -72,7 +73,8 @@ for R in [10, 25, 40]:
     satirlar.append("{},{},{},{},{:.0f},{:.0f},{}".format(R, kapali, gec, durum, uz, uz - (L0 or 0), len(temizle)))
     sonuc[R] = (G, path, temizle)
 os.makedirs("outputs", exist_ok=True)
-open("outputs/emsr_{}_duyarlilik.csv".format(AOI), "w").write("\n".join(satirlar) + "\n")
+EK = "" if _args.tarih is None else "_osm" + _args.tarih[:10]
+open("outputs/emsr_{}{}_duyarlilik.csv".format(AOI, EK), "w").write("\n".join(satirlar) + "\n")
 print("\n".join(satirlar))
 
 
@@ -94,5 +96,5 @@ ys = [G.nodes[n]["y"] for n in path]
 ax.plot(xs, ys, color="blue", linewidth=3)
 ax.set_title("{} | R=25 m | mavi: rota | kirmizi: kapali | turuncu: gecikmeli".format(AOI))
 ax.axis("off")
-fig.savefig("outputs/emsr_{}_R25.png".format(AOI), dpi=80, bbox_inches="tight")
-print("kaydedildi: outputs/emsr_{}_R25.png".format(AOI))
+fig.savefig("outputs/emsr_{}{}_R25.png".format(AOI, EK), dpi=80, bbox_inches="tight")
+print("kaydedildi: outputs/emsr_{}{}_R25.png".format(AOI, EK))

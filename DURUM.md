@@ -1,7 +1,33 @@
 # DURUM
 
-**Aktif adım: 1 — Herkesin bilgisayarında çalışsın**
-Son güncelleme: 2026-11-27 (Yusuf'un laptop taraması sonrası)
+**Aktif adım: otonom çalışma (Adım 2–8), dal `v4-otonom`** — plan: `docs/PLAN_OTONOM.md`
+Son güncelleme: 2026-12-15
+
+## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
+- Adım 1 tamam sayıldı (kullanıcı notu): dosyalar Drive'da, checkpoint'ler `~/disaster_routing_V3/checkpoints`, tif'ler `~/disaster_routing_V3/inputs`.
+- `checkpoints/post_best.pth` ve `best_model.pth` V3'ten kopyalandı; `data/kate_cd` → `~/disaster_routing_V3/data/kate_cd` sembolik bağ. T6 artık çalışıyor: `T6 karolama | ayri: 0.5129 | mozaik: 0.5098 | fark: 0.0031`, `14 passed`.
+- overpass-api.de bu IP'yi kalıcı engelledi (cevap: "Your queries are permanently banned"). AOI17 önbellekten çalışıyor.
+- Fay (`data/fay/`) ve sıvılaşma (`data/sivilasma/`) verileri USGS'ten indirildi (bu laptopta yoktu).
+
+## 2026-12-15 — Adım 2: Deprem günü haritası — TAMAM
+- `load_graph(..., tarih="2023-02-05")` + `dr/overpass.py` (sunucu listesi, 3 deneme, 5·2^i sn bekleme, önbellek). Açıklama: `docs/ACIKLAMA_ADIM_2.md`.
+- AOI17: bugün 762 düğüm / 2219 kenar / 200,06 km; 2023-02-05: 397 / 1130 / 122,63 km. Fark 365 / 1089 / 77,42 km (`scripts.graf_karsilastir`).
+- Tarih kontrolü (AOI17 `way["highway"]`): 2023-02-05: 228, 2023-03-01: 384, 2024-01-01: 445, bugün: 583.
+- Deprem günü haritasında R=25: TEMİZLEME GEREKLİ (2 segment), 4391 m; bugünkü haritada AÇIK, 4522 m.
+- Testler: `21 passed`. AOI17: 4270 m / R=25 4522 m (değişmedi).
+- Risk: tarihli veri yalnızca maps.mail.ru'dan alınabildi (ara ara 504).
+
+## 2026-12-15 — Adım 3: Copernicus otomatik indirme — ATLANDI (erişim kısıtı)
+- Neden: `public-activations/?code=EMSR648` → HTTP 403 "Authentication credentials were not provided." (3 deneme, üstel bekleme). EMSR648 açık listede yok (liste EMSR656'dan başlıyor). ZIP adresleri 404, S3 403.
+- Yine de `scripts/fetch_emsr.py` yazıldı; açık aktivasyonda çalıştı: EMSR656 AOI01 → 1 GRA ürünü, 8 shp. Açıklama: `docs/ACIKLAMA_ADIM_3.md`.
+- Testler: `26 passed`. AOI17: 4270 m / R=25 4522 m.
+- Yapılacak (kullanıcı): Copernicus hesabıyla EMSR648 erişimini denemek.
+
+## 2026-12-15 — Adım 4: Fay hattı — TAMAM
+- Veri: USGS Reitman 2023 v1.1 `surface_rupture_lines` → `data/fay/` (ScienceBase'den indirildi). `dr/katmanlar.py` (`fay_kapat`, R=20 m), `scripts/run_fay.py`, `tests/test_fay.py` (5 test). Açıklama: `docs/ACIKLAMA_ADIM_4.md`.
+- AOI17: en yakın kırık yol ağına 890 m; kapanan kenar 0 (R=1/20/50); rota değişmedi (4270 / 4522 m).
+- AOI16: R=1/20/50 → 30/48/110 kenar kapandı. AOI A→B rotası fayı geçmiyor (6290 m, değişmedi). Fayın iki yakası (400 m) senaryosu: 1276 m → 3840 m.
+- Testler: `31 passed`. AOI17: 4270 m / R=25 4522 m.
 
 ## Adım 1 "bitti" şartları
 - [x] Yusuf'un laptopunda ortam hazır: conda `disaster`, Python 3.11.15, torch 2.11.0+cu128, `torch.cuda.is_available()` = True, RTX 4060 8 GB (kaynak: 2026-11-27 tarama raporu)
@@ -33,3 +59,54 @@ Son güncelleme: 2026-11-27 (Yusuf'un laptop taraması sonrası)
 ## Açık sorunlar
 - `run_emsr` yol ağını internetten (Overpass) çekiyor; sunucu dolu olunca 502 hatası veriyor, tekrar denemek gerekiyor.
 - Model testi (T6) henüz hiçbir bilgisayarda V4 ile çalıştırılmadı. Model dosyaları gelince çalıştırılacak.
+
+## 2026-12-15 — Adım 5: Sıvılaşma — TAMAM
+- Veri: USGS Ground Failure us6000jllz, Zhu 2017 → `data/sivilasma/`. `sivilasma_degerleri` (kenar boyunca en büyük), `sivilasma_geciktir` (eşik 0,10, gecikme = 1,0 × uzunluk; kapatmaz). Açıklama: `docs/ACIKLAMA_ADIM_5.md`.
+- AOI17 eşik 0,05 / 0,10 / 0,20 → 625 / 433 / 172 kenar (%28,2 / 19,5 / 7,8). Standart A→B rotası değişmedi (4270; EMSR ile 4522), rota riskli kenardan geçmiyor.
+- 100 rastgele çift (eşik 0,10): ort. uzama %0,85, rotadaki riskli km 0,246 → 0,188, 21 rota değişti.
+- Testler: `36 passed`. AOI17: 4270 m / R=25 4522 m.
+
+## 2026-12-15 — Adım 7: "Emin değilim" — TAMAM
+- `dr/belirsiz.py`: belirsiz kenar işareti (maliyeti değiştirmez), en güvenli rota = grafın kopyasında belirsiz kenara κ×uzunluk (κ=3), aynı A*. `scripts/run_belirsiz.py`, `tests/test_belirsiz.py` (8 test). Açıklama: `docs/ACIKLAMA_ADIM_7.md`.
+- AOI17 (EMSR "Possibly damaged" = belirsiz, 133 kenar): A→B iki rota aynı (4522 m, 676 m'lik kaçınılmaz belirsiz kenar B'ye giden son yol).
+- 100 rastgele çift (κ=3): 26 rota değişti, ort. +64,1 m, belirsiz yol 88,3 → 33,0 m/rota. Örnek: 2650 m (919 m belirsiz) → 3644 m (0 m).
+- Model kalibrasyonu (eski 3 kanal, KATE-CD test): olasılık [0,2; 0,5) bandında gerçek hasar oranı 0,276.
+- Testler: `44 passed` (model testi CPU'da). AOI17: 4270 m / R=25 4522 m.
+- Adım 6 eğitimi arka planda sürüyor (Adım 7 önce bitirildi; Adım 6 sonucu ayrı bölümde).
+
+## 2026-12-15 — Adım 8: Web harita arayüzü — TAMAM
+- `web/app.py` (Flask) + `web/static/index.html` (Leaflet), `dr/senaryo.py` (EMSR + fay + sıvılaşma + belirsiz). Başlatma: `bash web/baslat.sh`. Açıklama: `docs/ACIKLAMA_ADIM_8.md`. Flask `disaster` ortamına kuruldu (3.1.3), environment.yml'e eklendi.
+- `tests/test_web.py` 8 test. Gerçek sunucu: AOI17 → kapalı 26, gecikmeli 686 (sıvılaşma 433), belirsiz 133; varsayılan A–B iki rota 4522 m. Chrome'da sayfa açılıp örnek rota çizildi.
+- Testler: `52 passed` (model testi CPU'da, eğitim GPU'yu kullanıyor). AOI17: 4270 m / R=25 4522 m.
+
+## 2026-12-15 — Adım 3 ek deneme (kullanıcı isteğiyle)
+- Eski portal (404), GDACS aynası (Request Rejected), HDX (0 kayıt), backend `?type=vectors` (404) da denendi; EMSR648 hiçbirinde açık değil. Durum: ATLANDI (otomatik indirme), hesaplama etkilenmiyor (AOI17 4270 / 4522 m).
+- `fetch_emsr --yerel <zip>` eklendi: hesapla elle indirilen ZIP'leri açar, `run_emsr` doğrulama komutunu yazar. Mevcut veriyle uçtan uca denendi: 4270 m / 4522 m.
+- Yapılacak (kullanıcı): rapidmapping.emergency.copernicus.eu'da hesapla EMSR648 AOI17 vektör ZIP'ini indirip `--yerel` ile çalıştırmak.
+
+## 2026-12-15 — Adım 6: Türkiye verisiyle yeniden eğitim — KISMİ (ölçüt tutmadı)
+- `scripts/train_ebd.py`: KATE-CD + EBD (sınıf 3–4 pozitif) + EBD/KATE pre + Kilis Maxar pre zor negatifleri, BCE+Dice, artırma; 3 tohum sırayla, `checkpoints/ebd_post_seed{1,2,3}.pth` (eskilerin üzerine yazılmadı). Açıklama: `docs/ACIKLAMA_ADIM_6.md`.
+- KATE-CD test Dice (eşik 0,5): eski 0,4898 | seed1 0,2374 | seed2 0,2556 | seed3 0,3802. EBD test Dice: eski 0,0127, yeniler 0,0000.
+- Negatif kontrol: eski 2022'de 84 tespit (17 güçlü), 2023-02-11'de 69 (11 güçlü) → KALDI. Yeni modeller iki görüntüde de 0 tespit, en büyük olasılık 0,000 → KALDI (model Maxar'da kör).
+- Neden: Maxar yalnız negatif verildi, model "Maxar görünümü = hasarsız" kısayolunu öğrendi; yaklaşık 25. epoch'tan sonra çöküş oldu ve kayıp ortalamasına dayalı seçim kuralı çöküşü seçti.
+- Karar: varsayılan model eski `post_best.pth` olarak kaldı (`load_model` değişmedi).
+- Testler: `52 passed`. AOI17: 4270 m / R=25 4522 m.
+
+## 2026-12-15 — Ara (kaldığımız yer)
+- Otonom görev (Adım 2–8) bitti; özet `RAPOR_OTONOM.md`. Tüm iş `v4-otonom` dalında, origin'e gönderildi.
+- Açık işler: Adım 3 için EMSR648 ZIP'ini kullanıcı hesapla indirip `fetch_emsr --yerel` çalıştıracak; Adım 6 için seçim kuralını Dice'a çevirip Maxar'dan pozitif etiket eklemek (isteğe bağlı); `v4-otonom` → v4 birleştirmesi kullanıcıda.
+- Not: ara sırasında `nvidia-smi` "Driver/library version mismatch" verdi (sürücü güncellenmiş olabilir); GPU işinden önce bilgisayarı yeniden başlatmak gerekebilir.
+- Ayrı depo: çalışma kullanıcının isteğiyle özel depo https://github.com/KKirca/v4-otonom'a da gönderildi (main ve v4-otonom dalı; git remote adı `otonom`). Kopyalar: KKirca/disaster-routing ve Meyusun/disaster-routing'de `v4-otonom` dalı.
+- Git dışı yedek (2026-12-15): GitHub özel sürüm https://github.com/KKirca/v4-otonom/releases/tag/yedek-2026-12-15 (5 model .pth, `v4otonom_veri_onbellek.tar.gz` = data/emsr648, fay, sivilasma, cache; SHA256SUMS.txt). Drive klasörü "v4-otonom yedek 2026-12-15": veri arşivi 3 parça + OKU_BENI.txt; modeller Drive bağlantısının 7 MB sınırı yüzünden yüklenemedi.
+
+## 2026-12-23 — Adım 8: Yusuf'un laptopunda deneme ve iki düzeltme
+- Dal: `duzeltme-otonom` (`v4-otonom` `4b9d7bc` üzerinden). Fay ve sıvılaşma dosyaları `~/disaster-routing/data` içinden `data/fay/` ve `data/sivilasma/` içine kopyalandı. Flask 3.1.3 `disaster` ortamına kuruldu.
+- Düzeltme 1, `web/baslat.sh`: conda sırayla `~/miniforge3`, `~/miniconda3`, `conda info --base` ile aranıyor. Conda ya da `disaster` ortamı yoksa Türkçe hata verip kod 1 ile duruyor. Tarayıcı ortam açıldıktan sonra açılıyor.
+- Düzeltme 2, `dr/senaryo.py` ve `web/static/index.html`: özete `eksik_katmanlar` listesi eklendi, sayfa bunu kalıcı uyarı olarak gösteriyor. Rota hesabı değişmedi. Uyarı, fay ve sıvılaşma dosyası olmayan ayrı bir klasörde tarayıcıda denendi: haritaya tıklayınca kaybolmadı.
+- Adım 3 denemesi, orijinal ZIP'lerle (AOI04, AOI16, AOI17):
+  - `LC_ALL=C python -m scripts.fetch_emsr EMSR648 --yerel ~/Downloads/EMSR648_AOI*_vector.zip --hedef data/emsr648_indirilen` → 8 / 6 / 9 shp açıldı.
+  - `LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648_indirilen` → `Hasarsiz rota: 4270 m`; `25,26,282,ACIK,4522,253,0` (R=25: 26 kapalı kenar, 4522 m).
+- Web denemesi: `bash web/baslat.sh`, `/api/senaryo?aoi=AOI17` → kapalı 26, gecikmeli 686, sıvılaşma 433, belirsiz 133, fay 0, `eksik_katmanlar` boş. Yusuf "Örnek A–B" düğmesine bastı: iki rota da 4522 m (676 m belirsiz).
+- Testler: `LC_ALL=C python -m pytest -q tests` → `61 passed, 1 skipped` (atlanan: model testi, model dosyası bu laptopta yok). Yeni: `tests/test_senaryo.py`, `tests/test_baslat.py`, `tests/test_web.py` içinde 1 test.
+- Not: ROS ayarları yüklü terminalde pytest `No module named 'yaml'` ile başlamadan düşebiliyor. Çözüm: `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests`.
+- Boş disk: 19 GB (%87 dolu).

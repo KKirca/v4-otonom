@@ -7,3 +7,15 @@ K-1 | 2026-11-27 | V3'ten V4'e temiz başlangıç. Hedefler artık HEDEFLER.md'd
 K-2 | 2026-11-27 | Yol yüzeyi hasar modeli, radar (SAR), drone ve çok araçlı rota "Şimdilik dışarıda". | İndirilebilir bir uydu yol hasarı veri seti bulunamadı. Erişilebilen Türkiye SAR veri setinde tek bir radar çekimi var. | HEDEFLER.md "Şimdilik dışarıda"
 
 K-3 | 2026-11-27 | Kod Claude Code'da yazılır. Plan, karar ve araştırma Claude proje sohbetinde yapılır. | Proje talimatları, bölüm 5 | Çalışma şekli
+
+K-4 | 2026-12-15 | Overpass istekleri `dr/overpass.py` üzerinden: sunucu listesi (overpass-api.de, maps.mail.ru, kumi, private.coffee), sunucu başına 3 deneme, 5·2^i sn bekleme; önce OSMnx'in eski önbelleği. | overpass-api.de bu IP'yi kalıcı engelledi ve engeli HTTP 200 ile bildiriyor; OSMnx 504'te sınırsız bekliyor. | `load_graph`, tüm canlı harita indirmeleri
+
+K-5 | 2026-12-15 | Deprem günü haritası = OSM veritabanının 2023-02-05T00:00:00Z hâli (Overpass attic). Varsayılan hâlâ bugünkü harita (eski sonuçlar korunur). | AOI17'de yol sayısı 228 (2023-02-05) → 583 (bugün); depremden sonra eklenen yollar o gün bilinmiyordu. | `load_graph(tarih=)`, `run_emsr --tarih`
+
+K-6 | 2026-12-15 | Fay kırığı: kırığa R=20 m yakın kenar kapanır (`fay_kapat`). | Çizim ölçeği 1:1.500 (birkaç m), yol yarı genişliği ~5 m, deformasyon kuşağı; R=1/20/50 duyarlılığı raporlandı. R=0 çizgide kullanılamaz (buffer(0) boş). | `dr/katmanlar.py`, `scripts/run_fay.py`
+
+K-7 | 2026-12-15 | Sıvılaşma: eşik 0,10 (K-22 korundu), gecikme = 1,0 × kenar uzunluğu (yarı hız), kenar değeri = kenar boyunca en büyük piksel değeri. Kapatma yok. | AOI17'de 0,05 kenarların %28,2'sini işaretliyor (K-22'deki %34,9 bulgusuyla aynı mertebe). | `dr/katmanlar.py`, `scripts/run_sivilasma.py`
+
+K-8 | 2026-12-15 | "Belirsiz": model olasılığı [0,2; 0,5) veya EMSR "Possibly damaged". Maliyeti değiştirmez; en güvenli rota belirsiz kenara κ=3 × uzunluk ek ceza ile, grafın kopyasında, değişmeyen A* ile bulunur. | KATE-CD test kalibrasyonu: bu banttaki piksellerin %27,6'sı gerçekten hasarlı. | `dr/belirsiz.py`, web arayüzü
+
+K-9 | 2026-12-15 | Varsayılan hasar modeli eski `checkpoints/post_best.pth` olarak kalır; EBD + zor negatifle eğitilen `ebd_post_seed*.pth` kullanılmaz. | Yeni modeller KATE-CD test Dice 0,24–0,38 (eski 0,4898) aldı ve Maxar görüntülerinde hiç tespit vermedi (en büyük olasılık 0,000). Negatif kontrol ölçütünü hiçbir model geçmedi. | `dr/infer.load_model`, Adım 6

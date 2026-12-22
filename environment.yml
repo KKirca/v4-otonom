@@ -15,4 +15,5 @@ dependencies:
   - pillow
   - datasets
   - pytest
+  - flask
 # PyTorch ayrica kurulur (ekran kartina gore komut degisir): https://pytorch.org

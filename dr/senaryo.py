@@ -1,0 +1,97 @@
+"""Tum katmanlari tek grafta birlestirir (Adim 8 web arayuzu ve raporlar icin).
+
+Kurallar (KARARLAR.md):
+  EMSR: Destroyed -> kapali, Damaged -> +100 m, Possibly damaged -> +50 m ve belirsiz (K-8)   [R=25]
+  Fay kirigi: R=20 m icindeki kenar kapali (K-6)
+  Sivilasma: Zhu 2017 > 0.10 olan kenara +1.0 x uzunluk (K-7)
+"""
+import os
+
+import osmnx as ox
+from pyproj import Transformer
+
+from dr.aoi import emsr_uygula, hasar_bloklari, kutu_ve_noktalar
+from dr.belirsiz import belirsiz_isaretle
+from dr.katmanlar import (FAY_DOSYASI, SIVILASMA_DOSYASI, fay_cizgileri, fay_kapat,
+                          sivilasma_degerleri, sivilasma_geciktir)
+from dr.routing import load_graph
+
+
+def senaryo_kur(aoi="AOI17", veri="data/emsr648", tarih=None, R=25.0, fay=True, sivilasma=True,
+                fay_R=20.0, sivilasma_esik=0.10, sivilasma_carpan=1.0):
+    (W, S, E, N), A, B = kutu_ve_noktalar(aoi, veri)
+    G = load_graph(W, S, E, N, tarih=tarih)
+    bloklar = hasar_bloklari(aoi, G.graph["crs"], veri)
+    emsr_uygula(G, bloklar, R=R)
+    for *_, d in G.edges(data=True):
+        if d.get("closed"):
+            d["neden"] = "hasar"
+    belirsiz_isaretle(G, list(bloklar[bloklar["damage_gra"] == "Possibly damaged"].geometry), R=R)
+    ozet = {"aoi": aoi, "tarih": tarih or "bugun", "kenar": len(G.edges),
+            "fay_kapali": 0, "sivilasma_gecikmeli": 0,
+            "eksik_katmanlar": [ad for ad, istendi, dosya in (("fay", fay, FAY_DOSYASI),
+                                                              ("sivilasma", sivilasma, SIVILASMA_DOSYASI))
+                                if istendi and not os.path.exists(dosya)]}
+    if fay and os.path.exists(FAY_DOSYASI):
+        ozet["fay_kapali"] = fay_kapat(G, fay_cizgileri(G), R=fay_R)
+    if sivilasma and os.path.exists(SIVILASMA_DOSYASI):
+        ozet["sivilasma_gecikmeli"] = sivilasma_geciktir(G, sivilasma_degerleri(G), sivilasma_esik, sivilasma_carpan)
+    ozet["kapali"] = sum(1 for *_, d in G.edges(data=True) if d.get("closed"))
+    ozet["gecikmeli"] = sum(1 for *_, d in G.edges(data=True) if d.get("delay", 0) > 0 and not d.get("closed"))
+    ozet["belirsiz"] = sum(1 for *_, d in G.edges(data=True) if d.get("uncertain"))
+    G.graph["varsayilan_A"], G.graph["varsayilan_B"] = A, B
+    G.graph["kutu"] = (W, S, E, N)
+    return G, ozet
+
+
+def kenar_sinifi(d):
+    if d.get("closed"):
+        return "fay" if d.get("fault") else "kapali"
+    if d.get("uncertain"):
+        return "belirsiz"
+    if d.get("delay", 0) > 0:
+        return "gecikmeli"
+    return None
+
+
+def katman_geojson(G):
+    """Kapali / fay / gecikmeli / belirsiz kenarlar (EPSG:4326 GeoJSON). Normal kenarlar gonderilmez."""
+    tr = Transformer.from_crs(G.graph["crs"], "EPSG:4326", always_xy=True).transform
+    ozellik = []
+    gorulen = set()
+    for u, v, k, d in G.edges(keys=True, data=True):
+        sinif = kenar_sinifi(d)
+        if sinif is None or (v, u, sinif) in gorulen:  # cift yonlu yolu bir kez ciz
+            continue
+        gorulen.add((u, v, sinif))
+        if "geometry" in d:
+            xy = list(d["geometry"].coords)
+        else:
+            xy = [(G.nodes[u]["x"], G.nodes[u]["y"]), (G.nodes[v]["x"], G.nodes[v]["y"])]
+        coords = [list(tr(x, y)) for x, y in xy]
+        ozellik.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
+                        "properties": {"sinif": sinif, "uzunluk_m": round(d["length"], 1),
+                                       "gecikme_m": round(d.get("delay", 0.0), 1), "liq": d.get("liq")}})
+    return {"type": "FeatureCollection", "features": ozellik}
+
+
+def rota_geojson(G, path):
+    tr = Transformer.from_crs(G.graph["crs"], "EPSG:4326", always_xy=True).transform
+    coords = []
+    for u, v in zip(path[:-1], path[1:]):
+        d = min(G[u][v].values(), key=lambda x: x["length"] + x.get("delay", 0.0) + (1e9 if x.get("closed") else 0))
+        xy = list(d["geometry"].coords) if "geometry" in d else [(G.nodes[u]["x"], G.nodes[u]["y"]),
+                                                                  (G.nodes[v]["x"], G.nodes[v]["y"])]
+        if (abs(xy[0][0] - G.nodes[u]["x"]) > 1e-6) or (abs(xy[0][1] - G.nodes[u]["y"]) > 1e-6):
+            xy = xy[::-1]
+        pts = [list(tr(x, y)) for x, y in xy]
+        coords.extend(pts if not coords else pts[1:])
+    return {"type": "LineString", "coordinates": coords}
+
+
+def graf_ozet_kutusu(G):
+    n = ox.graph_to_gdfs(G, edges=False)
+    tr = Transformer.from_crs(G.graph["crs"], "EPSG:4326", always_xy=True).transform
+    x0, y0, x1, y1 = n.total_bounds
+    (lo0, la0), (lo1, la1) = tr(x0, y0), tr(x1, y1)
+    return [la0, lo0, la1, lo1]
