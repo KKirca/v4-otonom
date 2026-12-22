@@ -36,6 +36,13 @@ def test_senaryo_katmanlari(istemci):
     assert len(js["A"]) == 2 and len(js["kutu"]) == 4
 
 
+def test_senaryo_eksik_katmanlari_dondurur(sahte_senaryo):
+    c = create_app(senaryo_fn=lambda aoi, tarih: sahte_senaryo(aoi, tarih=tarih)).test_client()
+    r = c.get("/api/senaryo?aoi=AOI17")
+    assert r.status_code == 200
+    assert r.get_json()["ozet"]["eksik_katmanlar"] == ["fay", "sivilasma"]  # calisma klasorunde data/ yok
+
+
 def test_rota_iki_rota_dondurur(istemci):
     G, A, B = sahte_sehir()
     r = istemci.get("/api/rota?aoi=AOI17&a={},{}&b={},{}".format(*A, *B))

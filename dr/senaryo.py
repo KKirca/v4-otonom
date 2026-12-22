@@ -28,7 +28,10 @@ def senaryo_kur(aoi="AOI17", veri="data/emsr648", tarih=None, R=25.0, fay=True, 
             d["neden"] = "hasar"
     belirsiz_isaretle(G, list(bloklar[bloklar["damage_gra"] == "Possibly damaged"].geometry), R=R)
     ozet = {"aoi": aoi, "tarih": tarih or "bugun", "kenar": len(G.edges),
-            "fay_kapali": 0, "sivilasma_gecikmeli": 0}
+            "fay_kapali": 0, "sivilasma_gecikmeli": 0,
+            "eksik_katmanlar": [ad for ad, istendi, dosya in (("fay", fay, FAY_DOSYASI),
+                                                              ("sivilasma", sivilasma, SIVILASMA_DOSYASI))
+                                if istendi and not os.path.exists(dosya)]}
     if fay and os.path.exists(FAY_DOSYASI):
         ozet["fay_kapali"] = fay_kapat(G, fay_cizgileri(G), R=fay_R)
     if sivilasma and os.path.exists(SIVILASMA_DOSYASI):

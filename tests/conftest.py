@@ -8,7 +8,7 @@ import os
 import networkx as nx
 import pytest
 from pyproj import Transformer
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point
 
 CRS = "EPSG:32637"
 X0, Y0, ADIM, N = 300000.0, 4160000.0, 100.0, 6
@@ -44,3 +44,18 @@ def sehir():
         G = load_graph(36.925, 37.575, 36.940, 37.585)
         return G, (37.577, 36.927), (37.583, 36.938)
     return sahte_sehir()
+
+
+@pytest.fixture
+def sahte_senaryo(monkeypatch, tmp_path):
+    """Gercek senaryo_kur'u sahte sehirle ve bos bir calisma klasorunde calistirir (data/ yok, internet yok)."""
+    import geopandas as gpd
+    from dr import senaryo
+    G, A, B = sahte_sehir()
+    blok = gpd.GeoDataFrame({"damage_gra": ["Destroyed"]},
+                            geometry=[Point(X0 + 2.5 * ADIM, Y0 + 2 * ADIM).buffer(5)], crs=CRS)
+    monkeypatch.setattr(senaryo, "kutu_ve_noktalar", lambda aoi, veri: ((0, 0, 1, 1), A, B))
+    monkeypatch.setattr(senaryo, "load_graph", lambda *a, **k: G.copy())
+    monkeypatch.setattr(senaryo, "hasar_bloklari", lambda aoi, crs, veri: blok)
+    monkeypatch.chdir(tmp_path)
+    return senaryo.senaryo_kur

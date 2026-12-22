@@ -16,6 +16,10 @@
   select, input, button { font-size: 14px; padding: 4px 6px; }
   button { margin-top: 10px; cursor: pointer; }
   .ipucu { background: #eef4ff; border-radius: 6px; padding: 8px 10px; font-size: 14px; margin: 10px 0; }
+  .uyari { background: #fff3cd; border: 1px solid #e0a800; border-radius: 6px; padding: 8px 10px;
+           font-size: 14px; margin: 10px 0; }
+  .uyari p { margin: 0 0 6px; }
+  .uyari p:last-child { margin-bottom: 0; }
   .lejant div { font-size: 13px; margin: 3px 0; display: flex; align-items: center; gap: 8px; }
   .cizgi { width: 28px; height: 0; border-top-width: 4px; border-top-style: solid; display: inline-block; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
@@ -39,6 +43,7 @@
   <label for="kappa">"Belirsiz" yollardan kaçınma (κ)</label>
   <input id="kappa" type="number" min="0" max="100" step="0.5" value="3">
   <div class="ipucu" id="ipucu">Bölge yükleniyor…</div>
+  <div class="uyari" id="uyari" role="alert" hidden></div>
   <button id="sifirla">Noktaları sil</button>
   <button id="ornek">Örnek A–B</button>
   <div id="sonuc"></div>
@@ -61,6 +66,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(harita);
 const RENK = {kapali: '#d32f2f', fay: '#6a1b9a', gecikmeli: '#f57c00', belirsiz: '#fbc02d'};
 const AD = {kapali: 'Kapalı (hasar)', fay: 'Kapalı (fay)', gecikmeli: 'Gecikmeli', belirsiz: 'Belirsiz'};
+const EKSIK = {fay: ['Fay hattı', 'data/fay/'], sivilasma: ['Sıvılaşma', 'data/sivilasma/']};
 let katmanlar = {}, kontrol = null, noktalar = [], isaretler = [], rotalar = [], senaryo = null;
 const $ = id => document.getElementById(id);
 
@@ -70,8 +76,21 @@ function temizle() {
   $('ipucu').textContent = 'Haritada başlangıç noktasına (A) tıklayın.';
 }
 
+// Eksik katman uyarisi: yalniz bolge yuklenirken degisir, haritaya tiklaninca (temizle) silinmez.
+function eksikGoster(liste) {
+  const kutu = $('uyari');
+  kutu.replaceChildren(...(Array.isArray(liste) ? liste : []).map(ad => {
+    const [isim, klasor] = EKSIK[ad] || [ad, 'data/'];
+    const p = document.createElement('p');
+    p.textContent = `${isim} katmanı yok: ${klasor} içindeki dosya bulunamadı. Rota bu tehlikeyi hesaba katmıyor.`;
+    return p;
+  }));
+  kutu.hidden = !kutu.children.length;
+}
+
 async function bolgeYukle() {
   temizle();
+  eksikGoster([]);
   $('ipucu').textContent = 'Bölge yükleniyor (ilk açılışta 1 dakika sürebilir)…';
   Object.values(katmanlar).forEach(k => harita.removeLayer(k));
   if (kontrol) harita.removeControl(kontrol);
@@ -90,6 +109,7 @@ async function bolgeYukle() {
   kontrol = L.control.layers(null, ust, {collapsed: false}).addTo(harita);
   const k = js.kutu; harita.fitBounds([[k[0], k[1]], [k[2], k[3]]]);
   const o = js.ozet;
+  eksikGoster(o.eksik_katmanlar);
   $('ipucu').innerHTML = `Kapalı ${o.kapali} (fay ${o.fay_kapali}), gecikmeli ${o.gecikmeli}, belirsiz ${o.belirsiz} / ${o.kenar} yol.<br>Haritada başlangıç noktasına (A) tıklayın.`;
 }
 

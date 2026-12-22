@@ -98,3 +98,15 @@ Son güncelleme: 2026-12-15
 - Not: ara sırasında `nvidia-smi` "Driver/library version mismatch" verdi (sürücü güncellenmiş olabilir); GPU işinden önce bilgisayarı yeniden başlatmak gerekebilir.
 - Ayrı depo: çalışma kullanıcının isteğiyle özel depo https://github.com/KKirca/v4-otonom'a da gönderildi (main ve v4-otonom dalı; git remote adı `otonom`). Kopyalar: KKirca/disaster-routing ve Meyusun/disaster-routing'de `v4-otonom` dalı.
 - Git dışı yedek (2026-12-15): GitHub özel sürüm https://github.com/KKirca/v4-otonom/releases/tag/yedek-2026-12-15 (5 model .pth, `v4otonom_veri_onbellek.tar.gz` = data/emsr648, fay, sivilasma, cache; SHA256SUMS.txt). Drive klasörü "v4-otonom yedek 2026-12-15": veri arşivi 3 parça + OKU_BENI.txt; modeller Drive bağlantısının 7 MB sınırı yüzünden yüklenemedi.
+
+## 2026-12-23 — Adım 8: Yusuf'un laptopunda deneme ve iki düzeltme
+- Dal: `duzeltme-otonom` (`v4-otonom` `4b9d7bc` üzerinden). Fay ve sıvılaşma dosyaları `~/disaster-routing/data` içinden `data/fay/` ve `data/sivilasma/` içine kopyalandı. Flask 3.1.3 `disaster` ortamına kuruldu.
+- Düzeltme 1, `web/baslat.sh`: conda sırayla `~/miniforge3`, `~/miniconda3`, `conda info --base` ile aranıyor. Conda ya da `disaster` ortamı yoksa Türkçe hata verip kod 1 ile duruyor. Tarayıcı ortam açıldıktan sonra açılıyor.
+- Düzeltme 2, `dr/senaryo.py` ve `web/static/index.html`: özete `eksik_katmanlar` listesi eklendi, sayfa bunu kalıcı uyarı olarak gösteriyor. Rota hesabı değişmedi. Uyarı, fay ve sıvılaşma dosyası olmayan ayrı bir klasörde tarayıcıda denendi: haritaya tıklayınca kaybolmadı.
+- Adım 3 denemesi, orijinal ZIP'lerle (AOI04, AOI16, AOI17):
+  - `LC_ALL=C python -m scripts.fetch_emsr EMSR648 --yerel ~/Downloads/EMSR648_AOI*_vector.zip --hedef data/emsr648_indirilen` → 8 / 6 / 9 shp açıldı.
+  - `LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648_indirilen` → `Hasarsiz rota: 4270 m`; `25,26,282,ACIK,4522,253,0` (R=25: 26 kapalı kenar, 4522 m).
+- Web denemesi: `bash web/baslat.sh`, `/api/senaryo?aoi=AOI17` → kapalı 26, gecikmeli 686, sıvılaşma 433, belirsiz 133, fay 0, `eksik_katmanlar` boş. Yusuf "Örnek A–B" düğmesine bastı: iki rota da 4522 m (676 m belirsiz).
+- Testler: `LC_ALL=C python -m pytest -q tests` → `61 passed, 1 skipped` (atlanan: model testi, model dosyası bu laptopta yok). Yeni: `tests/test_senaryo.py`, `tests/test_baslat.py`, `tests/test_web.py` içinde 1 test.
+- Not: ROS ayarları yüklü terminalde pytest `No module named 'yaml'` ile başlamadan düşebiliyor. Çözüm: `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests`.
+- Boş disk: 19 GB (%87 dolu).
