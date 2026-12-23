@@ -189,3 +189,6 @@ Son güncelleme: 2026-12-23
 - Epoch seçimi: Microsoft maskeli (3 m) İslahiye'nin 3 sahnesindeki ortalama Dice (eşik 0,5), ardışık 3 epoch ortalamasıyla.
 - **xBD piksel boyu:** künyedeki `gsd` (1,25–3,15 m) renkli bandın ham çözünürlüğü, resmin piksel boyu DEĞİL. Gerçek piksel boyu etiketlerdeki `lng_lat` ile `xy` köşelerinden ölçüldü: olaya göre 0,447–0,499 m. Ölçekleme buna göre yapılır (hedef 0,305 m, ×1,47–1,64). `gsd` kullanılsaydı görüntü 4–10 kat büyütülürdü.
 - Yasaklar: Kahramanmaraş, Adıyaman, KATE test, `negatif_kontrol.py`, `inputs/` üzerinde model yok. Varsayılan model `post_best.pth`.
+- **Eğitim başladı (2026-12-24):** `scripts/train_temiz.py`, `dr/temiz_model.py`, `tests/test_train_temiz.py` (17 test geçti). BRIGHT 484 karo (119 enkazlı), xBD 2241 binalı karo (897 enkazlı). Kesilip sürme denendi, çalışıyor.
+- **Süre:** ilk 100 adım 11 sn; epoch yaklaşık 28 sn + doğrulama 3 sn; tohum başına yaklaşık 21 dk, üç tohum yaklaşık 1 saat 5 dk. Takip: `logs/temiz_tohumlar.out`, `logs/train_temiz_seed{1,2,3}.out`.
+- Seçim ayrıntısı (eğitimden önce sabitlendi): en iyi 3'lü pencerenin **ortadaki** epoch'u kaydedilir; ilk ve son epoch seçilemez. Kırpmalar her zaman bir bina pikseli içerir.
