@@ -11,7 +11,7 @@ Son güncelleme: 2026-12-23
 
 ## 2026-12-15 — Adım 2: Deprem günü haritası — TAMAM
 - `load_graph(..., tarih="2023-02-05")` + `dr/overpass.py` (sunucu listesi, 3 deneme, 5·2^i sn bekleme, önbellek). Açıklama: `docs/ACIKLAMA_ADIM_2.md`.
-- AOI17: bugün 762 düğüm / 2219 kenar / 200,06 km; 2023-02-05: 397 / 1130 / 122,63 km. Fark 365 / 1089 / 77,42 km (`scripts.graf_karsilastir`).
+- AOI17: bugün 762 düğüm / 2219 kenar / 105,57 km; 2023-02-05: 397 / 1130 / 66,44 km. Fark 365 / 1089 / 39,14 km (`scripts.graf_karsilastir`; 2026-12-24'te tek sayıma çevrildi, K-15; eski 200,06 / 122,63 / 77,42 iki kez sayıyordu).
 - Tarih kontrolü (AOI17 `way["highway"]`): 2023-02-05: 228, 2023-03-01: 384, 2024-01-01: 445, bugün: 583.
 - Deprem günü haritasında R=25: TEMİZLEME GEREKLİ (2 segment), 4391 m; bugünkü haritada AÇIK, 4522 m.
 - Testler: `21 passed`. AOI17: 4270 m / R=25 4522 m (değişmedi).
@@ -192,3 +192,4 @@ Son güncelleme: 2026-12-23
 - **Eğitim başladı (2026-12-24):** `scripts/train_temiz.py`, `dr/temiz_model.py`, `tests/test_train_temiz.py` (17 test geçti). BRIGHT 484 karo (119 enkazlı), xBD 2241 binalı karo (897 enkazlı). Kesilip sürme denendi, çalışıyor.
 - **Süre:** ilk 100 adım 11 sn; epoch yaklaşık 28 sn + doğrulama 3 sn; tohum başına yaklaşık 21 dk, üç tohum yaklaşık 1 saat 5 dk. Takip: `logs/temiz_tohumlar.out`, `logs/train_temiz_seed{1,2,3}.out`.
 - Seçim ayrıntısı (eğitimden önce sabitlendi): en iyi 3'lü pencerenin **ortadaki** epoch'u kaydedilir; ilk ve son epoch seçilemez. Kırpmalar her zaman bir bina pikseli içerir.
+- **Bölüm 3 (2026-12-24) bitti:** `docs/ADIM6_BINA_MASKESI.md` tamamlandı (maske yeterli 0,308; temiz karşılaştırma `post_best` + Microsoft 0,334). EBD'nin 162 İslahiye karosundan **120'si** eski eğitim listesinde, 18'i test listesinde. Microsoft haritasında silinme izi yok (`scripts/ms_silinme.py`). Km toplamları tek sayıma çevrildi (`dr.aoi.yol_km`, `tests/test_yol_km.py`). Yusuf'un `once_mozaik.py` betiği ve testi eklendi, betik çalıştırılmadı. Testler: `127 passed`.

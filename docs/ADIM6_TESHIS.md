@@ -1,5 +1,7 @@
 # Adım 6 teşhis (eğitim yok) — 2026-12-23
 
+> **Sonradan eklenen not (2026-12-24):** EBD'nin 162 karosu İslahiye'de; 142'si BRIGHT'ın İslahiye karolarına biniyor (`docs/SIZINTI_ISLAHIYE.md`). `bright_post` modelleri EBD ile de eğitildiği için tohum 1, 2, 3 ve uzun tohum 2'nin İslahiye Dice'ı (0,157 / 0,057 / 0,119 / 0,136) **bağımsız ölçüm değildir**. `post_best` (0,068) EBD görmedi; onun İslahiye değeri bu sızıntıdan etkilenmez.
+
 Kontrol resmi (`outputs/bright_kontrol.png`) 2026-12-23'te onaylandı. Bu teşhiste yeni eğitim yapılmadı.
 Kullanılanlar **yalnız İslahiye** (125 karo) ve **KATE doğrulama**. Kahramanmaraş, KATE test,
 `negatif_kontrol.py` ve `inputs/` görüntüleri son modele kadar kapalı; bunlara dokunulmadı. Tek istisna 6.

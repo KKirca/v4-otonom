@@ -1,5 +1,7 @@
 # Adım 6c (ara rapor): BRIGHT ile yeniden eğitim, 3 tohum
 
+> **Sonradan eklenen not (2026-12-24):** EBD'nin 162 karosu İslahiye'de; 142'si BRIGHT'ın İslahiye karolarına biniyor (`docs/SIZINTI_ISLAHIYE.md`). `bright_post` modelleri EBD ile de eğitildiği için tohum 1, 2, 3 ve uzun tohum 2'nin İslahiye Dice'ı (0,157 / 0,057 / 0,119 / 0,136) **bağımsız ölçüm değildir**. `post_best` (0,068) EBD görmedi; onun İslahiye değeri bu sızıntıdan etkilenmez.
+
 **Durum: madde 20 ve 21 bitti, madde 22 yapılmadı.** Etiket resmi (`outputs/bright_kontrol.png`) onaylanana kadar Kahramanmaraş, KATE test, `negatif_kontrol.py` ve `inputs/` Maxar görüntüleri kullanılmadı. Bu yüzden **Adım 6 ölçütü (enkazsız görüntüde açıkça daha az tespit) henüz ölçülmedi.** Sonuçlar adaydır: Eğitim, resim onaylanmadan önce Yusuf ve Kuzey'in kararıyla başladı (DURUM.md, 2026-12-23).
 
 Varsayılan model değişmedi: `dr/infer.load_model` hâlâ `checkpoints/post_best.pth`.

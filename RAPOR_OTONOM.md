@@ -116,3 +116,5 @@ Güncelleme 2026-12-23: TAMAM (K-11)
    - Ayrıntılar: `docs/ACIKLAMA_ADIM_6.md`, "Alternatifler".
 4. **Birleştirme:** `v4-otonom` dalını inceleyip uygun görürseniz v4'e kendiniz birleştirin (otonom çalışmada v4/main'e dokunulmadı).
 5. Depoda git'e eklenmemiş 8 GB'lık `train_images_labels_targets.tar.tar` dosyası duruyor; ne yapılacağına siz karar verin.
+
+> **Not (2026-12-24, K-15):** Bu rapordaki yol uzunluğu toplamları (km) çift yönlü yolları iki kez sayar. Tek sayımla AOI17: bugün 105,57 km, 2023-02-05 66,44 km, fark 39,14 km; sıvılaşma eşiği 0,10'u aşan yol 25,3 km. Rota uzunlukları etkilenmez. Rapordaki sayılar değiştirilmedi.

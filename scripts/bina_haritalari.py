@@ -25,7 +25,7 @@ HEDEF = ROOT / "data" / "bina_haritalari"
 PAY_DERECE = 0.003  # kutuya ~300 m pay (kenar karolarindaki binalar kesilmesin)
 TARIHLER = {"osm_20230205": "2023-02-05T00:00:00Z", "osm_20230220": "2023-02-20T00:00:00Z", "osm_bugun": None}
 MS_LINKS = "https://minedbuildings.z5.web.core.windows.net/global-buildings/dataset-links.csv"
-UA = {"User-Agent": "disaster-routing-tez"}
+UA = {"User-Agent": "python-requests"}
 
 
 def islahiye_kutusu():

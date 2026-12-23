@@ -15,9 +15,11 @@ AOI17 sıvılaşma açısından incelenen en riskli bölge: AOI17 pikselleri ort
 | Eşik | Etkilenen kenar | Kenarların %'si | Etkilenen yol (km) | AOI A→B rotası |
 |---|---|---|---|---|
 | yok | 0 | 0 | 0 | AÇIK, 4270 m |
-| 0,05 | 625 | 28,2 | 61,8 | AÇIK, 4270 m |
-| **0,10** | **433** | **19,5** | **45,5** | AÇIK, 4270 m |
-| 0,20 | 172 | 7,8 | 20,2 | AÇIK, 4270 m |
+| 0,05 | 625 | 28,2 | 33,5 | AÇIK, 4270 m |
+| **0,10** | **433** | **19,5** | **25,3** | AÇIK, 4270 m |
+| 0,20 | 172 | 7,8 | 12,2 | AÇIK, 4270 m |
+
+> **Düzeltme (2026-12-24, K-15):** "Etkilenen yol" artık tek sayımdır. Eski değerler (61,8 / 45,5 / 20,2 km) çift yönlü yolları iki kez sayıyordu. Kenar sayıları, yüzdeler ve rotalar değişmedi.
 
 EMSR hasarı (R=25) ile birlikte: rota her eşikte 4522 m (değişmedi). AOI'nin standart A→B rotası zaten sıvılaşma eşiğini aşan hiçbir kenardan geçmiyor (rotadaki riskli km = 0,00), bu yüzden rota değişmiyor.
 

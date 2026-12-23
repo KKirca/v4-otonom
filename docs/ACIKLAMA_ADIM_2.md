@@ -14,9 +14,11 @@
 
 | Harita | Düğüm | Kenar | Toplam yol (km) | Hasarsız rota (m) |
 |---|---|---|---|---|
-| Bugün (önbellekteki OSM, 2026-10-02 tarihli) | 762 | 2219 | 200,06 | 4270 |
-| 2023-02-05 | 397 | 1130 | 122,63 | 4081 |
-| Fark | 365 | 1089 | 77,42 | 189 |
+| Bugün (önbellekteki OSM, 2026-10-02 tarihli) | 762 | 2219 | 105,57 | 4270 |
+| 2023-02-05 | 397 | 1130 | 66,44 | 4081 |
+| Fark | 365 | 1089 | 39,14 | 189 |
+
+> **Düzeltme (2026-12-24, K-15):** km toplamları artık tek sayımdır; çift yönlü yol bir kez sayılır. Eski değerler (200,06 / 122,63 / fark 77,42 km) çift yönlü yolları iki kez sayıyordu. Düğüm, kenar ve rota sayıları değişmedi.
 
 Tarihin gerçekten uygulandığının bağımsız kontrolü (AOI17 kutusunda `way["highway"]` sayısı, maps.mail.ru Overpass):
 

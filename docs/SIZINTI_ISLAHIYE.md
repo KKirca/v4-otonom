@@ -70,6 +70,16 @@ Kaynak: [figshare 25285009](https://doi.org/10.6084/m9.figshare.25285009), `EART
 - **Gözle kontrol:** En güçlü 9, ızgaraya oturan 7 ve en zayıf 4 aday çizildi, hiçbiri aynı yer değil. En yüksek puanlar (80–107) kutunun kenarında ya da siyah bölgeli karolarda çıkan yanlış eşleşmeler. Resim: `outputs/sizinti_ebd_maras.png` (git'te yok).
 - Hiçbir çekimin kaplamadığı yerler aranamadı.
 
+**Eğitim listesinde kaçı var?** (2026-12-24, dosya adıyla eşleştirildi; sıra numarası kullanılmadı)
+
+| `data/splits` listesi | İslahiye'deki 162 karodan |
+|---|---|
+| `ebd_tr_egitim_karolar.txt` (657 karo) | **120** |
+| `ebd_tr_test_karolar.txt` | 18 |
+| ikisinde de yok | 24 |
+
+`scripts/train_bright.py` ve `scripts/train_ebd.py` EBD'yi bu eğitim listesinden okuyor. Yani `ebd_post` ve `bright_post` modelleri 120 İslahiye karosunu etiketiyle gördü.
+
 ## Dosyalar
 
 `scripts/sizinti_islahiye.py` ve `scripts/sizinti_ebd.py` (yeni), `tests/test_sizinti_islahiye.py` (yeni), `scripts/sizinti_yogun.py` (`kutu` işlevine alan, çekim, karo ve piksel boyu seçeneği eklendi; varsayılan davranış aynı).
