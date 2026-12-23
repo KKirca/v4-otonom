@@ -157,3 +157,14 @@ Son güncelleme: 2026-12-23
 - Testler: `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests` → `70 passed`. Boş disk 20,7 GB.
 - Yapılmayanlar: PR açılmadı ve Yusuf'a sonuç gönderilmedi; kartın "BİTİNCE" bölümü madde 22'den sonraya kalıyor.
 - Uyku ayarı gece kapatıldı (kullanıcı isteği); eski değerler `logs/gsettings_eski_2026-12-23.out` içinde (idle-delay 720, pilde suspend).
+
+## 2026-12-23 — Kontrol resmi onaylandı; Adım 6 teşhis (eğitim yok)
+- `outputs/bright_kontrol.png` kullanıcı tarafından onaylandı (2026-12-23).
+- Madde 22 yine **yapılmadı**: Kahramanmaraş, KATE test, `negatif_kontrol.py` ve `inputs/` görüntüleri son modele kadar kapalı (kullanıcı talimatı). Varsayılan model `post_best.pth`.
+- Teşhis yalnız İslahiye + KATE val ile yapıldı. Ayrıntılar: `docs/ADIM6_TESHIS.md`.
+- İslahiye Dice @0,5: post_best 0,068, seed1 0,157, seed2 0,057, seed3 0,119. Dış projenin yalnız xBD ile eğitilmiş, önce+sonra görüntü alan modeli d1: 0,382.
+- İslahiye'de sahne dışında seçilen eşikle Dice: seed1 0,13–0,15, d1 0,25–0,47.
+- Yanlış alarmların %94–98'i bina dışında, çoğu ağaç/kar dokusunda. BRIGHT bina sınırlarıyla maskelenince (üst sınır) piksel Dice 0,38–0,51.
+- d1 modeli `~/dis_repolar/quake-damage-tr/models/` altına indirildi (SHA-256 doğru, ~100 MB). d3 indirilmedi.
+- Öneri: sıradaki eğitim önce+sonra değişim modeli. Mimari değişikliği olduğu için KARARLAR.md'ye karar gerekir; eğitim başlatılmadı.
+- Envanter: xBD 2799 etiketli çift (897'sinde yıkılmış). `xbd_patches` 159.794 üçlü, etiket dosyası yok. Kahramanmaraş BRIGHT önce karolarının künyesinde tarih yok, ızgarası (0,3127 m) 2022-07-26 görüntüsünden (0,3052 m) farklı; aynı sahne olup olmadığı belirlenemedi.
