@@ -69,10 +69,25 @@ const AD = {kapali: 'Kapalı (hasar)', fay: 'Kapalı (fay)', gecikmeli: 'Gecikme
 const EKSIK = {fay: ['Fay hattı', 'data/fay/'], sivilasma: ['Sıvılaşma', 'data/sivilasma/']};
 let katmanlar = {}, kontrol = null, noktalar = [], isaretler = [], rotalar = [], senaryo = null;
 const $ = id => document.getElementById(id);
+let bolgeSira = 0, rotaSira = 0;  // yalniz en son istegin cevabi ekrana yazilir
+const UZAK_M = 50;  // tiklanan nokta kavsaga bundan uzaksa uyarilir
+
+async function getir(url) {
+  let r;
+  try { r = await fetch(url); } catch (e) { throw new Error('Sunucuya ulaşılamadı. Sunucu penceresi açık mı?'); }
+  let js = null;
+  try { js = await r.json(); } catch (e) { /* JSON olmayan hata sayfasi */ }
+  if (!r.ok || !js) throw new Error((js && js.hata) || `Sunucu hatası (${r.status}).`);
+  return js;
+}
+function hataGoster(e) {
+  const s = document.createElement('span'); s.className = 'hata'; s.textContent = e.message;
+  $('ipucu').replaceChildren(s);
+}
 
 function temizle() {
   isaretler.forEach(m => harita.removeLayer(m)); rotalar.forEach(r => harita.removeLayer(r));
-  isaretler = []; rotalar = []; noktalar = []; $('sonuc').innerHTML = '';
+  rotaSira++; isaretler = []; rotalar = []; noktalar = []; $('sonuc').innerHTML = '';
   $('ipucu').textContent = 'Haritada başlangıç noktasına (A) tıklayın.';
 }
 
@@ -94,11 +109,13 @@ async function bolgeYukle() {
   $('ipucu').textContent = 'Bölge yükleniyor (ilk açılışta 1 dakika sürebilir)…';
   Object.values(katmanlar).forEach(k => harita.removeLayer(k));
   if (kontrol) harita.removeControl(kontrol);
-  const r = await fetch(`/api/senaryo?aoi=${$('bolge').value}&tarih=${$('tarih').value}`);
-  const js = await r.json();
-  if (!r.ok) { $('ipucu').innerHTML = `<span class="hata">${js.hata}</span>`; return; }
+  katmanlar = {}; kontrol = null; senaryo = null;
+  const sira = ++bolgeSira;
+  let js;
+  try { js = await getir(`/api/senaryo?aoi=${$('bolge').value}&tarih=${$('tarih').value}`); }
+  catch (e) { if (sira === bolgeSira) hataGoster(e); return; }
+  if (sira !== bolgeSira) return;  // bu arada baska bolge/tarih secildi
   senaryo = js;
-  katmanlar = {};
   for (const sinif of ['gecikmeli', 'belirsiz', 'kapali', 'fay']) {
     const fc = {type: 'FeatureCollection', features: js.katmanlar.features.filter(f => f.properties.sinif === sinif)};
     katmanlar[sinif] = L.geoJSON(fc, {style: {color: RENK[sinif], weight: sinif === 'gecikmeli' ? 3 : 4,
@@ -119,8 +136,10 @@ async function rotaBul() {
   $('ipucu').textContent = 'Rota hesaplanıyor…';
   const [a, b] = noktalar;
   const url = `/api/rota?aoi=${$('bolge').value}&tarih=${$('tarih').value}&a=${a.lat},${a.lng}&b=${b.lat},${b.lng}&kappa=${$('kappa').value}`;
-  const r = await fetch(url); const js = await r.json();
-  if (!r.ok) { $('ipucu').innerHTML = `<span class="hata">${js.hata}</span>`; return; }
+  const sira = ++rotaSira;
+  let js;
+  try { js = await getir(url); } catch (e) { if (sira === rotaSira) hataGoster(e); return; }
+  if (sira !== rotaSira) return;
   rotalar.forEach(x => harita.removeLayer(x)); rotalar = [];
   if (js.temizleme) {
     rotalar.push(L.geoJSON(js.temizleme.geometri, {style: {color: '#c2185b', weight: 6}}).addTo(harita));
@@ -133,13 +152,17 @@ async function rotaBul() {
       <tr><td>Uzunluk (m)</td><td>${m(k.uzunluk_m)}</td><td>${m(g.uzunluk_m)}</td></tr>
       <tr><td>Belirsiz yol (m)</td><td>${m(k.belirsiz_m)}</td><td>${m(g.belirsiz_m)}</td></tr>
       <tr><td>Gecikmeli yol (m)</td><td>${m(k.gecikmeli_m)}</td><td>${m(g.gecikmeli_m)}</td></tr></table>
-      <p class="kucuk">${k.uzunluk_m === g.uzunluk_m && k.belirsiz_m === g.belirsiz_m ? 'İki rota aynı.' :
-        `Güvenli rota ${m(g.uzunluk_m - k.uzunluk_m)} m daha uzun, ${m(k.belirsiz_m - g.belirsiz_m)} m daha az belirsiz yol kullanıyor.`}</p>`;
+      <p class="kucuk">${js.fark.metin}</p>`;
   }
+  const u = js.kavsak_uzakligi_m, p = document.createElement('p');
+  p.id = 'uzaklik'; p.className = Math.max(u.a, u.b) > UZAK_M ? 'uyari' : 'kucuk';
+  p.textContent = `Rota en yakın kavşaktan başlar ve biter: A'ya ${m(u.a)} m, B'ye ${m(u.b)} m uzakta. Bu mesafe rota uzunluğuna dahil değil.`;
+  $('sonuc').append(p);
   $('ipucu').textContent = 'Yeni rota için iki nokta daha tıklayın.';
 }
 
 function noktaEkle(latlng) {
+  if (!senaryo) return;  // bolge yuklenmeden rota istenmez
   if (noktalar.length === 2) temizle();
   noktalar.push(latlng);
   isaretler.push(L.marker(latlng, {title: noktalar.length === 1 ? 'A' : 'B'}).addTo(harita)
@@ -155,10 +178,10 @@ $('ornek').onclick = () => { if (!senaryo) return; temizle();
 $('bolge').onchange = bolgeYukle; $('tarih').onchange = bolgeYukle;
 $('kappa').onchange = () => { if (noktalar.length === 2) rotaBul(); };
 
-fetch('/api/bolgeler').then(r => r.json()).then(js => {
+getir('/api/bolgeler').then(js => {
   js.bolgeler.forEach(b => $('bolge').add(new Option(b, b)));
-  bolgeYukle();
-});
+  return bolgeYukle();
+}).catch(hataGoster);
 </script>
 </body>
 </html>

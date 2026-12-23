@@ -110,3 +110,15 @@ Son güncelleme: 2026-12-15
 - Testler: `LC_ALL=C python -m pytest -q tests` → `61 passed, 1 skipped` (atlanan: model testi, model dosyası bu laptopta yok). Yeni: `tests/test_senaryo.py`, `tests/test_baslat.py`, `tests/test_web.py` içinde 1 test.
 - Not: ROS ayarları yüklü terminalde pytest `No module named 'yaml'` ile başlamadan düşebiliyor. Çözüm: `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests`.
 - Boş disk: 19 GB (%87 dolu).
+
+## 2026-12-24 — Adım 7–8 düzeltmeleri (dal `duzeltme-adim78`, `origin/v4`'ten; birleştirilmedi)
+Kaynak: gece raporu Bölüm 6 (`kesif-gece` dalı). Model çalıştırılmadı.
+- `run_belirsiz` yol olmayan rastgele çiftte çökmüyor; çifti atlıyor ve sayısını yazıyor. AOI17, AOI16, AOI04 ve AOI17 `--tarih 2023-02-05` çalıştı (yolu olmayan çift: 0 / 6 / 4 / 9).
+- İki rotanın farkını komut satırı da yazıyor. Web ve komut satırı aynı metni kullanıyor (`dr.belirsiz.rota_farki`).
+- "-496 m daha uzun" yerine "496 m daha kısa" yazılıyor, nedeni de söyleniyor. "En kısa rota" adı değişmedi.
+- Tıklanan nokta ile rotanın başladığı ve bittiği kavşak arasındaki uzaklık gösteriliyor; 50 m'yi geçerse sarı uyarı.
+- Bölge ya da tarih değişince eski katman ve rota hemen siliniyor, geç gelen eski cevap yok sayılıyor.
+- Sunucu hatasında sayfa hata mesajı gösteriyor, "yükleniyor"da kalmıyor. Bozuk κ mesajı Türkçe.
+- Yeni testler: 20 m fay kuralı, sıvılaşma gecikme formülü, web'in κ ve tarih ayarları, sayfa davranışı (`tests/test_web_sayfa.py`, başlıksız Chrome, internetsiz).
+- AOI17: 4270 m / R=25 4522 m (değişmedi). 100 çift tablosu da aynı (26 rota, +64,1 m, 88,3 → 33,0 m).
+- Yapılmadı: çift tıkla açılma, Leaflet'in internetsiz çalışması, açık rota yokken temizlenecek parçanın ayrı gösterilmesi, panel ve kutudaki farklı "kapalı" sayıları.

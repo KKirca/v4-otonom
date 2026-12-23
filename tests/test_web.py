@@ -74,3 +74,52 @@ def test_acik_rota_yoksa_temizleme(istemci):
 def test_hatali_girdi_400(istemci, sorgu):
     r = istemci.get("/api/rota?" + sorgu)
     assert r.status_code == 400 and "hata" in r.get_json()
+
+
+def _url(A, B, ek=""):
+    return "/api/rota?aoi=AOI17&a={},{}&b={},{}{}".format(*A, *B, ek)
+
+
+def test_kappa_ayari_rotayi_degistirir():
+    """Belirsiz ana yol kisa, temiz yan yol uzun: kappa=0 ana yolda kalir, kappa=3 kacar."""
+    def senaryo(aoi, tarih):
+        G, oz = _senaryo(aoi, tarih)
+        for u, v, d in G.edges(data=True):
+            d["closed"] = d["uncertain"] = False
+            d["delay"] = 0.0
+            d["length"] = 100.0 if max(u, v) <= 5 else 150.0  # en alt sokak kisa
+            d["uncertain"] = max(u, v) <= 5
+        return G, oz
+    from tests.conftest import ADIM, X0, Y0, _latlon
+    c = create_app(senaryo_fn=senaryo).test_client()
+    A, B = _latlon(X0, Y0), _latlon(X0 + 5 * ADIM, Y0)
+    b = {k: c.get(_url(A, B, "&kappa=%s" % k)).get_json()["en_guvenli"]["risk"]["belirsiz_m"] for k in (0, 3)}
+    assert b[0] == pytest.approx(500) and b[3] == 0
+    assert c.get(_url(A, B)).get_json()["kappa"] == 3.0  # varsayilan K-8
+
+
+def test_tarih_ayari_senaryoya_ulasir():
+    gelen = []
+    c = create_app(senaryo_fn=lambda a, t: gelen.append((a, t)) or _senaryo(a, t)).test_client()
+    c.get("/api/senaryo?aoi=AOI16&tarih=2023-02-05"); c.get("/api/senaryo?aoi=AOI16&tarih=bugun")
+    assert gelen == [("AOI16", "2023-02-05"), ("AOI16", None)]
+
+
+def test_kavsak_uzakligi_ve_fark_dondurulur(istemci):
+    from tests.conftest import X0, Y0, _latlon
+    js = istemci.get(_url(_latlon(X0 - 300, Y0 - 400), _latlon(X0 + 500, Y0 + 500))).get_json()
+    assert js["kavsak_uzakligi_m"]["a"] == pytest.approx(500, abs=1) and js["kavsak_uzakligi_m"]["b"] < 1
+    assert js["fark"]["metin"]
+
+
+def test_beklenmeyen_hata_json_500_dondurur():
+    def patla(aoi, tarih):
+        raise OSError("Overpass yok")
+    r = create_app(senaryo_fn=patla).test_client().get("/api/senaryo")
+    assert r.status_code == 500 and "Sunucu hatası" in r.get_json()["hata"]
+
+
+def test_bozuk_kappa_turkce_hata(istemci):
+    G, A, B = sahte_sehir()
+    r = istemci.get(_url(A, B, "&kappa=abc"))
+    assert r.status_code == 400 and r.get_json()["hata"] == "kappa sayı olmalı"
