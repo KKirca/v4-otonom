@@ -173,3 +173,8 @@ Son güncelleme: 2026-12-23
 - `checkpoints/bright_post_uzun_seed2.pth` (seçilen 37/40, çöküş yok). İslahiye Dice @0,5 0,136 (eski tohum 2: 0,057), sahne dışı Dice 0,142–0,176, KATE val 0,505. Bina dışı yanlış alarm 1.594.125 px (eski: 3.684.626).
 - Sonuç: erken durma sorunu çözüldü, asıl sorun (bina dışı yanlış alarm, düşük precision 0,085) çözülmedi. Ayrıntı: `docs/ACIKLAMA_ADIM_6C.md`.
 - Kahramanmaraş, KATE test, `negatif_kontrol.py`, `inputs/` kapalı kaldı. Varsayılan model `post_best.pth`.
+
+## 2026-12-23 — Adım 6 bina maskesi: ARA (yarım)
+- Bitti: 4 bina haritası `data/bina_haritalari/` (OSM 2023-02-05: 23 bina, 2023-02-20: 5.210, bugün: 5.116, Microsoft: 4.982), `dr/bina_maske.py` + `tests/test_bina_maske.py`, ölçüt ve seçim kuralı ölçümden önce `docs/ADIM6_BINA_MASKESI.md` bölüm 0'da, İslahiye ölçümü `outputs/bina_maske/{olcum,harita}.npz`, tablolar `logs/bina_maske_rapor.md` (henüz yorumlanmadı). Testler `84 passed`.
+- Kalan (ölçüm yok, yalnız yazma): rapordan `docs/ADIM6_BINA_MASKESI.md`'yi tamamla (harita karşılaştırması, @0,5 tablosu, sahne dışı tablo, 0,25 ölçütünün sonucu, en fazla 3 öneri), bu bölümü sonuçla güncelle, testler, commit, push (origin + otonom).
+- Yasaklar aynı: Kahramanmaraş, KATE test, `negatif_kontrol.py`, `inputs/` yok; eğitim yok; varsayılan model `post_best.pth`.
