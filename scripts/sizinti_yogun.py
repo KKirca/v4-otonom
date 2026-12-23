@@ -262,8 +262,9 @@ def kutu_oku(gdf, katalog, kutu=KUTU, epsg=32637):
     return np.moveaxis(out, 0, -1), b[0], b[3]
 
 
-def kutu(S=1024, grup=40):
-    """Her karo goruntusu, her cekimin S x S pencerelerinde aranir. Ham sonuc: (goruntu, pencere) x (z, x, y [UTM 37N])."""
+def kutu(S=1024, grup=40, alan=KUTU, cekimler=KUTU_CEKIM, cikti="outputs/sizinti_kutu_ham.npz", karo=None, resim=None):
+    """alan: (bati, guney, dogu, kuzey). karo: kate_karolari() bicimi; verilmezse KATE-CD.
+    resim: {cekim: kutu_oku ciktisi}, verilmezse agdan okunur. Her karo goruntusu, her cekimin S x S pencerelerinde aranir. Ham sonuc: (goruntu, pencere) x (z, x, y [UTM 37N])."""
     import cv2
     import geopandas as gpd
     import torch
@@ -271,10 +272,10 @@ def kutu(S=1024, grup=40):
     from scripts.kontrol_sahasi import URL
     n = int(round(KARE * KATE_PIKSEL / PIKSEL / KUCULT))
     p, adim, m = PIKSEL * KUCULT, S - n - 8, S - n + 1
-    karo, gdf = kate_karolari(), gpd.read_file(URL)
+    karo, gdf = karo or kate_karolari(), None if resim else gpd.read_file(URL)
     sonuc, cekim = [], []
-    for kat in KUTU_CEKIM:
-        im, x0, y0 = kutu_oku(gdf, kat)
+    for kat in cekimler:
+        im, x0, y0 = resim[kat] if resim else kutu_oku(gdf, kat, alan)
         H, W = im.shape[:2]
         yer = [(y, x) for y in range(0, H - n, adim) for x in range(0, W - n, adim)]
         im = np.pad(im, ((0, S), (0, S), (0, 0)))
@@ -303,7 +304,7 @@ def kutu(S=1024, grup=40):
             sonuc.append(blok.astype("float64") * [1, p, -p] + [0, x0, y0])
             cekim += [kat] * len(g)
             print("  pencere", min(b + grup, len(yer)), "/", len(yer), flush=True)
-    np.savez("outputs/sizinti_kutu_ham.npz", ham=np.concatenate(sonuc, 1), cekim=cekim,
+    np.savez(cikti, ham=np.concatenate(sonuc, 1), cekim=cekim,
              karo=[k[1] for k in karo], bolum=[k[0] for k in karo], tur=[k[2] for k in karo])
     print("BITTI", flush=True)
 
