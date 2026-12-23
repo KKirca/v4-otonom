@@ -12,6 +12,7 @@ Sinama: python -m scripts.sizinti_yogun sina     -> outputs/sizinti_yogun_sinama
 Kontrol: python -m scripts.sizinti_yogun kate    -> outputs/sizinti_yogun_ham.npz (10 kare)
 Liste:  python -m scripts.sizinti_yogun liste    -> docs/sizinti_kate.csv (iki yontem birlikte)
 Kutu:   python -m scripts.sizinti_yogun kutu     -> outputs/sizinti_kutu_ham.npz (Kahramanmaras 36.85-37.00/37.50-37.65)
+Kutu listesi: python -m scripts.sizinti_yogun kutu_liste -> docs/sizinti_kate_maras_kutu.csv
 GPU gerekir (CPU'da cok yavas). Model calistirmaz.
 """
 import argparse
@@ -307,9 +308,68 @@ def kutu(S=1024, grup=40):
     print("BITTI", flush=True)
 
 
+def kumeler(z, x, y, kaynak, yaricap=UYUM_M):
+    """Bir karonun butun pencerelerdeki tepeleri. Ayni yeri gosteren tepeler toplanir; her kaynak (cekim, once/sonra)
+    bir kez sayilir. Donus: puana gore sirali [(puan, kaynak sayisi, x, y)], birbirinden uzak yerler."""
+    i = np.flatnonzero(z >= ALT_Z)
+    z, x, y, kaynak = z[i], x[i], y[i], kaynak[i]
+    out = []
+    for m in range(len(z)):
+        u = np.flatnonzero(np.hypot(x - x[m], y - y[m]) <= yaricap)
+        en = {}
+        for q in u:
+            if kaynak[q] not in en or z[q] > z[en[kaynak[q]]]:
+                en[kaynak[q]] = q
+        q = list(en.values())
+        out.append((float(z[q].sum()), len(q), float(np.average(x[q], weights=z[q])), float(np.average(y[q], weights=z[q]))))
+    sec = []
+    for t in sorted(out, reverse=True):
+        if all(np.hypot(t[2] - s[2], t[3] - s[3]) > yaricap for s in sec):
+            sec.append(t)
+        if len(sec) == 5:
+            break
+    return sec
+
+
+# Izgaraya oturan ama yan yana cizilince baska yer oldugu gorulen karolar (sans beklentisi ~3)
+GOZLE_ELENEN = {"train_390", "train_113", "train_57", "train_292"}
+
+
+def kutu_liste():
+    """Kutudaki eslesmeler: en iyi yer izgaraya oturuyor ve gozle elenmemis. -> docs/sizinti_kate_maras_kutu.csv"""
+    from pyproj import Transformer
+    z = np.load("outputs/sizinti_kutu_ham.npz")
+    ham, cekim = z["ham"], z["cekim"]
+    tr = Transformer.from_crs(32637, 4326, always_xy=True)
+    ad = {}
+    for i, (k, b) in enumerate(zip(z["karo"], z["bolum"])):
+        ad.setdefault((str(b), str(k)), []).append(i)
+    satir, disi = [], []
+    for (b, k), ix in ad.items():
+        h = np.concatenate([ham[i] for i in ix])
+        kay = np.concatenate([np.char.add(cekim.astype(str), "_" + str(z["tur"][i])) for i in ix])
+        t = kumeler(h[:, 0], h[:, 1], h[:, 2], kay)[0]
+        sapma = izgara_sapmasi(t[2], t[3])
+        if sapma > IZGARA_PAY:
+            disi.append(t[0])
+            continue
+        lo, la = tr.transform(t[2], t[3])
+        satir.append({"bolum": b, "karo": k, "puan": round(t[0], 1), "uyusan_arama": t[1], "izgara_sapmasi_m": round(sapma, 1),
+                      "merkez_enlem": round(la, 6), "merkez_boylam": round(lo, 6)})
+    satir.sort(key=lambda r: -r["puan"])
+    print("izgara disi en iyi yer: karo", len(disi), "| puan %99", round(float(np.percentile(disi, 99)), 1), "en buyuk", round(max(disi), 1))
+    print("izgaraya oturan:", len(satir), "| gozle elenen:", sum(r["karo"] in GOZLE_ELENEN for r in satir))
+    satir = [r for r in satir if r["karo"] not in GOZLE_ELENEN]
+    with open("docs/sizinti_kate_maras_kutu.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, satir[0].keys())
+        w.writeheader()
+        w.writerows(satir)
+    print({b: sum(r["bolum"] == b for r in satir) for b in ("train", "validation", "test")})
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("is_", metavar="is", choices=["sina", "kate", "liste", "kutu"])
+    ap.add_argument("is_", metavar="is", choices=["sina", "kate", "liste", "kutu", "kutu_liste"])
     ap.add_argument("--piksel", type=float, nargs="+", default=[KATE_PIKSEL], help="KATE karosunun olasi piksel boylari (m)")
     a = ap.parse_args()
-    {"sina": sina, "kutu": kutu, "liste": liste, "kate": lambda: kate(a.piksel)}[a.is_]()
+    {"sina": sina, "kutu": kutu, "kutu_liste": kutu_liste, "liste": liste, "kate": lambda: kate(a.piksel)}[a.is_]()

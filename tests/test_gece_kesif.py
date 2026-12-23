@@ -72,3 +72,11 @@ def test_noktalar_sec_uzak_noktalar():
     ix = veri_ciz.noktalar_sec(x, y, n=5, ara=500)
     s = np.sort(x[ix])
     assert 1 <= len(ix) <= 5 and (np.diff(s) >= 500).all()
+
+
+def test_kumeler_her_kaynagi_bir_kez_sayar():
+    z = np.array([10.0, 9.0, 8.0, 20.0, 3.0])
+    x, y = np.array([0.0, 5.0, 10.0, 900.0, 0.0]), np.zeros(5)
+    k = np.array(["a", "a", "b", "a", "c"])                 # "a" ayni yerde iki kez (komsu pencereler), "c" zayif
+    en = sizinti_yogun.kumeler(z, x, y, k)
+    assert en[0][:2] == (20.0, 1) and en[1][:2] == (18.0, 2)

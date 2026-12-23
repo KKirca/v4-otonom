@@ -7,7 +7,7 @@ Dal: `kesif-gece` (`origin/v4` `296bdb1` üzerinden). Görev kartı: `GOREV_GECE
 | Bölüm | Durum | Sonuç |
 |---|---|---|
 | 0. Hazırlık ve izin provası | bitti | Bütün izinler çalıştı; yalnız Zenodo komutla okumayı reddediyor (HTTP 403). |
-| 1. Eğitim verisi sızıntı kontrolü | sürüyor (kutu taraması) | **Sızıntı var:** KATE-CD'nin 19 karosu test sahasının üstünde (17'si eğitim bölümünde), sahanın %83'ünü kaplıyor. |
+| 1. Eğitim verisi sızıntı kontrolü | bitti | **Sızıntı var:** KATE-CD'nin 486 karosundan **135'i Kahramanmaraş'ta** (113'ü eğitim bölümünde); 19'u 1 km'lik test sahasının üstünde ve sahanın %83'ünü kaplıyor. |
 | 2. Toplu rota ölçümü | bitti | 54.000 rota ölçüldü: EMSR R=25 ile çiftlerin %86,8–97,9'unda açık rota kaldı, ortalama uzama 108–370 m. |
 | 3. İkinci kontrol sahası | bitti | Enkazsız ikinci görüntü için **Adıyaman 2023-01-18** uygun; Nurdağı ve Türkoğlu yalnız enkazlı taraf için uygun; Malatya uygun değil. |
 | 4. Veri seti taraması | bitti | 25 aday: 1 işe yarar (**HOTOSM Türkiye**, 3239 yıkık bina, koordinatlı), 4 belki, gerisi elendi. |
@@ -25,7 +25,9 @@ Başlangıçta boş disk: 17 GB (`df -h ~`).
 
 ## Bölüm 1: Eğitim verisi test sahasına sızmış mı?
 
-**Evet.** KATE-CD'nin 486 karosundan 19'u Kahramanmaraş test sahasının (37.5800 / 36.9300, 1000 m) üstüne düşüyor ve sahanın %83'ünü kaplıyor. 17'si eğitim, 1'i doğrulama, 1'i test bölümünde. Liste: `docs/sizinti_kate.csv`.
+**Evet, ve yalnız test sahası değil.** Kahramanmaraş kutusunun tamamında (36.85–37.00 / 37.50–37.65) KATE-CD'nin **135 karosu** bulundu: 113 eğitim, 8 doğrulama, 14 test. Yani KATE-CD eğitim bölümünün %28'i (113/404) Kahramanmaraş. Liste: `docs/sizinti_kate_maras_kutu.csv` (`python -m scripts.sizinti_yogun kutu_liste`).
+
+Test sahasında: KATE-CD'nin 486 karosundan 19'u Kahramanmaraş test sahasının (37.5800 / 36.9300, 1000 m) üstüne düşüyor ve sahanın %83'ünü kaplıyor. 17'si eğitim, 1'i doğrulama, 1'i test bölümünde. Liste: `docs/sizinti_kate.csv`.
 
 | Saha | Eşleşen karo | train / validation / test | Sahanın kaplanan kısmı |
 |---|---|---|---|
@@ -40,7 +42,8 @@ Komut: `python -m scripts.sizinti_yogun liste`.
 **Neyi etkiliyor**
 - `scripts/train.py`, KATE-CD'nin `train` bölümüyle eğitiyor. `post_best.pth` de bu düzenle eğitildiyse test sahasının deprem sonrası görüntüsünü etiketiyle birlikte görmüştür. Hangi komutla eğitildiği bu gece doğrulanmadı.
 - `adim6-bright` dalındaki `scripts/train_bright.py` (`78ddf85`), KATE-CD `train` bölümünü eğitime katıyor (sonra 0,25, önce 0,20/3 ağırlık). K-10'daki "Kahramanmaraş'ın tamamı eğitimin dışında" şartı bu haliyle sağlanmıyor.
-- KATE-CD'nin yalnız bir bölümünü değil, listedeki karoları üç bölümden de çıkarmak gerekir: seçim için kullanılan doğrulama bölümünde de Kahramanmaraş karosu var (`val_4`).
+- K-10'a uymak için kutu listesindeki 135 karo üç bölümden de çıkarılmalı: model seçiminde kullanılan doğrulama bölümünün 8, test bölümünün 14 karosu da Kahramanmaraş.
+- KATE-CD'nin kendi test sonucu (T6, Dice 0,51) da şehir ayrımı yapmıyor: aynı şehrin karoları hem eğitimde hem testte.
 - EBD veri setinde aynı kontrol yapılmadı.
 
 **Yöntem ve sınaması**
@@ -56,6 +59,12 @@ KATE-CD'de konum bilgisi yok (dosya adı, EXIF ve XMP'ye bakıldı). İki bağı
 İki yöntem maras ve malatya için **aynı** karoları buldu (19 ve 12). Üçüncü kanıt: bulunan 31 karonun hepsi UTM 37N'de aynı 256 m ızgarasına oturuyor (sapma en çok 8 m). En güçlü eşleşmeler yan yana çizilip gözle doğrulandı: `outputs/sizinti_maras.png`, `outputs/sizinti_malatya.png`.
 
 KATE-CD karoları 0,5 m piksel ve 256 m kenar çıktı (`outputs/sizinti_sift.csv`, `karo_piksel_m`).
+
+**Kutunun tamamı** (`python -m scripts.sizinti_yogun kutu`, PID 94749, yaklaşık 25 dk): 8, 11 (iki çekim) ve 28 Şubat görüntüleri tarandı; kutunun %57–89'unu kaplıyorlar.
+- 139 karonun en iyi yeri 256 m ızgarasına oturdu. Şansla yaklaşık 3 beklenir.
+- Puanı 90'ın altındaki 56 karo tek tek gözle kontrol edildi (`outputs/sizinti_maras_kutu.png`): 52'si aynı yer, **4'ü yanlış** (`train_390`, `train_113`, `train_57`, `train_292`) ve listeden çıkarıldı. Puanı 90 ve üstü olanların hepsine bakılmadı; ızgaraya oturmayan yerlerin en yüksek puanı 65.
+- Test sahasında bulunan 19 karonun hepsi bu taramada da çıktı.
+- Görüntü olmayan yerlerdeki karolar bulunamaz, yani 135 alt sınırdır.
 
 **Sınırlar:** "0" yalnız bakılan 1 km'lik kare için geçerli, şehrin tamamı için değil. Nurdağı ve Türkoğlu'nda tek tarih olduğu için duyarlılık daha düşük: iki aramalı sınamada adıyaman karolarının 34/40'ı, malatya karolarının 26/40'ı eşiği geçti. Eşik altında kalıp ızgaraya oturan aday sayısı üç sahada da şans beklentisiyle aynı (3–5, beklenen 4,3).
 
@@ -134,7 +143,7 @@ EBD ile çakışma bakılmadı.
 | adiyaman 2023-01-18 | **Evet, ikinci enkazsız görüntü** | Depremden 19 gün önce, deprem sonrasıyla aynı mevsim. Şart: K-10'daki gibi Adıyaman eğitime girmeyecek. |
 | nurdagi, turkoglu 2023-02-11 | Yalnız enkazlı taraf için | Açık katalogda bu iki nokta için deprem öncesi görüntü yok (7–8, 11 ve 28 Şubat var). |
 | malatya | **Hayır** | Deprem sonrası tek görüntü karlı ve 45° eğik; ayrıca KATE-CD eğitiminde 11 karo var. |
-| maras | Ana test sahası, ama önce 19 KATE karosu eğitimden çıkmalı | Bölüm 1 |
+| maras | Ana test sahası, ama önce 135 KATE karosu eğitimden çıkmalı | Bölüm 1 |
 
 HEDEFLER Adım 6'nın istediği iki enkazsız görüntü: maras 2022-07-26 ve adiyaman 2023-01-18. Dikkat: Adıyaman'ın deprem sonrası görüntüsü (43°, 0,87 m) öncesine göre (6°, 0,47 m) çok daha kötü; ikisi arasındaki tespit farkı yalnız enkazdan gelmez.
 
