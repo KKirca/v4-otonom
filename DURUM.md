@@ -141,3 +141,19 @@ Son güncelleme: 2026-12-23
 - İki yolda da İslahiye Dice çok düşük (≤ 0,057), KATE val Dice ise 0,34–0,50. Neden henüz bilinmiyor (olasılıklar: BRIGHT "yıkılmış" etiketi bina tabanı çizer, model enkaz dokusunu arar; hizalama kayması; İslahiye'de enkazlı piksel azlığı). Resim onayıyla birlikte değerlendirilmeli.
 - Günlükler: `logs/train_bright_deneme_{sifir,devam}_seed1.csv` ve `.out`. Deneme modelleri `checkpoints/bright_post_deneme_{sifir,devam}_seed1.pth` (git dışı).
 - Madde 21 başladı: `post_best`'ten devam, lr 1e-5, 40 epoch, sabır 10, tohum 1→2→3 (`logs/bright_tohumlar.out`).
+
+## 2026-12-23 — Adım 6c madde 21: 3 tohum bitti (sonuçlar aday, resim onayı bekleniyor)
+- Ayrıntı: `docs/ACIKLAMA_ADIM_6C.md`. Yol: `post_best.pth`'den devam, lr 1e-5. Hiçbir tohumda çöküş alarmı yok.
+
+| Model | Seçilen / son epoch | İslahiye Dice | İslahiye precision | İslahiye recall | KATE val Dice |
+|---|---|---|---|---|---|
+| eski `post_best.pth` | – | 0,0679 | 0,0367 | 0,4539 | 0,5428 |
+| `bright_post_seed1.pth` | 27 / 37 | 0,1571 | 0,1085 | 0,2845 | 0,4723 |
+| `bright_post_seed2.pth` | 12 / 22 | 0,0567 | 0,0318 | 0,2650 | 0,4854 |
+| `bright_post_seed3.pth` | 35 / 40 | 0,1191 | 0,0758 | 0,2775 | 0,5078 |
+
+- İslahiye: tohum 1 ve 3 eski modelden iyi (precision yükseldi, recall düştü), tohum 2 kötü. KATE val: üç tohum da eski modelin altında.
+- **Adım 6 ölçütü ölçülmedi** (madde 22 ve negatif kontrol resim onayına kadar yasak). Varsayılan model `post_best.pth`.
+- Testler: `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests` → `70 passed`. Boş disk 20,7 GB.
+- Yapılmayanlar: PR açılmadı ve Yusuf'a sonuç gönderilmedi; kartın "BİTİNCE" bölümü madde 22'den sonraya kalıyor.
+- Uyku ayarı gece kapatıldı (kullanıcı isteği); eski değerler `logs/gsettings_eski_2026-12-23.out` içinde (idle-delay 720, pilde suspend).
