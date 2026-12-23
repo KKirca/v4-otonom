@@ -7,7 +7,7 @@ Dal: `kesif-gece` (`origin/v4` `296bdb1` üzerinden). Görev kartı: `GOREV_GECE
 | Bölüm | Durum | Sonuç |
 |---|---|---|
 | 0. Hazırlık ve izin provası | bitti | Bütün izinler çalıştı; yalnız Zenodo komutla okumayı reddediyor (HTTP 403). |
-| 1. Eğitim verisi sızıntı kontrolü | sürüyor | |
+| 1. Eğitim verisi sızıntı kontrolü | sürüyor (kutu taraması) | **Sızıntı var:** KATE-CD'nin 19 karosu test sahasının üstünde (17'si eğitim bölümünde), sahanın %83'ünü kaplıyor. |
 | 2. Toplu rota ölçümü | bitti | 54.000 rota ölçüldü: EMSR R=25 ile çiftlerin %86,8–97,9'unda açık rota kaldı, ortalama uzama 108–370 m. |
 | 3. İkinci kontrol sahası | başlamadı | |
 | 4. Veri seti taraması | başlamadı | |
@@ -22,6 +22,46 @@ Başlangıçta boş disk: 17 GB (`df -h ~`).
 - Ayrı ortam `~/veri_kesif/ortam`: opencv 5.1.0, datasets 5.2.0. `disaster` ortamına paket eklenmedi.
 - Hugging Face HTTP 200, GitHub HTTP 200, Maxar HTTP 206, Zenodo **HTTP 403** (`curl`). Zenodo'nun engeli aşılmaya çalışılmadı.
 - `post_best.pth` indirildi, SHA256 `SHA256SUMS.txt` ile aynı (`b563b904…`).
+
+## Bölüm 1: Eğitim verisi test sahasına sızmış mı?
+
+**Evet.** KATE-CD'nin 486 karosundan 19'u Kahramanmaraş test sahasının (37.5800 / 36.9300, 1000 m) üstüne düşüyor ve sahanın %83'ünü kaplıyor. 17'si eğitim, 1'i doğrulama, 1'i test bölümünde. Liste: `docs/sizinti_kate.csv`.
+
+| Saha | Eşleşen karo | train / validation / test | Sahanın kaplanan kısmı |
+|---|---|---|---|
+| maras (test sahası) | 19 | 17 / 1 / 1 | %83 |
+| malatya | 12 | 11 / 1 / 0 | %52 |
+| adiyaman | 0 | – | – |
+| nurdagi (AOI16) | 0 (daha az kesin) | – | – |
+| turkoglu (AOI17) | 0 (daha az kesin) | – | – |
+
+Komut: `python -m scripts.sizinti_yogun liste`.
+
+**Neyi etkiliyor**
+- `scripts/train.py`, KATE-CD'nin `train` bölümüyle eğitiyor. `post_best.pth` de bu düzenle eğitildiyse test sahasının deprem sonrası görüntüsünü etiketiyle birlikte görmüştür. Hangi komutla eğitildiği bu gece doğrulanmadı.
+- `adim6-bright` dalındaki `scripts/train_bright.py` (`78ddf85`), KATE-CD `train` bölümünü eğitime katıyor (sonra 0,25, önce 0,20/3 ağırlık). K-10'daki "Kahramanmaraş'ın tamamı eğitimin dışında" şartı bu haliyle sağlanmıyor.
+- KATE-CD'nin yalnız bir bölümünü değil, listedeki karoları üç bölümden de çıkarmak gerekir: seçim için kullanılan doğrulama bölümünde de Kahramanmaraş karosu var (`val_4`).
+- EBD veri setinde aynı kontrol yapılmadı.
+
+**Yöntem ve sınaması**
+
+KATE-CD'de konum bilgisi yok (dosya adı, EXIF ve XMP'ye bakıldı). İki bağımsız yöntem kullanıldı:
+
+1. *SIFT + RANSAC* (`scripts/sizinti_kontrol.py`, sınama: `sina`). Eşik 8 uyumlu nokta.
+   - (a) Aynı görüntüden bozulmuş parça: 80/80 bulundu, hepsi doğru yerde.
+   - (b) Başka tarih: zayıf. Yalnız 8 ve 11 Şubat arasında 19/20; öbür tarih çiftlerinde 0–3/20 (bu sınamada eşik 15'ti).
+   - (c) Başka şehir: 0/80 yanlış eşleşme. Ayrıca 740 negatifte en yüksek değer 3.
+2. *Yoğun gradyan eşleme* (`scripts/sizinti_yogun.py`, sınama: `sina`). (b) zayıf çıktığı için eklendi. Sahte karolar kesildikleri çekimin dışındaki tarihlerde arandı: 120/120 doğru yer. Negatiflerde arama başına puan en çok 6,6; karar eşiği 10.
+
+İki yöntem maras ve malatya için **aynı** karoları buldu (19 ve 12). Üçüncü kanıt: bulunan 31 karonun hepsi UTM 37N'de aynı 256 m ızgarasına oturuyor (sapma en çok 8 m). En güçlü eşleşmeler yan yana çizilip gözle doğrulandı: `outputs/sizinti_maras.png`, `outputs/sizinti_malatya.png`.
+
+KATE-CD karoları 0,5 m piksel ve 256 m kenar çıktı (`outputs/sizinti_sift.csv`, `karo_piksel_m`).
+
+**Sınırlar:** "0" yalnız bakılan 1 km'lik kare için geçerli, şehrin tamamı için değil. Nurdağı ve Türkoğlu'nda tek tarih olduğu için duyarlılık daha düşük: iki aramalı sınamada adıyaman karolarının 34/40'ı, malatya karolarının 26/40'ı eşiği geçti. Eşik altında kalıp ızgaraya oturan aday sayısı üç sahada da şans beklentisiyle aynı (3–5, beklenen 4,3).
+
+**T6 model testi**
+- Yeni ortamda (`~/veri_kesif/ortam`): `62 passed`. T6: `ayri: 0.5129 | mozaik: 0.5098 | fark: 0.0031`, Kuzey'in sonucuyla aynı.
+- `disaster` ortamında: `1 failed, 61 passed`. Neden: `ModuleNotFoundError: No module named 'datasets'` (`dr/data.py:5`). `environment.yml`'de `datasets` var ama bu laptopun ortamında kurulu değil. Dosyalar yokken T6 atlanıyordu, şimdi dosyalar var ve paket eksikliği görünüyor. Kart gereği `disaster` ortamına paket eklenmedi.
 
 ## Bölüm 2: Toplu rota ölçümü
 
