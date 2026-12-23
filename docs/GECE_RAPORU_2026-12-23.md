@@ -12,9 +12,9 @@ Dal: `kesif-gece` (`origin/v4` `296bdb1` üzerinden). Görev kartı: `GOREV_GECE
 | 3. İkinci kontrol sahası | bitti | Enkazsız ikinci görüntü için **Adıyaman 2023-01-18** uygun; Nurdağı ve Türkoğlu yalnız enkazlı taraf için uygun; Malatya uygun değil. |
 | 4. Veri seti taraması | bitti | 25 aday: 1 işe yarar (**HOTOSM Türkiye**, 3239 yıkık bina, koordinatlı), 4 belki, gerisi elendi. |
 | 5. Web sayfası üç bölgede | bitti | Üç bölge, iki tarih hatasız; hesap internetsiz de çalışıyor, ama harita altlığı ve Leaflet internet istiyor. |
-| 6. Bitmiş adımların denetimi | başlamadı | |
+| 6. Bitmiş adımların denetimi | bitti | Adım 2, 4, 5 "bitti" şartını sağlıyor, **7 ve 8 kısmen**; 66 bozma denemesinin 42'sini testler yakalamadı. |
 
-Başlangıçta boş disk: 17 GB (`df -h ~`).
+Boş disk: başta 17 GB, sonda 15 GB (`df -h ~`). Karar taslakları en sonda.
 
 ## Bölüm 0: Hazırlık
 
@@ -225,3 +225,133 @@ Hata yok, bütün cevaplar 200.
 | Açık rota yok (60 rastgele çiftin 4'ü) | 200, `en_kisa: null` + en az temizleme gerektiren rota (örnek: 1 kapalı parça, 1733 m) |
 
 İki sunucu da kapatıldı.
+
+## Bölüm 6: Bitmiş adımların bağımsız denetimi
+
+Her adım için ayrı bir alt ajan, sırayla, `~/veri_kesif/kopya` klonunda (`296bdb1`) çalıştı. Hiçbir şey düzeltilmedi. "Doğruladım" yazan satırları raporu yazan oturum ayrıca kendisi kontrol etti; öbürleri ajanın bulgusudur.
+
+| Adım | "Bitti" şartı | Bozma: kırılan / kırılmayan | En önemli eksik |
+|---|---|---|---|
+| 2 | sağlanıyor | 5 / 5 | Yol uzunluğu iki kez sayılıyor (77 değil yaklaşık 39 km) |
+| 4 | sağlanıyor | 5 / 6 | 20 m fay kuralının testi yok |
+| 5 | sağlanıyor | 5 / 11 | Gecikme formülünü koruyan test yok |
+| 7 | **kısmen** | 5 / 9 | `run_belirsiz` AOI16, AOI04 ve 2023 haritasında çöküyor |
+| 8 | **kısmen** | 4 / 11 | Çift tıkla açılmıyor; rota uzak kavşaktan başlayabiliyor |
+
+Toplam 66 bozma denemesinin 42'sini testler fark etmedi. Bu, kodun yanlış olduğunu göstermez; ileride bozulursa testlerin haber vermeyeceğini gösterir. Denemeleri ajanlar seçti, yani oran bütün kodu temsil etmez.
+
+### Adım 2: Deprem günündeki yol haritası
+
+**"Bitti" şartı sağlanıyor.** `load_graph` `tarih` alıyor, `python -m scripts.graf_karsilastir AOI17` farkı veriyor (365 düğüm, 1089 kenar). Belgedeki graf ve rota sayıları tuttu.
+
+Bozma: 10 denemeden 5'i testleri kırdı, 5'i kırmadı.
+
+Eksikler:
+1. **"Toplam yol" çift yönlü yolları iki kez sayıyor** (`scripts/graf_karsilastir.py:28`). Bugün 200,06 km yerine tek sayımla 105,57 km; 2023 için 122,63 yerine 66,44 km. Yani fark 77 km değil, yaklaşık 39 km. *Doğruladım.* Tezde "77 km yol eklendi" yazılmamalı.
+2. **Sunucunun tarihi uyguladığı denetlenmiyor** (`dr/overpass.py:47-53`). Tarih ayarını yok sayan bir sunucu bugünkü haritayı döndürürse, uyarısız "2023" diye kaydedilir. Şu anki üç bölgede böyle bir şey olmamış (yol kimliklerine bakıldı). *Koddan doğruladım.*
+3. Karşılaştırma betiğinin ve `run_emsr --tarih` ayarının testi yok: ikisi de bozulunca testler geçiyor.
+4. Belgedeki 228 / 384 / 445 / 583 yol sayısı tablosunu üreten betik ya da kayıt yok; yeniden üretilemedi.
+5. Boş sunucu cevabı geçerli sayılıp kalıcı saklanıyor (`dr/overpass.py:47-53, 95-98`).
+
+### Adım 4: Fay hattı katmanı
+
+**"Bitti" şartı sağlanıyor.** `test_sehri_bolen_fay_rotayi_keser` fayın kestiği yolların kapandığını gösteriyor. `python -m scripts.run_fay AOI17 AOI16` çıktısı belgeyle aynı.
+
+Bozma: 11 denemeden 5'i testleri kırdı, 6'sı kırmadı.
+
+Eksikler:
+1. **20 m kuralının testi yok** (`dr/katmanlar.py:26,32`, `dr/senaryo.py:21`). R, 20 yerine 2000 yapılınca bütün testler geçiyor. Testlerde fay ya yolu kesiyor ya 900 m uzakta. *Testleri okuyarak doğruladım.*
+2. **"1276 → 3840 m (×3)" yalnız bugünkü haritada.** Deprem günü haritasında (`run_fay AOI16 --tarih 2023-02-05`) R=20'de iki yaka rotası 1420 m kalıyor, değişmiyor. *Çıktı dosyasından doğruladım.* Betik iki haritada farklı kavşak seçtiği için bu, aynı yolculuk değil. ×3 bir örnek olarak doğru, fayın genel etkisi diye sunulamaz.
+3. 3840 m'lik rota, haritalanmış iki kırık parçası arasındaki 558 m'lik boşluktan geçiyor. Kırık orada sürüyorsa yol aslında kapalı olabilir; doğrulanmadı.
+4. `test_yarim_fay_rotayi_uzatir` uzamayı göstermiyor: `L >= L0` şartı uzama olmadan da geçiyor. *Koddan doğruladım.*
+5. "48 kenar" yönlü sayım; gerçek yol sayısı 23. Sunumda "48 yol" denmemeli.
+
+### Adım 5: Sıvılaşma katmanı
+
+**"Bitti" şartı sağlanıyor.** Eşik 0,10 ve gecikme 1,0 × uzunluk K-7'de gerekçesiyle yazılı, etkilenen yol sayısı raporlanıyor (433 kenar). Belgedeki eşik, rota ve 100 çift tabloları tuttu (`python -m scripts.run_sivilasma AOI17`); yalnız "AOI16 ortalama 0,008" üretilemedi (0,006 bulundu).
+
+Bozma: 16 denemeden 5'i testleri kırdı, 11'i kırmadı.
+
+Eksikler:
+1. **Gecikme formülü korunmuyor** (`dr/katmanlar.py:99`). Formül sabit 100 m yapılınca testler geçiyor, çünkü sahte şehrin bütün kenarları zaten 100 m. *Koddan doğruladım.*
+2. **Web'in kullandığı eşik ve çarpan korunmuyor** (`dr/senaryo.py:21`). Çarpan 0 yapılınca katman etkisiz kalıyor, testler geçiyor. *Koddan doğruladım.*
+3. **Eşik gerekçesi zayıf.** K-22 0,10'u "olasılık" diye savunuyor, Adım 5 belgesi değerin olasılık değil alan oranı olduğunu söylüyor. 0,10'un neden 0,20'den iyi olduğu gösterilmemiş.
+4. "45,5 km yol etkilendi" çift yönlü yolları iki kez sayıyor; tek sayımla yaklaşık 25 km.
+5. `--carpan` değeri CSV'ye yazılmıyor, dosya aynı adla eziliyor (`scripts/run_sivilasma.py:84`).
+
+### Adım 7: "Emin değilim" bilgisi
+
+**"Bitti" şartı kısmen sağlanıyor.** İki rota üretiliyor, testi var ve güvenli rota gerçekten belirsiz yoldan kaçıyor (AOI16: 6400 m / 309 m belirsiz → 7246 m / 0 m). Ama A→B için uzunluk farkını yalnız web sayfası hesaplıyor; komut satırı yazmıyor ve farkın testi yok. Belgedeki AOI17 sayıları tuttu. Kalibrasyon sayıları kontrol edilmedi (model çalıştırmak yasaktı).
+
+Bozma: 14 denemeden 5'i testleri kırdı, 9'u kırmadı.
+
+Eksikler:
+1. **`python -m scripts.run_belirsiz` yalnız AOI17 + bugünkü haritada çalışıyor.** `AOI16`, `AOI04` ve `AOI17 --tarih 2023-02-05` hepsi `NetworkXNoPath` ile çöküyor (`scripts/run_belirsiz.py:54`): rastgele çiftte yol yoksa yakalanmıyor. *Üçünü de çalıştırıp doğruladım.*
+2. **Modelin düşük olasılıkları hiçbir programa bağlı değil.** `belirsiz_poligonlar` yalnız testte çağrılıyor; HEDEFLER "düşük olasılıklı bölgeler için" diyor. Çalışan tek kaynak EMSR'nin "Possibly damaged" blokları. *Kodda aradım, doğru.*
+3. **"En kısa" rota aslında en ucuz rota** (uzunluk + gecikme). Bu yüzden güvenli rota daha kısa çıkabiliyor: AOI17'de bir çiftte en kısa 4200 m, güvenli 3704 m. *Çalıştırıp doğruladım.* Web metni o durumda "Güvenli rota -496 m daha uzun" der (`web/static/index.html:137`, koddan okundu). Ajanın ölçümü: AOI17'de 1000 çiftin 4'ü, AOI16'da 25'i.
+4. İki nokta arasında paralel yol varsa rapor ve çizim yanlış yolu gösterebilir (`dr/belirsiz.py:82`). Bugünkü üç haritada böyle bir durum yok.
+
+### Adım 8: Harita arayüzü
+
+**"Bitti" şartı kısmen sağlanıyor.** Sayfa açıldıktan sonra iki tıklamayla rota alınıyor; ajan yerleşik tarayıcıda denedi (AOI17, AOI16, iki tarih, bölge dışı nokta). Ama sayfayı terminalsiz açmanın yolu bu laptopta çalışmıyor görünüyor (eksik 1). Belgedeki sayılar tuttu.
+
+Bozma: 15 denemeden 4'ü testleri kırdı, 11'i kırmadı.
+
+Eksikler:
+1. **Çift tıklama büyük olasılıkla metin düzenleyici açar** (`README.md:64`). Bu laptopta `.sh` dosyasının varsayılan programı gedit, dosya yöneticisinde "çalıştır" ayarı yok. *Ayarlardan doğruladım; elle tıklanmadı.*
+2. **Rota, tıklanan yerden uzakta başlayabiliyor ve sayfa bunu söylemiyor** (`web/app.py:69-72`). Nokta en yakın kavşağa taşınıyor. Hazır örneklerde bile: AOI16 2023-02-05'te B 1147 m, AOI04'te A 1384 m (bugün) ve 1323 m (2023) uzakta. *Ölçüp doğruladım.* Bölüm 5'teki bu üç A–B uzunluğu bu boşluğu içermez.
+3. **Yükleme sürerken bölge değiştirilirse yanlış harita kalıyor** (`web/static/index.html:91-114`). Ajan tarayıcıda gördü: AOI04, hemen ardından AOI17 seçilince menü AOI17, harita AOI04 oldu. *Koddan doğruladım: eski istek iptal edilmiyor.*
+4. **Sunucu hatasında sayfa "yükleniyor" yazısında kalıyor** (`index.html:97-98, 122`; `app.py` yalnız `ValueError` yakalıyor). Ajan tarayıcıda gördü. *Koddan doğruladım.*
+5. Açık rota yoksa çizginin tamamı pembe; hangi parçanın temizleneceği görünmüyor. *API'nin yerini döndürmediğini koddan doğruladım.*
+6. Testler asıl işlevi korumuyor: en güvenli rota, κ, tarih seçimi ve haritaya tıklama bozulunca testler geçiyor.
+7. Panel "Kapalı 26", harita kutusu "Kapalı 14" diyor: biri iki yönü ayrı sayıyor. Sayfada açıklama yok.
+
+**Sunum için:** AOI04 açılırken başka bölge seçmeyin, sayfa takılırsa yenileyin.
+
+## Silinenler, kalanlar, disk
+
+Boş disk (`df -h ~`): başta 17 GB, sonda 15 GB.
+
+**Silinenler** (hepsi bu gece oluşturuldu):
+
+| Ne | Boyut | Neden |
+|---|---|---|
+| `~/veri_kesif/hf` | 853 MB | Hugging Face önbelleği; veri `data/kate_cd` içinde kayıtlı |
+| `inputs/kontrol/genis` | ölçülmedi | Yerini `genis1520` aldı |
+| `~/veri_kesif/ms_myanmar` | boş klasör | İndirme yapılmadı |
+
+**Kalanlar** (hiçbiri git'te değil):
+
+| Ne | Boyut | Kaynak / neden |
+|---|---|---|
+| `data/kate_cd` | 427 MB | KATE-CD; T6 testi ve sızıntı kontrolü |
+| `checkpoints/post_best.pth` | 119 MB | GitHub sürümü `yedek-2026-12-15` |
+| `inputs/kontrol/genis1520` | 1,0 GB | Maxar kareleri; `sizinti_yogun kate` yeniden çalışsın diye. Gerek kalmazsa silinebilir |
+| `inputs/kontrol` (öbür dosyalar) | 446 MB | Maxar 1 km kareleri (CC BY-NC 4.0) |
+| `~/veri_kesif/ortam` | 453 MB | Ayrı Python ortamı (opencv, datasets) |
+| `~/veri_kesif/kopya` | 94 MB | Denetim klonu; silinebilir |
+| `~/veri_kesif/hotosm_tur`, `hotosm_mmr`, `blackshark`, `bright` | yaklaşık 5 MB | Bölüm 4 örnekleri; bağlantılar Bölüm 4'te |
+
+Arka plan işleri bitti: toplu ölçüm (PID 92500, 92501), sızıntı kontrolü (92370), kutu taraması (94749). Web sunucuları kapatıldı. Uyku engeli (90352) 10 saat dolunca kendisi kapanır.
+
+## Testler
+
+| Ortam | Komut | Sonuç |
+|---|---|---|
+| Ayrı ortam | `env -u PYTHONPATH LC_ALL=C ~/veri_kesif/py -m pytest -q tests` | **71 passed** (T6 model testi dahil) |
+| `disaster` | `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests` | **1 failed**, 70 passed: `test_T6_karolama`, `No module named 'datasets'` |
+
+`disaster`'daki hata bu gecenin kodundan değil. Paket `environment.yml`'de var, laptopta kurulu değil. Önceden model dosyası olmadığı için test atlanıyordu; dosya inince görünür oldu. Kart ortamı değiştirmeyi istemediği için kurulmadı.
+
+## Yusuf ve Kuzey'in onayına: karar taslakları
+
+Hiçbiri `KARARLAR.md`'ye yazılmadı.
+
+1. **KATE-CD'nin Kahramanmaraş karoları eğitimden çıkarılsın.** `docs/sizinti_kate_maras_kutu.csv`'deki 135 karo train, validation ve test bölümlerinin üçünden de çıkarılır. Gerekçe: K-10 "Kahramanmaraş'ın tamamı eğitimin dışında" diyor, `scripts/train_bright.py` bu haliyle uymuyor. **Eğitim başladıysa önce bu konuşulmalı.** Liste alt sınır: kutunun görüntüsü olmayan yerleri aranamadı. Daha güvenli seçenek, KATE-CD'yi eğitimde hiç kullanmamak.
+2. **`post_best.pth` ile Kahramanmaraş'ta alınan sonuçlar "bağımsız test" diye sunulmasın.** KATE-CD train bölümüyle eğitildiyse test sahasını görmüştür; nasıl eğitildiği önce doğrulanmalı.
+3. **İkinci kontrol sahası Adıyaman olsun** (enkazsız taraf, 2023-01-18). O zaman Adıyaman da eğitimin dışında tutulmalı; BRIGHT Adıyaman'ı %100 kaplıyor.
+4. **HOTOSM Türkiye bina işaretleri kontrol kaynağı olarak denensin** (3239 yıkık bina, ODbL). Eğitime girerse Kahramanmaraş poligonları dışarıda kalmalı.
+5. **Yol uzunluğu tezde tek sayımla yazılsın.** Şu anki km sayıları çift yönlü yolları iki kez sayıyor: "77 km fark" yaklaşık 39 km, "45,5 km sıvılaşma" yaklaşık 25 km.
+6. **"En kısa rota" adı "en ucuz rota" ya da "en hızlı rota" olsun mu?** Gecikme de sayıldığı için güvenli rota daha kısa çıkabiliyor (4200'e karşı 3704 m).
+7. **Adım 7 ve 8'in eksikleri için ayrı bir düzeltme adımı açılsın.** Öncelik: `run_belirsiz` çökmesi, tıklanan nokta ile kavşak arasındaki uzaklığın gösterilmesi, geç gelen cevap ve sonsuz bekleme.
+8. **Test boşlukları kapatılsın.** Öncelik: 20 m fay kuralı, sıvılaşma gecikme formülü, web'in eşik, çarpan, κ ve tarih ayarları.
