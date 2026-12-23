@@ -9,7 +9,7 @@ Dal: `kesif-gece` (`origin/v4` `296bdb1` üzerinden). Görev kartı: `GOREV_GECE
 | 0. Hazırlık ve izin provası | bitti | Bütün izinler çalıştı; yalnız Zenodo komutla okumayı reddediyor (HTTP 403). |
 | 1. Eğitim verisi sızıntı kontrolü | sürüyor (kutu taraması) | **Sızıntı var:** KATE-CD'nin 19 karosu test sahasının üstünde (17'si eğitim bölümünde), sahanın %83'ünü kaplıyor. |
 | 2. Toplu rota ölçümü | bitti | 54.000 rota ölçüldü: EMSR R=25 ile çiftlerin %86,8–97,9'unda açık rota kaldı, ortalama uzama 108–370 m. |
-| 3. İkinci kontrol sahası | başlamadı | |
+| 3. İkinci kontrol sahası | bitti | Enkazsız ikinci görüntü için **Adıyaman 2023-01-18** uygun; Nurdağı ve Türkoğlu yalnız enkazlı taraf için uygun; Malatya uygun değil. |
 | 4. Veri seti taraması | başlamadı | |
 | 5. Web sayfası üç bölgede | başlamadı | |
 | 6. Bitmiş adımların denetimi | başlamadı | |
@@ -88,3 +88,53 @@ Grafikler `outputs/toplu_*.png` (git'te yok).
 - κ büyüdükçe belirsiz yol azalıyor, rota uzuyor. κ=3'ten κ=10'a geçmenin kazancı küçük.
 
 Dikkat: Uzama ve risk yalnız açık rotası olan çiftlerin ortalamasıdır. AOI16'nın 2023 haritasında fay eklenince ortalama uzunluğun düşmesi (2117 → 1810 m) bundandır: fay yüzünden açık rotası kalmayan 141 çiftin hasarsız ortalaması 3742 m, kalanlarınki 1669 m. "Belirsiz" işareti her durumda R=25 ile konuldu.
+
+## Bölüm 3: İkinci kontrol sahası
+
+Kareler: `python -m scripts.kontrol_sahasi` → `inputs/kontrol/`. Hepsi 1000 m, 3277×3277 piksel, 0,305 m'ye örneklenmiş. "Gerçek piksel" ve "bakış açısı" Maxar kataloğundan (`gsd`, `off_nadir`). Bu görüntülerde **hiçbir model çalıştırılmadı.**
+
+| Saha | Tarih | Gerçek piksel (m) | Boş piksel | Bakış açısı | Gözle |
+|---|---|---|---|---|---|
+| maras | 2022-07-26 | 0,54 | %0 | 23,2° | temiz, yaz |
+| maras | 2023-02-08 | 0,77 | %0,35 | 39,8° | güneybatıda duman, uzun gölge |
+| maras | 2023-02-11 | 0,61 | %0 | 30,5° | hafif pus |
+| maras | 2023-02-28 | 0,65 | %0 | 33,3° | soluk, hafif pus |
+| adiyaman | 2023-01-18 | 0,47 | %0,03 | 6,1° | bulut ve kar yok, uzun kış gölgesi, birkaç parlak yansıma çizgisi |
+| adiyaman | 2023-02-08 | 0,87 | %0,53 | 43,0° | bulut yok, çok eğik, bulanık |
+| malatya | 2021-08-18 | 0,36 | %0,01 | 23,1° | temiz, yaz |
+| malatya | 2023-02-10 | 0,92 | %0 | 44,8° | **karla kaplı**, çok eğik |
+| nurdagi | 2023-02-11 | 0,61 | %0,06 | 30,5° | temiz |
+| turkoglu | 2023-02-11 | 0,61 | %0,12 | 30,5° | temiz, çoğu tarla ve sanayi |
+
+**Uzman haritası (EMSR648) görüntüye oturuyor mu?** Evet, blok düzeyinde. `outputs/kontrol_emsr.png` ve büyütülmüş hali açılıp bakıldı: blok kenarları sokakları izliyor, belirgin kayma görülmedi (ölçülmedi, yalnız göz). Karedeki blok sayıları (`builtUpA`):
+
+| Saha | Destroyed | Damaged | Possibly damaged | No visible damage |
+|---|---|---|---|---|
+| nurdagi (AOI16) | 3 | 13 | 3 | 94 |
+| turkoglu (AOI17) | 4 | 7 | 6 | 6 |
+
+Harita blok düzeyinde: bir blok "Destroyed" diye içindeki her bina yıkık değil. Nurdağı'nda işaretlenmemiş bloklarda da enkaza benzeyen yerler görünüyor. Bu yüzden bina bina doğruluk ölçmeye uygun değil.
+
+**Eğitim verisiyle çakışma**
+
+| Saha | KATE-CD (Bölüm 1) | BRIGHT (`quake-damage-tr/results/split/tiles.csv`, 1113 karo) |
+|---|---|---|
+| maras | 19 karo | 16 karo, sahanın %100'ü |
+| adiyaman | bulunmadı | 25 karo, sahanın %100'ü |
+| malatya | 12 karo | 16 karo, sahanın %100'ü |
+| nurdagi | bulunmadı (daha az kesin) | 0 |
+| turkoglu | bulunmadı (daha az kesin) | 0 |
+
+EBD ile çakışma bakılmadı.
+
+**Karar önerisi**
+
+| Saha | Kullanılabilir mi | Neden |
+|---|---|---|
+| adiyaman 2023-01-18 | **Evet, ikinci enkazsız görüntü** | Depremden 19 gün önce, deprem sonrasıyla aynı mevsim. Şart: K-10'daki gibi Adıyaman eğitime girmeyecek. |
+| nurdagi, turkoglu 2023-02-11 | Yalnız enkazlı taraf için | Açık katalogda bu iki nokta için deprem öncesi görüntü yok (7–8, 11 ve 28 Şubat var). |
+| malatya | **Hayır** | Deprem sonrası tek görüntü karlı ve 45° eğik; ayrıca KATE-CD eğitiminde 11 karo var. |
+| maras | Ana test sahası, ama önce 19 KATE karosu eğitimden çıkmalı | Bölüm 1 |
+
+HEDEFLER Adım 6'nın istediği iki enkazsız görüntü: maras 2022-07-26 ve adiyaman 2023-01-18. Dikkat: Adıyaman'ın deprem sonrası görüntüsü (43°, 0,87 m) öncesine göre (6°, 0,47 m) çok daha kötü; ikisi arasındaki tespit farkı yalnız enkazdan gelmez.
+
