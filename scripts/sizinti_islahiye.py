@@ -7,7 +7,7 @@ Pencere: python -m scripts.sizinti_islahiye indir -> inputs/kontrol/islahiye/*.t
 Sinama: python -m scripts.sizinti_islahiye sina   -> outputs/sizinti_islahiye_sinama.csv (yeri bilinen sahte karolar)
 Arama:  python -m scripts.sizinti_islahiye ara    -> outputs/sizinti_islahiye_ham.npz (yogun esleme)
 SIFT:   python -m scripts.sizinti_islahiye sift   -> outputs/sizinti_islahiye_sift.csv (ikinci yontem)
-Liste:  python -m scripts.sizinti_islahiye liste  -> docs/sizinti_islahiye.csv
+Liste:  python -m scripts.sizinti_ebd liste       -> docs/sizinti_islahiye.csv (EBD ile birlikte)
 GPU gerekir. Model calistirmaz.
 """
 import argparse
@@ -200,25 +200,21 @@ BAKILAN = 37.5
 GOZLE_AYNI_YER = set()
 
 
-def liste():
-    """486 karonun hepsi, tek satir: docs/sizinti_islahiye.csv. Eslesme karari gozle verilir."""
+def kate_satirlari():
+    """KATE-CD'nin 486 karosu, tek satir. Eslesme karari gozle verilir. (CSV'yi scripts/sizinti_ebd.py liste yazar.)"""
     nokta = {}
     for r in csv.DictReader(open("outputs/sizinti_islahiye_sift.csv")):
         nokta[r["path"]] = max(nokta.get(r["path"], 0), int(r["uyumlu_nokta"]))
     A = adaylar()
     zayif = {a["path"] for a in A[-6:]}
-    satir = [{"path": a["path"], "bolum": a["bolum"], "yogun_puan": round(a["puan"], 1), "uyusan_arama": "{}/6".format(a["uyusan_arama"]),
-              "sift_nokta": nokta.get(a["path"], 0),
-              "gozle_bakildi": "evet" if a["puan"] >= BAKILAN or a["path"] in zayif or nokta.get(a["path"], 0) >= ESIK else "hayir",
-              "islahiyede": "evet" if a["path"] in GOZLE_AYNI_YER else "hayir"} for a in A]
-    yaz("docs/sizinti_islahiye.csv", satir)
-    print("karo", len(satir), "| gozle bakilan", sum(r["gozle_bakildi"] == "evet" for r in satir),
-          "| SIFT >= {}:".format(ESIK), [r["path"] for r in satir if r["sift_nokta"] >= ESIK],
-          "| Islahiye'de", sum(r["islahiyede"] == "evet" for r in satir))
+    return [{"veri_seti": "KATE-CD", "path": a["path"], "bolum": a["bolum"], "islahiyede": "evet" if a["path"] in GOZLE_AYNI_YER else "hayir",
+             "bright_karosuna_degiyor": "", "yogun_puan": round(a["puan"], 1), "sift_nokta": nokta.get(a["path"], 0),
+             "gozle_bakildi": "evet" if a["puan"] >= BAKILAN or a["path"] in zayif else "hayir",
+             "merkez_enlem": "", "merkez_boylam": ""} for a in A]
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("is_", metavar="is", choices=["indir", "sina", "ara", "sift", "liste"])
-    {"indir": indir, "sina": sina, "sift": sift, "liste": liste,
+    ap.add_argument("is_", metavar="is", choices=["indir", "sina", "ara", "sift"])
+    {"indir": indir, "sina": sina, "sift": sift,
      "ara": lambda: sy.kutu(resim=sahneler(), cekimler=list(CEKIM), cikti=HAM, karo=kate_karolari())}[ap.parse_args().is_]()

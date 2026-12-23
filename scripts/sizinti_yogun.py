@@ -262,15 +262,16 @@ def kutu_oku(gdf, katalog, kutu=KUTU, epsg=32637):
     return np.moveaxis(out, 0, -1), b[0], b[3]
 
 
-def kutu(S=1024, grup=40, alan=KUTU, cekimler=KUTU_CEKIM, cikti="outputs/sizinti_kutu_ham.npz", karo=None, resim=None):
+def kutu(S=1024, grup=40, alan=KUTU, cekimler=KUTU_CEKIM, cikti="outputs/sizinti_kutu_ham.npz", karo=None, resim=None, piksel=KATE_PIKSEL):
     """alan: (bati, guney, dogu, kuzey). karo: kate_karolari() bicimi; verilmezse KATE-CD.
-    resim: {cekim: kutu_oku ciktisi}, verilmezse agdan okunur. Her karo goruntusu, her cekimin S x S pencerelerinde aranir. Ham sonuc: (goruntu, pencere) x (z, x, y [UTM 37N])."""
+    resim: {cekim: kutu_oku ciktisi}, verilmezse agdan okunur.
+    piksel: karonun piksel boyu (m). Her karo goruntusu, her cekimin S x S pencerelerinde aranir. Ham sonuc: (goruntu, pencere) x (z, x, y [UTM 37N])."""
     import cv2
     import geopandas as gpd
     import torch
     import torch.nn.functional as F
     from scripts.kontrol_sahasi import URL
-    n = int(round(KARE * KATE_PIKSEL / PIKSEL / KUCULT))
+    n = int(round(KARE * piksel / PIKSEL / KUCULT))
     p, adim, m = PIKSEL * KUCULT, S - n - 8, S - n + 1
     karo, gdf = karo or kate_karolari(), None if resim else gpd.read_file(URL)
     sonuc, cekim = [], []

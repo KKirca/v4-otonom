@@ -37,3 +37,36 @@ def test_yaz_alt_satirlari_sade(tmp_path):
     si.yaz(str(yol), [{"path": "train_1.png", "puan": 3}])
     assert yol.read_bytes() == b"path,puan\ntrain_1.png,3\n"
     assert next(csv.DictReader(open(yol)))["path"] == "train_1.png"
+
+
+def test_ebd_izgara_sapmasi_pafta_kosesinden_sayar():
+    from scripts import sizinti_ebd as se
+    L = se.KARO_M
+    kx, ky = se.PAFTA_X + 5000 * 57, se.PAFTA_Y + 5000 * 820
+    assert se.izgara_sapmasi(kx + 3.5 * L, ky - 7.5 * L) == pytest.approx(0, abs=1e-6)
+    assert se.izgara_sapmasi(kx + 3.5 * L + 6, ky - 7.5 * L) == pytest.approx(6)
+    # komsu paftanin ortusen seridi: onceki paftanin 20. karosu da gecerli
+    assert se.izgara_sapmasi(kx + 5000 + (19.5 * L - 5000), ky - 0.5 * L) == pytest.approx(0, abs=1e-6)
+    assert se.izgara_sapmasi(kx + 4 * L, ky - 7.5 * L) == pytest.approx(L / 2)
+
+
+def test_ebd_karosu_bright_karosuna_degiyor_mu():
+    from scripts import sizinti_ebd as se
+    bright = [(0, 0, 360, 360)]
+    assert se.degiyor(180, 180, bright) and se.degiyor(360 + 100, 180, bright)
+    assert not se.degiyor(360 + 130, 180, bright)
+
+
+def test_ebd_karolari_yalniz_resimleri_okur(tmp_path):
+    import io
+    import zipfile
+    from PIL import Image
+    from scripts import sizinti_ebd as se
+    b = io.BytesIO()
+    Image.new("RGB", (4, 4), (1, 2, 3)).save(b, "PNG")
+    with zipfile.ZipFile(tmp_path / "e.zip", "w") as z:
+        for ad in ("images/E_1_pre_disaster.png", "images/E_1_post_disaster.png", "masks/E_1_post_disaster.png"):
+            z.writestr("E/" + ad, b.getvalue())
+    r = se.ebd_karolari(tmp_path / "e.zip")
+    assert [k[:3] for k in r] == [("ebd", "E_1", "post"), ("ebd", "E_1", "pre")] and r[0][3].shape == (4, 4, 3)
+    assert len(se.ebd_karolari(tmp_path / "e.zip", turler=("post",))) == 1
