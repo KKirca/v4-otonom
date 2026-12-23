@@ -1,0 +1,2 @@
+epoch,train_loss,enkazli_ort,islahiye_dice,islahiye_pmax,kate_val_dice,kate_val_pmax,secim,sure_s
+1,1.4685190498828888,4.7,0.0,0.4666329324245453,0.0,0.465934157371521,0.0,15.8

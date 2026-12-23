@@ -131,3 +131,13 @@ Son güncelleme: 2026-12-23
 - 2026-12-23: Eğitim, etiket resmi onaylanmadan önce Yusuf ve Kuzey'in kararıyla başladı. Sonuçlar adaydır; etiketler kaymış çıkarsa sıfırdan/post_best seçimi dahil yeniden yapılacak.
 - Resim onaylanana kadar: `negatif_kontrol.py` çalıştırılmaz, `inputs/` Maxar görüntülerine model uygulanmaz, Kahramanmaraş ve KATE test ölçülmez, madde 22 yapılmaz, varsayılan model `post_best.pth` kalır.
 
+
+## 2026-12-23 — Adım 6c madde 20: iki kısa deneme (tohum 1, 10 epoch × 2000 örnek)
+| Yol | En yüksek İslahiye Dice (epoch) | O epoch'ta KATE val Dice | En iyi seçim puanı | Çöküş alarmı |
+|---|---|---|---|---|
+| Sıfırdan, lr 1e-4 | 0,0521 (7) | 0,3386 | 0,2125 (ep 8) | yok |
+| `post_best.pth`'den devam, lr 1e-5 | 0,0567 (10) | 0,4532 | 0,2686 (ep 9) | yok |
+- Seçilen yol: **`post_best.pth`'den devam, lr 1e-5** (İslahiye Dice daha yüksek). Fark 0,005, tek tohumda; gürültü düzeyinde olabilir.
+- İki yolda da İslahiye Dice çok düşük (≤ 0,057), KATE val Dice ise 0,34–0,50. Neden henüz bilinmiyor (olasılıklar: BRIGHT "yıkılmış" etiketi bina tabanı çizer, model enkaz dokusunu arar; hizalama kayması; İslahiye'de enkazlı piksel azlığı). Resim onayıyla birlikte değerlendirilmeli.
+- Günlükler: `logs/train_bright_deneme_{sifir,devam}_seed1.csv` ve `.out`. Deneme modelleri `checkpoints/bright_post_deneme_{sifir,devam}_seed1.pth` (git dışı).
+- Madde 21 başladı: `post_best`'ten devam, lr 1e-5, 40 epoch, sabır 10, tohum 1→2→3 (`logs/bright_tohumlar.out`).
