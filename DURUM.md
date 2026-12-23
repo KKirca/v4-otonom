@@ -168,3 +168,8 @@ Son güncelleme: 2026-12-23
 - d1 modeli `~/dis_repolar/quake-damage-tr/models/` altına indirildi (SHA-256 doğru, ~100 MB). d3 indirilmedi.
 - Öneri: sıradaki eğitim önce+sonra değişim modeli. Mimari değişikliği olduğu için KARARLAR.md'ye karar gerekir; eğitim başlatılmadı.
 - Envanter: xBD 2799 etiketli çift (897'sinde yıkılmış). `xbd_patches` 159.794 üçlü, etiket dosyası yok. Kahramanmaraş BRIGHT önce karolarının künyesinde tarih yok, ızgarası (0,3127 m) 2022-07-26 görüntüsünden (0,3052 m) farklı; aynı sahne olup olmadığı belirlenemedi.
+
+## 2026-12-23 — Adım 6c ek: tohum 2 tam eğitim (`--sabir 40`)
+- `checkpoints/bright_post_uzun_seed2.pth` (seçilen 37/40, çöküş yok). İslahiye Dice @0,5 0,136 (eski tohum 2: 0,057), sahne dışı Dice 0,142–0,176, KATE val 0,505. Bina dışı yanlış alarm 1.594.125 px (eski: 3.684.626).
+- Sonuç: erken durma sorunu çözüldü, asıl sorun (bina dışı yanlış alarm, düşük precision 0,085) çözülmedi. Ayrıntı: `docs/ACIKLAMA_ADIM_6C.md`.
+- Kahramanmaraş, KATE test, `negatif_kontrol.py`, `inputs/` kapalı kaldı. Varsayılan model `post_best.pth`.

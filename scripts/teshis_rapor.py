@@ -14,7 +14,7 @@ import numpy as np
 from dr import teshis as T
 from scripts.teshis import CIKTI, ROOT, sahne_bilgisi
 
-MODELLER = ["post_best", "bright_post_seed1", "bright_post_seed2", "bright_post_seed3", "d1_xbd_zero_shot"]
+MODELLER = ["post_best", "bright_post_seed1", "bright_post_seed2", "bright_post_seed3", "bright_post_uzun_seed2", "d1_xbd_zero_shot"]
 ETIKET_AD = ["bina disi", "saglam", "hasarli", "enkaz"]
 
 
