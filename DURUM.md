@@ -178,3 +178,14 @@ Son güncelleme: 2026-12-23
 - Bitti: 4 bina haritası `data/bina_haritalari/` (OSM 2023-02-05: 23 bina, 2023-02-20: 5.210, bugün: 5.116, Microsoft: 4.982), `dr/bina_maske.py` + `tests/test_bina_maske.py`, ölçüt ve seçim kuralı ölçümden önce `docs/ADIM6_BINA_MASKESI.md` bölüm 0'da, İslahiye ölçümü `outputs/bina_maske/{olcum,harita}.npz`, tablolar `logs/bina_maske_rapor.md` (henüz yorumlanmadı). Testler `84 passed`.
 - Kalan (ölçüm yok, yalnız yazma): rapordan `docs/ADIM6_BINA_MASKESI.md`'yi tamamla (harita karşılaştırması, @0,5 tablosu, sahne dışı tablo, 0,25 ölçütünün sonucu, en fazla 3 öneri), bu bölümü sonuçla güncelle, testler, commit, push (origin + otonom).
 - Yasaklar aynı: Kahramanmaraş, KATE test, `negatif_kontrol.py`, `inputs/` yok; eğitim yok; varsayılan model `post_best.pth`.
+
+## 2026-12-24 — Adım 6 temiz eğitim: hazırlık ve ÖLÇÜT (eğitimden önce yazıldı, sonra değiştirilmez)
+- `origin/sizinti-islahiye` birleştirildi (kesif-gece dahil); `yusuf-planlar` birleştirilmedi. Testler: `99 passed`. K-12, K-13, K-14, K-15 yazıldı.
+- GPU: RTX 5000 Ada 16 GB, sürücü 580.196.07, çalışıyor. Boş disk 20 GB (`df -h`: 144G, %86 dolu).
+- Ortam: ayrı conda ortamı `temiz` (Python 3.11). Paketleri `disaster`'dan salt okunur yol dosyasıyla görür; `disaster`'a paket kurulmadı.
+- **ÖLÇÜT:** `docs/ADIM6_BINA_MASKESI.md` bölüm 0'daki yöntem, yalnız Microsoft haritasıyla. Pay (0, 3, 5 m) ve eşik (0,10–0,95, adım 0,05) bir İslahiye sahnesinde seçilir, diğer iki sahnenin birleşiminde ölçülür; üç sahne sırayla seçim sahnesi olur, üç Dice'ın ortalaması o tohumun "sahne dışı Dice"ıdır.
+  - **"Yeterli": 3 tohumun ortalaması ≥ 0,334 VE her tohum ≥ 0,25.** Aksi hâlde "yetersiz".
+  - 0,334 = `post_best` + Microsoft; İslahiye'yi görmemiş tek eski modelimiz.
+- Epoch seçimi: Microsoft maskeli (3 m) İslahiye'nin 3 sahnesindeki ortalama Dice (eşik 0,5), ardışık 3 epoch ortalamasıyla.
+- **xBD piksel boyu:** künyedeki `gsd` (1,25–3,15 m) renkli bandın ham çözünürlüğü, resmin piksel boyu DEĞİL. Gerçek piksel boyu etiketlerdeki `lng_lat` ile `xy` köşelerinden ölçüldü: olaya göre 0,447–0,499 m. Ölçekleme buna göre yapılır (hedef 0,305 m, ×1,47–1,64). `gsd` kullanılsaydı görüntü 4–10 kat büyütülürdü.
+- Yasaklar: Kahramanmaraş, Adıyaman, KATE test, `negatif_kontrol.py`, `inputs/` üzerinde model yok. Varsayılan model `post_best.pth`.
