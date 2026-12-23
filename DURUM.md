@@ -1,7 +1,7 @@
 # DURUM
 
-**Aktif adım: otonom çalışma (Adım 2–8), dal `v4-otonom`** — plan: `docs/PLAN_OTONOM.md`
-Son güncelleme: 2026-12-15
+**Aktif adım: Adım 6, ikinci deneme (K-10), dal `adim6-bright`** — görev kartı: `~/İndirilenler/GOREV_ADIM6_YENIDEN_EGITIM.md`, ara adımlar HEDEFLER.md Adım 6
+Son güncelleme: 2026-12-23
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
 - Adım 1 tamam sayıldı (kullanıcı notu): dosyalar Drive'da, checkpoint'ler `~/disaster_routing_V3/checkpoints`, tif'ler `~/disaster_routing_V3/inputs`.
@@ -112,3 +112,22 @@ Son güncelleme: 2026-12-15
 - Testler: `LC_ALL=C python -m pytest -q tests` → `61 passed, 1 skipped` (atlanan: model testi, model dosyası bu laptopta yok). Yeni: `tests/test_senaryo.py`, `tests/test_baslat.py`, `tests/test_web.py` içinde 1 test.
 - Not: ROS ayarları yüklü terminalde pytest `No module named 'yaml'` ile başlamadan düşebiliyor. Çözüm: `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests`.
 - Boş disk: 19 GB (%87 dolu).
+
+## 2026-12-23 — Adım 6a: BRIGHT + Maxar verisi — sayılar tutuyor, resim onay bekliyor
+- Özet ve tablolar: `docs/ADIM6A_OZET.md`. Dış repo `~/dis_repolar/quake-damage-tr` (`e16248b`), ayrı ortam `quakedmg`.
+- BRIGHT Türkiye 1114/1114 indi. Maxar sonrası, kullanılan 775 karo için getirildi ve hizalandı: own 463, neighbours 206, neighbours_far 105, rejected 1.
+- Kullanılabilir karo / enkazlı: Kahramanmaraş 160/67 (test), İslahiye 125/34 (doğrulama), Antakya 130/80, Osmaniye 179/38, Gaziantep 180/1 (eğitim). Adıyaman/Malatya 339/125 (kullanılmıyor). Hepsi kartla aynı. Ham Gaziantep 181: fazla karo `00000123`, hizalaması reddedildi.
+- Piksel boyu: test Maxar 0,3052 m. BRIGHT Antakya/Osmaniye/İslahiye 0,3052, Kahramanmaraş 0,3127 (%2,5), Gaziantep 0,35 (%14,7 → ×1,1469 büyütülüyor).
+- KATE-CD ve EBD'de koordinat yok: test sahasıyla çakışma kontrol edilemedi.
+- Kontrol resmi `outputs/bright_kontrol.png` (git dışı); Drive "v4-otonom yedek 2026-12-15" klasöründe `bright_kontrol_2026-12-23.png`.
+
+## 2026-12-23 — Adım 6b: Formül — kod ve testler hazır
+- `scripts/train_bright.py` (`train_ebd.py` değişmedi): grup Dice + geçerli piksellerde BCE, etiket 2 yok sayılıyor, Maxar nodata pikselleri sayılmıyor. Her 8'lik grupta artırmadan sonra en az 3 enkazlı karo. Havuzlar: BRIGHT-Maxar 0,45, KATE 0,25, EBD 0,10, "önce" toplam 0,20 (BRIGHT/KATE/EBD önce eşit pay). Kilis yok.
+- Model seçimi: (İslahiye Dice + KATE val Dice) / 2. Çöküş alarmı: doğrulamada en büyük olasılık 3 epoch üst üste < 0,05 → durur (çıkış 3).
+- Testler `tests/test_bright.py` (19a, 19b, geçersiz piksel, ölçek, şehir kuralı). `env -u PYTHONPATH LC_ALL=C python -m pytest -q tests` → `70 passed`.
+- Duman testi 20 adım (`logs/train_bright_duman.out`): çalıştı, grup başına ortalama 4,7 enkazlı karo, model kaydedilmedi.
+
+## 2026-12-23 — Eğitim notu (D)
+- 2026-12-23: Eğitim, etiket resmi onaylanmadan önce Yusuf ve Kuzey'in kararıyla başladı. Sonuçlar adaydır; etiketler kaymış çıkarsa sıfırdan/post_best seçimi dahil yeniden yapılacak.
+- Resim onaylanana kadar: `negatif_kontrol.py` çalıştırılmaz, `inputs/` Maxar görüntülerine model uygulanmaz, Kahramanmaraş ve KATE test ölçülmez, madde 22 yapılmaz, varsayılan model `post_best.pth` kalır.
+
