@@ -10,8 +10,8 @@ Dal: `kesif-gece` (`origin/v4` `296bdb1` üzerinden). Görev kartı: `GOREV_GECE
 | 1. Eğitim verisi sızıntı kontrolü | sürüyor (kutu taraması) | **Sızıntı var:** KATE-CD'nin 19 karosu test sahasının üstünde (17'si eğitim bölümünde), sahanın %83'ünü kaplıyor. |
 | 2. Toplu rota ölçümü | bitti | 54.000 rota ölçüldü: EMSR R=25 ile çiftlerin %86,8–97,9'unda açık rota kaldı, ortalama uzama 108–370 m. |
 | 3. İkinci kontrol sahası | bitti | Enkazsız ikinci görüntü için **Adıyaman 2023-01-18** uygun; Nurdağı ve Türkoğlu yalnız enkazlı taraf için uygun; Malatya uygun değil. |
-| 4. Veri seti taraması | başlamadı | |
-| 5. Web sayfası üç bölgede | başlamadı | |
+| 4. Veri seti taraması | bitti | 25 aday: 1 işe yarar (**HOTOSM Türkiye**, 3239 yıkık bina, koordinatlı), 4 belki, gerisi elendi. |
+| 5. Web sayfası üç bölgede | bitti | Üç bölge, iki tarih hatasız; hesap internetsiz de çalışıyor, ama harita altlığı ve Leaflet internet istiyor. |
 | 6. Bitmiş adımların denetimi | başlamadı | |
 
 Başlangıçta boş disk: 17 GB (`df -h ~`).
@@ -138,3 +138,81 @@ EBD ile çakışma bakılmadı.
 
 HEDEFLER Adım 6'nın istediği iki enkazsız görüntü: maras 2022-07-26 ve adiyaman 2023-01-18. Dikkat: Adıyaman'ın deprem sonrası görüntüsü (43°, 0,87 m) öncesine göre (6°, 0,47 m) çok daha kötü; ikisi arasındaki tespit farkı yalnız enkazdan gelmez.
 
+## Bölüm 4: Veri seti taraması
+
+Aranan yerler: Hugging Face, GitHub, Kaggle, Mendeley, HDX (`data.humdata.org`) arama arayüzleri ve web araması. Zenodo komutla 403 verdiği için yalnız web aramasından bakıldı. 25 aday sınırında duruldu. Bu bölüm set set değil, tek commit ile gönderildi (karttan sapma).
+
+### İşe yarar
+
+**HOTOSM Turkey Destroyed Buildings** ([HDX](https://data.humdata.org/dataset/hotosm_tur_destroyed_buildings), 0,2 MB, ODbL)
+- 3239 yıkık bina poligonu, **koordinatlı**, bina düzeyinde. Kaynak alanı: çoğu `cscrs` (1542) ve `CopernicusEMS` (739). Görüntü içermez; Maxar açık görüntüsüyle (CC BY-NC 4.0, 0,3–0,9 m) eşlenir.
+- Şehirler (kaba kutularla sayım): Antakya 743, Nurdağı 540, Adıyaman 514, Kırıkhan 416, İslahiye 266, Kahramanmaraş 236, Elbistan 102.
+- Beş örnek (`python -m scripts.veri_ciz` → `outputs/veri_hotosm_tur.png`) ve Nurdağı karesi (`outputs/veri_hotosm_nurdagi.png`, 171 poligon) açılıp bakıldı: poligonların çoğu enkazın üstünde. Eksikler de var: eğik görüntülerde birkaç metre kayma, etiketi olmayan enkaz, sağlam görünen ama işaretli birkaç bina.
+- **Neden önemli:** EMSR648 Nurdağı'nda blok düzeyinde; bu set bina düzeyinde ikinci bir kaynak. Kahramanmaraş poligonları eğitime girmemeli.
+
+### Belki
+
+| Set | Lisans | Neden "belki" |
+|---|---|---|
+| [HOTOSM Myanmar Damaged Buildings](https://data.humdata.org/dataset/hotosm_mmr_damaged_buildings) (2,9 MB, 2765 kayıt) | ODbL | Bina düzeyinde ve koordinatlı; 2241'i Maxar 2025-03-31 çekiminin (0,49 m) içinde. Ama etiket yalnız "damage=yes", yıkık ve hasarlı ayrılmamış. Çizim: `outputs/veri_hotosm_mmr.png`. |
+| [MEDBFS](https://github.com/ziwen-hash/MEDBFS) (veri Zenodo 11241134'te) | CC BY-NC | "Tamamen yıkık" sınıfı var, 0,3–0,75 m, 5 deprem. İndirilemedi (Zenodo 403), örneğe bakılmadı. **Türkiye bölümü Kahramanmaraş'ı içeriyor**; kullanılırsa yalnız öbür ülkeler. |
+| xBD, laptoptaki `~/disaster-routing/data/xbd` | CC BY-NC-SA 4.0 | Yalnız `palu-tsunami` işe yarar: 4966 yıkık bina, 113 karonun 78'inde (~0,7 m), ama deprem + tsunami. `mexico-earthquake`: 121 karoda yalnız **2** yıkık bina. Çizim: `outputs/veri_xbd_palu.png`. |
+| [Blackshark değişim poligonları](https://github.com/uxduck/Turkey-Earthquake-2023-Building-Change-Detection) (605 poligon) | CC BY-NC | Koordinatlı, Nurdağı ve İslahiye ağırlıklı. Ama model çıktısı ve 2018–2021 görüntüsüyle karşılaştırma; depremle ilgisiz değişim de var (sahipleri söylüyor). Çizimde sağlam binalar da işaretli: `outputs/veri_blackshark.png`. |
+
+### İşe yaramaz ya da yalnız not
+
+| Set | Neden |
+|---|---|
+| [TE23D](https://ieeexplore.ieee.org/document/10824929) (1183 görüntü, 2080 poligon) | İndirme bağlantısı, piksel boyu ve lisans bulunamadı. |
+| [QuickQuakeBuildings](https://github.com/ya0-sun/posteq-saropt-buildingdamage) | Veri TeraBox'ta. İslahiye, etiketi zaten HOTOSM'dan; HOTOSM'u doğrudan kullanmak daha iyi. |
+| [TUE-CD](https://github.com/RSMagneto/MSI-Net) (1656 parça, 2338 yıkık) | Verinin lisansı yazmıyor; Kahramanmaraş içeriyor ve koordinat belirtilmemiş: sızıntı riski. |
+| [ST_Turkey_2023](https://github.com/ai4city-hkust/SmartTransfer) | Lisans yok; makalesine göre KATE-CD'den türetilmiş: aynı sızıntı riski. |
+| Microsoft [Mandalay](https://data.humdata.org/dataset/myanmar-earthquake-building-damage-assessment-from-3-28-2025), [Naypyidaw](https://data.humdata.org/dataset/myanmar-earthquake-naypyidaw-building-damage-assessment-from-03-31-2025), [Caraballeda](https://data.humdata.org/dataset/venezuela-earthquakes-building-damage-assessment-in-caraballeda) | Etiket model tahmini, insan etiketi değil (Myanmar için sayfada yazıyor). |
+| [HOTOSM Venezuela](https://data.humdata.org/dataset/venezuela-m-7-5-earthquake-building-damage-assessment) | Lisans "Other"; birim bina değil, ızgara alanı. |
+| [Mendeley 8myf3nj6ng](https://data.mendeley.com/datasets/8myf3nj6ng/1) (2,6 GB tek dosya) | Açıklamasına göre yalnız bina maskesi, yıkık etiketi yok. |
+| [UAVs-TEBDE](https://data.mendeley.com/datasets/5m349hfvkb/2) | Drone ve haber görüntüsü (K-2). |
+| Kaggle [buraktaci](https://www.kaggle.com/datasets/buraktaci/turkiye-earthquake-2023) | Ekran görüntüsü, tek tek bina resimleri, "değiştirme yasak" lisansı. |
+| Kaggle [samin156 Haiti](https://www.kaggle.com/datasets/samin156/haitiearthquakedataset), [turkertuncer](https://www.kaggle.com/datasets/turkertuncer/turkiye-earthquake-2023-damaged-buildings) | Lisans "Unknown". |
+| HF [Argoubi INGV](https://huggingface.co/datasets/Argoubi/building-damage-assessment-ingv) | Lisans ve görüntü türü yazmıyor. |
+| HF [Puerto Rico](https://huggingface.co/datasets/KwasiKodie/Puerto-Rico-Building-Damage-Segmentation) | Kasırga, deprem değil. |
+| HF [DisasterM3](https://huggingface.co/datasets/Kingdrone-Junjue/DisasterM3) | Erişim onayı istiyor. |
+| [Sulawesi 2018 Copernicus](https://data.humdata.org/dataset/ma-sulawesi-earthquake-2018-copernicus-building-damage-classfcn) | Yalnız nokta, bina şekli yok. |
+| [emrtunali/enkaz](https://github.com/emrtunali/enkaz) | Yeni etiket yok (BRIGHT + Maxar), lisans yok. Yöntemi K-10'a çok benziyor, okumaya değer. |
+| [JaneKravchenko](https://github.com/JaneKravchenko/EarthquakeDamageDetection) | Lisans ve veri açıklaması yok. |
+| [EOS-RS Türkiye](https://data.humdata.org/dataset/eos-rs-turkiye-syria-earthquake-feb-2023) | Hasar haritası ürünü, bina etiketi değil. |
+
+Zaten kullanılan BRIGHT, EBD ve KATE-CD aday sayılmadı.
+
+## Bölüm 5: Web sayfası üç bölgede
+
+Sunucu 5001 portunda (`python -m web.app --port 5001`); süreler tek ölçüm. Katman sayıları `/api/senaryo` cevabından.
+
+| Bölge | Tarih | Senaryo ilk / ikinci (sn) | Kapalı / belirsiz / gecikmeli / fay | A–B rota (sn) | En kısa / en güvenli |
+|---|---|---|---|---|---|
+| AOI17 | bugün | 0,77 / 0,02 | 14 / 77 / 282 / – | 0,08 | 4522 / 4522 m |
+| AOI17 | 2023-02-05 | 0,47 / 0,01 | 6 / 70 / 162 / – | 0,03 | **açık rota yok**, temizleme rotası dönüyor |
+| AOI16 | bugün | 0,97 / 0,02 | 32 / 103 / 160 / 24 | 0,04 | 6400 / 7246 m |
+| AOI16 | 2023-02-05 | 0,56 / 0,01 | 20 / 49 / 127 / 11 | 0,03 | 4812 / 5752 m |
+| AOI04 | bugün | **10,0** / 0,10 | 280 / 772 / 10 / – | 0,53 | 13287 / 13287 m |
+| AOI04 | 2023-02-05 | **9,7** / 0,11 | 300 / 849 / 13 / – | 0,47 | 13476 / 13893 m |
+
+Hata yok, bütün cevaplar 200.
+
+**İnternetsiz sunum:** İkinci bir sunucu (5002) ulaşılamayan vekil adresle açıldı (aynı vekille `curl` internete çıkamadı). Altı senaryo ve rota aynı sonucu verdi, `cache/` dosyaları değişmedi. Yani hesap internetsiz çalışıyor. **Ama sayfa çalışmaz:** `web/static/index.html` Leaflet'i `unpkg.com`'dan, harita altlığını `tile.openstreetmap.org`'dan alıyor (satır 7, 8, 65). Tarayıcıda internetsiz denenmedi.
+
+**Sunum için iki not**
+- AOI04 ilk açılışta 10 saniye bekletiyor; sunumdan önce bir kez açılmalı.
+- AOI17 + 2023-02-05'te "Örnek A–B" açık rota bulmuyor (4522 m örneği yalnız "bugün" haritasında).
+
+**Hatalı girdiler**
+
+| Girdi | Cevap |
+|---|---|
+| Bölge dışı nokta | 400, "Nokta bolgenin disinda: 37.00000, 35.00000" |
+| Yanlış tarih / bölge | 400, "Bilinmeyen bolge veya tarih" |
+| Eksik ya da bozuk nokta | 400, "'a' parametresi 'enlem,boylam' olmali" |
+| kappa = -1 | 400, "kappa 0-100 arasinda olmali" |
+| kappa = "abc" | 400, ama mesaj İngilizce: "could not convert string to float: 'abc'" (küçük eksik) |
+| Açık rota yok (60 rastgele çiftin 4'ü) | 200, `en_kisa: null` + en az temizleme gerektiren rota (örnek: 1 kapalı parça, 1733 m) |
+
+İki sunucu da kapatıldı.
