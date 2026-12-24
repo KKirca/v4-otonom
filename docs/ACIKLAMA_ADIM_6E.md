@@ -47,4 +47,4 @@ Resim: `outputs/son_olcum_maras.png` (git dışı; `scripts/son_olcum_ciz.py`), 
 6. **Kural binaya bakar, yola değil.** İşaretlenen binaların hangi yolu kapattığı ölçülmedi. Eski 84 / 69 sayıları (V3) piksel kümesi sayısıydı; buradaki bina sayılarıyla doğrudan karşılaştırılamaz.
 7. **Model yalnız Microsoft haritasıyla kullanılabilir** (süzgeçsiz İslahiye Dice 0,023) ve ticari kullanılamaz (veri lisansları).
 
-Varsayılan model değişmedi: hâlâ `post_best.pth`. Geçiş ayrı bir karardır.
+Bu ölçüm sırasında varsayılan model `post_best.pth` idi. Sonradan K-18 ile `temiz_seed1` + Microsoft süzgeci varsayılan oldu (`docs/ACIKLAMA_ADIM_7_MODEL.md`).

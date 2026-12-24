@@ -1,6 +1,6 @@
 # DURUM
 
-**Aktif adım: Adım 7–8, model katmanı (K-18), dal `adim6-bright`** — Adım 6 bitti (K-17); model rota programına ve web'e bağlanıyor
+**Aktif adım: `adim6-bright` → `v4` PR'ının incelenmesi** — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); PR metni `docs/PR_ADIM6.md`
 Son güncelleme: 2026-12-24
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
@@ -325,3 +325,18 @@ Kaynak: gece raporu Bölüm 6 (`kesif-gece` dalı). Model çalıştırılmadı.
 - Modelin kapattığı 143 yolun 121'inin (**%84,6**) 25 m yakınında gerçekten yıkık bina var; 22'sinin yok. Belirsiz dediklerinde 16 / 32 (%50,0), sahadaki bütün yollarda 188 / 522 (%36,0).
 - Yakınında yıkık bina olan 188 yolun 121'ini (%64,4) model kapattı; 67'si açık kaldı.
 - **Olumsuz yan:** model 522 yolun 143'ünü kapatınca çiftlerin %68,9'unda açık rota kalmıyor; o zaman temizleme rotası devreye girer.
+
+### Program, web ve internetsiz deneme (2026-12-24)
+- `run_pipeline` varsayılanı K-18 modeli; `--isaret` hazır dosyayı okur, `--harita` modeli çalıştırır, `--model eski` eski modeli açar. İslahiye karosu 00000918'de uçtan uca çalıştı (11 çok emin, 1 emin değil, 16 kenar kapandı); Kahramanmaraş'ta yalnız hazır dosyayla denendi.
+- Web: "Kahramanmaraş (model)" bölgesi; modelin kapattığı yollar siyah; "Model işareti kesin değildir" uyarısı hep duruyor; dosya yoksa eksik katman uyarısı.
+- **İnternetsiz tarayıcı denemesi: GEÇTİ.** Sunucu ve başlıksız Chrome, dış ağı olmayan ayrı bir ağ alanında (`unshare -rn`) çalıştı. AOI17: rota 4522 m. Kahramanmaraş (model), 2023-02-05: 143 siyah yol, 32 belirsiz yol; örnek A–B'de açık rota yok, temizleme rotası 7 parça (350 m). Yol ağı çizildi, harita karosu 0, JavaScript hatası yok. Dışarıya yalnız OSM karosu istendi, yanıt gelmemesi sayfayı bozmadı. İnternetliyken OSM altlığı göründü, yol ağı gizlendi.
+- Çift tıkla açma: `web/deprem-rota.desktop` ve README'deki satır. Dosya geçici klasöre kuruldu ve içindeki komut sunucuyu açtı (HTTP 200). Gerçek masaüstünde fareyle çift tıklama **denenmedi**.
+- Leaflet 1.9.4 `web/static/leaflet/` içinde (özetleri resmî değerlerle aynı); depodaki 5 küçük PNG bu kütüphanenin simgeleridir.
+- Testler: `214 passed` (parçalar hâlinde aynı anda). AOI17: 4270 m / R=25 4522 m (`tests/test_aoi17_sabit.py`).
+
+### Kalan işler
+- PR'ı açmak ve incelemek (Yusuf ve Kuzey); metin `docs/PR_ADIM6.md`.
+- `data/model_isaret/maras.geojson` dosyasını Yusuf'a vermek (git'te yok).
+- Simgeyi gerçek masaüstünde bir kez denemek.
+- Karar: modelle çiftlerin %68,9'unda açık rota kalmıyor. R = 25 m'nin dar sokaklarda uygun olup olmadığı, Kahramanmaraş'a göre ayar yapmadan (örneğin İslahiye'de) ayrıca incelenebilir.
+- Bir bölgenin yol ağı ilk kez internetten iniyor; internetsiz sunumdan önce bölgeler bir kez açılmalı.
