@@ -47,8 +47,17 @@ def dosya(saha, klasor=KLASOR):
     return Path(klasor) / (saha + ".geojson")
 
 
-def yaz(yol, poligonlar, olasilik, T, bilgi=None):
-    """poligonlar: EPSG:4326 (boylam, enlem). Yalniz isaretli binalar (olasilik >= 0,5) yazilir. -> seviye sayilari"""
+def yazilabilir_mi(yol, uzerine_yaz=False):
+    """Var olan isaret dosyasi yalniz acikca istenirse degisir; yoksa FileExistsError. Uzun isten (model) ONCE cagrilir."""
+    if not uzerine_yaz and Path(yol).exists():
+        raise FileExistsError("isaret dosyasi zaten var, degistirilmedi: {}. Baska bir ad secin ya da bilerek degistirmek icin "
+                              "--uzerine-yaz ekleyin.".format(yol))
+
+
+def yaz(yol, poligonlar, olasilik, T, bilgi=None, uzerine_yaz=False):
+    """poligonlar: EPSG:4326 (boylam, enlem). Yalniz isaretli binalar (olasilik >= 0,5) yazilir. -> seviye sayilari
+
+    Dosya varsa FileExistsError; degistirmek icin uzerine_yaz=True."""
     from shapely.geometry import mapping
     ozellik, say = [], {"kapat": 0, "belirsiz": 0}
     for g, p in zip(poligonlar, olasilik):
@@ -58,10 +67,11 @@ def yaz(yol, poligonlar, olasilik, T, bilgi=None):
         say[s] += 1
         ozellik.append({"type": "Feature", "geometry": mapping(g),
                         "properties": {"olasilik": round(float(p), 4), "seviye": s}})
+    metin = json.dumps({"type": "FeatureCollection", "bilgi": {**(bilgi or {}), "T": T}, "features": ozellik}, ensure_ascii=False)
     yol = Path(yol)
+    yazilabilir_mi(yol, uzerine_yaz)
     yol.parent.mkdir(parents=True, exist_ok=True)
-    yol.write_text(json.dumps({"type": "FeatureCollection", "bilgi": {**(bilgi or {}), "T": T}, "features": ozellik},
-                              ensure_ascii=False), encoding="utf-8")
+    yol.write_text(metin, encoding="utf-8")
     return say
 
 

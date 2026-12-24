@@ -74,3 +74,43 @@ def test_eski_model_yalniz_istenince(ortam, monkeypatch):
     monkeypatch.setattr(P, "eski_model", lambda G, img, *a, **k: (cagri.append(1), (np.zeros(img.shape[:2]), 0, 0))[1])
     P.run("g.tif", None, A, B, model="eski")
     assert cagri == [1]
+
+
+# ---- hazir isaret dosyasinin ustune sessizce yazilmaz (docs/DENETIM_K18.md)
+@pytest.fixture
+def sahte_model(ortam, monkeypatch):
+    """Modelin yerine gecen sahte uretim; dosyayi gercek yazma islevi yazar."""
+    import types
+    from shapely.geometry import Point
+    from shapely.ops import transform
+    from scripts import model_isaret as U
+    M.yaz(M.dosya("g"), [], [], 0.6, {"kaynak": "hazir"})
+    cagri = []
+
+    def goruntu(image, harita, saha, kayma=(0.0, 0.0), uzerine_yaz=False):
+        cagri.append(saha)
+        M.yaz(M.dosya(saha), [transform(_geri, Point(X0 + 50, Y0).buffer(5))], [0.9], 0.6, {"kaynak": "model"}, uzerine_yaz)
+    monkeypatch.setattr(U, "goruntu", goruntu)
+    monkeypatch.setitem(sys.modules, "segmentation_models_pytorch", types.ModuleType("smp"))
+    return cagri
+
+
+def test_var_olan_isaret_dosyasi_degismez_model_calismaz(ortam, sahte_model):
+    _, A, B = ortam
+    once = M.dosya("g").read_bytes()
+    with pytest.raises(SystemExit, match="zaten var.*--uzerine-yaz.*--isaret g"):
+        P.run("g.tif", None, A, B, harita="ms.geojson")
+    assert M.dosya("g").read_bytes() == once and sahte_model == []
+
+
+def test_acik_secenekle_degisir(ortam, sahte_model):
+    _, A, B = ortam
+    P.run("g.tif", None, A, B, harita="ms.geojson", uzerine_yaz=True)
+    assert '"kaynak": "model"' in M.dosya("g").read_text() and sahte_model == ["g"]
+
+
+def test_dosya_yoksa_secenek_gerekmez(ortam, sahte_model):
+    _, A, B = ortam
+    M.dosya("g").unlink()
+    P.run("g.tif", None, A, B, harita="ms.geojson")
+    assert M.dosya("g").exists()

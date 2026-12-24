@@ -8,5 +8,5 @@ Kod başkası yazmış gibi okundu. Ayrı kopyalarda 26 küçük bozma denendi (
   2. Aynı iki kavşak arasında gidiş ve dönüş ayrı yollarsa, biri hasar haritasında çizilmiyordu (`dr/senaryo.py`).
   Üç sahada (AOI17, AOI16, Kahramanmaraş; 2023-02-05 haritası) iki hatanın da etkilediği yol sayısı 0. Eski sonuçlar değişmez.
 - **Sayfadaki sayı karışıklığı:** "Kapalı N / M yol" gidiş ve dönüşü ayrı sayıyor, katman listesi tek sayıyor. Yazıya "gidiş ve dönüş ayrı sayılır" eklendi.
-- **Düzeltilmeyen, bilinmesi gereken:** `run_pipeline --image maras.tif` gibi bir ad `data/model_isaret/maras.geojson` dosyasının üstüne yazar. Yedeği Drive'dadır; görüntü adını farklı seçin.
+- **Düzeltildi (2026-12-25):** `run_pipeline --image maras.tif` gibi bir ad `data/model_isaret/maras.geojson` dosyasının üstüne sessizce yazıyordu. Artık dosya varsa program model çalışmadan durur; değiştirmek için `--uzerine-yaz` gerekir. `scripts.model_isaret maras` ve `goruntu` için de aynı.
 - AOI17: 4270 m / R=25 4522 m (değişmedi). `dr/routing.py` değişmedi.

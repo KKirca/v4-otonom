@@ -4,6 +4,8 @@
   LC_ALL=C python -m scripts.model_isaret maras     # Kahramanmaras: son olcumun kaydindan (model CALISMAZ)
   LC_ALL=C python -m scripts.model_isaret goruntu --image x.tif --harita ms.geojson --saha ad [--kayma dy dx]
 
+Var olan data/model_isaret/<saha>.geojson degistirilmez; bilerek degistirmek icin --uzerine-yaz.
+
 `esik` ve `goruntu` modeli calistirir: segmentation_models_pytorch gerekir (`temiz` ortami). `maras` gerektirmez.
 Rota programi ve web yalniz data/model_isaret/<saha>.geojson dosyasini okur (dr/model_isaret.py).
 """
@@ -49,35 +51,46 @@ def esik():
     print(metin)
 
 
-def yaz(saha, harita, ort, tam, bilgi):
+def yaz(saha, harita, ort, tam, bilgi, uzerine_yaz=False):
     """Yalniz goruntude tamami gorunen binalar. Poligonlar haritadaki yerinde (goruntu kaymasi uygulanmadan) yazilir:
     kayma goruntunun hatasidir, yol agi da haritayla ayni koordinattadir."""
     g = harita[tam].to_crs("EPSG:4326")
     yol = ROOT / M.dosya(saha)
-    say = M.yaz(yol, list(g.geometry), ort[tam], T_oku(), {"saha": saha, "model": MODEL, "gorunen_bina": int(tam.sum()), **bilgi})
+    say = M.yaz(yol, list(g.geometry), ort[tam], T_oku(), {"saha": saha, "model": MODEL, "gorunen_bina": int(tam.sum()), **bilgi},
+                uzerine_yaz=uzerine_yaz)
     print("{}: gorunen bina {}, kapat {}, belirsiz {} (T={})".format(yol, int(tam.sum()), say["kapat"], say["belirsiz"], T_oku()))
     return say
 
 
-def maras():
+def denetle(saha, uzerine_yaz):
+    """Dosya varsa is baslamadan durur (model bosuna calismasin)."""
+    try:
+        M.yazilabilir_mi(ROOT / M.dosya(saha), uzerine_yaz)
+    except FileExistsError as e:
+        raise SystemExit("HATA: {}".format(e))
+
+
+def maras(uzerine_yaz=False):
+    denetle("maras", uzerine_yaz)
     from scripts import son_olcum as S
     z, h = np.load(S.BINALAR), S.harita("maras")
     ad = "maras_2023-02-11"
     ort, tam = (z["{}/{}/{}".format(MODEL, ad, x)] for x in ("p", "tam"))
     if len(ort) != len(h):
         raise SystemExit("HATA: bina haritasi son olcumdekiyle ayni degil ({} / {} bina)".format(len(h), len(ort)))
-    return yaz("maras", h, ort, tam, {"goruntu": ad, "kaynak": "son olcum kaydi (K-17)"})
+    return yaz("maras", h, ort, tam, {"goruntu": ad, "kaynak": "son olcum kaydi (K-17)"}, uzerine_yaz)
 
 
-def goruntu(image, harita, saha, kayma=(0.0, 0.0)):
+def goruntu(image, harita, saha, kayma=(0.0, 0.0), uzerine_yaz=False):
     """Yeni goruntu: model + Microsoft suzgeci. Goruntu metre birimli projeksiyonda GeoTIFF olmalidir."""
+    denetle(saha, uzerine_yaz)
     from dr import bina_maske as B
     from scripts import son_olcum as S
     x, tr, kap, crs = S.goruntu_oku(image)
     h = B.harita_oku(harita, crs)
     p = S.tahmin_et(S.model_yukle(MODEL), x)
     ort, tam = S.bina_ortalama(p, kap, S.kaydir(h, *kayma), tr)
-    yaz(saha, h, ort, tam, {"goruntu": Path(image).name})
+    yaz(saha, h, ort, tam, {"goruntu": Path(image).name}, uzerine_yaz)
     return p
 
 
@@ -86,13 +99,16 @@ def main(argv=None):
     ap.add_argument("is_", choices=["esik", "maras", "goruntu"])
     ap.add_argument("--image"); ap.add_argument("--harita"); ap.add_argument("--saha")
     ap.add_argument("--kayma", nargs=2, type=float, default=(0.0, 0.0), metavar=("GUNEYE_M", "DOGUYA_M"))
+    ap.add_argument("--uzerine-yaz", action="store_true", help="Var olan isaret dosyasini degistir (yoksa hata verir)")
     a = ap.parse_args(argv)
     if a.is_ == "goruntu":
         if not (a.image and a.harita and a.saha):
             ap.error("goruntu icin --image, --harita ve --saha gerekir")
-        goruntu(a.image, a.harita, a.saha, a.kayma)
+        goruntu(a.image, a.harita, a.saha, a.kayma, a.uzerine_yaz)
+    elif a.is_ == "maras":
+        maras(a.uzerine_yaz)
     else:
-        {"esik": esik, "maras": maras}[a.is_]()
+        esik()
 
 
 if __name__ == "__main__":

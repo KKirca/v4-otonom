@@ -4,6 +4,7 @@ Varsayilan (K-18): temiz_seed1 + Microsoft bina haritasi (3 m pay). Cok emin bin
 kapatir (K-19; --kural 25m eski kural), 0,5 ile T arasindaki bina yolu belirsiz yapar (+50 m). Uc kullanim:
   --isaret maras              hazir data/model_isaret/maras.geojson okunur; model kurulumu gerekmez
   --harita ms.geojson         model calisir, isaretler data/model_isaret/<goruntu adi>.geojson'a yazilir
+                              (dosya varsa durur; bilerek degistirmek icin --uzerine-yaz)
   --model eski                K-18'den onceki model (post_best; --pre ile 6 kanalli best_model), yalniz acikca istenince
 """
 import argparse
@@ -36,21 +37,25 @@ def load_input(image_path, bbox=None):
     return img, from_bounds(*bbox, W, H), "EPSG:4326", tuple(bbox)
 
 
-def model_isaretleri(image_path, img_shape, T, src_crs, crs, harita=None, kayma=(0.0, 0.0), isaret=None):
+def model_isaretleri(image_path, img_shape, T, src_crs, crs, harita=None, kayma=(0.0, 0.0), isaret=None, uzerine_yaz=False):
     """K-18: isaret dosyasi (hazir ya da simdi uretilen) -> (dr.model_isaret.oku ciktisi, cizim icin olasilik resmi)."""
     from rasterio.features import rasterize
     if isaret is None:
         if harita is None:
             raise SystemExit("HATA: varsayilan model Microsoft bina haritasi olmadan kullanilamaz (K-18). --harita <ms.geojson> "
                              "ya da hazir isaret icin --isaret <saha> verin. Eski model icin: --model eski")
+        isaret = Path(image_path).stem
+        try:  # model calismadan once: maras.tif, hazir maras.geojson'u silmesin
+            model_isaret.yazilabilir_mi(model_isaret.dosya(isaret), uzerine_yaz)
+        except FileExistsError as e:
+            raise SystemExit("HATA: {} Hazir dosyayi kullanmak icin: --isaret {}".format(e, isaret))
         try:
             import segmentation_models_pytorch  # noqa: F401
         except ImportError:
             raise SystemExit("HATA: modeli calistirmak icin segmentation_models_pytorch gerekir (README, 'Model'). "
                              "Hazir isaret dosyasi icin --isaret <saha> yeterlidir.")
         from scripts.model_isaret import goruntu
-        isaret = Path(image_path).stem
-        goruntu(image_path, harita, isaret, kayma)
+        goruntu(image_path, harita, isaret, kayma, uzerine_yaz)
     yol = model_isaret.dosya(isaret)
     if not yol.exists():
         raise SystemExit("HATA: isaret dosyasi yok: {}".format(yol))
@@ -82,7 +87,7 @@ def eski_model(G, img, T, src_crs, crs, R, thr, min_area, pre_path=None):
 
 
 def run(image_path, bbox, a, b, R=25.0, thr=0.5, min_area=10.0, pre_path=None, model="temiz", harita=None,
-        kayma=(0.0, 0.0), isaret=None, kural=model_isaret.KURALLAR[0]):
+        kayma=(0.0, 0.0), isaret=None, kural=model_isaret.KURALLAR[0], uzerine_yaz=False):
     if model not in ("temiz", "eski"):
         raise ValueError("model 'temiz' ya da 'eski' olmali")
     if model == "temiz" and pre_path is not None:
@@ -101,7 +106,7 @@ def run(image_path, bbox, a, b, R=25.0, thr=0.5, min_area=10.0, pre_path=None, m
     if model == "eski":
         prob, n, m = eski_model(G, img, T, src_crs, crs, R, thr, min_area, pre_path)
     else:
-        g, prob = model_isaretleri(image_path, (H, W), T, src_crs, crs, harita, kayma, isaret)
+        g, prob = model_isaretleri(image_path, (H, W), T, src_crs, crs, harita, kayma, isaret, uzerine_yaz)
         n, m = model_isaret.uygula(G, g, R=R, kural=kural)
         print("Isaretli bina: {} cok emin, {} emin degil | kapanan: {} | belirsiz: {} / {} kenar".format(
             len(g["kapat"]), len(g["belirsiz"]), n, m, len(G.edges)))
@@ -178,6 +183,8 @@ if __name__ == "__main__":
     p.add_argument("--model", choices=["temiz", "eski"], default="temiz", help="temiz: K-18 varsayilani; eski: post_best")
     p.add_argument("--harita", default=None, help="Microsoft bina haritasi (GeoJSON); temiz modeli calistirmak icin zorunlu")
     p.add_argument("--isaret", default=None, help="Hazir data/model_isaret/<ad>.geojson; model calismaz")
+    p.add_argument("--uzerine-yaz", action="store_true",
+                   help="--harita ile: ayni adli isaret dosyasi varsa degistir (yoksa hata verir)")
     p.add_argument("--kayma", nargs=2, type=float, default=(0.0, 0.0), metavar=("GUNEYE_M", "DOGUYA_M"),
                    help="Haritayi goruntuye oturtan kayma (scripts.kayma_olc)")
     p.add_argument("--kural", choices=model_isaret.KURALLAR, default=model_isaret.KURALLAR[0],
@@ -190,7 +197,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     img, prob, G, path, T, src_crs, temizle = run(args.image, args.bbox, tuple(args.a), tuple(args.b),
                                          args.R, args.thr, args.min_area, args.pre,
-                                         args.model, args.harita, args.kayma, args.isaret, args.kural)
+                                         args.model, args.harita, args.kayma, args.isaret, args.kural, args.uzerine_yaz)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     draw(img, prob, G, path, T, src_crs, args.out, args.thr, temizle)
     print("Gorsel:", args.out)

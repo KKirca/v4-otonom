@@ -115,6 +115,23 @@ def test_isaret_uretimi_dogru_bina_ve_T(uretim):
     assert g["belirsiz"][0].centroid.x == pytest.approx(X0 + 200, abs=0.1)
 
 
+def test_uretim_var_olan_dosyayi_ancak_secenekle_degistirir(uretim, monkeypatch):
+    U, S, _, kok = uretim
+    yol = kok / M.dosya("maras")
+    yol.parent.mkdir(parents=True)
+    yol.write_text("hazir")
+    monkeypatch.setattr(S, "model_yukle", lambda *a: pytest.fail("model calisti"))
+    for komut in (["maras"], ["goruntu", "--image", "x.tif", "--harita", "h.geojson", "--saha", "maras"]):
+        with pytest.raises(SystemExit, match="zaten var"):
+            U.main(komut)
+        assert yol.read_text() == "hazir"
+    with pytest.raises(FileExistsError):
+        M.yaz(yol, [], [], 0.6)
+    assert yol.read_text() == "hazir"
+    U.main(["maras", "--uzerine-yaz"])
+    assert json.loads(yol.read_text())["bilgi"]["saha"] == "maras"
+
+
 def test_bina_haritasi_degisirse_durur(uretim, monkeypatch):
     U, S, h, _ = uretim
     monkeypatch.setattr(S, "harita", lambda saha: h.iloc[:3])
