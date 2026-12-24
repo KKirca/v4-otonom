@@ -65,3 +65,72 @@ K-18 ile Kahramanmaraş'ta rastgele çiftlerin %68,9'unda açık rota kalmadı. 
 **Rota ölçüleri.** Kapanan yol sayısı (çift yönlü yol bir kez), açık rota oranı, ortalama uzama (yalnız S0'da da açık rotası olan çiftlerde, enkazsız en kısa yola göre), adres erişimi (yol üzerinde rastgele 1000 nokta çifti, tohum 0; kapalı parçadaki noktaya ulaşılamaz).
 
 **Kahramanmaraş.** Yalnız S0 ve S0+S6 ölçülür. Öbür seçenekler orada denenmez.
+
+---
+# SONUÇLAR (2026-12-24; Bölüm 0–3'ten sonra ölçüldü)
+
+Bütün sayılar `logs/yol_kapatma_islahiye.md` ve `logs/yol_kapatma_maras.md` dosyalarındadır; `python -m scripts.yol_kapatma islahiye` ve `... maras` ile yeniden üretilir. Yöntemden tek sapma: A1'e "yalnız arka sıra" satırı sonradan eklendi, çünkü S2 hem arka sırayı ayıklıyor hem binayı tek yola indiriyor.
+
+## 4. Neden açık rota kalmıyor? (S0, İslahiye merkezi, 1000 çift)
+
+**Gerçek yıkık binalarla da açık rota kalmıyor: BRIGHT ile çiftlerin %92,4'ü, model işaretleriyle %36,3'ü kapalı. Demek ki asıl sorun modelde değil, kuraldadır.**
+
+| Tek başına düzeltilen neden | Model: açılan pay (363 kapalı çift) | BRIGHT: açılan pay (924 kapalı çift) |
+|---|---|---|
+| Bir bina birçok yolu kapatıyor (S2: bina başına tek yol) | %97,0 | %93,1 |
+| Geniş yol dar sokakla aynı sayılıyor, enkaz 25 m'ye taşıyor varsayılıyor (S3) | %46,8 | %60,9 |
+| Köşedeki bina kavşağın kollarını kapatıyor (S4) | %39,1 | %13,6 |
+| Tek yön kuralı | %38,6 | %1,3 |
+| Yol ağı saha sınırında kesiliyor (S6) | %37,5 | %28,9 |
+| Yalnız arka sıra binalar | %2,8 | %1,1 |
+| Uç kavşağın bütün kolları kapalı (yalnız sayım) | %64,5 | %54,4 |
+
+- Paylar örtüşür, toplanmaz. S3 satırında kazancın çoğu mesafeden gelir: ara sokakta S3 yaklaşık 9,7 m'lik bir mesafe kuralına denktir.
+- Arka sıra binalar beklenenin tersine önemsiz çıktı.
+- 4,4 × 4,4 km'lik geniş sahada kapalı oran modelle %11,3, BRIGHT ile %26,3. Küçük ve en çok yıkılmış kare, sonucu ağırlaştırıyor.
+- **Kahramanmaraş (yalnız S0 ve S0+S6):** açık rota %31,1 → %63,8. Kapalı 689 çiftin yaklaşık %47'si, 1 km'lik karenin dışından dolaşılamadığı için kapalıymış. Açılan rotalar "bilinmiyor" bölgesinden geçer: 638 açık rotanın 339'u saha dışını kullanır, oradaki hasar bilinmez.
+
+## 5. Seçenekler
+
+Etiket sütunları BRIGHT binalarıyla, öbür sütunlar İslahiye merkezinde model işaretleriyle. Açık rota oranı **seçimde kullanılmadı**.
+
+| Seçenek | Kapalıyı yakalama | Kısmeni kapatma | Açığı yanlış kapatma | Kapanan yol (275) | Açık rota | Ort. uzama | Adres erişimi |
+|---|---|---|---|---|---|---|---|
+| S0 (bugünkü, 25 m) | 3 / 3 | 4 / 4 | 33 / 40 | 54 | %63,7 | 139 m | %52,7 |
+| S1, 5 m | 2 / 3 | 2 / 4 | 6 / 40 | 8 | %83,5 | 44 m | %80,7 |
+| S1, 10 m | 2 / 3 | 2 / 4 | 9 / 40 | 21 | %80,0 | 76 m | %72,5 |
+| **S1, 15 m** | **3 / 3** | 4 / 4 | **23 / 40** | 31 | %77,1 | 96 m | %66,2 |
+| S2 cephe | 2 / 3 | 0 / 4 | 9 / 40 | 16 | %98,9 | 40 m | %85,4 |
+| S3 genişlik | 2 / 3 | 2 / 4 | 9 / 40 | 20 | %80,7 | 78 m | %73,6 |
+| S4 köşe | 2 / 3 | 3 / 4 | 21 / 40 | 33 | %77,9 | 128 m | %61,6 |
+| S5 parça | 3 / 3 | 4 / 4 | 33 / 40 | 54 | %63,7 | 139 m | %69,6 |
+| S6 geniş ağ | 3 / 3 | 4 / 4 | 33 / 40 | 58 | %77,3 | 137 m | — |
+| B1 = 10 m + S4 | 2 / 3 | 1 / 4 | 8 / 40 | 17 | %83,5 | 76 m | %74,3 |
+| B2 = S2 + S4 | 2 / 3 | 0 / 4 | 9 / 40 | 16 | %98,9 | 40 m | %85,4 |
+| B3 = S3 + S4 | 2 / 3 | 1 / 4 | 8 / 40 | 17 | %83,5 | 77 m | %74,3 |
+| B4 = S2 + S3 + S4 | 2 / 3 | 0 / 4 | 6 / 40 | 11 | %100,0 | 24 m | %90,8 |
+| B5 = B4 + S5 + S6 | 2 / 3 | 0 / 4 | 6 / 40 | 12 | %100,0 | 22 m | — |
+
+S3'te enkaz mesafesi 7,8 m alınırsa sonuç değişmiyor (2 / 3, 9 / 40); 11,3 m alınırsa 2 / 3, 11 / 40.
+
+## 6. Geçici öneri: S1, 15 m
+
+**Gerekçe.** Ölçümden önce yazılan kurala göre kapalıyı yakalama S0'dan düşük olamaz. Bunu sağlayanlar içinde açık yolu en az yanlış kapatan S1 (15 m): 33 yerine 23. Yayınla da çelişmiyor: 6,4 m'lik sokakta 15 m, yol kenarından 11,8 m eder; Elbistan'da 6 katlı binaların ortalama taşması 11,3 m.
+
+**Zayıf yanları, açıkça:**
+- Karar **tek bir yola** dayanıyor (parça 48, ana cadde, yıkık binaya 13,3 m). O etiket yanlışsa sıralama değişir ve 10 m / genişlik kuralları öne geçer.
+- 15 m hâlâ açık yolların 23 / 40'ını (%58) yanlış kapatıyor. S3 yayına daha doğrudan dayanıyor ve 9 / 40 veriyor, ama kapalı bir yolu kaçırdı. En güçlü rakip odur.
+- Etiketleri yapay zekâ verdi, Kuzey'in kontrolü bekleniyor. Görüntü depremden 1–7 gün sonra çekildi, temizlenmiş yol "açık" görünür.
+- S5 ve S6 geçilebilirlik kararını değiştirmiyor. S5 adres erişimini %52,7'den %69,6'ya çıkardı, S6 saha sınırı sorununu gösteriyor. İkisi 15 m ile birlikte ölçülmedi.
+
+**Açık rota yoksa ne gösterilmeli?** Sayfa bugün "en az temizleme gerektiren rota"yı ve kapalı parça sayısını veriyor. Öneri: "Açık rota yok" yazısı kalsın, altına **en az riskli geçiş** çizilsin, her engel haritada 1, 2, 3 diye numaralansın, yanında nedeni (EMSR / fay / model) ve uzunluğu yazsın. İslahiye merkezinde açık rotası olmayan çiftlerde en az riskli geçişte medyan 2 engel var (S0: en çok 6; 15 m: en çok 4). "Geçilebilir" denmemeli. Saha dışından geçen rota ayrı renkte ve "bilinmiyor" diye gösterilmeli.
+
+Karşılaştırma şekli: `outputs/yol_kapatma_karsilastirma.png` (`python -m scripts.yol_sekil`).
+
+## 7. Kuzey'in kontrolü
+
+`outputs/yol_kontrol/yol_kontrol.html`: 23 resim (13 kararsız + emin olunanlardan rastgele 10), karışık sırada. Sayfada hangisinin hangisi olduğu, yapay zekânın kararı ve kuralların dediği yazmaz. İnen CSV ile:
+
+`LC_ALL=C python -m scripts.yol_kontrol cevap ~/İndirilenler/yol_kontrol_cevap.csv`
+
+Betik 10 örnekte uyumu ölçer, kararsızlara verilen cevapları ekler ve aynı seçim kuralını yeniden uygular. Öneri değişiyorsa "DEGISTI" yazar. Kontrol bitince öneri Kahramanmaraş'ta **bir kez** ölçülür.

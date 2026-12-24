@@ -3,6 +3,13 @@
 **Aktif adım: `adim6-bright` → `v4` PR'ının incelenmesi** — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); PR metni `docs/PR_ADIM6.md`
 Son güncelleme: 2026-12-24
 
+## 2026-12-24 — Yol kapatma kuralı incelemesi (dal `iyilestirme-analiz`; varsayılan DEĞİŞMEDİ)
+- Ayrıntı: `docs/YOL_KAPATMA.md`. İslahiye merkezinde S0 ile kapalı çift: model %36,3, BRIGHT'ın gerçek yıkıklarıyla %92,4. Sorun kuralda.
+- Kahramanmaraş: S0 %31,1 açık, yol ağı 1 km genişleyince %63,8 (yarısı saha sınırından). Öbür seçenekler orada denenmedi.
+- Etiketleri yapay zekâ verdi. **Kuzey'den beklenen:** `outputs/yol_kontrol/yol_kontrol.html` → CSV → `python -m scripts.yol_kontrol cevap <csv>`.
+
+**K-19 TASLAĞI (onaylanmadı, KARARLAR.md'ye yazılmadı):** Model ve EMSR yıkık binalarının yol kapatma mesafesi 25 m yerine 15 m olur. | İslahiye'de fotoğraf etiketleriyle: kapalıyı yakalama 3 / 3 (aynı), açığı yanlış kapatma 33 / 40 → 23 / 40; Elbistan 2023 enkaz ölçümü (Sustainability 17:1254) 7,8–11,3 m. Yalnız 3 kapalı örnek var, karar tek yola dayanıyor. | Şartlar: (1) Kuzey'in CSV'si öneriyi değiştirmemeli; (2) sonra Kahramanmaraş'ta bir kez ölçülür; (3) EMSR sahalarında 25 m'nin değişip değişmeyeceği ayrıca kararlaştırılır (AOI17 R=25 4522 m sonucu ona bağlı).
+
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
 - Adım 1 tamam sayıldı (kullanıcı notu): dosyalar Drive'da, checkpoint'ler `~/disaster_routing_V3/checkpoints`, tif'ler `~/disaster_routing_V3/inputs`.
 - `checkpoints/post_best.pth` ve `best_model.pth` V3'ten kopyalandı; `data/kate_cd` → `~/disaster_routing_V3/data/kate_cd` sembolik bağ. T6 artık çalışıyor: `T6 karolama | ayri: 0.5129 | mozaik: 0.5098 | fark: 0.0031`, `14 passed`.

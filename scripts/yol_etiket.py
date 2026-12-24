@@ -80,29 +80,39 @@ def oku(ad):
         return list(csv.DictReader(f))
 
 
-def kesit():
+def resim(satir, numara=True):
+    """secim.csv satiri -> deprem sonrasi kesit (rgb), yalniz yol cizgisi ve istenirse numara. Goruntu yoksa None."""
     import cv2
     import numpy as np
     from shapely import wkt
 
     from dr import islahiye as I
+    c = wkt.loads(satir["wkt"])
+    x0, y0, x1, y1 = c.bounds
+    rgb, f = I.goruntu_kesit(((x0 + x1) / 2, (y0 + y1) / 2), max(x1 - x0, y1 - y0) / 2 + PAY_M, BOY)
+    if rgb is None:
+        return None
+    alt, ust = np.percentile(rgb[rgb.max(-1) > 0], (1, 99.5))
+    rgb = np.clip((rgb.astype(float) - alt) * 255 / max(ust - alt, 1), 0, 255).astype(np.uint8)
+    xy = np.stack(f(*np.array(c.coords).T), 1).round().astype(np.int32)
+    ust_ = rgb.copy()
+    cv2.polylines(ust_, [xy], False, (0, 255, 255), 2, cv2.LINE_AA)
+    rgb = cv2.addWeighted(ust_, 0.65, rgb, 0.35, 0)
+    for p in (xy[0], xy[-1]):
+        cv2.circle(rgb, tuple(int(q) for q in p), 6, (0, 255, 255), 1, cv2.LINE_AA)
+    if numara:
+        for kal, renk in ((6, (0, 0, 0)), (2, (255, 255, 255))):
+            cv2.putText(rgb, satir["no"], (12, 44), cv2.FONT_HERSHEY_SIMPLEX, 1.4, renk, kal, cv2.LINE_AA)
+    return rgb
+
+
+def kesit():
+    import cv2
     (CIKTI / "kesit").mkdir(parents=True, exist_ok=True)
     for r in oku("secim.csv"):
-        c = wkt.loads(r["wkt"])
-        x0, y0, x1, y1 = c.bounds
-        rgb, f = I.goruntu_kesit(((x0 + x1) / 2, (y0 + y1) / 2), max(x1 - x0, y1 - y0) / 2 + PAY_M, BOY)
+        rgb = resim(r)
         if rgb is None:
             print(r["no"], "goruntu yok"); continue
-        alt, ust = np.percentile(rgb[rgb.max(-1) > 0], (1, 99.5))
-        rgb = np.clip((rgb.astype(float) - alt) * 255 / max(ust - alt, 1), 0, 255).astype(np.uint8)
-        xy = np.stack(f(*np.array(c.coords).T), 1).round().astype(np.int32)
-        ust_ = rgb.copy()
-        cv2.polylines(ust_, [xy], False, (0, 255, 255), 2, cv2.LINE_AA)
-        rgb = cv2.addWeighted(ust_, 0.65, rgb, 0.35, 0)
-        for p in (xy[0], xy[-1]):
-            cv2.circle(rgb, tuple(int(q) for q in p), 6, (0, 255, 255), 1, cv2.LINE_AA)
-        for kal, renk in ((6, (0, 0, 0)), (2, (255, 255, 255))):
-            cv2.putText(rgb, r["no"], (12, 44), cv2.FONT_HERSHEY_SIMPLEX, 1.4, renk, kal, cv2.LINE_AA)
         cv2.imwrite(str(CIKTI / "kesit" / "{:02d}.jpg".format(int(r["no"]))), rgb[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
 
 

@@ -56,7 +56,7 @@ def bright(sinif=3, en_az_m2=5.0):
 def binalar():
     """Microsoft binalari (harita konumu, EPSG:32637)."""
     from scripts import son_olcum as S
-    return S.harita("islahiye")
+    return list(S.harita("islahiye").geometry)
 
 
 def isaretler():
