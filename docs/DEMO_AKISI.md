@@ -15,7 +15,7 @@
 
 ## Gösterimden önce
 
-1. Masaüstündeki "Deprem rota" simgesine çift tıklayın ya da `bash web/baslat.sh` yazın. Tarayıcı kendiliğinden açılır.
+1. Masaüstündeki "Deprem sonrası rota" simgesine çift tıklayın ya da `bash web/baslat.sh` yazın. Tarayıcı kendiliğinden açılır.
 2. Yarım dakika bekleyin. Üç bölgeyi (AOI17, AOI16, Kahramanmaraş) birer kez açıp kapatın.
 3. Yedekleri ayrı pencerede hazır tutun: `outputs/emsr_AOI17_R25.png`, `outputs/yol_kapatma_karsilastirma.png`, `outputs/son_olcum_maras.png`.
 
