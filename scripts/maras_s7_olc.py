@@ -1,4 +1,4 @@
-"""Kahramanmaras'ta S7'nin TEK SEFERLIK olcumu (yontem docs/YOL_KAPATMA.md, Bolum 11; olcumden once yazildi). Model CALISMAZ.
+"""Kahramanmaras'ta S7'nin TEK SEFERLIK olcumu; 2026-12-24'te YAPILDI (yontem docs/YOL_KAPATMA.md, Bolum 11; olcumden once yazildi). Model CALISMAZ.
 
   LC_ALL=C python -m scripts.maras_s7_olc --onay K-19      -> logs/maras_s7_olcum.md ve .json
 Calismasi icin: KARARLAR.md'de K-19 satiri olmali ve olcum daha once yapilmamis olmali. SONUC KURALI DEGISTIRMEZ, yalniz raporlanir.
@@ -21,12 +21,13 @@ from scripts.model_rota_etkisi import N, TOHUM, ciftler, f
 
 ROOT = Path(__file__).resolve().parents[1]
 SAHA, TARIH, ONAY, YAKIN_M = "MARAS_MODEL", "2023-02-05", "K-19", 25.0
-AD = {"25m": "25 m (varsayılan)", "S7": "S7"}
+KURALLAR = ("25m", "S7")  # tablo sirasi
+OLCUM = "logs/maras_s7_olcum.json"
+AD = {"25m": "25 m (eski kural)", "S7": "S7"}
 
 
 def cikti(kok=ROOT):
-    from dr.senaryo import MODEL_SAHALARI
-    p = Path(kok) / MODEL_SAHALARI[SAHA]["s7_kilidi"]
+    p = Path(kok) / OLCUM
     return p, p.with_suffix(".md")
 
 
@@ -53,7 +54,7 @@ def olc(G, isaret, yikik, cift):
     temiz = [rota(G, s, t) for s, t in cift]
     agac = STRtree(yikik) if len(yikik) else None
     R, out = {}, {}
-    for kural in M.KURALLAR:
+    for kural in KURALLAR:
         H = G.copy()
         M.uygula(H, isaret, kural=kural)
         R[kural] = [rota(H, s, t) for s, t in cift]
@@ -117,7 +118,7 @@ def main(argv=None, kok=ROOT):
     metin = rapor(S, {"baslik": "Kahramanmaraş", "tarih": TARIH, "kavsak": len(genis), "tasinan": tasinan})
     js, md = cikti(kok)
     md.write_text(metin, encoding="utf-8")
-    with open(js, "x", encoding="utf-8") as d:  # var olan olcumun uzerine yazilmaz; bu dosya web'deki S7 kilidini de acar
+    with open(js, "x", encoding="utf-8") as d:  # var olan olcumun uzerine yazilmaz
         json.dump({"tasinan": tasinan, "kural": S}, d, ensure_ascii=False, indent=1)
     print(metin)
 

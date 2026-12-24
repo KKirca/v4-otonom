@@ -1,6 +1,5 @@
-"""Yol kapatma kurali secenekleri (docs/YOL_KAPATMA.md, S0-S7). VARSAYILAN KURAL DEGILDIR: rota programi K-18'i kullanir
-(dr/model_isaret.py, R=25 m). S7 rota programinda ve web'de yalniz SECENEKTIR (K-19 taslagi); obur kurallar yalniz karsilastirma
-betiklerinde calisir. dr/routing.py degismez.
+"""Yol kapatma kurali secenekleri (docs/YOL_KAPATMA.md, S0-S7). S7, modelin isaretledigi binalar icin VARSAYILAN kuraldir (K-19;
+dr/model_isaret.py). Obur kurallar yalniz karsilastirma betiklerinde calisir; S0 (25 m) rota programinda "25m" secenegidir. dr/routing.py degismez.
 
 Akis: bina-yol adaylari -> S2 (cephe) ve S4 (kose) suzgecleri -> mesafe (R) ya da genislik (S3) -> kapali araliklar.
 Aralik: yolun basindan metre olarak (a, b). S5 disinda bir aralik butun yolu kapatir.

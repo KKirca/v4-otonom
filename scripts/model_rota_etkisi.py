@@ -141,7 +141,7 @@ def main(argv=None):
     Y = yikik_binalar(transform(tr, box(*kutu)).buffer(R))
     yakin_m(temiz, unary_union([p.buffer(R) for p in Y]))
     modelli = temiz.copy()
-    kap, bel = M.uygula(modelli, M.oku(ROOT / M.dosya(MODEL_SAHALARI[SAHA]["isaret"]), modelli.graph["crs"]), R=R)
+    kap, bel = M.uygula(modelli, M.oku(ROOT / M.dosya(MODEL_SAHALARI[SAHA]["isaret"]), modelli.graph["crs"]), R=R, kural="25m")  # K-18 olcumu
     metin = rapor(karsilastir(temiz, modelli, ciftler(temiz)), modelli)
     metin += "\nGraf: {} kavsak, {} kenar; model {} kenar kapatti, {} kenari belirsiz yapti (yonlu kenar). BRIGHT yikik bina parcasi: {}.\n".format(
         len(temiz.nodes), len(temiz.edges), kap, bel, len(Y))

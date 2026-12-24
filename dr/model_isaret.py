@@ -2,17 +2,18 @@
 
 Dosya data/model_isaret/<saha>.geojson'dir; scripts/model_isaret.py yazar. Her bina: poligon (EPSG:4326),
 ortalama olasilik, seviye:
-  "kapat"    olasilik >= T        -> R=25 m icindeki kenar kapanir (d["model"] = True, d["neden"] = "model")
-  "belirsiz" 0,5 <= olasilik < T  -> kenar belirsiz + 50 m (kenar basina bir kez)
-Yukaridaki kural varsayilandir (KURALLAR[0]). kural="S7" (K-19 taslagi, SECENEK) yalniz "kapat" binalarinin yolu nasil kapattigini
-degistirir: enkazdan sonra 3,5 m'den az yer kalirsa kapali; kapanmiyor ama bina 15 m icindeyse belirsiz + 50 m (dr/yol_kapatma.py).
+  "kapat"    olasilik >= T        -> yolu S7 kurali kapatir (K-19, varsayilan): enkazdan sonra 3,5 m'den az yer kalirsa kenar kapanir
+                                    (d["model"] = True, d["neden"] = "model"); kapanmiyor ama bina 15 m icindeyse belirsiz + 50 m
+  "belirsiz" 0,5 <= olasilik < T  -> R=25 m icindeki kenar belirsiz + 50 m (kenar basina bir kez)
+Eski kural (K-18) secenek olarak durur: kural="25m", "kapat" binasina R=25 m'den yakin her kenar kapanir. EMSR bloklari bu
+moduldeki kurallardan etkilenmez.
 T yalniz Islahiye'de secilir (docs/model_esik.json). T yoksa hicbir bina "kapat" olmaz.
 """
 import json
 from pathlib import Path
 
 KLASOR = "data/model_isaret"
-KURALLAR = ("25m", "S7")  # ilki varsayilan
+KURALLAR = ("S7", "25m")  # ilki varsayilan (K-19)
 ALT, R_M, GECIKME_M = 0.5, 25.0, 50.0
 T_ADAYLARI = tuple(round(0.50 + 0.05 * i, 2) for i in range(10))  # 0,50 ... 0,95
 EN_AZ_ORAN, EN_AZ_YIKIK = 0.80, 10
@@ -106,7 +107,7 @@ def _s7(G, binalar, gecikme):
 
 
 def uygula(G, isaret, R=R_M, gecikme=GECIKME_M, kural=KURALLAR[0]):
-    """Isaretleri grafa uygular. Kapali, belirsizden once gelir: kapali kenara belirsiz/gecikme yazilmaz.
+    """Isaretleri grafa uygular. R: 25m kuralinin ve "belirsiz" isaretlerin mesafesi; S7 kendi olculerini kullanir. Kapali, belirsizden once gelir: kapali kenara belirsiz/gecikme yazilmaz.
 
     EMSR ya da fay zaten kapattiysa neden degismez. Gecikme bir kenara en cok bir kez eklenir; kenarda EMSR'nin
     hasar gecikmesi varsa (d["delay"] > 0; sivilasma bundan SONRA uygulanmali) model gecikmesi eklenmez.

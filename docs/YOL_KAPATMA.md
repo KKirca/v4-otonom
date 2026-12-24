@@ -303,7 +303,7 @@ Bu şart, yapay zekânın etiketleriyle çıkan geçici sonuç (S7: 17 / 19) gö
 
 ---
 
-# 11. KAHRAMANMARAŞ ÖLÇÜMÜ: YÖNTEM (2026-12-24, ölçümden ÖNCE yazıldı; ölçüm YAPILMADI)
+# 11. KAHRAMANMARAŞ ÖLÇÜMÜ: YÖNTEM (2026-12-24, ölçümden ÖNCE yazıldı; sonuç Bölüm 12'de)
 
 **Bu ölçümün sonucu kuralı değiştirmez, yalnız raporlanır.** Kural (S7), eşik (0,60) ve ölçüler (9,4 m, 3,5 m, 15 m, 50 m) sonuç ne çıkarsa çıksın aynı kalır. Sonuç kötü çıkarsa o da olduğu gibi yazılır.
 
@@ -326,4 +326,43 @@ Bu şart, yapay zekânın etiketleriyle çıkan geçici sonuç (S7: 17 / 19) gö
 
 **Sınırlar:** yakınında yıkık bina olması yolun gerçekten kapalı olduğunu göstermez, yolların gerçek durumu bilinmiyor. Tek saha. Eski %31,1 (dar ağ, 25 m) ve %63,8 (geniş ağ, 25 m) sonuçları bilinirken yazıldı; S7'nin Kahramanmaraş sonucuna bakılmadı.
 
-**Önceden görülmesin diye:** web sayfasında S7, Kahramanmaraş için ölçüm dosyası oluşana kadar kilitlidir. Betik yalnız sahte veriyle denendi (`tests/test_maras_s7_olc.py`).
+**Önceden görülmesin diye:** web sayfasında S7, Kahramanmaraş için ölçüme kadar kilitliydi (kilit ölçümden sonra kaldırıldı). Betik yalnız sahte veriyle denendi (`tests/test_maras_s7_olc.py`).
+
+---
+
+# 12. KAHRAMANMARAŞ SONUCU (2026-12-24, bir kez ölçüldü; K-19)
+
+K-19 yazıldıktan sonra (`be4c4f7`) ölçüm bir kez çalıştırıldı, sonuç hemen kaydedildi (`6f1ef15`). Kural ve sayılar değiştirilmedi. Tam çıktı: `logs/maras_s7_olcum.md`.
+
+| Ölçü | 25 m (eski kural) | S7 |
+|---|---|---|
+| Belirsiz yoldan geçmeyen rota | 432 / 1000 (%43,2) | 412 / 1000 (%41,2) |
+| — bunlardan saha dışından geçen (hasar bilinmiyor) | 238 | 201 |
+| — bunlardan tamamı saha içinde kalan: **işaretlere göre açık** | **194** (%19,4) | **211** (%21,1) |
+| Belirsiz yoldan geçen rota | 206 / 1000 (%20,6) | 484 / 1000 (%48,4) |
+| Rotasız çift | 362 / 1000 (%36,2) | 104 / 1000 (%10,4) |
+| Saha dışından geçen rota, toplam | 343 / 638 (%53,8) | 472 / 896 (%52,7) |
+| Ortalama uzama (iki kuralda da rotası olan 638 çift) | 376,5 m | 247,7 m |
+| Kapanan yol | 154 / 5150 | 66 / 5150 |
+| — 25 m yakınında gerçek yıkık bina olan | 130 / 154 (%84,4) | 61 / 66 (%92,4) |
+| Belirsiz yol | 32 / 5150 | 88 / 5150 |
+
+"İşaretlere göre açık" satırı betiğin sayılarından çıkarmayla bulundu (432 − 238, 412 − 201).
+
+**Kontrol tuttu:** 25 m sütununda rotası olan çift 432 + 206 = 638, önceki S0+S6 sonucuyla (%63,8) aynı. Kapanan yol da aynı (154). Aynı kalmayan iki sayı farklı tanımlıdır: ortalama uzama önce dar ağda da rotası olan 311 çiftte ölçülmüştü (77 m), burada 638 çiftte. Saha dışından geçen rota 339 yerine 343, çünkü artık kavşağa değil yol parçasına bakılıyor ve 0,50–0,60 işaretlerin gecikmesi de hesapta.
+
+## 12.1 Ne anlama geliyor?
+
+- **S7 rotasız çifti 362'den 104'e indirdi.** Ama kazanılan rotaların neredeyse hepsi belirsiz yoldan geçiyor (206 → 484).
+- **İşaretlere göre açık rota neredeyse aynı kaldı:** 194 → 211. Belirsiz yoldan geçmeyen rota ise 432'den 412'ye düştü. "S7 ile rotaların %90'ı açık" demek YANLIŞTIR.
+- **S7'nin kapattığı yollar daha isabetli:** %92,4'ünün yanında gerçek yıkık bina var, 25 m'de %84,4. Bu, o yolların gerçekten kapalı olduğunu göstermez.
+- Rotaların yarısından fazlası iki kuralda da saha dışından geçiyor. Orada hasara bakılmadı.
+
+## 12.2 Sınırlar
+
+- Yolların gerçek durumu bilinmiyor. S7'nin Kahramanmaraş'ta kaç kapalı yolu kaçırdığı ölçülmedi.
+- Tek saha, tek görüntü (11 Şubat 2023). Yıkıkların yaklaşık üçte birini model kaçırıyor, bu yollar iki kuralda da işaretsiz kalabilir.
+
+## 12.3 Uygulama
+
+Ölçümden sonra S7, modelin işaretlediği binalar için varsayılan oldu (`dr/model_isaret.py`, web, `scripts/run_pipeline.py`). 25 m seçenek olarak duruyor (`kural="25m"`, `--kural 25m`). EMSR blokları 25 m'de kaldı, AOI17 4270 / 4522 m aynı.

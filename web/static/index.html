@@ -47,8 +47,8 @@
   </select>
   <label for="kural">Yol kapatma kuralı (model işaretleri için)</label>
   <select id="kural">
-    <option value="25m">25 metre (varsayılan)</option>
-    <option value="S7">S7: yol genişliği ve enkaz (deneme)</option>
+    <option value="S7">S7: yol genişliği ve enkaz (varsayılan)</option>
+    <option value="25m">25 metre (eski kural)</option>
   </select>
   <p class="kucuk" id="kural_notu" hidden></p>
   <label for="kappa">"Belirsiz" yollardan kaçınma (κ)</label>
@@ -67,8 +67,8 @@
     <div><span class="cizgi" style="border-color:#6a1b9a"></span>Kapalı (fay kırığı)</div>
     <div><span class="cizgi" style="border-color:#111111"></span>Kapalı (model işareti, kesin değil)</div>
     <div><span class="cizgi" style="border-color:#f57c00"></span>Gecikmeli (hasar / sıvılaşma)</div>
-    <div><span class="cizgi" style="border-color:#fbc02d;border-top-style:dotted"></span>Belirsiz ("muhtemelen hasarlı" ya da modelin emin olmadığı)</div>
-    <div><span class="cizgi" style="border-color:#00acc1;border-top-style:dashed"></span>Bilinmiyor (saha dışı, hasar bilgisi yok ya da eksik; yalnız S7)</div>
+    <div><span class="cizgi" style="border-color:#fbc02d;border-top-style:dotted"></span>Belirsiz (kapalı olabilir: "muhtemelen hasarlı", yıkık binaya yakın ya da modelin emin olmadığı)</div>
+    <div><span class="cizgi" style="border-color:#00acc1;border-top-style:dashed"></span>Bilinmiyor (saha dışı, hasar bilgisi yok ya da eksik)</div>
     <div><span class="cizgi" style="border-color:#c2185b"></span>En az riskli geçiş (açık rota yoksa)</div>
     <div><span class="no">1</span>Bu geçişin üstündeki kapalı yol</div>
   </div>
@@ -179,8 +179,9 @@ async function bolgeYukle() {
 
 function kuralNotu(js) {
   const p = $('kural_notu');
-  p.textContent = js.istenen_kural !== 'S7' ? '' : js.saha
-    ? 'S7 onay bekleyen bir denemedir, varsayılan kural değildir. Kesikli çerçeve saha sınırıdır. Dışındaki yollarda hasar bilgisi yok ya da eksik: "bilinmiyor" diye gösterilir.'
+  p.textContent = js.saha
+    ? 'S7: enkazdan sonra yolda 3,5 m\'den az yer kalıyorsa yol kapalı; kalıyorsa ama yıkık bina 15 m içindeyse belirsiz. Kesikli çerçeve saha sınırıdır. Dışındaki yollarda hasar bilgisi yok ya da eksik: "bilinmiyor" diye gösterilir.'
+    : js.ozet.model ? '25 metre eski kuraldır, karşılaştırma için durur: yıkık binaya 25 metreden yakın her yol kapalı sayılır.'
     : 'Bu bölgede model işareti yok. Uzman haritasındaki (EMSR) bloklar iki kuralda da 25 metreyle kapatır, sonuç aynıdır.';
   p.hidden = !p.textContent;
 }

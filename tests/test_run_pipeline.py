@@ -34,6 +34,22 @@ def test_varsayilan_isaret_dosyasini_kullanir(ortam):
     assert yol and np.unique(prob).tolist() == pytest.approx([0, 0.55, 1])
 
 
+def test_varsayilan_kural_s7_belirsiz_rotayi_ve_engeli_yazar(ortam, monkeypatch, capsys):
+    """Ilk sutundaki yatay sokaklar: bina yola 14 m -> S7'de belirsiz, 25m'de kapali."""
+    from shapely.geometry import Point
+    from shapely.ops import transform
+    G, A, B = ortam
+    monkeypatch.setattr(P, "load_graph", lambda *a, **k: G.copy())
+    bina = [transform(_geri, Point(X0 + 50, Y0 + k * ADIM + 19).buffer(5)) for k in range(6)]
+    M.yaz(M.dosya("s"), bina, [0.9] * 6, 0.6)
+    P.run("g.tif", None, A, B, isaret="s")
+    c = capsys.readouterr().out
+    assert "kurali: S7" in c and "kapanan: 0 | belirsiz: 12" in c and "100 m belirsiz yoldan" in c and "acik sayilmaz" in c
+    P.run("g.tif", None, A, B, isaret="s", kural="25m")
+    c = capsys.readouterr().out
+    assert "kurali: 25m" in c and "kapanan: 12" in c and "ACIK ROTA YOK" in c and "Engel 1: Model: yıkık bina işareti, 100 m" in c
+
+
 def test_harita_yoksa_eski_modele_dusmez(ortam):
     _, A, B = ortam
     with pytest.raises(SystemExit, match="Microsoft bina haritasi"):

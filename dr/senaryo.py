@@ -3,10 +3,10 @@
 Kurallar (KARARLAR.md):
   EMSR: Destroyed -> kapali, Damaged -> +100 m, Possibly damaged -> +50 m ve belirsiz (K-8)   [R=25]
   Fay kirigi: R=20 m icindeki kenar kapali (K-6)
-  Model isareti (dosyadan, K-18): cok emin -> kapali (neden "model"), digeri -> belirsiz + 50 m   [R=25]
+  Model isareti (dosyadan, K-18): cok emin -> S7 kurali (K-19; kapali ya da belirsiz), digeri -> belirsiz + 50 m   [R=25]
   Sivilasma: Zhu 2017 > 0.10 olan kenara +1.0 x uzunluk (K-7)
-Yol kapatma kurali: varsayilan "25m". "S7" (K-19 taslagi) SECENEKTIR ve yalniz MODEL_SAHALARI'nda ise yarar: model binalarina S7,
-1 km genis yol agi, saha disindaki yol "bilinmiyor" (d["saha_disi"]). EMSR bloklari iki kuralda da 25 m'dir.
+Model binalarinin yol kapatma kurali: varsayilan "S7" (K-19); MODEL_SAHALARI'nda 1 km genis yol agi ile calisir, saha disindaki yol
+"bilinmiyor"dur (d["saha_disi"]). "25m" (K-18'deki eski kural, dar yol agi) SECENEKTIR. EMSR bloklari iki kuralda da 25 m'dir.
 Sira onemli: EMSR ve fay modelden once (nedenleri korunur), sivilasma modelden sonra (ayri tehlike, ayrica eklenir).
 """
 import os
@@ -25,9 +25,7 @@ from dr.routing import load_graph
 # EMSR haritasi olmayan sahalar: kutu (bati, guney, dogu, kuzey) ve data/model_isaret/<isaret>.geojson
 MODEL_SAHALARI = {
     "MARAS_MODEL": {"ad": "Kahramanmaraş (model)", "isaret": "maras",
-                    "kutu": (36.924215, 37.575396, 36.935783, 37.584603),  # 2023-02-11 goruntusunun 1 km'lik karesi
-                    # S7 burada BIR KEZ olculecek; olcum dosyasi yokken S7 acilmaz (sonuc onceden gorulmesin)
-                    "s7_kilidi": "logs/maras_s7_olcum.json"},
+                    "kutu": (36.924215, 37.575396, 36.935783, 37.584603)},  # 2023-02-11 goruntusunun 1 km'lik karesi
     "ISLAHIYE_MODEL": {"ad": "İslahiye (model)", "isaret": "islahiye", "kutu_utm": MERKEZ}}
 PAY_M = 1000.0
 
@@ -74,13 +72,10 @@ def saha_grafi(aoi, tarih=None):
 def senaryo_kur(aoi="AOI17", veri="data/emsr648", tarih=None, R=25.0, fay=True, sivilasma=True,
                 fay_R=20.0, sivilasma_esik=0.10, sivilasma_carpan=1.0, model=None, kural=model_isaret.KURALLAR[0]):
     """model: data/model_isaret/<model>.geojson adi. MODEL_SAHALARI'nda kendiliginden dolar; EMSR sahasinda verilmezse
-    model katmani yoktur (eski sonuclar degismez). kural: "25m" (varsayilan) ya da "S7" (secenek)."""
+    model katmani yoktur (eski sonuclar degismez). kural: "S7" (varsayilan) ya da "25m"; yalniz
+    model isaretlerini etkiler."""
     genis = model_isaret.kural_denetle(kural) == "S7" and aoi in MODEL_SAHALARI
     if aoi in MODEL_SAHALARI:
-        kilit = MODEL_SAHALARI[aoi].get("s7_kilidi")
-        if genis and kilit and not os.path.exists(kilit):
-            raise ValueError("{} için S7 kapalı: S7 burada bir kez ölçülecek ve ölçüm henüz yapılmadı. "
-                             "25 metre kuralını ya da İslahiye'yi seçin.".format(MODEL_SAHALARI[aoi]["ad"]))
         if genis:
             G, ((W, S, E, N), A, B) = genis_saha_grafi(aoi, tarih), saha_noktalari(aoi)
         else:
@@ -96,7 +91,7 @@ def senaryo_kur(aoi="AOI17", veri="data/emsr648", tarih=None, R=25.0, fay=True, 
                 d["neden"] = "hasar"
         belirsiz_isaretle(G, list(bloklar[bloklar["damage_gra"] == "Possibly damaged"].geometry), R=R)
     model_dosyasi = model_isaret.dosya(model) if model else None
-    ozet = {"kural": kural if model else model_isaret.KURALLAR[0], "bilinmiyor": sum(1 for *_, d in G.edges(data=True) if d.get("saha_disi")), "aoi": aoi, "tarih": tarih or "bugun", "kenar": len(G.edges),
+    ozet = {"kural": kural if model else "25m", "bilinmiyor": sum(1 for *_, d in G.edges(data=True) if d.get("saha_disi")), "aoi": aoi, "tarih": tarih or "bugun", "kenar": len(G.edges),
             "fay_kapali": 0, "sivilasma_gecikmeli": 0, "model": bool(model), "model_kapali": 0, "model_belirsiz": 0,
             "eksik_katmanlar": [ad for ad, istendi, dosya in (("fay", fay, FAY_DOSYASI),
                                                               ("sivilasma", sivilasma, SIVILASMA_DOSYASI),
@@ -165,7 +160,7 @@ def katman_geojson(G):
 
 
 def bilinmiyor_geojson(G):
-    """Saha disindaki yollar (S7). Kapali ya da belirsiz olan kendi renginde cizilir, burada yoktur."""
+    """Saha disindaki yollar. Kapali ya da belirsiz olan kendi renginde cizilir, burada yoktur."""
     return yol_agi_geojson(G, lambda d: d.get("saha_disi") and kenar_sinifi(d) not in ("kapali", "fay", "model", "belirsiz"))
 
 

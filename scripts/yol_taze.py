@@ -1,4 +1,4 @@
-"""Taze sinama: ilk 60 disindaki butun yol parcalari (docs/YOL_KAPATMA.md, Bolum 8). Model CALISMAZ, varsayilan kural degismez.
+"""Taze sinama: ilk 60 disindaki butun yol parcalari (docs/YOL_KAPATMA.md, Bolum 8). Model CALISMAZ.
 
   LC_ALL=C python -m scripts.yol_taze sec        # 181 parca -> docs/yol_etiket/taze_secim.csv
   LC_ALL=C python -m scripts.yol_taze kesit      # iki bakis icin levhalar -> outputs/yol_kontrol/taze/ (git disi)
@@ -319,14 +319,14 @@ def sekil(G, P, rota):
     from scripts.yol_kapatma import f
     x0, y0, x1, y1 = I.MERKEZ
     fig, ax = plt.subplots(1, 3, figsize=(18, 7))
-    for a, (s, ad) in zip(ax, (("S0", "S0: bugünkü kural, 25 m"), ("S1-15", "S1: 15 m"), ("S7", "S7: genişlik + 15 m belirsiz"))):
+    for a, (s, ad) in zip(ax, (("S0", "S0: eski kural, 25 m"), ("S1-15", "S1: 15 m"), ("S7", "S7: genişlik + 15 m belirsiz"))):
         for r in K.uygula(G, P, K.SECENEKLER[s]):
             stil = dict(color="black", lw=3.4, zorder=4) if r["kapali"] else dict(color="black", lw=1.8, ls=(0, (2, 1.4)), zorder=3) if r["belirsiz"] else dict(color="0.74", lw=1.1, zorder=2)
             a.plot(*r["yol"]["cizgi"].xy, **stil)
         for p in P:
             a.fill(*p.exterior.xy, facecolor="white", edgecolor="black", hatch="/////", lw=0.8, zorder=5)
         t = rota[s]
-        a.set_title("{}\n{} yol kapalı, {} belirsiz, açık rota %{}".format(ad, t["kapanan"], t["gecikmeli"], f(100 * t["acik"])), fontsize=13)
+        a.set_title("{}\n{} yol kapalı, {} belirsiz, rotası olan çift %{}".format(ad, t["kapanan"], t["gecikmeli"], f(100 * t["acik"])), fontsize=13)
         a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([])
         a.set_xlim(x0 - 30, x1 + 30); a.set_ylim(y0 - 30, y1 + 30)
         a.plot([x0, x0 + 200], [y0 - 12] * 2, color="black", lw=2)

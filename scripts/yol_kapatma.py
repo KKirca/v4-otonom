@@ -2,7 +2,7 @@
 
   LC_ALL=C python -m scripts.yol_kapatma islahiye   # A1 nedenler + S0-S6 ve birlesimler, etiketle uyum
   LC_ALL=C python -m scripts.yol_kapatma maras      # Kahramanmaras: YALNIZ S0 ve S0+S6
-Cikti: logs/yol_kapatma_<saha>.json ve .md. Varsayilan kural (K-18) degismez.
+Cikti: logs/yol_kapatma_<saha>.json ve .md. S0 = K-18'deki eski kural (25 m); varsayilan kural artik S7 (K-19).
 """
 import argparse
 import json

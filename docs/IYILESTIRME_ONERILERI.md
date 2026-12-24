@@ -1,5 +1,7 @@
 # İyileştirme önerileri (2026-12-24)
 
+**Yapıldı:** 1, 2 ve 4. öneri (K-19, Kahramanmaraş ölçümü, numaralı engeller; `docs/YOL_KAPATMA.md`, Bölüm 12).
+
 ## En çok 5 öneri
 
 | # | Öneri | Fayda | Süre | Risk | Kanıt |
@@ -35,7 +37,7 @@ Kural önceden yazılıp bir kez ölçülürse değerlidir. HOTOSM ile eğitim y
 
 ## Projenin bitmesi için kesin gerekenler
 
-1. Kuzey'in K-19 kararı (ikinci kontrol bitti) (kabul ya da ret; ikisi de projeyi bitirir).
+1. ~~K-19 kararı~~: kabul edildi ve uygulandı.
 2. `adim6-bright` ve bu dalın gözden geçirilip birleştirilmesi (Yusuf ve Kuzey).
 3. İkinci bilgisayarda README ile kurulum denemesi (`DURUM.md`, Adım 1'de açık kalan madde).
 4. Tez taslağındaki "KAYNAK YOK" notlarının kapatılması, köşeli parantezlerin silinmesi.
@@ -43,9 +45,9 @@ Kural önceden yazılıp bir kez ölçülürse değerlidir. HOTOSM ile eğitim y
 
 ## Jürinin en zor 10 sorusu
 
-1. **Rotanız gerçekten açık mı?** Bilmiyoruz. Gerçek yol kapanma verisi yok, yalnız 60 yol parçasını fotoğraftan etiketledik.
-2. **%69'da rota yoksa sistem ne işe yarar?** Çoğu kuraldan: İslahiye'de gerçek yıkıklarla bile %92 kapalı. Kahramanmaraş'ta kapanmaların yaklaşık yarısı saha sınırından. Sistem o durumda en az engelli geçişi gösteriyor.
-3. **Yol kapatma kuralını nereden buldunuz?** Elbistan enkaz ölçümünden (9,4 m) ve önceden yazılmış seçim kuralından. 181 yeni yolda kapalı 20 yolun 18'ini kapattı, 2'sine yalnız "belirsiz" dedi. K-19 henüz onaylanmadı.
+1. **Rotanız gerçekten açık mı?** Bilmiyoruz. Gerçek yol kapanma verisi yok, yalnız 241 yol parçasını fotoğraftan etiketledik.
+2. **%69'da rota yoksa sistem ne işe yarar?** Çoğu kuraldan: İslahiye'de gerçek yıkıklarla bile %92 kapalı. Kahramanmaraş'ta kapanmaların yaklaşık yarısı saha sınırından. Kural S7 olunca, geniş yol ağında rotasız çift %36'dan %10'a indi; ama rotaların çoğu belirsiz ya da saha dışı yoldan geçiyor, işaretlere göre açık olan yalnız %21. Rota yoksa sistem en az engelli geçişi gösteriyor.
+3. **Yol kapatma kuralını nereden buldunuz?** Elbistan enkaz ölçümünden (9,4 m) ve önceden yazılmış seçim kuralından. 181 yeni yolda kapalı 20 yolun 18'ini kapattı, 2'sine yalnız "belirsiz" dedi. K-19 ile varsayılan oldu.
 4. **Etiketleri kim verdi?** Yapay zekâ; 241 yolun 63'ünü Kuzey kontrol etti. İkinci turda uyum 28 / 35. Kontrol, eski 15 m önerisinin tek yanlış etikete dayandığını gösterdi.
 5. **Model test şehrini gördü mü?** Eski model gördü (135 KATE-CD karosu Kahramanmaraş'ta). Yeni modelin eğitiminde KATE-CD ve EBD yok; Kahramanmaraş dışarıda.
 6. **Model ne kadar doğru?** Kahramanmaraş'ta yıkıkların %65'ini buldu; 0,5 eşiğinde işaretlerin yaklaşık yarısı doğru (`docs/ACIKLAMA_ADIM_6E.md`).

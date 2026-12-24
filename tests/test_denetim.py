@@ -30,9 +30,9 @@ def test_model_yaricapi_25_m(tmp_path, monkeypatch, uzaklik, kapanan):
     G, A, B = sahte_sehir()
     _yaz("maras", _bina(X0 + 250, Y0 + 200 + 5 + uzaklik))
     g = M.oku(M.dosya("maras"), CRS)
-    assert M.uygula(G.copy(), g)[0] == kapanan
+    assert M.uygula(G.copy(), g, kural="25m")[0] == kapanan
     monkeypatch.setattr(senaryo, "saha_grafi", lambda aoi, tarih=None: (G.copy(), (0, 0, 1, 1), A, B))
-    assert senaryo.senaryo_kur("MARAS_MODEL")[1]["model_kapali"] == kapanan
+    assert senaryo.senaryo_kur("MARAS_MODEL", kural="25m")[1]["model_kapali"] == kapanan
 
 
 def test_maras_kutusu_ornek_noktalari_icerir(monkeypatch):
@@ -83,9 +83,9 @@ def test_run_pipeline_R_ve_cizim_sirasi(tmp_path, monkeypatch):
         r.write(np.full((3, 60, 60), 90, "uint8"))
     b = _bina(X0 + 250, Y0 + 230, 12)
     _yaz("s", b, b, p=(0.9, 0.55))  # yola 18 m
-    _, prob, H, *_ = P.run("g.tif", None, A, B, isaret="s", R=25.0)
+    _, prob, H, *_ = P.run("g.tif", None, A, B, isaret="s", R=25.0, kural="25m")
     assert H[14][15][0].get("closed") and np.unique(prob).tolist() == [0, 1]
-    assert not P.run("g.tif", None, A, B, isaret="s", R=10.0)[2][14][15][0].get("closed")
+    assert not P.run("g.tif", None, A, B, isaret="s", R=10.0, kural="25m")[2][14][15][0].get("closed")
 
 
 # ---- scripts/model_isaret.py: hangi bina, hangi T, hangi model

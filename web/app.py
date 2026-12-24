@@ -36,7 +36,7 @@ def create_app(senaryo_fn=None):
         if aoi not in AOI_LISTESI or tarih_ad not in TARIHLER:
             raise ValueError("Bilinmeyen bolge veya tarih")
         if kural_denetle(kural) != KURALLAR[0] and aoi not in MODEL_SAHALARI:
-            kural = KURALLAR[0]  # model isareti yok: EMSR bloklari iki kuralda da 25 m
+            kural = KURALLAR[0]  # model isareti yok: kural bir sey degistirmez (EMSR bloklari 25 m)
         anahtar = (aoi, tarih_ad, kural)
         with kilitler[anahtar]:
             if anahtar not in onbellek:

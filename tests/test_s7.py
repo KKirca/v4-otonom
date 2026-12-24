@@ -1,4 +1,4 @@
-"""S7 secenegi (K-19 taslagi): rota kodu, web API'si ve taze sinamayla ayni karar. Varsayilan 25 m degismez."""
+"""S7 (K-19, model binalarinin varsayilan kurali): rota kodu, web API'si ve taze sinamayla ayni karar. 25 m secenektir."""
 import inspect
 import json
 from pathlib import Path
@@ -24,10 +24,10 @@ def kenar(G, u, v):
     return G[u][v][0]
 
 
-def test_varsayilan_kural_25_metre():
-    assert M.KURALLAR[0] == "25m"
+def test_varsayilan_kural_s7_25_metre_secenek():
+    assert M.KURALLAR == ("S7", "25m")
     for fn in (M.uygula, senaryo.senaryo_kur):
-        assert inspect.signature(fn).parameters["kural"].default == "25m"
+        assert inspect.signature(fn).parameters["kural"].default == "S7"
     with pytest.raises(ValueError):
         M.uygula(sahte_sehir()[0], {"kapat": [], "belirsiz": []}, kural="15m")
 
@@ -42,7 +42,7 @@ def test_s7_uc_mesafe():
         assert ("kapali" if d.get("closed") else "belirsiz" if d.get("uncertain") else "") == s7
         assert (kap, bel) == {"kapali": (2, 0), "belirsiz": (0, 2), "": (0, 0)}[s7]
         assert d.get("delay", 0) == (50 if s7 == "belirsiz" else 0) and d.get("neden") == ("model" if s7 == "kapali" else None)
-        M.uygula(H, b)
+        M.uygula(H, b, kural="25m")
         assert kenar(H, 0, 1)["closed"]
 
 
@@ -55,7 +55,7 @@ def test_s7_onceki_nedeni_ve_gecikmeyi_korur_supheli_binalar_ayni_kalir():
     assert kenar(G, 1, 0)["uncertain"] and kenar(G, 1, 0)["delay"] == 100.0
     a, b = sahte_sehir()[0], sahte_sehir()[0]
     supheli = {"kapat": [], "belirsiz": [bina(50, 25)]}
-    assert M.uygula(a, supheli) == M.uygula(b, supheli, kural="S7") == (0, 2)  # 0,50-0,60 isaretleri K-18'deki gibi
+    assert M.uygula(a, supheli, kural="25m") == M.uygula(b, supheli) == (0, 2)  # 0,50-0,60 isaretleri K-18'deki gibi
 
 
 # ------------------------------------------------------------ taze sinamayla ayni karar (gercek Islahiye verisi)
@@ -142,8 +142,8 @@ def _rota(c, a, b, kural="S7"):
 
 def test_s7_genis_ag_ve_saha_siniri(web):
     c = web(bina(50, 10))
-    j = c.get("/api/senaryo?aoi=ISLAHIYE_MODEL&kural=S7").get_json()
-    v = c.get("/api/senaryo?aoi=ISLAHIYE_MODEL").get_json()
+    j = c.get("/api/senaryo?aoi=ISLAHIYE_MODEL").get_json()  # varsayilan
+    v = c.get("/api/senaryo?aoi=ISLAHIYE_MODEL&kural=25m").get_json()
     genis, dar = web.yuklenen
     assert genis[0] < dar[0] - 0.01 and genis[1] < dar[1] - 0.008 and genis[2] > dar[2] + 0.01 and genis[3] > dar[3] + 0.008  # ~1 km her yana
     assert j["ozet"]["kural"] == "S7" and v["ozet"]["kural"] == "25m" and "saha" not in v and "bilinmiyor" not in v
@@ -186,12 +186,18 @@ def test_engel_nedenleri_uc_kaynak():
     assert [e["neden_metni"].split(":")[0] for e in E] == ["EMSR", "Fay kırığı", "Model"]
 
 
-def test_maras_s7_olcumden_once_kilitli(monkeypatch, tmp_path):
+def test_maras_varsayilan_s7_ile_acilir_25m_secenek(monkeypatch, tmp_path):
+    """Kahramanmaras sayfasi (sahte yol agi, gercek kutu): varsayilan S7 ve genis ag; 25 m secilince eski dar ag."""
     from web.app import create_app
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(senaryo, "load_graph", lambda *a, **k: pytest.fail("Kahramanmaras S7 ile yuklenmemeli"))
-    r = create_app().test_client().get("/api/senaryo?aoi=MARAS_MODEL&kural=S7")
-    assert r.status_code == 400 and "S7 kapalı" in r.get_json()["hata"]
+    kutular = []
+    monkeypatch.setattr(senaryo, "load_graph", lambda *k, tarih=None: kutular.append(k) or sahte_sehir()[0])
+    c = create_app().test_client()
+    a, b = (c.get("/api/senaryo?aoi=MARAS_MODEL" + e) for e in ("", "&kural=25m"))
+    assert a.status_code == b.status_code == 200
+    a, b = a.get_json(), b.get_json()
+    assert a["ozet"]["kural"] == "S7" and "saha" in a and b["ozet"]["kural"] == "25m" and "saha" not in b
+    assert kutular[1] == senaryo.MODEL_SAHALARI["MARAS_MODEL"]["kutu"] and kutular[0][0] < kutular[1][0]
 
 
 def test_emsr_bolgesinde_s7_hicbir_seyi_degistirmez():
@@ -202,8 +208,8 @@ def test_emsr_bolgesinde_s7_hicbir_seyi_degistirmez():
         cagri.append(k)
         return sahte_sehir()[0], {}
     c = create_app(kur).test_client()
-    a, b = (c.get("/api/senaryo?aoi=AOI17" + e).get_json() for e in ("", "&kural=S7"))
-    assert cagri == [{}] and b.pop("istenen_kural") == "S7" and a.pop("istenen_kural") == "25m" and a == b
+    a, b = (c.get("/api/senaryo?aoi=AOI17" + e).get_json() for e in ("", "&kural=25m"))
+    assert cagri == [{}] and a.pop("istenen_kural") == "S7" and b.pop("istenen_kural") == "25m" and a == b
     assert c.get("/api/senaryo?aoi=AOI17&kural=yok").status_code == 400
 
 

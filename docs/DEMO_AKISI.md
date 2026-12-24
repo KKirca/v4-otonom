@@ -26,13 +26,13 @@
 | 0:00 | Sayfa açık, AOI17, bugünkü harita | "Depremden sonra yardım aracı hangi yoldan gitsin? Kırmızı yollar yıkılmış bina yüzünden kapalı, turuncular gecikmeli. Bu bölgede hasarı uzmanlar işaretledi: Copernicus EMSR648." |
 | 0:40 | **Örnek A–B** | "Hasar yokken rota 4270 metreydi, şimdi 4522 metre. Program kapalı yoldan kaçtı. Burada yapay zekâ yok; rota kısmını modelden ayrı sınadık." |
 | 1:20 | Bölge: **AOI16**, harita: **Deprem günü** → **Örnek A–B** | "Mor yollar fay kırığı yüzünden kapalı. Mavi en kısa rota 4812 metre ama 250 metresi belirsiz yoldan geçiyor. Yeşil rota 940 metre daha uzun ve belirsiz yola hiç girmiyor. Kararı insana bırakıyoruz." |
-| 2:20 | Bölge: **Kahramanmaraş (model)**, **Deprem günü** | "Burada uzman haritası yerine kendi modelimiz var: uydu fotoğrafına bakıp yıkık binaları işaretledi. Siyah yolları o kapattı. Sarı uyarıya dikkat: bu işaret kesin değil." |
-| 3:00 | **Örnek A–B** | "Açık rota yok. Program rota uydurmuyor, en az temizlik isteyen geçişi gösteriyor: 7 kapalı parça, 350 metre." |
-| 3:30 | `outputs/yol_kapatma_karsilastirma.png` | "Çiftlerin %69'unda böyle oluyor. Nedenini araştırdık: gerçek yıkık binaları versek de rota kalmıyor. Demek ki asıl sorun modelde değil, 'yıkık binaya 25 metreden yakın yol kapanır' kuralında. Bir de sahanın kenarında yol ağını kesiyoruz." |
-| 4:20 | `outputs/yol_kapatma_karsilastirma_2.png` (isteğe bağlı canlı: Bölge **İslahiye (model)**, kural **S7**) | "Yolun genişliğine ve Elbistan'da ölçülmüş enkaz mesafesine bakan yeni bir kural seçtik: S7. 181 yeni yolda kapalı 20 yolun 18'ini kapattı, 2'sine yalnız belirsiz dedi. Etiketleri yapay zekâ verdi, 39'unu insan kontrol etti. Kural henüz varsayılan değil." |
+| 2:20 | Bölge: **Kahramanmaraş (model)**, **Deprem günü** (kural kendiliğinden S7) | "Burada uzman haritası yerine kendi modelimiz var: uydu fotoğrafına bakıp yıkık binaları işaretledi. Siyah yolları o kapattı, sarı noktalı yollar belirsiz. Kesikli çerçevenin dışında hasar bilinmiyor. Sarı uyarıya dikkat: bu işaret kesin değil." |
+| 3:00 | **Örnek A–B** | "Mavi rota 2010 metre, ama 630 metresi belirsiz, 560 metresi saha dışından. Yeşil rota 3570 metre: belirsiz kısmı 109 metreye iniyor ama 2552 metresi saha dışında. Program ikisine de açık demiyor, sahadan doğrulayın diyor." |
+| 3:30 | Kural: **25 metre (eski kural)** → **Örnek A–B** | "Eski kuralımız yıkık binaya 25 metreden yakın her yolu kapatıyordu. Aynı iki nokta arasında rota kalmıyor: 7 engel, 350 metre, numaralarıyla listede. Çiftlerin %69'unda böyleydi. Gerçek yıkık binaları versek de rota kalmıyordu, yani asıl sorun modelde değil kuraldaydı." |
+| 4:20 | `outputs/yol_kapatma_karsilastirma_2.png` | "Yeni kural S7 yolun genişliğine ve Elbistan'da ölçülmüş enkaz mesafesine bakıyor. İslahiye'de kapalı 20 yolun 18'ini kapattı, 2'sine yalnız belirsiz dedi. Kahramanmaraş'ta bir kez ölçtük: rotasız çift 1000'de 362'den 104'e indi. Ama rotaların 484'ü belirsiz yoldan geçiyor. İşaretlere göre açık rota 194'ten 211'e çıktı, yani neredeyse aynı." |
 | 4:45 | — | "Özet: rota kısmı çalışıyor. Model yardımcı bilgi veriyor. İşaret olmaması yolun açık olduğu anlamına gelmez." |
 
-"Çiftlerin %69'u" Kahramanmaraş'taki 1 km karede ölçüldü (`logs/model_rota_etkisi.md`); şekil İslahiye'den. Sorulursa söyleyin.
+"Çiftlerin %69'u" Kahramanmaraş'taki 1 km karede, dar yol ağında ölçüldü (`logs/model_rota_etkisi.md`). 362 → 104 karşılaştırması 1 km geniş yol ağındadır (`logs/maras_s7_olcum.md`); ikisi doğrudan karşılaştırılmaz. Şekil İslahiye'den. Etiketleri yapay zekâ verdi, 181'in 39'unu insan kontrol etti. Sorulursa söyleyin.
 
 ## Bozulursa
 

@@ -1,7 +1,7 @@
 """Goruntu + A/B -> rota resmi.
 
-Varsayilan (K-18): temiz_seed1 + Microsoft bina haritasi (3 m pay). Cok emin bina (olasilik >= T) yolu kapatir,
-0,5 ile T arasindaki bina yolu belirsiz yapar (+50 m). Uc kullanim:
+Varsayilan (K-18): temiz_seed1 + Microsoft bina haritasi (3 m pay). Cok emin bina (olasilik >= T) yolu S7 kuraliyla
+kapatir (K-19; --kural 25m eski kural), 0,5 ile T arasindaki bina yolu belirsiz yapar (+50 m). Uc kullanim:
   --isaret maras              hazir data/model_isaret/maras.geojson okunur; model kurulumu gerekmez
   --harita ms.geojson         model calisir, isaretler data/model_isaret/<goruntu adi>.geojson'a yazilir
   --model eski                K-18'den onceki model (post_best; --pre ile 6 kanalli best_model), yalniz acikca istenince
@@ -15,8 +15,10 @@ from pyproj import Transformer
 from rasterio.transform import from_bounds
 from rasterio.warp import transform_bounds
 from dr import model_isaret
+from dr.belirsiz import rota_riski
 from dr.georef import detections, classify
 from dr.routing import load_graph, close_edges_near, delay_edges_near, shortest_route, clearing_route
+from dr.senaryo import engeller
 
 
 def load_input(image_path, bbox=None):
@@ -80,7 +82,7 @@ def eski_model(G, img, T, src_crs, crs, R, thr, min_area, pre_path=None):
 
 
 def run(image_path, bbox, a, b, R=25.0, thr=0.5, min_area=10.0, pre_path=None, model="temiz", harita=None,
-        kayma=(0.0, 0.0), isaret=None):
+        kayma=(0.0, 0.0), isaret=None, kural=model_isaret.KURALLAR[0]):
     if model not in ("temiz", "eski"):
         raise ValueError("model 'temiz' ya da 'eski' olmali")
     if model == "temiz" and pre_path is not None:
@@ -100,9 +102,10 @@ def run(image_path, bbox, a, b, R=25.0, thr=0.5, min_area=10.0, pre_path=None, m
         prob, n, m = eski_model(G, img, T, src_crs, crs, R, thr, min_area, pre_path)
     else:
         g, prob = model_isaretleri(image_path, (H, W), T, src_crs, crs, harita, kayma, isaret)
-        n, m = model_isaret.uygula(G, g, R=R)
+        n, m = model_isaret.uygula(G, g, R=R, kural=kural)
         print("Isaretli bina: {} cok emin, {} emin degil | kapanan: {} | belirsiz: {} / {} kenar".format(
             len(g["kapat"]), len(g["belirsiz"]), n, m, len(G.edges)))
+        print("Yol kapatma kurali: {}".format(kural))
         print("UYARI: model isareti kesin degildir.")
     if L0 is None:
         print("UYARI: hasar uygulanmadan once bile A-B arasi rota yok (yol agi baglantisi).")
@@ -113,11 +116,16 @@ def run(image_path, bbox, a, b, R=25.0, thr=0.5, min_area=10.0, pre_path=None, m
         uz = sum(min(d["length"] for d in G[u][v].values()) for u, v in temizle)
         print("ACIK ROTA YOK. En az temizleme gerektiren rota: {} kapali segment acilmali ({:.0f} m)".format(
             len(temizle), uz))
+        for e in engeller(G, temizle):
+            print("  Engel {no}: {neden_metni}, {uzunluk_m:.0f} m".format(**e))
     else:
         Lr = sum(min(d["length"] for d in G[u][v].values() if not d.get("closed", False))
                  for u, v in zip(path[:-1], path[1:]))
         print("Rota: {:.1f} m gercek uzunluk | maliyet {:.1f} | hasarsiz: {:.1f} m | uzama: +{:.1f} m".format(
             Lr, L, L0, Lr - L0))
+    bel = rota_riski(G, path)["belirsiz_m"]
+    if bel:
+        print("DIKKAT: {:.0f} m belirsiz yoldan geciyor, yol kapali olabilir; bu rota acik sayilmaz.".format(bel))
     return img, prob, G, path, T, src_crs, temizle
 
 
@@ -172,7 +180,9 @@ if __name__ == "__main__":
     p.add_argument("--isaret", default=None, help="Hazir data/model_isaret/<ad>.geojson; model calismaz")
     p.add_argument("--kayma", nargs=2, type=float, default=(0.0, 0.0), metavar=("GUNEYE_M", "DOGUYA_M"),
                    help="Haritayi goruntuye oturtan kayma (scripts.kayma_olc)")
-    p.add_argument("--R", type=float, default=25.0)
+    p.add_argument("--kural", choices=model_isaret.KURALLAR, default=model_isaret.KURALLAR[0],
+                   help="Model binalarinin yolu nasil kapattigi: S7 (varsayilan, K-19) ya da 25m")
+    p.add_argument("--R", type=float, default=25.0, help="25m kuralinin, belirsiz isaretlerin ve eski modelin mesafesi")
     p.add_argument("--thr", type=float, default=0.5, help="Yalniz eski model")
     p.add_argument("--min-area", type=float, default=10.0, help="Yalniz eski model")
     p.add_argument("--pre", default=None, help="Deprem oncesi GeoTIFF: 6 kanalli eski model (--model eski gerekir)")
@@ -180,7 +190,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     img, prob, G, path, T, src_crs, temizle = run(args.image, args.bbox, tuple(args.a), tuple(args.b),
                                          args.R, args.thr, args.min_area, args.pre,
-                                         args.model, args.harita, args.kayma, args.isaret)
+                                         args.model, args.harita, args.kayma, args.isaret, args.kural)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     draw(img, prob, G, path, T, src_crs, args.out, args.thr, temizle)
     print("Gorsel:", args.out)

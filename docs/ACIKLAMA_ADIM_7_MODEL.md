@@ -1,5 +1,7 @@
 # Adım 7 eki: Hasar modeli rotaya bağlandı (K-18)
 
+> **Güncelleme (K-19, 2026-12-24):** "Çok emin" binalar yolu artık 25 m kuralıyla değil S7 ile kapatıyor (`docs/YOL_KAPATMA.md`, Bölüm 12). Aşağıdaki sayılar K-18'deki 25 m kuralıyla ölçüldü. 25 m sayfada ve `--kural 25m` ile seçenek olarak duruyor.
+
 **Kısa sonuç:** Model artık rota programına ve web'e bağlı. Kapattığı yolların %84,6'sının yakınında gerçekten yıkık bina var. Ama o kadar çok yol kapatıyor ki Kahramanmaraş merkezinde rastgele çiftlerin yalnız %31,1'inde açık rota kalıyor. Model işareti kesin bilgi değildir.
 
 ## Ne yapıldı

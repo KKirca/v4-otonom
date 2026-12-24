@@ -101,13 +101,13 @@ def test_model_uyarisi_ve_eksik_dosya_uyarisi(tmp_path):
     assert "kesin değildir" not in o["yok"]
 
 
-def test_varsayilan_kural_25m_ve_secim_istekle_gider(tmp_path):
+def test_varsayilan_kural_s7_ve_secim_istekle_gider(tmp_path):
     o = kostur(tmp_path, """
-      const ilk = son('/api/senaryo').url; $('kural').value = 'S7'; $('kural').onchange();
-      son('/api/senaryo').cevap(200, Object.assign(SEN('AOI17'), {istenen_kural: 'S7'})); await dur();
+      const ilk = son('/api/senaryo').url; $('kural').value = '25m'; $('kural').onchange();
+      son('/api/senaryo').cevap(200, SEN('AOI17')); await dur();
       const o = {ilk, sonra: son('/api/senaryo').url, emsr: $('kural_notu').textContent};
       $('ornek').onclick(); o.rota = son('/api/rota').url; return o;""")
-    assert "kural=25m" in o["ilk"] and "kural=S7" in o["sonra"] and "kural=S7" in o["rota"]
+    assert "kural=S7" in o["ilk"] and "kural=25m" in o["sonra"] and "kural=25m" in o["rota"]
     assert "sonuç aynıdır" in o["emsr"]
 
 
@@ -125,7 +125,7 @@ def test_belirsiz_ve_saha_disi_rota_acik_denmez(tmp_path):
       $('bolge').value = 'AOI04'; $('bolge').onchange(); o.kalan = H.ekli.size; return o;""" % S7)
     assert "120 m belirsiz" in o["t"] and "40 m saha dışından" in o["t"] and "Açık sayılmaz" in o["t"] and o["sinif"] == "uyari"
     assert "yeşil) belirsiz ya da bilinmeyen yola girmiyor" in o["t"] and o["acik"].startswith("İşaretlere göre açık rota var")
-    assert o["renk"] == ["#00acc1", "#00acc1"] and "varsayılan kural değildir" in o["not"] and o["kalan"] == 0
+    assert o["renk"] == ["#00acc1", "#00acc1"] and "3,5 m" in o["not"] and "saha sınırıdır" in o["not"] and o["kalan"] == 0
 
 
 def test_rota_yoksa_numarali_engeller(tmp_path):

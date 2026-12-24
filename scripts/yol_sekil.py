@@ -37,7 +37,7 @@ def main():
     P = Y._kutuda(I.isaretler()["kapat"], I.MERKEZ)
     cift = ciftler(G)
     fig, ax = plt.subplots(1, 2, figsize=(13, 7.2))
-    for a, (s, ad) in zip(ax, (("S0", "Bugünkü kural (S0, 25 m)"), ("S1-15", "Geçici öneri (S1, 15 m)"))):
+    for a, (s, ad) in zip(ax, (("S0", "Eski kural (S0, 25 m)"), ("S1-15", "Bırakılan öneri (S1, 15 m)"))):
         S = K.uygula(G, P, K.SECENEKLER[s])
         E = engeller(K.grafa_yaz(G, S), cift)
         for r in S:
