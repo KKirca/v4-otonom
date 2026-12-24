@@ -1,0 +1,78 @@
+{
+ "karar": "K-18",
+ "model": "temiz_seed1",
+ "saha": "Islahiye",
+ "T": 0.6,
+ "tablo": [
+  {
+   "T": 0.5,
+   "yikik": 37,
+   "saglam": 12,
+   "oran": 0.7551020408163265,
+   "uygun": false
+  },
+  {
+   "T": 0.55,
+   "yikik": 34,
+   "saglam": 11,
+   "oran": 0.7555555555555555,
+   "uygun": false
+  },
+  {
+   "T": 0.6,
+   "yikik": 32,
+   "saglam": 8,
+   "oran": 0.8,
+   "uygun": true
+  },
+  {
+   "T": 0.65,
+   "yikik": 28,
+   "saglam": 5,
+   "oran": 0.8484848484848485,
+   "uygun": true
+  },
+  {
+   "T": 0.7,
+   "yikik": 26,
+   "saglam": 5,
+   "oran": 0.8387096774193549,
+   "uygun": true
+  },
+  {
+   "T": 0.75,
+   "yikik": 21,
+   "saglam": 5,
+   "oran": 0.8076923076923077,
+   "uygun": true
+  },
+  {
+   "T": 0.8,
+   "yikik": 20,
+   "saglam": 4,
+   "oran": 0.8333333333333334,
+   "uygun": true
+  },
+  {
+   "T": 0.85,
+   "yikik": 12,
+   "saglam": 3,
+   "oran": 0.8,
+   "uygun": true
+  },
+  {
+   "T": 0.9,
+   "yikik": 9,
+   "saglam": 2,
+   "oran": 0.8181818181818182,
+   "uygun": false
+  },
+  {
+   "T": 0.95,
+   "yikik": 3,
+   "saglam": 0,
+   "oran": 1.0,
+   "uygun": false
+  }
+ ]
+}

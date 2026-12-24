@@ -285,3 +285,19 @@ Kaynak: gece raporu Bölüm 6 (`kesif-gece` dalı). Model çalıştırılmadı.
 ## 2026-12-24 — K-18: model katmanı
 - `duzeltme-adim78` bu dala birleştirildi (yukarıdaki "birleştirilmedi" notu eskidi). Testler: `181 passed`.
 - K-18 KARARLAR.md'ye yazıldı ve gönderildi; T bundan SONRA İslahiye'de ölçülecek.
+- **T ölçüldü (yalnız İslahiye, `temiz_seed1`): T = 0,60.** Kural `53c9e59` ile ölçümden önce gönderildi. Bütün tablo (3341 sağlam, 81 yıkık bina; `logs/model_esik.md`, `docs/model_esik.json`):
+
+| T | Yıkık (doğru) | Sağlam (yanlış) | Yıkık oranı | Bulunan yıkık | Kurala uyuyor |
+|---|---|---|---|---|---|
+| 0,50 | 37 | 12 | %75,5 | 37 / 81 | hayır |
+| 0,55 | 34 | 11 | %75,6 | 34 / 81 | hayır |
+| **0,60** | **32** | **8** | **%80,0** | **32 / 81** | **evet (en düşük)** |
+| 0,65 | 28 | 5 | %84,8 | 28 / 81 | evet |
+| 0,70 | 26 | 5 | %83,9 | 26 / 81 | evet |
+| 0,75 | 21 | 5 | %80,8 | 21 / 81 | evet |
+| 0,80 | 20 | 4 | %83,3 | 20 / 81 | evet |
+| 0,85 | 12 | 3 | %80,0 | 12 / 81 | evet |
+| 0,90 | 9 | 2 | %81,8 | 9 / 81 | hayır (10'dan az yıkık) |
+| 0,95 | 3 | 0 | %100,0 | 3 / 81 | hayır (10'dan az yıkık) |
+
+- T sınırda: 0,60'ta oran tam %80 (32 / 40); bir yanlış işaret daha olsa kural 0,60'ı seçmezdi. İslahiye'de epoch seçimi de yapıldı, yani bu oran biraz iyimser olabilir.
