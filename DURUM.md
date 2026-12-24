@@ -1,6 +1,6 @@
 # DURUM
 
-**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — son ölçüm yapıldı, 3 tohum da GEÇTİ, K-17'ye göre Adım 6 bitti; sırada varsayılan model kararı (`docs/ACIKLAMA_ADIM_6E.md`)
+**Aktif adım: Adım 7–8, model katmanı (K-18), dal `adim6-bright`** — Adım 6 bitti (K-17); model rota programına ve web'e bağlanıyor
 Son güncelleme: 2026-12-24
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
@@ -281,3 +281,7 @@ Kaynak: gece raporu Bölüm 6 (`kesif-gece` dalı). Model çalıştırılmadı.
 - Yeni testler: 20 m fay kuralı, sıvılaşma gecikme formülü, web'in κ ve tarih ayarları, sayfa davranışı (`tests/test_web_sayfa.py`, başlıksız Chrome, internetsiz).
 - AOI17: 4270 m / R=25 4522 m (değişmedi). 100 çift tablosu da aynı (26 rota, +64,1 m, 88,3 → 33,0 m).
 - Yapılmadı: çift tıkla açılma, Leaflet'in internetsiz çalışması, açık rota yokken temizlenecek parçanın ayrı gösterilmesi, panel ve kutudaki farklı "kapalı" sayıları.
+
+## 2026-12-24 — K-18: model katmanı
+- `duzeltme-adim78` bu dala birleştirildi (yukarıdaki "birleştirilmedi" notu eskidi). Testler: `181 passed`.
+- K-18 KARARLAR.md'ye yazıldı ve gönderildi; T bundan SONRA İslahiye'de ölçülecek.

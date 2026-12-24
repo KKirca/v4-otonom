@@ -49,7 +49,7 @@ Kural: Bir adım bitmeden sonrakine geçilmez. Her adımın sonunda "bitti sayı
 - Nasıl: Yolu kapatmadan, sadece `delay_edges_near` ile gecikme ekleyin. Başlangıç eşiği 0,10 (eski K-22). Eşiği birkaç değerle deneyin.
 - **Bitti sayılır eğer:** Seçilen eşik ve gecikme değeri gerekçesiyle yazılı ve kaç yolun etkilendiği raporlanıyor.
 
-## Adım 6: Hasar modelini sahada çalışır hale getir
+## Adım 6: Hasar modelini sahada çalışır hale getir — BİTTİ (K-17, 2026-12-24)
 
 - V3'ün bulgusu: Model kendi veri setinde makul (Dice 0,45–0,49), ama gerçek Maxar görüntüsünde enkazsız 2022 görüntüsünde 84, enkazlı 11 Şubat görüntüsünde 69 tespit üretti.
 - Yapılacaklar:
