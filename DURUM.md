@@ -312,3 +312,16 @@ Kaynak: gece raporu Bölüm 6 (`kesif-gece` dalı). Model çalıştırılmadı.
 - Ölçüler: açık rota oranı (1000 çiftte); gerçek uzunluk (gecikme sayılmaz); rotanın, BRIGHT'ta "yıkılmış" etiketli bir binanın 25 m'lik çevresinde kalan uzunluğu. Uzunluk ve yıkık yakını yalnız üç durumda da açık rotası olan çiftlerde karşılaştırılır.
 - Ayrıca: modelin kapattığı yolların (çift yönlü yol bir kez) yüzde kaçının 25 m yakınında BRIGHT'a göre yıkık bina var. Karşılaştırma için aynı oran sahadaki bütün yollarda da verilir.
 - BRIGHT sahanın tamamını kaplıyor (16 karo). Etiketler haritaya, önceden ölçülmüş yaklaşık 1 m'lik kaymayla oturtulur (`docs/son_olcum_kayma.json`).
+
+### Modelin rotaya etkisi: SONUÇ (bir kez ölçüldü, yöntem `130331e`; ham çıktı `logs/model_rota_etkisi.md`)
+Üç durumda da açık rotası olan çift: 311 / 1000. Uzunluk ve yıkık yakını bu 311 çiftte.
+
+| Durum | Açık rota | Ort. / medyan uzunluk (m) | Yıkık binaya 25 m'den yakın yol, ort. (m) |
+|---|---|---|---|
+| Modelsiz en kısa | 1000 / 1000 (%100,0) | 552 / 528 | 75,5 |
+| Modelli en kısa | 311 / 1000 (%31,1) | 633 / 642 | 43,6 |
+| Modelli en güvenli | 311 / 1000 (%31,1) | 646 / 659 | 36,4 |
+
+- Modelin kapattığı 143 yolun 121'inin (**%84,6**) 25 m yakınında gerçekten yıkık bina var; 22'sinin yok. Belirsiz dediklerinde 16 / 32 (%50,0), sahadaki bütün yollarda 188 / 522 (%36,0).
+- Yakınında yıkık bina olan 188 yolun 121'ini (%64,4) model kapattı; 67'si açık kaldı.
+- **Olumsuz yan:** model 522 yolun 143'ünü kapatınca çiftlerin %68,9'unda açık rota kalmıyor; o zaman temizleme rotası devreye girer.
