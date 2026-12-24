@@ -7,7 +7,9 @@ Son güncelleme: 2026-12-25
 
 ## 2026-12-25 — Gece çalışması
 - İş 1 bitti: PR metni K-10 – K-19 oldu (tek PR), `v4` ile birleştirme provası çakışmasız, orada `272 passed`; eskimiş ifadeler düzeltildi.
-- İş 2 bitti: var olan `data/model_isaret/<ad>.geojson` artık yalnız `--uzerine-yaz` ile değişir; 4 yeni test, toplam `276 passed`.
+- İş 2 bitti: var olan `data/model_isaret/<ad>.geojson` artık yalnız `--uzerine-yaz` ile değişir; 4 yeni test, toplam `276 passed` (iş 4 sonunda `277 passed`).
+- İş 3 bitti: README'ye "Git'te olmayan dosyalar" ve temiz kurulum eklendi; adında boşluk olan yeni bir klasörde, yeni conda ortamıyla baştan sona uygulandı (PyTorch'suz `247 passed`, 0 hata). `opencv` ortama eklendi, aynı anda iki harita indirilirken tarihin karışması düzeltildi. `docs/HIZLI_BASLANGIC.md` yazıldı; `temiz_seed1` Drive'dan indirilip SHA256'sı doğrulandı.
+- İş 4 bitti: sayfa gerçek tarayıcıyla 5 bölge × 2 harita × 2 kural denendi, gösterim akışı internetsiz 3 kez aynı sonucu verdi. Masaüstü simgesi kuruldu, `gio launch` ile açıldı (fareyle tıklama denenmedi). Yedek: `outputs/demo_yedek/`.
 
 ## 2026-12-24 — K-19 uygulandı: S7 model binaları için varsayılan (dal `iyilestirme-analiz`)
 - Yusuf ve Kuzey onayladı, K-19 `KARARLAR.md`'de. Kahramanmaraş bir kez ölçüldü (`logs/maras_s7_olcum.md`, `docs/YOL_KAPATMA.md` Bölüm 12), sonuç kuralı değiştirmedi.
