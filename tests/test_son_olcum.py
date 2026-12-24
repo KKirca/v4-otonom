@@ -1,4 +1,4 @@
-"""Son olcum (K-17 taslagi): ayni binalar, ortak alan, piksel boyu, gec/kal kurali, onay kilidi. Model calistirmaz."""
+"""Son olcum (K-17): ayni binalar, ortak alan, piksel boyu, gec/kal kurali, onay kilidi. Model calistirmaz."""
 import geopandas as gpd
 import numpy as np
 import pytest
@@ -70,14 +70,28 @@ def test_piksel_boyu_0305e_getirilir(tmp_path, px):
 
 
 @pytest.mark.parametrize("once,enkazli,sonuc", [(10, 20, True), (11, 20, False), (0, 10, True), (0, 9, False), (0, 0, False), (5, 10, True)])
-def test_saha_kurali(once, enkazli, sonuc):
-    assert S.saha_gecer(once, enkazli) is sonuc
+def test_maras_kurali(once, enkazli, sonuc):
+    assert S.maras_gecer(once, enkazli) is sonuc
+
+
+@pytest.mark.parametrize("isaretli,gorunen,sonuc", [(20, 1000, True), (21, 1000, False), (0, 1000, True), (1, 50, True), (1, 49, False),
+                                                    (22, 1124, True), (23, 1124, False), (0, 0, False)])
+def test_adiyaman_yuzde_iki_siniri(isaretli, gorunen, sonuc):
+    assert S.adiyaman_gecer(isaretli, gorunen) is sonuc
 
 
 def test_tohum_ve_adim_kurali():
-    iyi, kotu = [(10, 20), (5, 12)], [(10, 20), (7, 12)]
-    assert S.tohum_gecer(iyi) and not S.tohum_gecer(kotu) and not S.tohum_gecer(iyi[:1])
+    iyi = ((10, 20), (20, 1000))
+    assert S.tohum_gecer(*iyi)
+    assert not S.tohum_gecer((11, 20), (20, 1000)) and not S.tohum_gecer((10, 20), (21, 1000))
+    kotu = ((10, 20), (21, 1000))
     assert S.adim6_biter([iyi] * 3) and not S.adim6_biter([iyi, iyi, kotu]) and not S.adim6_biter([iyi] * 2)
+
+
+def test_yalniz_maras_cifti_karara_girer_ve_adiyaman_tek_goruntuyle_sayilir():
+    assert [c[2:4] for c in S.CIFTLER if c[4]] == [("maras_2022-07-26", "maras_2023-02-11")]
+    a = (np.array([0.9, 0.9, 0.5, 0.1]), np.array([True, False, True, True]))
+    assert S.tek_say(a) == (1, 3)  # esik ustu ama tamami gorunmeyen bina sayilmaz; 0,5 esigi gecmez
 
 
 @pytest.mark.parametrize("ek", [[], ["--onay", "K-16"], ["--onay", "evet"]])

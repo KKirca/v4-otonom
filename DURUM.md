@@ -1,6 +1,6 @@
 # DURUM
 
-**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — son ölçüm hazır, YAPILMADI; sırada K-17 taslağının onayı (en alttaki bölüm)
+**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — K-17 onaylandı, son ölçüm bir kez yapılacak (en alttaki bölüm)
 Son güncelleme: 2026-12-24
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
@@ -208,7 +208,8 @@ Son güncelleme: 2026-12-24
 
 ## 2026-12-24 — Adım 6: son ölçüm hazırlandı, YAPILMADI
 
-### K-17 taslağı, onay bekliyor
+### K-17 taslağı (eski)
+**2026-12-24: K-17 onaylandı; Adıyaman maddesi ölçümden önce değişti. Geçerli kural KARARLAR.md'dedir, aşağıdaki taslak değil.**
 - Eşik 0,5, Microsoft haritası, 3 m pay. Sayı = ortalama olasılığı > 0,5 olan Microsoft binası. İki tarihte aynı binalar, yalnız ortak kaplanan alan.
 - Tohum geçer: Kahramanmaraş N(2022-07-26) ≤ 0,5 × N(2023-02-11) **VE** Adıyaman N(2023-01-18) ≤ 0,5 × N(2023-02-08). Enkazlı görüntüde N < 10 ise tohum kalır.
 - Adım 6, 3 tohum da geçerse biter.

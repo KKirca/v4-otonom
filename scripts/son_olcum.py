@@ -1,13 +1,15 @@
-"""Adim 6 son olcumu (K-17 taslagi): iki tarihte AYNI Microsoft binalarindan kacina "enkaz" deniyor?
+"""Adim 6 son olcumu (K-17): Microsoft binalarindan kacina "enkaz" deniyor?
 
 Kural: esik 0,5, pay 3 m. Bir bina, haritadaki poligonu + 3 m payin icindeki ORTALAMA olasilik > 0,5 ise sayilir.
-Yalniz iki goruntude de tamami kaplanan binalar sayilir (ortak alan). Harita her goruntuye docs/son_olcum_kayma.json
+Iki tarih karsilastirilirken yalniz iki goruntude de tamami kaplanan ayni binalar sayilir (ortak alan). Harita her goruntuye docs/son_olcum_kayma.json
 icindeki kaymayla oturtulur (scripts.kayma_olc; model calistirilmadan once olculdu).
-Tohum gecer: iki sahada da N(once) <= 0,5 x N(enkazli) ve N(enkazli) >= 10. Adim 6: uc tohum da gecerse biter.
+Tohum gecer: (a) Kahramanmaras N(2022-07-26) <= 0,5 x N(2023-02-11) ve N(2023-02-11) >= 10;
+(b) Adiyaman 2023-01-18'de tamami gorunen binalarin en cok %2'si isaretli. Adim 6: uc tohum da gecerse biter.
 
   LC_ALL=C python -m scripts.son_olcum prova               # yalniz Islahiye (BRIGHT etiketiyle)
   LC_ALL=C python -m scripts.son_olcum son --onay K-17     # Kahramanmaras + Adiyaman + yalniz raporlananlar; BIR KEZ
-Cikti: logs/son_olcum_prova.md, logs/son_olcum.md (var olan son olcum dosyasinin uzerine yazilmaz)
+Cikti: logs/son_olcum_prova.md, logs/son_olcum.md (var olan son olcum dosyasinin uzerine yazilmaz),
+outputs/son_olcum/binalar.npz (bina bina ortalama olasilik; resim icin, git disi)
 """
 import argparse
 import json
@@ -22,9 +24,11 @@ from dr import teshis as T
 
 ROOT = Path(__file__).resolve().parents[1]
 PIKSEL, ESIK, PAY_M, ORAN, EN_AZ, ONAY = 0.305, 0.5, 3.0, 0.5, 10, "K-17"
+YUZDE = 2  # Adiyaman 2023-01-18: isaretli bina en cok %2
 KARO, BINDIRME, BOS_PX = 1024, 128, 500
 TOHUMLAR = ("temiz_seed1", "temiz_seed2", "temiz_seed3")
 KAYMA = ROOT / "docs/son_olcum_kayma.json"
+BINALAR = ROOT / "outputs/son_olcum/binalar.npz"
 K = "inputs/kontrol/"
 GORUNTU = {  # ad -> dosya
     "maras_2022-07-26": K + "maras_2022-07-26_10300100D797E100.tif",
@@ -35,7 +39,7 @@ GORUNTU = {  # ad -> dosya
     "adiyaman_2023-02-08": K + "adiyaman_2023-02-08_10300500D9F8CC00.tif"}
 # (saha, ad, once, enkazli, karara girer mi)
 CIFTLER = [("maras", "Kahramanmaras", "maras_2022-07-26", "maras_2023-02-11", True),
-           ("adiyaman", "Adiyaman", "adiyaman_2023-01-18", "adiyaman_2023-02-08", True),
+           ("adiyaman", "Adiyaman", "adiyaman_2023-01-18", "adiyaman_2023-02-08", False),
            ("maras", "KATE once mozaigi ~ 11 Subat", "maras_kate_once", "maras_2023-02-11", False),
            ("maras", "2022-07-26 ~ 28 Subat", "maras_2022-07-26", "maras_2023-02-28", False)]
 
@@ -47,17 +51,21 @@ def onay_denetle(onay):
         raise SystemExit("REDDEDILDI: Kahramanmaras ve Adiyaman bir kez olculur; K-17 onaylandiktan sonra --onay K-17 ile calistirin.")
 
 
-def saha_gecer(n_once, n_enkazli):
+def maras_gecer(n_once, n_enkazli):
     return n_enkazli >= EN_AZ and n_once <= ORAN * n_enkazli
 
 
-def tohum_gecer(sayilar):
-    """sayilar: [(N once, N enkazli)], her saha icin bir tane."""
-    return len(sayilar) == 2 and all(saha_gecer(*s) for s in sayilar)
+def adiyaman_gecer(isaretli, gorunen):
+    return gorunen > 0 and 100 * isaretli <= YUZDE * gorunen
+
+
+def tohum_gecer(maras, adiyaman):
+    """maras: (N once, N enkazli); adiyaman: (isaretli, tamami gorunen bina), yalniz 2023-01-18."""
+    return maras_gecer(*maras) and adiyaman_gecer(*adiyaman)
 
 
 def adim6_biter(tohumlar):
-    return len(tohumlar) == 3 and all(tohum_gecer(s) for s in tohumlar)
+    return len(tohumlar) == 3 and all(tohum_gecer(*s) for s in tohumlar)
 
 
 # ---------------------------------------------------------------- goruntu ve binalar
@@ -125,6 +133,11 @@ def ortak_say(a, b, esik=ESIK):
         raise ValueError("iki goruntu ayni bina haritasiyla olculmeli")
     o = a[1] & b[1]
     return int((a[0][o] > esik).sum()), int((b[0][o] > esik).sum()), int(o.sum())
+
+
+def tek_say(a, esik=ESIK):
+    """Tek goruntu: (isaretli, tamami gorunen bina)."""
+    return int((a[0][a[1]] > esik).sum()), int(a[1].sum())
 
 
 # ---------------------------------------------------------------- model
@@ -264,25 +277,30 @@ def son():
     out = ["# Son olcum (K-17)\n", "Model SHA256: " + ", ".join(
         "{} {}".format(a, hashlib.sha256((ROOT / "checkpoints" / (a + ".pth")).read_bytes()).hexdigest()[:12]) for a in TOHUMLAR), "",
         "| model | karsilastirma | N once | N enkazli | ortak bina | karar |", "|---|---|---|---|---|---|"]
-    kararlar, bright = [], []
+    kararlar, bright, enkazsiz, kayit = [], [], [], {}
     for ad in TOHUMLAR:
         f = model_yukle(ad)
         O = {}
         for g, (x, tr, kap, _) in G.items():
             s = g.split("_")[0]
             O[g] = bina_ortalama(tahmin_et(f, x), kap, kaydir(H[s], *kay[g][:2]), tr)
-        karar = []
+            kayit[ad + "/" + g + "/p"], kayit[ad + "/" + g + "/tam"] = O[g]
         for _, isim, a, b, girer in CIFTLER:
             na, nb, n = ortak_say(O[a], O[b])
             if girer:
-                karar.append((na, nb))
+                maras = (na, nb)
             out.append("| {} | {} | {} | {} | {} | {} |".format(ad, isim, na, nb, n,
-                                                               ("GECTI" if saha_gecer(na, nb) else "KALDI") if girer else "yalniz rapor"))
-        kararlar.append(karar)
+                                                               ("GECTI" if maras_gecer(na, nb) else "KALDI") if girer else "yalniz rapor"))
+        adi = tek_say(O["adiyaman_2023-01-18"])
+        enkazsiz.append("| {} | {} | {} |".format(ad, yz(*adi), "GECTI" if adiyaman_gecer(*adi) else "KALDI"))
+        kararlar.append((maras, adi))
         px, L = bright_olc(f, "Kahramanmaras", H["maras"], {k: v[:2] for k, v in kay["maras_bright"].items()})
         L = tekille(L)
         bright.append("| {} | {} | {} | {} |".format(ad, " | ".join(f3(v) for v in dpr(px)), yz(*bina_orani(L, 1)), yz(*bina_orani(L, 3))))
-    out += ["", *("- {}: {}".format(a, "GECTI" if tohum_gecer(k) else "KALDI") for a, k in zip(TOHUMLAR, kararlar)),
+    BINALAR.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(BINALAR, **kayit)
+    out += ["", "## Adiyaman 2023-01-18 (enkazsiz; sinir %2)", "", "| model | yanlis isaretlenen / tamami gorunen | karar |", "|---|---|---|", *enkazsiz]
+    out += ["", *("- {}: {}".format(a, "GECTI" if tohum_gecer(*k) else "KALDI") for a, k in zip(TOHUMLAR, kararlar)),
             "", "**Adim 6: {}**".format("BITER (3 tohum da gecti)" if adim6_biter(kararlar) else "BITMEZ"), "",
             "## Kahramanmaras BRIGHT (yalniz rapor)", "",
             "| model | Dice | P | R | saglam yanlis isaretlenen | yikik bulunan |", "|---|---|---|---|---|---|", *bright]
