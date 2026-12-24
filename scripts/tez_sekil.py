@@ -34,7 +34,7 @@ def denemeler(plt):
         ax.barh(i, v, height=0.55, color="black" if n == "seçilen" else "0.62")
         ax.text(v + 0.006, i, virgul(v) + (" ({})".format(n) if n else ""), va="center", fontsize=10)
     ax.set_yticks(range(len(DENEMELER)), [d[0] for d in DENEMELER[::-1]], fontsize=10)
-    ax.set_xlim(0, 0.72); ax.set_xticks([]); ax.spines["bottom"].set_visible(False)
+    ax.set_xlim(0, 0.85); ax.set_xticks([]); ax.spines["bottom"].set_visible(False)
     ax.set_title("İslahiye, sahne dışı Dice (yüksek olan iyi)", fontsize=11, loc="left")
     _sade(ax)
     fig.tight_layout(); fig.savefig(CIKTI / "sekil1_adim6_denemeleri.png", dpi=200)

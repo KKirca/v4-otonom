@@ -10,6 +10,11 @@ Son güncelleme: 2026-12-25
 - İş 2 bitti: var olan `data/model_isaret/<ad>.geojson` artık yalnız `--uzerine-yaz` ile değişir; 4 yeni test, toplam `276 passed` (iş 4 sonunda `277 passed`).
 - İş 3 bitti: README'ye "Git'te olmayan dosyalar" ve temiz kurulum eklendi; adında boşluk olan yeni bir klasörde, yeni conda ortamıyla baştan sona uygulandı (PyTorch'suz `247 passed`, 0 hata). `opencv` ortama eklendi, aynı anda iki harita indirilirken tarihin karışması düzeltildi. `docs/HIZLI_BASLANGIC.md` yazıldı; `temiz_seed1` Drive'dan indirilip SHA256'sı doğrulandı.
 - İş 4 bitti: sayfa gerçek tarayıcıyla 5 bölge × 2 harita × 2 kural denendi, gösterim akışı internetsiz 3 kez aynı sonucu verdi. Masaüstü simgesi kuruldu, `gio launch` ile açıldı (fareyle tıklama denenmedi). Yedek: `outputs/demo_yedek/`.
+- İş 5 bitti: tez v3 (git dışı) – iki yazar, parametre sayıları, karolar bölümü, özet ve sonuç taslağı, 15 kaynaklık giriş notu, eksik listesi, 8 ve 85 daireli Şekil 2b. KATE-CD'de hasarsız piksel %98 değil **%96,4** çıktı.
+- İş 6 bitti: 78 sayı kontrolünde uymayan yok (`outputs/tez/sayi_kontrolu.md`).
+- İş 7 bitti: `outputs/tez/tez_v3.docx`, 21 sayfa, sayfalar resim olarak tek tek bakıldı. Şekil 1'in kesilen yazısı `scripts/tez_sekil.py`'de düzeltildi.
+- İş 8 bitti: git geçmişinde şifre, anahtar veya model bulunmadı. Karar bekleyen: v4-otonom'un açık sürümündeki 5 eski model ve origin/main'deki xBD verisi (`outputs/gece_2026-12-25/gizli_tarama.md`).
+- İş 9 bitti: `277 passed`, 0 atlanan; AOI17 4270 / 4522 m; tez dosyaları Drive'daki `tez` klasörüne yüklendi (Şekil 2b JPG olarak).
 
 ## 2026-12-24 — K-19 uygulandı: S7 model binaları için varsayılan (dal `iyilestirme-analiz`)
 - Yusuf ve Kuzey onayladı, K-19 `KARARLAR.md`'de. Kahramanmaraş bir kez ölçüldü (`logs/maras_s7_olcum.md`, `docs/YOL_KAPATMA.md` Bölüm 12), sonuç kuralı değiştirmedi.
