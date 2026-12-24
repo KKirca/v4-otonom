@@ -139,7 +139,7 @@ def rapor():
                ("post_best", ["post_best"]), ("bright_post", ["bright_post_seed1", "bright_post_uzun_seed2", "bright_post_seed3"]),
                ("d1", ["d1"])]
     f = lambda x, n=3: "{:.{}f}".format(x, n).replace(".", ",")
-    ms = lambda v: f(np.mean(v)) if len(v) == 1 else "{} ± {}".format(f(np.mean(v)), f(np.std(v)))
+    ms = lambda v: f(np.mean(v)) if len(v) == 1 else "{} ± {}".format(f(np.mean(v)), f(np.std(v, ddof=1)))
     var = lambda a: a in ("post_best",) or a.startswith("bright_post") or (CIKTI / (a + ".npz")).exists()
     O = {a: ozet(a, sahne) for _, g in gruplar for a in g if var(a)}
     K = [("dice", "Dice"), ("p", "P"), ("r", "R"), ("sd", "sahne disi Dice"), ("bp", "bina P"), ("br", "bina R")]

@@ -1,7 +1,7 @@
 # DURUM
 
-**Aktif adım: Adım 6, ikinci deneme (K-10), dal `adim6-bright`** — görev kartı: `~/İndirilenler/GOREV_ADIM6_YENIDEN_EGITIM.md`, ara adımlar HEDEFLER.md Adım 6
-Son güncelleme: 2026-12-23
+**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — temiz eğitim ölçütü geçti; sırada son ölçümün kuralını yazmak ve onaylatmak (`docs/GIDISAT_ANALIZI.md`)
+Son güncelleme: 2026-12-24
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
 - Adım 1 tamam sayıldı (kullanıcı notu): dosyalar Drive'da, checkpoint'ler `~/disaster_routing_V3/checkpoints`, tif'ler `~/disaster_routing_V3/inputs`.
@@ -195,3 +195,13 @@ Son güncelleme: 2026-12-23
 - **Bölüm 3 (2026-12-24) bitti:** `docs/ADIM6_BINA_MASKESI.md` tamamlandı (maske yeterli 0,308; temiz karşılaştırma `post_best` + Microsoft 0,334). EBD'nin 162 İslahiye karosundan **120'si** eski eğitim listesinde, 18'i test listesinde. Microsoft haritasında silinme izi yok (`scripts/ms_silinme.py`). Km toplamları tek sayıma çevrildi (`dr.aoi.yol_km`, `tests/test_yol_km.py`). Yusuf'un `once_mozaik.py` betiği ve testi eklendi, betik çalıştırılmadı. Testler: `127 passed`.
 - **Bölüm 4 (HOTOSM) bitti:** yalnız Nurdağı kullanılabilir: 59 karo, 437 tekil yıkık bina (sınır 300). Kırıkhan'ın tek Maxar çekimi 28 Şubat ve 46°; Elbistan'da çekim yok. Kontrol resmi Drive'da (`hotosm_kontrol_2026-12-24.jpg`). Ayrıntı: `docs/HOTOSM_HAZIRLIK.md`.
 - **Bölüm 5 bitti:** Adım 7–8 düzeltmeleri `duzeltme-adim78` dalında (`~/disaster-routing-duzeltme`), gönderildi, birleştirilmedi. Testler orada `79 passed, 1 skipped` (atlanan: model testi). AOI17 4270 / 4522 m değişmedi.
+
+## 2026-12-24 — Adım 6d: temiz eğitim bitti, ÖLÇÜT GEÇTİ ("yeterli")
+- Üç tohum, tohum başına 20 dk, çöküş yok. Modeller `checkpoints/temiz_seed{1,2,3}.pth` (git dışı); seçilen epoch 16 / 13 / 6.
+- **Sahne dışı Dice (Microsoft): 0,427 / 0,399 / 0,398, ortalama 0,408.** Ölçüt: ortalama ≥ 0,334 ve her tohum ≥ 0,25. post_best 0,334, d1 0,429.
+- Süzgeçli eşik 0,5: Dice 0,428, P 0,419, R 0,439; 80 enkaz binasından 31–34'ü bulundu, süzgeç 4–7'sini sildi. Süzgeçsiz Dice 0,023: model süzgeçsiz kullanılamaz.
+- Sınır: epoch seçimi İslahiye'de yapıldı, yeni modellere küçük avantaj (yaklaşık 0,01).
+- İkinci eğitim (HOTOSM) kural gereği yapılmadı; karar taslağı da yazılmadı. Karolar hazır.
+- Kahramanmaraş, Adıyaman, KATE test, `negatif_kontrol.py`, `inputs/` ölçülmedi. Varsayılan model `post_best.pth`.
+- Belgeler: `docs/ACIKLAMA_ADIM_6D.md`, `docs/GIDISAT_ANALIZI.md`, tablolar `logs/temiz_rapor.md`.
+- **Bekleyen onaylar:** son ölçümün kuralı; `duzeltme-adim78` dalının birleştirilmesi; K-16.
