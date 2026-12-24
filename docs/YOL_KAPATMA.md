@@ -200,7 +200,7 @@ Ortak hata: yolun **ortasına** ve genel haline bakıldı, **en kötü noktasın
 
 ---
 
-# 9. TAZE SINAMA: GEÇİCİ SONUÇ (2026-12-24; Bölüm 8 ve etiketlerden sonra ölçüldü)
+# 9. TAZE SINAMA: GEÇİCİ SONUÇ (2026-12-24; Bölüm 8 ve etiketlerden sonra ölçüldü; son karar Bölüm 10'da)
 
 **Etiketler yalnız yapay zekânındır. Son karar Kuzey'in ikinci kontrolünden sonra verilir.** Yöntem `d4c0ae0`, etiketler `fb9b627` ile ölçümden önce gönderildi.
 
@@ -252,3 +252,51 @@ Uyumu ölçer, Kuzey'in etiketini yapay zekânınkinin yerine koyar, parça 48'i
 - Tutmazsa **S1 (15 m)** seçilir. Bölüm 8.4'teki şartlar da geçerlidir.
 
 Bu şart, yapay zekânın etiketleriyle çıkan geçici sonuç (S7: 17 / 19) görüldükten sonra, Kuzey'in ikinci CSV'si işlenmeden önce yazıldı.
+
+---
+
+# 10. SON KARAR (2026-12-24, Kuzey'in ikinci kontrolü işlendi)
+
+**Seçilen kural: S7.** Ek şartın kodu CSV açılmadan önce gönderildi (`4f0484f`). Cevaplar: `docs/yol_etiket/kuzey_cevap_2.csv`. Tam çıktı: `logs/yol_taze_kuzey.md`.
+
+**Uyum (39 taze parça):**
+
+| Yapay zekânın etiketi | Kuzey aynı dedi | Farklı dedikleri |
+|---|---|---|
+| Kapalı | 18 / 19 | 1 açık |
+| Kısmen | **0 / 4** | 2 açık, 2 kapalı |
+| Açık | 10 / 12 | 2 kısmen |
+| Toplam | 28 / 35 | |
+| Kararsız (uyuma girmez) | – | 4 parçanın 4'ü açık |
+
+"Kısmen" etiketi güvenilir değil. Kısmenler seçim kuralına girmiyor, ama yanlarında kaçmış kapalı yollar olabilir.
+
+**Taze sınama, Kuzey'in etiketleri yapay zekânınkinin yerine geçtikten sonra** (84 açık, 34 kısmen, 20 kapalı, 43 kararsız):
+
+| Seçenek | Kapalıyı kapattı | Kapalıya yalnız belirsiz dedi | Uyarısız kapalı | Açığı yanlış kapattı | Açığa belirsiz dedi |
+|---|---|---|---|---|---|
+| S0, 25 m | 20 / 20 | 0 | 0 | 65 / 84 | 0 |
+| S1, 10 m | 18 / 20 | 0 | 2 | 19 / 84 | 0 |
+| S1, 15 m | 20 / 20 | 0 | 0 | 38 / 84 | 0 |
+| S3, genişlik | 18 / 20 | 0 | 2 | 18 / 84 | 0 |
+| **S7** | **18 / 20** | 2 | 0 | **18 / 84** | 20 |
+
+- Uyarısız kapalı: S7 0, S1 (15 m) 0. Şart tuttu.
+- Açığı yanlış kapatma: S7 18, S1 (15 m) 38. Şart tuttu.
+- Ek şart: S7 kapalıların 18 / 20'sini (%90) kapattı, en az %80 gerekiyordu. **Tuttu.**
+- S7'nin kapatmayıp "belirsiz" dediği iki yolu (190 ve 256) Kuzey de kapalı gördü. Bu gerçek bir eksiktir.
+
+**Parça 48 ilk 60'ı değiştirdi.** Yapay zekâ "kapalı", Kuzey "kısmen" dedi. O etiketle ilk 60'ın kuralı artık S1 (15 m) değil **S4** (köşe düzeltmesi) diyor: ikisi de 4 / 4 yakalıyor, yanlış kapatma 23 / 44'e karşı 26 / 44. Yani eski 15 m önerisi tek bir yanlış etikete dayanıyormuş. S4 taze sınamada ölçülmedi; son kararı Bölüm 8.4 ve 9.2'deki kural verir, o da yalnız S7 ile S1 (15 m) arasındadır.
+
+## 10.1 Kontrol edilmeyen etiketlerin belirsizliği
+
+- 181 parçanın **142'sinde etiket yalnız yapay zekânın**: 67 açık, 32 kısmen, 43 kararsız. Kapalı denenlerin hepsi kontrol edildi.
+- Kontrol sonuçları kendi sınıflarına yayılınca S7 kapalıların %94'ünü (%95 aralık %89 – %96) kapatıyor, açıkların %36'sını (%14 – %61) yanlış kapatıyor. S1 (15 m) için yanlış kapatma %57 (%32 – %80). Yeniden örneklemelerin %97'sinde kural S7 diyor.
+- **Bu aralıklar fazla dar olabilir.** Kısmen ve kararsızdan yalnız dörder parça kontrol edildi. Açıkların 0 / 12'si kapalı çıktı, bu yine de gerçek oranın %22'ye kadar olmasıyla bağdaşır; kararsızlarda 0 / 4 için bu sınır %53'tür.
+- **Kararın bozulma noktası:** S7'nin kapatmadığı 86 kontrolsüz parçadan 3'ü gerçekte kapalıysa ve başka hiçbir etiket değişmezse oran 18 / 23 = %78 olur, ek şart tutmaz.
+- Kuzey'in tek bakışı da hatasız değildir. Bağımsız ikinci bir insan bakmadı.
+
+## 10.2 Ne söylenebilir, ne söylenemez?
+
+- Söylenebilir: İslahiye'de S7, 15 m kuralına göre açık yolları yarısından az yanlış kapatıyor ve kapalı yolların hepsine en azından uyarı veriyor.
+- Söylenemez: S7'nin "belirsiz" dediği yolların geçilebilir olduğu; kuralın başka ilçede aynı sonucu vereceği. Kahramanmaraş'ta henüz ölçülmedi.
