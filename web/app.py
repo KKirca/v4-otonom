@@ -34,7 +34,7 @@ def create_app(senaryo_fn=None):
 
     def senaryo(aoi, tarih_ad, kural=KURALLAR[0]):
         if aoi not in AOI_LISTESI or tarih_ad not in TARIHLER:
-            raise ValueError("Bilinmeyen bolge veya tarih")
+            raise ValueError("Bilinmeyen bölge veya tarih")
         if kural_denetle(kural) != KURALLAR[0] and aoi not in MODEL_SAHALARI:
             kural = KURALLAR[0]  # model isareti yok: kural bir sey degistirmez (EMSR bloklari 25 m)
         anahtar = (aoi, tarih_ad, kural)
@@ -57,7 +57,7 @@ def create_app(senaryo_fn=None):
         try:
             lat, lon = (float(x) for x in request.args[ad].split(","))
         except (KeyError, ValueError):
-            raise ValueError("'{}' parametresi 'enlem,boylam' olmali".format(ad))
+            raise ValueError("'{}' parametresi 'enlem,boylam' olmalı".format(ad))
         return lat, lon
 
     @app.errorhandler(ValueError)
@@ -109,13 +109,13 @@ def create_app(senaryo_fn=None):
         pay = 0.01
         for lat, lon in (a, b):
             if not (kut[0] - pay <= lat <= kut[2] + pay and kut[1] - pay <= lon <= kut[3] + pay):
-                raise ValueError("Nokta bolgenin disinda: {:.5f}, {:.5f}".format(lat, lon))
+                raise ValueError("Nokta bölgenin dışında ({:.5f}, {:.5f}). Yolların çizili olduğu alana tıklayın.".format(lat, lon))
         try:
             kappa = float(request.args.get("kappa", 3.0))
         except ValueError:
             raise ValueError("kappa sayı olmalı")
         if not 0 <= kappa <= 100:
-            raise ValueError("kappa 0-100 arasinda olmali")
+            raise ValueError("kappa 0 ile 100 arasında olmalı")
         r = iki_rota(G, a, b, kappa=kappa)
         out = {"kappa": kappa, "kavsak_uzakligi_m": {"a": _kavsak_uzakligi(G, a), "b": _kavsak_uzakligi(G, b)},
                "fark": rota_farki(r["en_kisa"][1], r["en_guvenli"][1])}

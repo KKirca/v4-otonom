@@ -68,7 +68,7 @@ def test_nokta_bolgeden_1_km_uzaksa_reddedilir():
     b = "{},{}".format(*B)
     assert c.get("/api/rota?a={},{}&b={}".format(A[0] - 0.005, A[1], b)).status_code == 200
     r = c.get("/api/rota?a={},{}&b={}".format(A[0] - 0.02, A[1], b))
-    assert r.status_code == 400 and "disinda" in r.get_json()["hata"]
+    assert r.status_code == 400 and "dışında" in r.get_json()["hata"]
 
 
 # ---- run_pipeline: ust uste binen isaretlerde "kapat" ustte; --R modele ulasir

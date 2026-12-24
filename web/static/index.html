@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deprem sonrası rota</title>
+<link rel="icon" href="/static/simge.svg">
 <link rel="stylesheet" href="/static/leaflet/leaflet.css">
 <script src="/static/leaflet/leaflet.js"></script>
 <style>
@@ -22,14 +23,14 @@
   .uyari p { margin: 0 0 6px; }
   .uyari p:last-child { margin-bottom: 0; }
   .lejant div { font-size: 13px; margin: 3px 0; display: flex; align-items: center; gap: 8px; }
-  .cizgi { width: 28px; height: 0; border-top-width: 4px; border-top-style: solid; display: inline-block; }
+  .cizgi { flex: none; width: 28px; height: 0; border-top-width: 4px; border-top-style: solid; display: inline-block; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
   td, th { border-bottom: 1px solid #e3e3e3; padding: 4px 2px; text-align: right; }
   td:first-child, th:first-child { text-align: left; }
   .hata { color: #b00020; font-size: 13px; }
   .engel { padding-left: 0; list-style: none; font-size: 13px; margin: 6px 0; }
   .engel li { margin: 4px 0; }
-  .no { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+  .no { flex: none; display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
         background: #c2185b; color: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px #c2185b; font: bold 13px system-ui, sans-serif; }
   .kucuk { font-size: 12px; color: #666; }
 </style>
@@ -71,6 +72,8 @@
     <div><span class="cizgi" style="border-color:#00acc1;border-top-style:dashed"></span>Bilinmiyor (saha dışı, hasar bilgisi yok ya da eksik)</div>
     <div><span class="cizgi" style="border-color:#c2185b"></span>En az riskli geçiş (açık rota yoksa)</div>
     <div><span class="no">1</span>Bu geçişin üstündeki kapalı yol</div>
+    <div><span class="cizgi" style="border-color:#8a8a8a;border-top-width:2px"></span>İşaretsiz yol (açık olduğu kesin değil; internet varken harita altlığında görünür)</div>
+    <div><span class="cizgi" style="border-color:#333;border-top-width:2px;border-top-style:dashed"></span>Saha sınırı (model bölgelerinde, S7)</div>
   </div>
   <p class="kucuk">Kaynaklar: © OpenStreetMap katkıcıları (ODbL); Copernicus Emergency Management Service (EMSR648);
   USGS fay kırığı (Reitman ve ark. 2023) ve sıvılaşma (Zhu 2017) modelleri; model işareti: Maxar Open Data görüntüsü
@@ -168,7 +171,7 @@ async function bolgeYukle() {
   }
   const ust = {};
   for (const s in katmanlar) ust[`${AD[s]} (${katmanlar[s].getLayers().length})`] = katmanlar[s];
-  kontrol = L.control.layers(null, ust, {collapsed: false}).addTo(harita);
+  kontrol = L.control.layers(null, ust, {collapsed: false, position: 'bottomright'}).addTo(harita);
   const k = js.saha || js.kutu; harita.fitBounds([[k[0], k[1]], [k[2], k[3]]]);
   yolAgiGoster();
   const o = js.ozet;
@@ -246,7 +249,7 @@ async function rotaBul() {
       <tr><td>Belirsiz yol (m)</td><td>${m(k.belirsiz_m)}</td><td>${m(g.belirsiz_m)}</td></tr>
       <tr><td>Gecikmeli yol (m)</td><td>${m(k.gecikmeli_m)}</td><td>${m(g.gecikmeli_m)}</td></tr>
       ${senaryo && senaryo.saha ? `<tr><td>Saha dışı, bilinmiyor (m)</td><td>${m(k.saha_disi_m)}</td><td>${m(g.saha_disi_m)}</td></tr>` : ''}</table>
-      <p class="kucuk">${js.fark.metin}</p>`;
+      <p class="kucuk">${js.fark.metin.replace(/\d{4,}/g, x => m(Number(x)))}</p>`;
     $('sonuc').prepend(rotaDurumu(js));
   }
   const u = js.kavsak_uzakligi_m, p = document.createElement('p');

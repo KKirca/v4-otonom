@@ -21,7 +21,7 @@ Hatalı girdi (bozuk koordinat, bölge dışı nokta, bilinmeyen AOI, κ ∉ [0,
 ## Doğrulama (2026-12-15)
 
 - `pytest tests/test_web.py` → 8 passed.
-- Gerçek sunucu (port 5057/5058): ana sayfa HTTP 200; `/api/senaryo?aoi=AOI17` → `kapali 26, fay_kapali 0, gecikmeli 686, sivilasma_gecikmeli 433, belirsiz 133, kenar 2219`; `/api/rota` varsayılan A–B → en kısa = en güvenli = 4522 m (676 m belirsiz); `a=0,0` → 400 "Nokta bolgenin disinda".
+- Gerçek sunucu (port 5057/5058): ana sayfa HTTP 200; `/api/senaryo?aoi=AOI17` → `kapali 26, fay_kapali 0, gecikmeli 686, sivilasma_gecikmeli 433, belirsiz 133, kenar 2219`; `/api/rota` varsayılan A–B → en kısa = en güvenli = 4522 m (676 m belirsiz); `a=0,0` → 400 "Nokta bölgenin dışında".
 - Chrome'da sayfa açıldı, "Örnek A–B" tıklandı: panel "Uzunluk 4.522 / 4.522 … İki rota aynı.", haritada 375 çizgi nesnesi (katmanlar + rota) çizildi.
 
 ## Neden bu yöntem
