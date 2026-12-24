@@ -37,22 +37,23 @@ def belirsiz_isaretle(G, poligonlar, R=25.0):
     return len(secilen)
 
 
-def _kullanilan(G, u, v):
-    # edge_cost ile ayni secim: kapali olmayan paralel kenarlarin en ucuzu (hepsi kapaliysa en kisasi)
-    acik = [d for d in G[u][v].values() if not d.get("closed", False)]
-    if acik:
-        return min(acik, key=lambda d: d["length"] + d.get("delay", 0.0))
-    return min(G[u][v].values(), key=lambda d: d["length"])
+def _kullanilan(G, u, v, secim=None):
+    # edge_cost ile ayni secim: kapali olmayan paralel kenarlarin en ucuzu (hepsi kapaliysa en kisasi).
+    # secim: rotanin bulundugu graf (guvenli_graf kopyasi); paralel yollarda hangisinin secildigi ondan okunur.
+    D = (secim or G)[u][v]
+    acik = [k for k, d in D.items() if not d.get("closed", False)]
+    k = min(acik, key=lambda k: D[k]["length"] + D[k].get("delay", 0.0)) if acik else min(D, key=lambda k: D[k]["length"])
+    return G[u][v][k]
 
 
-def rota_riski(G, path):
-    """Rotanin gercek uzunlugu ve risk olculeri."""
+def rota_riski(G, path, secim=None):
+    """Rotanin gercek uzunlugu ve risk olculeri. secim: rota baska bir kopyada (guvenli_graf) bulunduysa o kopya."""
     if not path:
         return None
     L = bel_m = gec_m = 0.0
     bel_n = gec_n = kap_n = 0
     for u, v in zip(path[:-1], path[1:]):
-        d = _kullanilan(G, u, v)
+        d = _kullanilan(G, u, v, secim)
         L += d["length"]
         if d.get("closed", False):
             kap_n += 1
@@ -78,8 +79,9 @@ def guvenli_graf(G, kappa=3.0):
 def iki_rota(G, a_latlon, b_latlon, kappa=3.0):
     """{'en_kisa': (path, risk), 'en_guvenli': (path, risk)}. Acik rota yoksa path None."""
     p1, _ = shortest_route(G, a_latlon, b_latlon)
-    p2, _ = shortest_route(guvenli_graf(G, kappa), a_latlon, b_latlon)
-    return {"en_kisa": (p1, rota_riski(G, p1)), "en_guvenli": (p2, rota_riski(G, p2))}
+    H = guvenli_graf(G, kappa)
+    p2, _ = shortest_route(H, a_latlon, b_latlon)
+    return {"en_kisa": (p1, rota_riski(G, p1)), "en_guvenli": (p2, rota_riski(G, p2, H))}
 
 
 def rota_farki(kisa, guvenli):
@@ -116,7 +118,7 @@ def rastgele_ciftler(G, kappa=3.0, n=100, tohum=0):
         s, t = rnd.sample(dugum, 2)
         try:
             r0 = rota_riski(G, nx.shortest_path(G, s, t, weight=edge_cost))
-            r1 = rota_riski(G, nx.shortest_path(H, s, t, weight=edge_cost))
+            r1 = rota_riski(G, nx.shortest_path(H, s, t, weight=edge_cost), H)
         except nx.NetworkXNoPath:
             yok += 1
             continue

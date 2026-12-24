@@ -10,7 +10,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from pyproj import Transformer
 from werkzeug.exceptions import HTTPException
 
-from dr.belirsiz import iki_rota, rota_farki
+from dr.belirsiz import guvenli_graf, iki_rota, rota_farki
 from dr.routing import clearing_route, nearest_node
 from dr.senaryo import MODEL_SAHALARI, graf_ozet_kutusu, katman_geojson, rota_geojson, yol_agi_geojson
 
@@ -97,7 +97,8 @@ def create_app(senaryo_fn=None):
                "fark": rota_farki(r["en_kisa"][1], r["en_guvenli"][1])}
         for ad in ("en_kisa", "en_guvenli"):
             path, risk = r[ad]
-            out[ad] = None if path is None else {"geometri": rota_geojson(G, path), "risk": risk}
+            secim = guvenli_graf(G, kappa) if ad == "en_guvenli" else G  # paralel yollardan rotanin sectigi cizilir
+            out[ad] = None if path is None else {"geometri": rota_geojson(secim, path), "risk": risk}
         if r["en_kisa"][0] is None:  # acik rota yok: en az temizleme gerektiren rota
             path, temizle = clearing_route(G, a, b)
             out["temizleme"] = {"geometri": rota_geojson(G, path), "kapali_segment": len(temizle),

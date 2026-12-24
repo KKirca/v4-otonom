@@ -106,9 +106,10 @@ def katman_geojson(G):
     gorulen = set()
     for u, v, k, d in G.edges(keys=True, data=True):
         sinif = kenar_sinifi(d)
-        if sinif is None or (v, u, sinif) in gorulen:  # cift yonlu yolu bir kez ciz
+        a = (min(u, v), max(u, v), sinif, round(d["length"], 2))  # cift yonlu yol bir kez; ayni kavsaklar arasindaki baska yol ayri
+        if sinif is None or a in gorulen:
             continue
-        gorulen.add((u, v, sinif))
+        gorulen.add(a)
         coords = [list(tr(x, y)) for x, y in _kenar_xy(G, u, v, d)]
         ozellik.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
                         "properties": {"sinif": sinif, "neden": d.get("neden"), "uzunluk_m": round(d["length"], 1),

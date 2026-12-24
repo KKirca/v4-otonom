@@ -151,7 +151,7 @@ async function bolgeYukle() {
   yolAgiGoster();
   const o = js.ozet;
   eksikGoster(o.eksik_katmanlar, o.model && !(o.eksik_katmanlar || []).includes('model'));
-  $('ipucu').innerHTML = `Kapalı ${o.kapali} (fay ${o.fay_kapali}${o.model ? `, model ${o.model_kapali}` : ''}), gecikmeli ${o.gecikmeli}, belirsiz ${o.belirsiz} / ${o.kenar} yol.<br>Haritada başlangıç noktasına (A) tıklayın.`;
+  $('ipucu').innerHTML = `Kapalı ${o.kapali} (fay ${o.fay_kapali}${o.model ? `, model ${o.model_kapali}` : ''}), gecikmeli ${o.gecikmeli}, belirsiz ${o.belirsiz} / ${o.kenar} yönlü yol (gidiş ve dönüş ayrı sayılır).<br>Haritada başlangıç noktasına (A) tıklayın.`;
 }
 
 function m(x) { return x == null ? '–' : Math.round(x).toLocaleString('tr-TR'); }
