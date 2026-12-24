@@ -243,3 +243,12 @@ Rota sayıları yalnız rapordur, seçimde kullanılmadı. Şekil: `outputs/yol_
 `LC_ALL=C python -m scripts.yol_taze cevap <csv>`
 
 Uyumu ölçer, Kuzey'in etiketini yapay zekânınkinin yerine koyar, parça 48'i yalnız ilk 60'a işler, bütün tabloları ve şekli yeniden üretir, seçim kuralını uygular (`logs/yol_taze_kuzey.md`).
+
+## 9.2 Seçim kuralına ek şart (2026-12-24, Kuzey'in ikinci kontrolünden ÖNCE eklendi)
+
+Önceki seçim kuralı (Bölüm 8.4) S7'yi yapısı gereği kayırıyordu. Kuzey şu ek şartı koydu:
+
+- Kuzey'in etiketleri işlendikten sonra S7, taze sınamadaki kapalı yolların **en az %80'ini gerçekten KAPATMALI**. "Belirsiz" demek kapatmak sayılmaz.
+- Tutmazsa **S1 (15 m)** seçilir. Bölüm 8.4'teki şartlar da geçerlidir.
+
+Bu şart, yapay zekânın etiketleriyle çıkan geçici sonuç (S7: 17 / 19) görüldükten sonra, Kuzey'in ikinci CSV'si işlenmeden önce yazıldı.
