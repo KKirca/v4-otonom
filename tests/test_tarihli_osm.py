@@ -110,3 +110,20 @@ def test_osmnx_eski_onbellegi_once_kullanilir(tmp_path, monkeypatch):
     js = op.istek(data, onbellek=tmp_path / "yeni", osmnx_onbellegi=True,
                   post=lambda *a: pytest.fail("internete gidildi"), uyku=lambda s: None)
     assert js == BOS
+
+
+def test_internet_yoksa_beklemeden_hata(tmp_path, monkeypatch):
+    import requests
+
+    def post(url, data):
+        raise requests.ConnectionError("ag yok")
+    kw = dict(sunucular=["http://a", "http://b"], onbellek=tmp_path, post=post)
+    uyku = []
+    monkeypatch.setattr(op, "internet_var", lambda s: False)
+    with pytest.raises(op.OverpassHatasi, match="İnternet yok"):
+        op.istek({"data": "q9"}, uyku=uyku.append, **kw)
+    assert uyku == []
+    monkeypatch.setattr(op, "internet_var", lambda s: True)  # internet var, sunucu cevapsiz: K-4 (3 deneme) aynen
+    with pytest.raises(op.OverpassHatasi, match="Hicbir"):
+        op.istek({"data": "q9"}, uyku=uyku.append, **kw)
+    assert len(uyku) == 4

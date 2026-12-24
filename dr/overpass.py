@@ -32,6 +32,19 @@ class OverpassHatasi(RuntimeError):
     pass
 
 
+def internet_var(sunucular):
+    """Sunucu adlarindan en az biri cozulebiliyor mu? (Hicbiri cozulemiyorsa internet yok; beklemenin anlami yok.)"""
+    import socket
+    from urllib.parse import urlparse
+    for s in sunucular:
+        try:
+            socket.getaddrinfo(urlparse(s).hostname, 443)
+            return True
+        except OSError:
+            pass
+    return False
+
+
 def tarih_ayari(tarih):
     """'2023-02-05' veya '2023-02-05T00:00:00Z' -> OSMnx overpass_settings metni."""
     if "T" not in tarih:
@@ -102,6 +115,8 @@ def istek(data, sunucular=None, deneme=DENEME, taban=TABAN, onbellek=ONBELLEK, p
                 if kod not in (429, 502, 503, 504):
                     break  # 403 (engel) gibi kalici hatalar: tekrar deneme
             except (requests.RequestException, ValueError) as e:
+                if isinstance(e, requests.ConnectionError) and not internet_var(sunucular):
+                    raise OverpassHatasi("İnternet yok ve bu bölgenin yol haritası bu bilgisayara daha önce indirilmemiş.")
                 hatalar.append("{} {}".format(s, type(e).__name__))
             if i < deneme - 1:
                 uyku(taban * 2 ** i)

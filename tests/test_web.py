@@ -146,3 +146,22 @@ def test_sayfa_dis_adrese_muhtac_degil(istemci):
     assert resim and all(r.startswith("images/") for r in resim)
     for r in resim | {"images/marker-icon-2x.png", "images/marker-shadow.png"}:
         assert istemci.get("/static/leaflet/" + r).status_code == 200, r
+
+
+def test_on_yukleme_hepsini_bir_kez_hazirlar_ve_hatada_durmaz():
+    from dr.overpass import OverpassHatasi
+    from web.app import AOI_LISTESI, TARIHLER, create_app
+    cagri = []
+
+    def kur(aoi, tarih):
+        cagri.append((aoi, tarih))
+        if aoi == "AOI16":
+            raise OverpassHatasi("İnternet yok")
+        return sahte_sehir()[0], {}
+    app = create_app(kur)
+    app.on_yukle()
+    assert len(cagri) == len(set(cagri)) == len(AOI_LISTESI) * len(TARIHLER) and cagri[0] == ("AOI17", None) and cagri[-1][0] == "AOI04"
+    c = app.test_client()
+    assert c.get("/api/senaryo?aoi=AOI17").status_code == 200 and cagri.count(("AOI17", None)) == 1  # hazir olan yeniden kurulmaz
+    r = c.get("/api/senaryo?aoi=AOI16")
+    assert r.status_code == 503 and "İnternet yok" in r.get_json()["hata"]

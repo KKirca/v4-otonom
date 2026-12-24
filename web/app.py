@@ -11,6 +11,7 @@ from pyproj import Transformer
 from werkzeug.exceptions import HTTPException
 
 from dr.belirsiz import guvenli_graf, iki_rota, rota_farki
+from dr.overpass import OverpassHatasi
 from dr.routing import clearing_route, nearest_node
 from dr.senaryo import MODEL_SAHALARI, graf_ozet_kutusu, katman_geojson, rota_geojson, yol_agi_geojson
 
@@ -27,16 +28,26 @@ def _varsayilan_senaryo(aoi, tarih):
 def create_app(senaryo_fn=None):
     app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), "static"))
     senaryo_fn = senaryo_fn or _varsayilan_senaryo
-    onbellek, kilit = {}, threading.Lock()
+    onbellek, kilitler = {}, {(a, t): threading.Lock() for a in AOI_LISTESI for t in TARIHLER}  # bir bolge digerini bekletmez
 
     def senaryo(aoi, tarih_ad):
         if aoi not in AOI_LISTESI or tarih_ad not in TARIHLER:
             raise ValueError("Bilinmeyen bolge veya tarih")
         anahtar = (aoi, tarih_ad)
-        with kilit:
+        with kilitler[anahtar]:
             if anahtar not in onbellek:
                 onbellek[anahtar] = senaryo_fn(aoi, TARIHLER[tarih_ad])
             return onbellek[anahtar]
+
+    def on_yukle():
+        """Bolgeleri arka planda sirayla hazirlar (acilista ilk secilen bolge once). Hata olursa atlar; sayfa secilince gosterir."""
+        for aoi in sorted(AOI_LISTESI, key=lambda a: a == "AOI04"):  # AOI04 en buyuk yol agi: en son
+            for tarih in TARIHLER:
+                try:
+                    senaryo(aoi, tarih)
+                except Exception as e:
+                    app.logger.warning("%s / %s hazirlanamadi: %s", aoi, tarih, e)
+    app.on_yukle = on_yukle
 
     def _nokta(ad):
         try:
@@ -48,6 +59,10 @@ def create_app(senaryo_fn=None):
     @app.errorhandler(ValueError)
     def _hata(e):
         return jsonify({"hata": str(e)}), 400
+
+    @app.errorhandler(OverpassHatasi)
+    def _harita_yok(e):
+        return jsonify({"hata": "Yol haritası alınamadı: {}".format(e)}), 503
 
     @app.errorhandler(Exception)
     def _beklenmeyen(e):
@@ -115,4 +130,6 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=5000)
     a = ap.parse_args()
     print("Tarayicida acin: http://127.0.0.1:{}".format(a.port))
-    create_app().run(host="127.0.0.1", port=a.port, debug=False, threaded=True)
+    uygulama = create_app()
+    threading.Thread(target=uygulama.on_yukle, daemon=True).start()
+    uygulama.run(host="127.0.0.1", port=a.port, debug=False, threaded=True)
