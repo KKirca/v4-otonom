@@ -10,6 +10,7 @@ indirme sirasinda, su ozelliklere sahip bir surumle degistirir:
   - "museum file" (gecmis veri yok) uyarisi donen sunucu hatali sayilir.
 """
 import json
+import threading
 import time
 from contextlib import contextmanager
 from hashlib import sha1
@@ -26,6 +27,7 @@ SUNUCULAR = [
 DENEME = 3
 TABAN = 5.0  # saniye; bekleme = TABAN * 2**i -> 5, 10, 20
 ONBELLEK = Path("cache/tarihli")
+_KILIT = threading.RLock()  # OSMnx ayari butun programda ortaktir: ayni anda tek indirme, yoksa haritalarin tarihi karisir
 
 
 class OverpassHatasi(RuntimeError):
@@ -131,13 +133,14 @@ def overpass_yonlendir(tarih=None, **istek_kw):
     """
     import osmnx as ox
     from osmnx import _overpass
-    eski_ayar, eski_fn = ox.settings.overpass_settings, _overpass._overpass_request
-    if tarih is not None:
-        ox.settings.overpass_settings = tarih_ayari(tarih)
     istek_kw.setdefault("osmnx_onbellegi", True)
-    _overpass._overpass_request = lambda data: istek(dict(data), **istek_kw)
-    try:
-        yield
-    finally:
-        ox.settings.overpass_settings = eski_ayar
-        _overpass._overpass_request = eski_fn
+    with _KILIT:
+        eski_ayar, eski_fn = ox.settings.overpass_settings, _overpass._overpass_request
+        try:
+            if tarih is not None:
+                ox.settings.overpass_settings = tarih_ayari(tarih)
+            _overpass._overpass_request = lambda data: istek(dict(data), **istek_kw)
+            yield
+        finally:
+            ox.settings.overpass_settings = eski_ayar
+            _overpass._overpass_request = eski_fn

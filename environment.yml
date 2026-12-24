@@ -16,4 +16,5 @@ dependencies:
   - datasets
   - pytest
   - flask
+  - opencv
 # PyTorch ayrica kurulur (ekran kartina gore komut degisir): https://pytorch.org
