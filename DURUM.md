@@ -1,6 +1,6 @@
 # DURUM
 
-**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — K-17 onaylandı, son ölçüm bir kez yapılacak (en alttaki bölüm)
+**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — son ölçüm yapıldı, 3 tohum da GEÇTİ, K-17'ye göre Adım 6 bitti; sırada varsayılan model kararı (`docs/ACIKLAMA_ADIM_6E.md`)
 Son güncelleme: 2026-12-24
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
@@ -254,3 +254,18 @@ Harita bu kadar kaydırılınca görüntüye oturuyor. Kalan: düzeltmeden sonra
 - Testler: `154 passed` (4 parça hâlinde aynı anda koşuldu: 61 + 36 + 31 + 26).
 - **Son ölçüm komutu (K-17 onaylanıp KARARLAR.md'ye yazıldıktan sonra, bir kez):**
   `env -u PYTHONPATH LC_ALL=C PROJ_DATA=$HOME/miniconda3/envs/disaster/share/proj ~/miniconda3/envs/temiz/bin/python -m scripts.son_olcum son --onay K-17`
+
+## 2026-12-24 — Adım 6e: son ölçüm (K-17) yapıldı: GEÇTİ, Adım 6 biter
+Kural ölçümden önce gönderildi (`81c824d`). Ölçüm bir kez yapıldı, çökme yok, sonra hiçbir ayar değişmedi. Ham çıktı `logs/son_olcum.md`, açıklama `docs/ACIKLAMA_ADIM_6E.md`.
+
+| Model | Kahramanmaraş N(2022-07-26) / N(2023-02-11) | Adıyaman 2023-01-18 yanlış işaretlenen (sınır %2) | Karar |
+|---|---|---|---|
+| temiz_seed1 | 8 / 85 | 1 / 1160 (%0,1) | GEÇTİ |
+| temiz_seed2 | 11 / 122 | 1 / 1160 (%0,1) | GEÇTİ |
+| temiz_seed3 | 29 / 118 | 3 / 1160 (%0,3) | GEÇTİ |
+
+- Yalnız rapor: Adıyaman 8 Şubat 75 / 40 / 64 işaret; KATE önce mozaiği 0 / 0 / 2; 28 Şubat 67 / 86 / 113. Kahramanmaraş BRIGHT Dice 0,526 / 0,518 / 0,507; yıkıkların %64–69'u bulundu, sağlamların %0,9–1,1'i yanlış işaretlendi.
+- Sınırlar: işaretli binaların (sağlam ya da yıkık etiketli) yalnız %45–49'u BRIGHT'a göre yıkık; yıkıkların üçte biri kaçıyor; tohum 3 2022'de 29 yanlış işaret verdi (%2,1); iki şehirde birer 1 km² saha.
+- Resim: `outputs/son_olcum_maras.png` (git dışı). Testler: `163 passed` (4 parça: 70 + 36 + 31 + 26).
+- HEDEFLER.md ve varsayılan model (`post_best.pth`) değişmedi.
+- **Sıradaki karar (Yusuf ve Kuzey):** temiz modelin Microsoft süzgeciyle varsayılan olması ve rota programına bağlanması.
