@@ -83,3 +83,15 @@ def test_rota_riskli_bolgeden_kacar(raster):
     riskli = [1 for u, v in zip(p[:-1], p[1:]) if min(deg[(u, v, k)] for k in G[u][v]) > 0.10]
     assert len(riskli) <= 2
     assert all(edge_cost(u, v, G[u][v]) is not None for u, v in zip(p[:-1], p[1:]))
+
+
+@pytest.mark.parametrize("carpan", [1.0, 0.5])
+def test_gecikme_kenar_uzunluguyla_orantili(carpan):
+    """gecikme = carpan x uzunluk; sabit bir sayi degil. Var olan gecikmenin ustune eklenir."""
+    G, _, _ = sahte_sehir()
+    k = list(G.edges(keys=True))[:3]
+    for e, L in zip(k, (40.0, 100.0, 730.0)):
+        G.edges[e]["length"] = L
+    G.edges[k[0]]["delay"] = 50.0
+    sivilasma_geciktir(G, {e: 0.3 for e in k}, esik=0.10, carpan=carpan)
+    assert [G.edges[e]["delay"] for e in k] == pytest.approx([50 + 40 * carpan, 100 * carpan, 730 * carpan])

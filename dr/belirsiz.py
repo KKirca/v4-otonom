@@ -82,6 +82,48 @@ def iki_rota(G, a_latlon, b_latlon, kappa=3.0):
     return {"en_kisa": (p1, rota_riski(G, p1)), "en_guvenli": (p2, rota_riski(G, p2))}
 
 
+def rota_farki(kisa, guvenli):
+    """Iki rotanin (rota_riski ciktilari) farki ve Turkce ozeti. Komut satiri ve web ayni metni kullanir.
+
+    "En kisa" rota gecikmeleri de sayar (uzunluk + gecikme); bu yuzden guvenli rota metre olarak daha kisa cikabilir."""
+    if kisa is None or guvenli is None:
+        return None
+    du = round(guvenli["uzunluk_m"] - kisa["uzunluk_m"])
+    db = round(guvenli["belirsiz_m"] - kisa["belirsiz_m"])
+    if du == 0 and db == 0:
+        ayni = kisa == guvenli
+        return {"uzunluk_m": 0, "belirsiz_m": 0,
+                "metin": "İki rota aynı." if ayni else "İki rotanın uzunluğu ve belirsiz yolu aynı."}
+    u = "aynı uzunlukta" if du == 0 else "{} m daha {}".format(abs(du), "uzun" if du > 0 else "kısa")
+    b = "belirsiz yol aynı" if db == 0 else "{} m daha {} belirsiz yol kullanıyor".format(abs(db), "az" if db < 0 else "çok")
+    ek = " (Gecikmeler de hesaba katıldığı için güvenli rota daha kısa çıkabilir.)" if du < 0 else ""
+    return {"uzunluk_m": du, "belirsiz_m": db, "metin": "Güvenli rota {}, {}.{}".format(u, b, ek)}
+
+
+def rastgele_ciftler(G, kappa=3.0, n=100, tohum=0):
+    """n rastgele dugum cifti icin (s, t, en kisa risk, en guvenli risk) listesi ve acik rotasi olmayan cift sayisi.
+    Acik rotasi olmayan ciftler atlanir (listeye girmez), program cokmez."""
+    import random
+
+    import networkx as nx
+
+    from dr.routing import edge_cost
+    rnd = random.Random(tohum)
+    dugum = sorted(G.nodes)
+    H = guvenli_graf(G, kappa)
+    out, yok = [], 0
+    for _ in range(n):
+        s, t = rnd.sample(dugum, 2)
+        try:
+            r0 = rota_riski(G, nx.shortest_path(G, s, t, weight=edge_cost))
+            r1 = rota_riski(G, nx.shortest_path(H, s, t, weight=edge_cost))
+        except nx.NetworkXNoPath:
+            yok += 1
+            continue
+        out.append((s, t, r0, r1))
+    return out, yok
+
+
 def kalibrasyon(prob, y, kutular=(0.0, 0.05, 0.2, 0.5, 0.8, 1.0001)):
     """Olasilik kutusu basina gercek pozitif orani: belirsiz bandin anlamini sayisal gosterir."""
     out = []

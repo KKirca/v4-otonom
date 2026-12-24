@@ -54,3 +54,15 @@ def test_yalniz_eksik_olan_yazilir(sahte_senaryo):
 def test_istenmeyen_katman_eksik_sayilmaz(sahte_senaryo):
     assert sahte_senaryo(fay=False)[1]["eksik_katmanlar"] == ["sivilasma"]
     assert sahte_senaryo(fay=False, sivilasma=False)[1]["eksik_katmanlar"] == []
+
+
+def test_varsayilan_sivilasma_carpani_ve_fay_yaricapi(sahte_senaryo):
+    """Web'in kullandigi varsayilanlar: gecikme 1,0 x uzunluk, fay 20 m (K-6, K-7)."""
+    import inspect
+    from dr.senaryo import senaryo_kur
+    p = inspect.signature(senaryo_kur).parameters
+    assert (p["fay_R"].default, p["sivilasma_esik"].default, p["sivilasma_carpan"].default) == (20.0, 0.10, 1.0)
+    _sivilasma_yaz()
+    G, _ = sahte_senaryo()
+    d = [x for *_, x in G.edges(data=True) if not x.get("closed")]
+    assert d and all(x["delay"] == pytest.approx(x["length"]) for x in d)

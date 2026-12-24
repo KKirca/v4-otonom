@@ -7,9 +7,11 @@ import os
 import threading
 
 from flask import Flask, jsonify, request, send_from_directory
+from pyproj import Transformer
+from werkzeug.exceptions import HTTPException
 
-from dr.belirsiz import iki_rota
-from dr.routing import clearing_route
+from dr.belirsiz import iki_rota, rota_farki
+from dr.routing import clearing_route, nearest_node
 from dr.senaryo import graf_ozet_kutusu, katman_geojson, rota_geojson
 
 AOI_LISTESI = ["AOI17", "AOI16", "AOI04"]
@@ -46,6 +48,19 @@ def create_app(senaryo_fn=None):
     def _hata(e):
         return jsonify({"hata": str(e)}), 400
 
+    @app.errorhandler(Exception)
+    def _beklenmeyen(e):
+        if isinstance(e, HTTPException):
+            return e
+        app.logger.exception("Beklenmeyen hata")
+        return jsonify({"hata": "Sunucu hatası: {}. Ayrıntı sunucu penceresinde.".format(type(e).__name__)}), 500
+
+    def _kavsak_uzakligi(G, nokta):
+        """Tiklanan nokta ile rotanin basladigi/bittigi en yakin kavsak arasi, metre (rota uzunluguna dahil degil)."""
+        x, y = Transformer.from_crs("EPSG:4326", G.graph["crs"], always_xy=True).transform(nokta[1], nokta[0])
+        n = G.nodes[nearest_node(G, *nokta)]
+        return round(((n["x"] - x) ** 2 + (n["y"] - y) ** 2) ** 0.5, 1)
+
     @app.get("/")
     def ana_sayfa():
         return send_from_directory(app.static_folder, "index.html")
@@ -70,11 +85,15 @@ def create_app(senaryo_fn=None):
         for lat, lon in (a, b):
             if not (kut[0] - pay <= lat <= kut[2] + pay and kut[1] - pay <= lon <= kut[3] + pay):
                 raise ValueError("Nokta bolgenin disinda: {:.5f}, {:.5f}".format(lat, lon))
-        kappa = float(request.args.get("kappa", 3.0))
+        try:
+            kappa = float(request.args.get("kappa", 3.0))
+        except ValueError:
+            raise ValueError("kappa sayı olmalı")
         if not 0 <= kappa <= 100:
             raise ValueError("kappa 0-100 arasinda olmali")
         r = iki_rota(G, a, b, kappa=kappa)
-        out = {"kappa": kappa}
+        out = {"kappa": kappa, "kavsak_uzakligi_m": {"a": _kavsak_uzakligi(G, a), "b": _kavsak_uzakligi(G, b)},
+               "fark": rota_farki(r["en_kisa"][1], r["en_guvenli"][1])}
         for ad in ("en_kisa", "en_guvenli"):
             path, risk = r[ad]
             out[ad] = None if path is None else {"geometri": rota_geojson(G, path), "risk": risk}

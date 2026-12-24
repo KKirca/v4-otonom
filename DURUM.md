@@ -269,3 +269,15 @@ Kural ölçümden önce gönderildi (`81c824d`). Ölçüm bir kez yapıldı, ç�
 - Resim: `outputs/son_olcum_maras.png` (git dışı). Testler: `163 passed` (4 parça: 70 + 36 + 31 + 26).
 - HEDEFLER.md ve varsayılan model (`post_best.pth`) değişmedi.
 - **Sıradaki karar (Yusuf ve Kuzey):** temiz modelin Microsoft süzgeciyle varsayılan olması ve rota programına bağlanması.
+
+## 2026-12-24 — Adım 7–8 düzeltmeleri (dal `duzeltme-adim78`, `origin/v4`'ten; birleştirilmedi)
+Kaynak: gece raporu Bölüm 6 (`kesif-gece` dalı). Model çalıştırılmadı.
+- `run_belirsiz` yol olmayan rastgele çiftte çökmüyor; çifti atlıyor ve sayısını yazıyor. AOI17, AOI16, AOI04 ve AOI17 `--tarih 2023-02-05` çalıştı (yolu olmayan çift: 0 / 6 / 4 / 9).
+- İki rotanın farkını komut satırı da yazıyor. Web ve komut satırı aynı metni kullanıyor (`dr.belirsiz.rota_farki`).
+- "-496 m daha uzun" yerine "496 m daha kısa" yazılıyor, nedeni de söyleniyor. "En kısa rota" adı değişmedi.
+- Tıklanan nokta ile rotanın başladığı ve bittiği kavşak arasındaki uzaklık gösteriliyor; 50 m'yi geçerse sarı uyarı.
+- Bölge ya da tarih değişince eski katman ve rota hemen siliniyor, geç gelen eski cevap yok sayılıyor.
+- Sunucu hatasında sayfa hata mesajı gösteriyor, "yükleniyor"da kalmıyor. Bozuk κ mesajı Türkçe.
+- Yeni testler: 20 m fay kuralı, sıvılaşma gecikme formülü, web'in κ ve tarih ayarları, sayfa davranışı (`tests/test_web_sayfa.py`, başlıksız Chrome, internetsiz).
+- AOI17: 4270 m / R=25 4522 m (değişmedi). 100 çift tablosu da aynı (26 rota, +64,1 m, 88,3 → 33,0 m).
+- Yapılmadı: çift tıkla açılma, Leaflet'in internetsiz çalışması, açık rota yokken temizlenecek parçanın ayrı gösterilmesi, panel ve kutudaki farklı "kapalı" sayıları.
