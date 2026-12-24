@@ -21,6 +21,7 @@ from scripts.model_rota_etkisi import ciftler
 ROOT = Path(__file__).resolve().parents[1]
 N, TOHUM, PAY_M = 1000, 0, 1000.0
 ETIKET_SIRASI = ("kapali", "kismen", "acik")
+ILK = [s for s in K.SECENEKLER if s != "S7"]  # ilk olcumun secenekleri; S7 yalniz scripts/yol_taze.py ile olculur
 
 
 def f(x, n=1):
@@ -219,11 +220,11 @@ def islahiye():
             G = graf(kutu) if ad == "merkez" else load_graph(*g, tarih=I.TARIH)
             Gg = graf(kutu, PAY_M)
             kay = {"model": _kutuda(isaret, kutu), "bright": _kutuda(br, kutu)}
-            sonuc[ad], cift, cift_g = olc(ad, G, Gg, kutu, kay, engel, list(K.SECENEKLER), havuz)
+            sonuc[ad], cift, cift_g = olc(ad, G, Gg, kutu, kay, engel, ILK, havuz)
             bekleyen[ad] = {k: havuz.submit(nedenler, G, Gg, kutu, y, engel, cift, cift_g) for k, y in kay.items()}
             if ad == "genis":
                 E = etiketler()
-                kurallar = {**K.SECENEKLER, "S3 D=7,8": K.Kural(genislik=True, D=7.8), "S3 D=11,3": K.Kural(genislik=True, D=11.3)}
+                kurallar = {**{s: K.SECENEKLER[s] for s in ILK}, "S3 D=7,8": K.Kural(genislik=True, D=7.8), "S3 D=11,3": K.Kural(genislik=True, D=11.3)}
                 etiket = {s: havuz.submit(etiket_olc, G, br, kural, engel, E) for s, kural in kurallar.items()}
         for ad, x in bekleyen.items():
             sonuc[ad]["neden"] = {k: b.result() for k, b in x.items()}

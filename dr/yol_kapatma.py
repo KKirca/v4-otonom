@@ -1,4 +1,4 @@
-"""Yol kapatma kurali secenekleri (docs/YOL_KAPATMA.md, S0-S6). VARSAYILAN KURAL DEGILDIR: rota programi K-18'i kullanir
+"""Yol kapatma kurali secenekleri (docs/YOL_KAPATMA.md, S0-S7). VARSAYILAN KURAL DEGILDIR: rota programi K-18'i kullanir
 (dr/model_isaret.py, R=25 m); bu modul yalniz karsilastirma betiklerinde calisir. dr/routing.py degismez.
 
 Akis: bina-yol adaylari -> S2 (cephe) ve S4 (kose) suzgecleri -> mesafe (R) ya da genislik (S3) -> kapali araliklar.
@@ -23,11 +23,12 @@ class Kural:
     kose: bool = False       # S4
     parca: bool = False      # S5
     D: float = D_ENKAZ
+    belirsiz_R: float = 0.0  # S7: kapanmayan yol, yikik bina bu kadar yakinsa belirsiz (+50 m)
 
 
 SECENEKLER = {
     "S0": Kural(), "S1-5": Kural(R=5), "S1-10": Kural(R=10), "S1-15": Kural(R=15), "S2": Kural(cephe=True),
-    "S3": Kural(genislik=True), "S4": Kural(kose=True), "S5": Kural(parca=True), "S6": Kural(),
+    "S3": Kural(genislik=True), "S4": Kural(kose=True), "S5": Kural(parca=True), "S6": Kural(), "S7": Kural(genislik=True, belirsiz_R=15),
     "B1": Kural(R=10, kose=True), "B2": Kural(cephe=True, kose=True), "B3": Kural(genislik=True, kose=True),
     "B4": Kural(cephe=True, genislik=True, kose=True), "B5": Kural(cephe=True, genislik=True, kose=True, parca=True)}
 GENIS_AG = {"S6", "B5"}
@@ -150,13 +151,13 @@ def _cephe_yollari(bina, adaylar, Y, engel, agac):
 
 
 def uygula(G, yikik, kural, engel=()):
-    """Kurali G'ye UYGULAMAZ; sonucu doner: [{"yol": ..., "kapali": [(a, b)], "gecikme": bool}] (yollar(G) sirasinda).
+    """Kurali G'ye UYGULAMAZ; sonucu doner: [{"yol": ..., "kapali": [(a, b)], "gecikme": bool, "belirsiz": bool}] (yollar(G) sirasinda).
     yikik: yikik bina poligonlari; engel: butun binalar (yalniz S2 icin)."""
     from shapely.ops import unary_union
     from shapely.strtree import STRtree
     Y, kol = yollar(G), kol_sayisi(G)
     W = [genislik(y["d"]) for y in Y]
-    menzil = [kural.D + w / 2 if kural.genislik else kural.R for w in W]
+    menzil = [max(kural.D + w / 2 if kural.genislik else kural.R, kural.belirsiz_R) for w in W]
     aday = [[] for _ in Y]
     if len(yikik):
         agac_yol = STRtree([y["cizgi"] for y in Y])
@@ -173,15 +174,17 @@ def uygula(G, yikik, kural, engel=()):
                     aday[i].append(b)
     out = []
     for y, w, B in zip(Y, W, aday):
-        c, kapali, gecikme = y["cizgi"], [], False
+        c, kapali, gecikme, belirsiz = y["cizgi"], [], False, False
         if B and kural.genislik:
             s, kalan = kalan_genislik(c, w, B, kural.D)
             yarim = (s[1] - s[0]) / 2
             kapali = birlestir([(max(o - yarim, 0), min(o + yarim, c.length)) for o, k in zip(s, kalan) if k < GECIS_M])
             gecikme = not kapali and bool((kalan < w - 1e-9).any())
+            if kural.belirsiz_R:  # S7: gecikme yalniz belirsiz yolda
+                gecikme = belirsiz = not kapali and min(c.distance(b) for b in B) <= kural.belirsiz_R
         elif B:
             kapali = _araliklar(c, unary_union([b.buffer(kural.R) for b in B]))
-        out.append({"yol": y, "kapali": kapali if kural.parca or not kapali else [(0.0, c.length)], "gecikme": gecikme})
+        out.append({"yol": y, "kapali": kapali if kural.parca or not kapali else [(0.0, c.length)], "gecikme": gecikme, "belirsiz": belirsiz})
     return out
 
 

@@ -154,3 +154,46 @@ Kuzey'in cevaplarıyla (44 açık, 9 kısmen, 5 kapalı, 2 kararsız):
 | B1, B3 | 3 / 5 | 8 / 44 |
 
 **Kanıt ne kadar güçlendi?** Biraz. 10 m ve S3 artık iki kapalı yolu kaçırıyor (parça 23 ve 48). Ama 15 m'nin birinciliği hâlâ parça 48'e bağlı: o etiket çıkarılınca kural S4'ü seçiyor. Parça 48 Kuzey'in 23 resmi içinde yoktu, yani **kararı belirleyen yolu bir insan henüz kontrol etmedi.** 15 m açık yolların 26 / 44'ünü (%59) yanlış kapatmaya devam ediyor.
+
+---
+
+# 8. TAZE SINAMA (yöntem, 2026-12-24; etiketlerden ve karşılaştırmadan ÖNCE yazıldı)
+
+## 8.1 Ayar: uyuşmadığımız üç yolda yapay zekâ neyi kaçırdı?
+
+| Parça | Yapay zekâ | Kuzey | Kaçan şey |
+|---|---|---|---|
+| 23 | kısmen | kapalı | Çizginin güney ucu molozun **içinde** bitiyor. Yapay zekâ yandaki öbür şeritte insan ve araç görüp "geçiş var" dedi. Oysa soru çizginin üstündeki yoldu. |
+| 34 | açık | kısmen | Kuzeydeki büyük yığının eteği yol yüzeyine taşıyor ve yolu daraltıyor. Yapay zekâ "yığın yol kenarında bitiyor" dedi. |
+| 37 | açık | kısmen | Beyaz çatılı binanın dibindeki küçük döküntü yolun üstünde. Yapay zekâ gördü ama önemsemedi. |
+
+Ortak hata: yolun **ortasına** ve genel haline bakıldı, **en kötü noktasına** bakılmadı. İlk 60'ın etiketleri değiştirilmedi.
+
+**Netleşen tanım.** Çizgi baştan sona, iki ucu dahil izlenir. Etiketi **en kötü nokta** belirler.
+- **Açık:** yol yüzeyinin hiçbir yerinde, kenarı dahil, moloz ya da döküntü yok.
+- **Kısmen:** yol yüzeyinde az da olsa moloz ya da döküntü var, ama yanından bir araç geçecek kadar (yaklaşık 3,5 m; bir arabanın boyundan biraz az) temiz yer kalmış.
+- **Kapalı:** en az bir noktada moloz yolu kesiyor ya da araç geçecek yer bırakmıyor. Çizgi molozun içinden geçiyorsa ya da içinde bitiyorsa da kapalıdır. Bölünmüş yolun öbür şeridi, kaldırım ve boş arsa "geçiş" sayılmaz.
+- **Kararsız:** yolun, sonucu değiştirebilecek bir bölümü gölge, ağaç, bulanıklık ya da görüntü boşluğu yüzünden görünmüyor. Görünen bölümde yolun kapalı olduğu belliyse etiket yine kapalıdır.
+
+## 8.2 Yeni seçenek S7
+
+**Bu fikir ilk 60 parçanın sonucu görüldükten SONRA çıktı.** Bu yüzden ilk 60 parçayla sınanması kanıt sayılmaz; yalnız aşağıdaki 181 taze parçada sınanır.
+
+- S3'e göre enkazdan sonra 3,5 m'den az yer kalıyorsa yol **kapanır** (D = 9,4 m).
+- Kapanmıyor ama yıkık bina yol çizgisine 15 m ya da daha yakınsa yol **belirsiz** olur, +50 m gecikme alır.
+- S3'ün kendi gecikmesi (enkaz yola giriyor ama yer kalıyor) S7'de ayrıca eklenmez; yalnız 15 m koşulu geçerlidir.
+- 3,5 m, 9,4 m, 15 m ve 50 m sonuca göre değiştirilmeyecek.
+
+## 8.3 Örnek ve etiketleme
+
+- İlk 60 dışındaki **181 parçanın hepsi** (45 ana cadde, 136 ara sokak; `docs/yol_etiket/taze_secim.csv`, numaralar 101–281).
+- Etiketleri yapay zekâ (Claude) verir, yalnız fotoğrafa bakarak. İkinci bakışta sıra başka, resimler döndürülmüş, numaralar gizlidir. İki bakış farklıysa etiket "kararsız" olur.
+- Yıkık bina, kural ve model işareti resimlerde yoktur.
+
+## 8.4 Seçim kuralı (Kuzey belirledi, karşılaştırmadan önce sabitlendi)
+
+- **Uyarısız kapalı** = etiketi kapalı, ama kuralın ne kapattığı ne belirsiz dediği yol.
+- S7, S1'den (15 m) fazla uyarısız kapalı vermezse **ve** açık yolları daha az yanlış kapatırsa **S7** seçilir. Yoksa **S1 (15 m)**.
+- Son karar Kuzey'in ikinci kontrolünden sonra verilir; Kuzey'in etiketi yapay zekânınkinin yerine geçer.
+
+**Ölçmeden önce görülen sınır: bu kural S7'yi neredeyse tanımı gereği seçer.** S7, 15 m içindeki her yolu ya kapatır ya belirsiz yapar; bu yüzden uyarısız kapalısı S1'den (15 m) fazla olamaz. S7'nin kapattığı yollar da neredeyse her zaman S1'in kapattıklarının içindedir. Yani kural ancak eşitlikte S1 der. S7'nin bedeli başka yerde ortaya çıkar: **kapalı bir yolu kapatmayıp yalnız "belirsiz" demesi**, araç oradan geçirilebilir demektir. Seçim kuralı değiştirilmedi, ama her seçenek için şu ikisi de raporlanır: kapalı olup yalnız belirsiz denen yol sayısı ve açık olup belirsiz denen yol sayısı.

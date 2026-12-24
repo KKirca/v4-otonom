@@ -17,7 +17,7 @@ from scripts import yol_etiket as E
 ROOT = Path(__file__).resolve().parents[1]
 EN_COK_KARARSIZ, EMIN_N, TOHUM = 15, 10, 0
 CEVAPLAR = ("acik", "kismen", "kapali", "gorunmuyor")
-DISI = {"S5", "S6", "B5"}  # gecilebilirlik kararini degistirmez, secime girmez
+DISI = {"S5", "S6", "B5", "S7"}  # ilk secime girmez: S5, S6 karari degistirmez; S7 ilk 60 goruldukten sonra cikti
 
 
 def liste(etiket, tohum=TOHUM):

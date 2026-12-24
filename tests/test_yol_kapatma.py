@@ -154,3 +154,22 @@ def test_cevap_degerlendirme(tmp_path):
     d.write_text("resim,cevap\n1,acik\n1,kapali\n")
     with pytest.raises(SystemExit):
         C.cevap_oku(d)
+
+
+def test_s7_kapali_belirsiz_acik():
+    """S7: 9,4 m enkazdan sonra 3,5 m kalmiyorsa kapali; kalan yollarda bina 15 m icindeyse belirsiz (+50 m); yoksa acik."""
+    import networkx as nx
+    from shapely.geometry import box
+
+    from dr import yol_kapatma as K
+    G = nx.MultiDiGraph()
+    G.add_node(1, x=0.0, y=0.0); G.add_node(2, x=100.0, y=0.0)
+    G.add_edge(1, 2, 0, length=100.0, osmid=1, highway="residential")  # 6,4 m: enkaz 2,9 m'den cok girerse kapanir (uzaklik < 9,7)
+    for uzak, bekle in ((9.0, (True, False)), (10.0, (False, True)), (15.0, (False, True)), (15.5, (False, False))):
+        r, = K.uygula(G, [box(40, uzak, 50, uzak + 10)], K.SECENEKLER["S7"])
+        assert (bool(r["kapali"]), r["belirsiz"]) == bekle, uzak
+        H = K.grafa_yaz(G, [r])
+        assert (bool(H[1][2][0].get("closed")), H[1][2][0].get("delay", 0.0)) == (bekle[0], 50.0 if bekle[1] else 0.0)
+    G[1][2][0]["highway"] = "primary"  # 15 m genis: 16 m'deki bina enkazi yola girer ama 15 m disinda, S7 gecikme vermez
+    r, = K.uygula(G, [box(40, 16, 50, 26)], K.SECENEKLER["S7"])
+    assert not r["kapali"] and not r["gecikme"] and K.uygula(G, [box(40, 16, 50, 26)], K.SECENEKLER["S3"])[0]["gecikme"]

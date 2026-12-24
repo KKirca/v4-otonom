@@ -44,7 +44,8 @@ def parca_araligi(cizgi, hedef, boy=PARCA_M):
     return a, a + boy
 
 
-def sec():
+def adaylar():
+    """Yikik binaya 30 m'den yakin butun yol parcalari. -> {"ana": [...], "ara": [...]} (sirasi sabit)"""
     from shapely.ops import substring, unary_union
 
     from dr import islahiye as I
@@ -63,6 +64,11 @@ def sec():
         gruplar["ana" if ana_mi(d.get("highway")) else "ara"].append(
             {"u": u, "v": v, "k": k, "bas_m": round(a, 2), "son_m": round(b, 2), "highway": d.get("highway"),
              "wkt": p.simplify(0).wkt})
+    return gruplar
+
+
+def sec():
+    gruplar = adaylar()
     print("aday:", {g: len(x) for g, x in gruplar.items()})
     rnd, S = random.Random(TOHUM), []
     for g, x in gruplar.items():
