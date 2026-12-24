@@ -301,3 +301,14 @@ Kaynak: gece raporu Bölüm 6 (`kesif-gece` dalı). Model çalıştırılmadı.
 | 0,95 | 3 | 0 | %100,0 | 3 / 81 | hayır (10'dan az yıkık) |
 
 - T sınırda: 0,60'ta oran tam %80 (32 / 40); bir yanlış işaret daha olsa kural 0,60'ı seçmezdi. İslahiye'de epoch seçimi de yapıldı, yani bu oran biraz iyimser olabilir.
+- `scripts/model_isaret.py maras`: Kahramanmaraş'ta tamamı görünen 1365 binadan 69'u "kapat", 16'sı "belirsiz" (toplam 85, son ölçümle aynı). Model yeniden çalıştırılmadı, `outputs/son_olcum/binalar.npz` okundu.
+- `dr/model_isaret.py`, `dr/senaryo.py`: model katmanı rota programında (PyTorch gerekmez). Yeni saha `MARAS_MODEL`.
+
+### Modelin rotaya etkisi: YÖNTEM (ölçümden önce yazıldı, 2026-12-24)
+- Betik `scripts/model_rota_etkisi.py`, bir kez çalıştırılır; sonuç ne çıkarsa çıksın T, R, κ ve model değişmez.
+- Saha: `MARAS_MODEL`, 11 Şubat görüntüsünün 1 km × 1 km'lik karesi. Harita: 2023-02-05 (382 kavşak, 929 yönlü kenar). Karenin dışındaki yollar grafta yok.
+- 1000 rastgele kavşak çifti: `random.Random(0).sample(sorted(dugumler), 2)`; üç durumda da aynı çiftler.
+- Üç durum: (1) modelsiz en kısa: hiçbir hasar bilgisi yok; (2) modelli en kısa: K-18 kapatmaları ve +50 m gecikmeler; (3) modelli en güvenli: (2) + belirsiz yola κ=3 × uzunluk. EMSR bu sahada yok; fay ve sıvılaşma bu sahada hiçbir yolu etkilemiyor.
+- Ölçüler: açık rota oranı (1000 çiftte); gerçek uzunluk (gecikme sayılmaz); rotanın, BRIGHT'ta "yıkılmış" etiketli bir binanın 25 m'lik çevresinde kalan uzunluğu. Uzunluk ve yıkık yakını yalnız üç durumda da açık rotası olan çiftlerde karşılaştırılır.
+- Ayrıca: modelin kapattığı yolların (çift yönlü yol bir kez) yüzde kaçının 25 m yakınında BRIGHT'a göre yıkık bina var. Karşılaştırma için aynı oran sahadaki bütün yollarda da verilir.
+- BRIGHT sahanın tamamını kaplıyor (16 karo). Etiketler haritaya, önceden ölçülmüş yaklaşık 1 m'lik kaymayla oturtulur (`docs/son_olcum_kayma.json`).

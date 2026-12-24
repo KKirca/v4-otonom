@@ -3,37 +3,64 @@
 Kurallar (KARARLAR.md):
   EMSR: Destroyed -> kapali, Damaged -> +100 m, Possibly damaged -> +50 m ve belirsiz (K-8)   [R=25]
   Fay kirigi: R=20 m icindeki kenar kapali (K-6)
+  Model isareti (dosyadan, K-18): cok emin -> kapali (neden "model"), digeri -> belirsiz + 50 m   [R=25]
   Sivilasma: Zhu 2017 > 0.10 olan kenara +1.0 x uzunluk (K-7)
+Sira onemli: EMSR ve fay modelden once (nedenleri korunur), sivilasma modelden sonra (ayri tehlike, ayrica eklenir).
 """
 import os
 
 import osmnx as ox
 from pyproj import Transformer
 
+from dr import model_isaret
 from dr.aoi import emsr_uygula, hasar_bloklari, kutu_ve_noktalar
 from dr.belirsiz import belirsiz_isaretle
 from dr.katmanlar import (FAY_DOSYASI, SIVILASMA_DOSYASI, fay_cizgileri, fay_kapat,
                           sivilasma_degerleri, sivilasma_geciktir)
 from dr.routing import load_graph
 
+# EMSR haritasi olmayan sahalar: kutu (bati, guney, dogu, kuzey) ve data/model_isaret/<isaret>.geojson
+MODEL_SAHALARI = {
+    "MARAS_MODEL": {"ad": "Kahramanmaraş (model)", "isaret": "maras",
+                    "kutu": (36.924215, 37.575396, 36.935783, 37.584603)}}  # 2023-02-11 goruntusunun 1 km'lik karesi
+
+
+def saha_grafi(aoi, tarih=None):
+    """MODEL_SAHALARI'ndaki saha: hicbir hasar uygulanmamis yol agi, kutu, A, B (kutunun %15 icerisi)."""
+    W, S, E, N = MODEL_SAHALARI[aoi]["kutu"]
+    A = (S + 0.15 * (N - S), W + 0.15 * (E - W))
+    B = (N - 0.15 * (N - S), E - 0.15 * (E - W))
+    return load_graph(W, S, E, N, tarih=tarih), (W, S, E, N), A, B
+
 
 def senaryo_kur(aoi="AOI17", veri="data/emsr648", tarih=None, R=25.0, fay=True, sivilasma=True,
-                fay_R=20.0, sivilasma_esik=0.10, sivilasma_carpan=1.0):
-    (W, S, E, N), A, B = kutu_ve_noktalar(aoi, veri)
-    G = load_graph(W, S, E, N, tarih=tarih)
-    bloklar = hasar_bloklari(aoi, G.graph["crs"], veri)
-    emsr_uygula(G, bloklar, R=R)
-    for *_, d in G.edges(data=True):
-        if d.get("closed"):
-            d["neden"] = "hasar"
-    belirsiz_isaretle(G, list(bloklar[bloklar["damage_gra"] == "Possibly damaged"].geometry), R=R)
+                fay_R=20.0, sivilasma_esik=0.10, sivilasma_carpan=1.0, model=None):
+    """model: data/model_isaret/<model>.geojson adi. MODEL_SAHALARI'nda kendiliginden dolar; EMSR sahasinda verilmezse
+    model katmani yoktur (eski sonuclar degismez)."""
+    if aoi in MODEL_SAHALARI:
+        G, (W, S, E, N), A, B = saha_grafi(aoi, tarih)
+        model = model or MODEL_SAHALARI[aoi]["isaret"]
+    else:
+        (W, S, E, N), A, B = kutu_ve_noktalar(aoi, veri)
+        G = load_graph(W, S, E, N, tarih=tarih)
+        bloklar = hasar_bloklari(aoi, G.graph["crs"], veri)
+        emsr_uygula(G, bloklar, R=R)
+        for *_, d in G.edges(data=True):
+            if d.get("closed"):
+                d["neden"] = "hasar"
+        belirsiz_isaretle(G, list(bloklar[bloklar["damage_gra"] == "Possibly damaged"].geometry), R=R)
+    model_dosyasi = model_isaret.dosya(model) if model else None
     ozet = {"aoi": aoi, "tarih": tarih or "bugun", "kenar": len(G.edges),
-            "fay_kapali": 0, "sivilasma_gecikmeli": 0,
+            "fay_kapali": 0, "sivilasma_gecikmeli": 0, "model": bool(model), "model_kapali": 0, "model_belirsiz": 0,
             "eksik_katmanlar": [ad for ad, istendi, dosya in (("fay", fay, FAY_DOSYASI),
-                                                              ("sivilasma", sivilasma, SIVILASMA_DOSYASI))
+                                                              ("sivilasma", sivilasma, SIVILASMA_DOSYASI),
+                                                              ("model", model, model_dosyasi))
                                 if istendi and not os.path.exists(dosya)]}
     if fay and os.path.exists(FAY_DOSYASI):
         ozet["fay_kapali"] = fay_kapat(G, fay_cizgileri(G), R=fay_R)
+    if model and os.path.exists(model_dosyasi):
+        ozet["model_kapali"], ozet["model_belirsiz"] = model_isaret.uygula(
+            G, model_isaret.oku(model_dosyasi, G.graph["crs"]), R=R)
     if sivilasma and os.path.exists(SIVILASMA_DOSYASI):
         ozet["sivilasma_gecikmeli"] = sivilasma_geciktir(G, sivilasma_degerleri(G), sivilasma_esik, sivilasma_carpan)
     ozet["kapali"] = sum(1 for *_, d in G.edges(data=True) if d.get("closed"))
@@ -46,7 +73,7 @@ def senaryo_kur(aoi="AOI17", veri="data/emsr648", tarih=None, R=25.0, fay=True, 
 
 def kenar_sinifi(d):
     if d.get("closed"):
-        return "fay" if d.get("fault") else "kapali"
+        return "fay" if d.get("fault") else "model" if d.get("model") else "kapali"
     if d.get("uncertain"):
         return "belirsiz"
     if d.get("delay", 0) > 0:
@@ -54,8 +81,26 @@ def kenar_sinifi(d):
     return None
 
 
+def _kenar_xy(G, u, v, d):
+    if "geometry" in d:
+        return list(d["geometry"].coords)
+    return [(G.nodes[u]["x"], G.nodes[u]["y"]), (G.nodes[v]["x"], G.nodes[v]["y"])]
+
+
+def yol_agi_geojson(G):
+    """Butun yollar tek MultiLineString (EPSG:4326): harita altligi (internet) yokken sayfa bunu cizer."""
+    tr = Transformer.from_crs(G.graph["crs"], "EPSG:4326", always_xy=True).transform
+    gorulen, cizgi = set(), []
+    for u, v, d in G.edges(data=True):
+        a = (min(u, v), max(u, v), round(d["length"], 2))  # cift yonlu yol bir kez
+        if a not in gorulen:
+            gorulen.add(a)
+            cizgi.append([[round(c, 6) for c in tr(x, y)] for x, y in _kenar_xy(G, u, v, d)])
+    return {"type": "MultiLineString", "coordinates": cizgi}
+
+
 def katman_geojson(G):
-    """Kapali / fay / gecikmeli / belirsiz kenarlar (EPSG:4326 GeoJSON). Normal kenarlar gonderilmez."""
+    """Kapali / fay / model / gecikmeli / belirsiz kenarlar (EPSG:4326 GeoJSON). Normal kenarlar gonderilmez."""
     tr = Transformer.from_crs(G.graph["crs"], "EPSG:4326", always_xy=True).transform
     ozellik = []
     gorulen = set()
@@ -64,13 +109,9 @@ def katman_geojson(G):
         if sinif is None or (v, u, sinif) in gorulen:  # cift yonlu yolu bir kez ciz
             continue
         gorulen.add((u, v, sinif))
-        if "geometry" in d:
-            xy = list(d["geometry"].coords)
-        else:
-            xy = [(G.nodes[u]["x"], G.nodes[u]["y"]), (G.nodes[v]["x"], G.nodes[v]["y"])]
-        coords = [list(tr(x, y)) for x, y in xy]
+        coords = [list(tr(x, y)) for x, y in _kenar_xy(G, u, v, d)]
         ozellik.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
-                        "properties": {"sinif": sinif, "uzunluk_m": round(d["length"], 1),
+                        "properties": {"sinif": sinif, "neden": d.get("neden"), "uzunluk_m": round(d["length"], 1),
                                        "gecikme_m": round(d.get("delay", 0.0), 1), "liq": d.get("liq")}})
     return {"type": "FeatureCollection", "features": ozellik}
 
