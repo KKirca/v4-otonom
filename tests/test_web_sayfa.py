@@ -15,8 +15,9 @@ SAYFA = Path(__file__).resolve().parents[1] / "web/static/index.html"
 SAHTE = """
 <script>
 const katman = () => ({addTo(h) { h.ekli.add(this); return this; }, bindTooltip() { return this; }, getLayers: () => []});
-const H = {ekli: new Set(), on() {}, removeLayer(k) { this.ekli.delete(k); }, removeControl(k) { this.ekli.delete(k); }, fitBounds() {}};
-window.L = {map: () => H, tileLayer: () => ({addTo() {}}), marker: katman, latLng: (lat, lng) => ({lat, lng}),
+const H = {ekli: new Set(), on() {}, createPane: () => ({style: {}}), removeLayer(k) { this.ekli.delete(k); }, removeControl(k) { this.ekli.delete(k); }, fitBounds() {}};
+const ALTLIK = {olay: {}, on(ad, f) { this.olay[ad] = f; }, addTo() {}};
+window.L = {map: () => H, canvas: () => ({}), tileLayer: () => ALTLIK, marker: katman, latLng: (lat, lng) => ({lat, lng}),
   geoJSON: fc => Object.assign(katman(), {fc}), control: {layers: katman}};
 const bekleyen = [];
 window.fetch = url => new Promise((tamam, hata) => bekleyen.push({url, hata,
@@ -73,3 +74,28 @@ def test_rota_hatasi_ve_uzaklik_uyarisi(tmp_path):
       return {h, sinif: $('uzaklik').className, sonuc: $('sonuc').textContent};""")
     assert "Sunucu hatası (500)." in o["h"] and o["sinif"] == "uyari"
     assert "1.147 m" in o["sonuc"] and "496 m daha kısa" in o["sonuc"]
+
+
+YOLLU = "Object.assign(SEN('AOI17'), {yollar: {tip: 'yol'}})"
+YOL_VAR = "[...H.ekli].some(k => k.fc && k.fc.tip === 'yol')"
+
+
+def test_altlik_gelmezse_yol_agi_cizilir_gelirse_kalkar(tmp_path):
+    o = kostur(tmp_path, """
+      son('aoi=AOI17').cevap(200, %s); await dur(); const o = {once: %s};
+      const e = ALTLIK.olay; e.loading(); e.tileerror(); e.load(); o.hatali = %s; o.yazi = !$('altlik').hidden;
+      e.loading(); e.load(); o.internetli = %s; o.yazi2 = !$('altlik').hidden; return o;""" % (YOLLU, YOL_VAR, YOL_VAR, YOL_VAR))
+    assert o == {"once": True, "hatali": True, "yazi": True, "internetli": False, "yazi2": False}
+
+
+def test_model_uyarisi_ve_eksik_dosya_uyarisi(tmp_path):
+    o = kostur(tmp_path, """
+      const s = SEN('AOI17'); Object.assign(s.ozet, {model: true, model_kapali: 5});
+      son('aoi=AOI17').cevap(200, s); await dur(); $('ornek').onclick();
+      const var_ = $('uyari').hidden ? '' : $('uyari').textContent;
+      $('bolge').value = 'AOI04'; $('bolge').onchange(); const t = SEN('AOI04');
+      Object.assign(t.ozet, {model: true, model_kapali: 0, eksik_katmanlar: ['model']});
+      son('aoi=AOI04').cevap(200, t); await dur(); return {var_, yok: $('uyari').textContent, gizli: $('uyari').hidden};""")
+    assert "Model işareti kesin değildir" in o["var_"]
+    assert "Model işareti katmanı yok" in o["yok"] and "data/model_isaret/" in o["yok"] and not o["gizli"]
+    assert "kesin değildir" not in o["yok"]

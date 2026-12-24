@@ -12,9 +12,10 @@ from werkzeug.exceptions import HTTPException
 
 from dr.belirsiz import iki_rota, rota_farki
 from dr.routing import clearing_route, nearest_node
-from dr.senaryo import graf_ozet_kutusu, katman_geojson, rota_geojson
+from dr.senaryo import MODEL_SAHALARI, graf_ozet_kutusu, katman_geojson, rota_geojson, yol_agi_geojson
 
-AOI_LISTESI = ["AOI17", "AOI16", "AOI04"]
+AOI_LISTESI = ["AOI17", "AOI16", "AOI04", *MODEL_SAHALARI]
+ADLAR = {ad: s["ad"] for ad, s in MODEL_SAHALARI.items()}  # listede gorunen ad; yoksa bolge kodu
 TARIHLER = {"bugun": None, "2023-02-05": "2023-02-05"}
 
 
@@ -67,14 +68,14 @@ def create_app(senaryo_fn=None):
 
     @app.get("/api/bolgeler")
     def bolgeler():
-        return jsonify({"bolgeler": AOI_LISTESI, "tarihler": list(TARIHLER)})
+        return jsonify({"bolgeler": AOI_LISTESI, "adlar": ADLAR, "tarihler": list(TARIHLER)})
 
     @app.get("/api/senaryo")
     def api_senaryo():
         G, ozet = senaryo(request.args.get("aoi", "AOI17"), request.args.get("tarih", "bugun"))
         return jsonify({"ozet": ozet, "kutu": graf_ozet_kutusu(G),
                         "A": G.graph.get("varsayilan_A"), "B": G.graph.get("varsayilan_B"),
-                        "katmanlar": katman_geojson(G)})
+                        "katmanlar": katman_geojson(G), "yollar": yol_agi_geojson(G)})
 
     @app.get("/api/rota")
     def api_rota():

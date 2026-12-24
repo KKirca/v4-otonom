@@ -34,7 +34,7 @@ Hatalı girdi (bozuk koordinat, bölge dışı nokta, bilinmeyen AOI, κ ∉ [0,
 
 ## Sınırlamalar
 
-- Sayfa Leaflet'i ve harita karolarını internetten (unpkg, tile.openstreetmap.org) çeker; tamamen çevrimdışı çalışmaz.
-- Sadece EMSR648 AOI'leri (AOI17, AOI16, AOI04) seçilebilir; model tabanlı (Maxar görüntüsü) senaryo arayüzde yok.
+- (2026-12-24) Leaflet 1.9.4 artık `web/static/leaflet/` içinde; internet yoksa OSM altlığı yerine yol ağı çizilir. Yalnız bir bölgenin ilk yüklenişinde yol ağı için internet gerekir.
+- EMSR648 AOI'leri (AOI17, AOI16, AOI04) ve bir model bölgesi (Kahramanmaraş, K-18; `docs/ACIKLAMA_ADIM_7_MODEL.md`) seçilebilir.
 - Geliştirme sunucusu (Flask), yalnızca yerel kullanım için (127.0.0.1). İnternete açılmamalı.
 - Birleşik senaryoda AOI17 A–B rotası 4522 m (sıvılaşma ve fay bu rotayı etkilemiyor, Adım 4–5).

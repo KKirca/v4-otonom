@@ -123,3 +123,26 @@ def test_bozuk_kappa_turkce_hata(istemci):
     G, A, B = sahte_sehir()
     r = istemci.get(_url(A, B, "&kappa=abc"))
     assert r.status_code == 400 and r.get_json()["hata"] == "kappa sayı olmalı"
+
+
+def test_model_bolgesi_listede_ve_yol_agi_gelir(istemci):
+    js = istemci.get("/api/bolgeler").get_json()
+    assert "MARAS_MODEL" in js["bolgeler"] and js["adlar"]["MARAS_MODEL"] == "Kahramanmaraş (model)"
+    y = istemci.get("/api/senaryo?aoi=MARAS_MODEL").get_json()["yollar"]
+    assert y["type"] == "MultiLineString" and len(y["coordinates"]) == 60  # 6x6 izgara: 60 sokak, cift yonlu bir kez
+
+
+def test_sayfa_dis_adrese_muhtac_degil(istemci):
+    """Sayfanin yukledigi her dosya bu sunucuda; tek dis adres istege bagli OSM altligi. Leaflet resimleri de yerel."""
+    import re
+    html = istemci.get("/").get_data(as_text=True)
+    yuklenen = re.findall(r'<(?:script|link|img|iframe)[^>]*(?:src|href)="([^"]+)"', html)
+    assert yuklenen and all(a.startswith("/static/") for a in yuklenen)
+    assert re.findall(r"https?://[^/'\"]+", html) == ["https://{s}.tile.openstreetmap.org"]
+    for a in yuklenen + ["/static/leaflet/LICENSE"]:
+        assert istemci.get(a).status_code == 200, a
+    css = istemci.get("/static/leaflet/leaflet.css").get_data(as_text=True)
+    resim = {r for r in re.findall(r"url\(([^)]+)\)", css) if not r.startswith("#")}
+    assert resim and all(r.startswith("images/") for r in resim)
+    for r in resim | {"images/marker-icon-2x.png", "images/marker-shadow.png"}:
+        assert istemci.get("/static/leaflet/" + r).status_code == 200, r

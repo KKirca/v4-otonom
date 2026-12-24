@@ -14,6 +14,7 @@ dr/          asıl kod (sistemin parçaları)
   aoi.py       EMSR648 bölgeleri: kutu, A/B, hasar kuralları
   katmanlar.py fay kırığı (kapatma) ve sıvılaşma (gecikme) katmanları
   belirsiz.py  "emin değilim" katmanı, en kısa ve en güvenli rota
+  model_isaret.py  modelin işaretlediği binaları dosyadan yola uygula (K-18, PyTorch gerekmez)
   senaryo.py   tüm katmanları birleştirir (web arayüzü için)
   georef.py    model çıktısını haritaya yerleştir, güçlü/zayıf hasar ayır
   infer.py     büyük görüntüyü parçalara bölüp modele ver
@@ -21,7 +22,9 @@ dr/          asıl kod (sistemin parçaları)
   unet.py      model (U-Net)
 web/         yerel harita arayüzü (Flask + Leaflet)
 scripts/     çalıştırılan komutlar
-  run_pipeline.py  görüntü + A/B noktası -> rota resmi
+  run_pipeline.py  görüntü + A/B noktası -> rota resmi (varsayılan model: temiz_seed1 + Microsoft, K-18)
+  model_isaret.py  işaretli binaları data/model_isaret/<saha>.geojson'a yaz; T eşiğini İslahiye'de seç
+  model_rota_etkisi.py  modelin rotaya etkisi (Kahramanmaraş, 1000 çift)
   run_emsr.py      uzman hasar haritası (EMSR648) ile rota
   train.py         modeli eğit (--mode post | prepost, --seed)
   evaluate.py      iki modeli test setinde karşılaştır
@@ -61,12 +64,28 @@ mkdir -p data && cp -r ~/disaster-routing/data/emsr648 data/
 
 ## Harita arayüzü (komut satırı bilmeyenler için)
 
-1. Terminalde bir kez: `bash web/baslat.sh` (ya da dosya yöneticisinde `web/baslat.sh`'e çift tıklayıp "Çalıştır").
+Çift tıkla açmak için kurulum (bir kez, proje klasöründe terminalde; masaüstüne "Deprem sonrası rota" simgesi koyar):
+
+```bash
+M="$(xdg-user-dir DESKTOP)/deprem-rota.desktop"; sed "s|@KOK@|$PWD|g" web/deprem-rota.desktop > "$M" && chmod +x "$M" && gio set "$M" metadata::trusted true
+```
+
+Simgeye ilk tıklamada soru çıkarsa sağ tıklayıp "Başlatmaya izin ver" deyin. Proje klasörünü taşırsanız satırı yeniden çalıştırın.
+
+1. Masaüstündeki simgeye çift tıklayın (ya da terminalde `bash web/baslat.sh`).
 2. Tarayıcı kendiliğinden açılır: http://127.0.0.1:5000 (açılmazsa bu adresi yazın).
 3. Sağdan bölgeyi seçin, haritada önce başlangıca (A) sonra varışa (B) tıklayın. Mavi = en kısa, yeşil kesikli = en güvenli rota.
-4. Kapatmak için terminalde Ctrl+C.
+4. Kapatmak için açılan terminal penceresinde Ctrl+C.
 
-İlk kez kurulumda Flask gerekir: `conda activate disaster && pip install flask`. Harita karoları için internet gerekir.
+İlk kez kurulumda Flask gerekir: `conda activate disaster && pip install flask`. 
+
+**İnternetsiz çalışma:** Sayfa internet istemez. İnternet varsa altta OpenStreetMap görünür, yoksa yol ağı gri çizgilerle çizilir. Bir bölgenin yol ağı ilk açılışta bir kez internetten iner ve `cache/` içinde saklanır; internetsiz kullanacağınız bölgeleri ve tarihleri önceden bir kez açın.
+
+**"Kahramanmaraş (model)" bölgesi:** `data/model_isaret/maras.geojson` dosyasını okur (git'te yok; ekip içinde paylaşın ya da `python -m scripts.model_isaret maras` ile üretin). Siyah yolları model kapattı. **Model işareti kesin değildir.** Ayrıntı: `docs/ACIKLAMA_ADIM_7_MODEL.md`.
+
+## Model
+
+Modeli çalıştırmak için PyTorch'a ek olarak `pip install segmentation-models-pytorch` (0.5.0 ile denendi), `checkpoints/temiz_seed1.pth` ve sahanın Microsoft bina haritası (`scripts/bina_haritalari.py`) gerekir. Rota programı ve web için bunlar gerekmez; hazır işaret dosyası yeter.
 
 ## Ek veriler (Adım 4–6)
 
@@ -86,7 +105,9 @@ Overpass notu: overpass-api.de bazı IP'leri engelliyor; `dr/overpass.py` otomat
 LC_ALL=C python -m pytest -q tests                  # kontroller (internet gerekmez)
 DR_CANLI=1 LC_ALL=C python -m pytest -q tests       # aynı kontroller gerçek Kahramanmaraş haritasında (internet gerekir)
 LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648
-LC_ALL=C python -m scripts.run_pipeline --image inputs/<goruntu>.tif --a <enlem> <boylam> --b <enlem> <boylam>
+LC_ALL=C python -m scripts.run_pipeline --image inputs/<goruntu>.tif --isaret maras --a <enlem> <boylam> --b <enlem> <boylam>   # hazır işaret dosyası
+LC_ALL=C python -m scripts.run_pipeline --image <goruntu>.tif --harita <ms.geojson> --a ... --b ...   # modeli çalıştırır (K-18)
+LC_ALL=C python -m scripts.run_pipeline --image <goruntu>.tif --model eski --a ... --b ...             # eski model, yalnız istenirse
 LC_ALL=C python -m scripts.train --mode post --seed 42
 LC_ALL=C python -m scripts.evaluate
 LC_ALL=C python -m scripts.graf_karsilastir AOI17               # Adım 2
@@ -97,7 +118,7 @@ LC_ALL=C python -m scripts.run_fay AOI17 AOI16                   # Adım 4
 LC_ALL=C python -m scripts.run_sivilasma AOI17                   # Adım 5
 LC_ALL=C python -m scripts.train_ebd --seed 1                    # Adım 6 (GPU, ~1 saat)
 LC_ALL=C python -m scripts.negatif_kontrol --ckpt checkpoints/ebd_post_seed1.pth
-LC_ALL=C python -m scripts.model_karsilastir checkpoints/post_best.pth checkpoints/ebd_post_seed1.pth   # Adım 6 sonucu: eski model varsayılan (K-9)
+LC_ALL=C python -m scripts.model_karsilastir checkpoints/post_best.pth checkpoints/ebd_post_seed1.pth   # 15 Aralık karşılaştırması (güncel varsayılan: K-18)
 LC_ALL=C python -m scripts.run_belirsiz AOI17 --kalibrasyon      # Adım 7
 LC_ALL=C python -m web.app                                       # Adım 8
 ```
