@@ -12,6 +12,8 @@ Son güncelleme: 2026-12-24
 - İslahiye hata incelemesi `logs/islahiye_hata.md` (8 yön ortalaması yalnız aday). Öneriler ve jüri soruları: `docs/IYILESTIRME_ONERILERI.md`. Tez taslakları git dışı: `outputs/tez/`.
 - Testler: `242 passed`. AOI17: 4270 m / R=25 4522 m (değişmedi). KARARLAR.md, HEDEFLER.md ve varsayılanlar değişmedi.
 
+- Kuzey'in kontrolü geldi (23 resim, `docs/yol_etiket/kuzey_cevap.csv`): uyum 7 / 10, öneri değişmedi (15 m: kapalı 5 / 5, açığı yanlış kapatma 26 / 44; S0 36 / 44). Karar hâlâ parça 48'e bağlı ve onu insan kontrol etmedi. Şart (1) sağlandı.
+
 **K-19 TASLAĞI (onaylanmadı, KARARLAR.md'ye yazılmadı):** Model ve EMSR yıkık binalarının yol kapatma mesafesi 25 m yerine 15 m olur. | İslahiye'de fotoğraf etiketleriyle: kapalıyı yakalama 3 / 3 (aynı), açığı yanlış kapatma 33 / 40 → 23 / 40; Elbistan 2023 enkaz ölçümü (Sustainability 17:1254) 7,8–11,3 m. Yalnız 3 kapalı örnek var, karar tek yola dayanıyor. | Şartlar: (1) Kuzey'in CSV'si öneriyi değiştirmemeli; (2) sonra Kahramanmaraş'ta bir kez ölçülür; (3) EMSR sahalarında 25 m'nin değişip değişmeyeceği ayrıca kararlaştırılır (AOI17 R=25 4522 m sonucu ona bağlı).
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)

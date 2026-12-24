@@ -8,7 +8,7 @@ K-18 ile Kahramanmaraş'ta rastgele çiftlerin %68,9'unda açık rota kalmadı. 
 
 ## 1. Etiketler (kurallara bakılmadan önce verildi)
 
-- **Bu etiketleri bir yapay zekâ (Claude) verdi. Kuzey bir bölümünü ayrıca kontrol edecek** (`outputs/yol_kontrol/yol_kontrol.html`). Kontrol bitene kadar etiketler ve öneri geçicidir.
+- **Bu etiketleri bir yapay zekâ (Claude) verdi. Kuzey 23'ünü ayrıca kontrol etti** (2026-12-24, sonuç Bölüm 7). Öbür 37 etiket yalnız yapay zekânındır. Öneri, K-19 onaylanana kadar geçicidir.
 - İslahiye'de, BRIGHT'a göre yıkık binaya 30 m'den yakın 241 yol parçasından 60'ı seçildi (tohum 0; 30 ana cadde, 30 ara sokak). 100 m'den uzun yolun, yıkık binaya en yakın 100 m'si alındı.
 - Kesitte yalnız numara ve yol çizgisi vardı. Tanımlar: **açık** = yolda enkaz görünmüyor; **kısmen** = enkaz yola taşmış ama geçiş kalmış; **kapalı** = enkaz yolu boydan boya kesiyor; **kararsız** = gölge, bulanıklık ya da görüntü boşluğu yüzünden görünmüyor.
 - İkinci bakışta sıra karışıktı, resimler döndürülmüş ve numarasızdı. Etiketler `67c4d59` ile gönderildi.
@@ -120,7 +120,7 @@ S3'te enkaz mesafesi 7,8 m alınırsa sonuç değişmiyor (2 / 3, 9 / 40); 11,3 
 **Zayıf yanları, açıkça:**
 - Karar **tek bir yola** dayanıyor (parça 48, ana cadde, yıkık binaya 13,3 m). O etiket yanlışsa sıralama değişir ve 10 m / genişlik kuralları öne geçer.
 - 15 m hâlâ açık yolların 23 / 40'ını (%58) yanlış kapatıyor. S3 yayına daha doğrudan dayanıyor ve 9 / 40 veriyor, ama kapalı bir yolu kaçırdı. En güçlü rakip odur.
-- Etiketleri yapay zekâ verdi, Kuzey'in kontrolü bekleniyor. Görüntü depremden 1–7 gün sonra çekildi, temizlenmiş yol "açık" görünür.
+- Etiketleri yapay zekâ verdi; Kuzey'in kontrolü Bölüm 7'de. Görüntü depremden 1–7 gün sonra çekildi, temizlenmiş yol "açık" görünür.
 - S5 ve S6 geçilebilirlik kararını değiştirmiyor. S5 adres erişimini %52,7'den %69,6'ya çıkardı, S6 saha sınırı sorununu gösteriyor. İkisi 15 m ile birlikte ölçülmedi.
 
 **Açık rota yoksa ne gösterilmeli?** Sayfa bugün "en az temizleme gerektiren rota"yı ve kapalı parça sayısını veriyor. Öneri: "Açık rota yok" yazısı kalsın, altına **en az riskli geçiş** çizilsin, her engel haritada 1, 2, 3 diye numaralansın, yanında nedeni (EMSR / fay / model) ve uzunluğu yazsın. İslahiye merkezinde açık rotası olmayan çiftlerde en az riskli geçişte medyan 2 engel var (S0: en çok 6; 15 m: en çok 4). "Geçilebilir" denmemeli. Saha dışından geçen rota ayrı renkte ve "bilinmiyor" diye gösterilmeli.
@@ -134,3 +134,23 @@ Karşılaştırma şekli: `outputs/yol_kapatma_karsilastirma.png` (`python -m sc
 `LC_ALL=C python -m scripts.yol_kontrol cevap ~/İndirilenler/yol_kontrol_cevap.csv`
 
 Betik 10 örnekte uyumu ölçer, kararsızlara verilen cevapları ekler ve aynı seçim kuralını yeniden uygular. Öneri değişiyorsa "DEGISTI" yazar. Kontrol bitince öneri Kahramanmaraş'ta **bir kez** ölçülür.
+
+### Sonuç (2026-12-24, `docs/yol_etiket/kuzey_cevap.csv`)
+
+- **Uyum 7 / 10.** Üç farkın üçünde de Kuzey yolu daha kapalı gördü: parça 23 (kısmen → kapalı), 34 ve 37 (açık → kısmen). Yapay zekânın etiketleri yolları olduğundan açık gösteriyor olabilir; 10 örnek bunu kanıtlamaya yetmez. Kontrol edilmeyen 37 etikette de benzer farklar beklenmeli.
+- Yapay zekânın %100 iç uyumu gerçekten iyimsermiş.
+- 13 kararsızın 11'i etiket aldı: 6 açık, 4 kısmen, 1 kapalı (parça 14). 2'si yine görünmüyor.
+- **Öneri değişmedi: S1, 15 m** (yalnız kararsızlar eklenince de, farklı olanlarda Kuzey'in cevabı alınınca da).
+
+Kuzey'in cevaplarıyla (44 açık, 9 kısmen, 5 kapalı, 2 kararsız):
+
+| Seçenek | Kapalıyı yakalama | Açığı yanlış kapatma |
+|---|---|---|
+| S0, 25 m | 5 / 5 | 36 / 44 |
+| **S1, 15 m** | **5 / 5** | **26 / 44** |
+| S4, köşe | 4 / 5 | 23 / 44 |
+| S1, 10 m | 3 / 5 | 11 / 44 |
+| S3, genişlik | 3 / 5 | 11 / 44 |
+| B1, B3 | 3 / 5 | 8 / 44 |
+
+**Kanıt ne kadar güçlendi?** Biraz. 10 m ve S3 artık iki kapalı yolu kaçırıyor (parça 23 ve 48). Ama 15 m'nin birinciliği hâlâ parça 48'e bağlı: o etiket çıkarılınca kural S4'ü seçiyor. Parça 48 Kuzey'in 23 resmi içinde yoktu, yani **kararı belirleyen yolu bir insan henüz kontrol etmedi.** 15 m açık yolların 26 / 44'ünü (%59) yanlış kapatmaya devam ediyor.

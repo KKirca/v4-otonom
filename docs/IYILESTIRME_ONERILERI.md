@@ -4,7 +4,7 @@
 
 | # | Öneri | Fayda | Süre | Risk | Kanıt |
 |---|---|---|---|---|---|
-| 1 | **Yol kontrolünü bitirin** (23 resim), sonra K-19'a karar verin | Yol kapatma kuralı insan kontrolüne dayanır; jüri sorusunun cevabı olur | Kuzey: 23 resim | Öneri değişebilir (karar tek yola dayanıyor) | `docs/YOL_KAPATMA.md` |
+| 1 | **K-19'a karar verin** (23 resimlik kontrol bitti, öneri değişmedi) | Yol kapatma kuralı insan kontrolüne dayanır; jüri sorusunun cevabı olur | Kuzey: 1 karar | Öneri değişebilir (karar tek yola dayanıyor) | `docs/YOL_KAPATMA.md` |
 | 2 | **Onaydan sonra yeni kuralı Kahramanmaraş'ta bir kez ölçün**, yol ağını 1 km geniş alın, dışarıyı "bilinmiyor" gösterin | Açık rotasız çiftlerin yaklaşık yarısı saha sınırından geliyor | Ölçüm 1 dakikadan az, sayfada gösterim ayrı iş | Dışarıdaki hasar bilinmiyor, "açık" sanılabilir | S0 %31,1 → S0+S6 %63,8 |
 | 3 | **Görüntüyü 8 yönde çevirip ortalayın** (eğitim yok) | İslahiye'de yanlış "kapat" 8 → 3, doğru 32 → 31 | Kod hazır, tahmin 8 kat uzun | Tek ilçede ölçüldü; T yeniden seçilmeli, yeni sahada doğrulanmalı | AP 0,570 → 0,617, fark aralığı 0,004 … 0,088 (`logs/islahiye_hata.md`) |
 | 4 | **Açık rota yoksa engelleri numaralı gösterin** | Kullanıcı kaç engel, nerede ve neden olduğunu görür | Küçük sayfa değişikliği | "Geçilebilir" sanılabilir | İslahiye'de medyan 2 engel |
@@ -35,7 +35,7 @@ Kural önceden yazılıp bir kez ölçülürse değerlidir. HOTOSM ile eğitim y
 
 ## Projenin bitmesi için kesin gerekenler
 
-1. Kuzey'in 23 resimlik kontrolü ve K-19 kararı (kabul ya da ret; ikisi de projeyi bitirir).
+1. Kuzey'in K-19 kararı (23 resimlik kontrol bitti) (kabul ya da ret; ikisi de projeyi bitirir).
 2. `adim6-bright` ve bu dalın gözden geçirilip birleştirilmesi (Yusuf ve Kuzey).
 3. İkinci bilgisayarda README ile kurulum denemesi (`DURUM.md`, Adım 1'de açık kalan madde).
 4. Tez taslağındaki "KAYNAK YOK" notlarının kapatılması, köşeli parantezlerin silinmesi.
@@ -45,8 +45,8 @@ Kural önceden yazılıp bir kez ölçülürse değerlidir. HOTOSM ile eğitim y
 
 1. **Rotanız gerçekten açık mı?** Bilmiyoruz. Gerçek yol kapanma verisi yok, yalnız 60 yol parçasını fotoğraftan etiketledik.
 2. **%69'da rota yoksa sistem ne işe yarar?** Çoğu kuraldan: İslahiye'de gerçek yıkıklarla bile %92 kapalı. Kahramanmaraş'ta kapanmaların yaklaşık yarısı saha sınırından. Sistem o durumda en az engelli geçişi gösteriyor.
-3. **15 metreyi nereden buldunuz?** Önceden yazılmış seçim kuralı ve Elbistan ölçümü (7,8–11,3 m). Ama yalnız 3 kapalı örnek var, karar geçici.
-4. **Etiketleri kim verdi?** Yapay zekâ. İnsan kontrolü için 23 resim hazırlandı. Kendi iki bakışındaki %100 uyum kanıt sayılmaz.
+3. **15 metreyi nereden buldunuz?** Önceden yazılmış seçim kuralı ve Elbistan ölçümü (7,8–11,3 m). Ama insan kontrolünden sonra da yalnız 5 kapalı örnek var, karar geçici.
+4. **Etiketleri kim verdi?** Yapay zekâ; 60'ın 23'ünü Kuzey kontrol etti. Emin olunan 10 örnekte uyum 7 / 10, üç farkta da Kuzey yolu daha kapalı gördü. Öneri değişmedi.
 5. **Model test şehrini gördü mü?** Eski model gördü (135 KATE-CD karosu Kahramanmaraş'ta). Yeni modelin eğitiminde KATE-CD ve EBD yok; Kahramanmaraş dışarıda.
 6. **Model ne kadar doğru?** Kahramanmaraş'ta yıkıkların %65'ini buldu; 0,5 eşiğinde işaretlerin yaklaşık yarısı doğru (`docs/ACIKLAMA_ADIM_6E.md`).
 7. **Bir yıkığı kaçırırsanız?** Araç kapalı yola gidebilir. Bu yüzden sayfada "kesin değildir" uyarısı var ve EMSR gibi uzman verisi önce gelir.
