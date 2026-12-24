@@ -1,6 +1,6 @@
 # DURUM
 
-**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — temiz eğitim ölçütü geçti; sırada son ölçümün kuralını yazmak ve onaylatmak (`docs/GIDISAT_ANALIZI.md`)
+**Aktif adım: Adım 6 (K-12), dal `adim6-bright`** — son ölçüm hazır, YAPILMADI; sırada K-17 taslağının onayı (en alttaki bölüm)
 Son güncelleme: 2026-12-24
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
@@ -205,3 +205,51 @@ Son güncelleme: 2026-12-24
 - Kahramanmaraş, Adıyaman, KATE test, `negatif_kontrol.py`, `inputs/` ölçülmedi. Varsayılan model `post_best.pth`.
 - Belgeler: `docs/ACIKLAMA_ADIM_6D.md`, `docs/GIDISAT_ANALIZI.md`, tablolar `logs/temiz_rapor.md`.
 - **Bekleyen onaylar:** son ölçümün kuralı; `duzeltme-adim78` dalının birleştirilmesi; K-16.
+
+## 2026-12-24 — Adım 6: son ölçüm hazırlandı, YAPILMADI
+
+### K-17 taslağı, onay bekliyor
+- Eşik 0,5, Microsoft haritası, 3 m pay. Sayı = ortalama olasılığı > 0,5 olan Microsoft binası. İki tarihte aynı binalar, yalnız ortak kaplanan alan.
+- Tohum geçer: Kahramanmaraş N(2022-07-26) ≤ 0,5 × N(2023-02-11) **VE** Adıyaman N(2023-01-18) ≤ 0,5 × N(2023-02-08). Enkazlı görüntüde N < 10 ise tohum kalır.
+- Adım 6, 3 tohum da geçerse biter.
+- KATE önce mozaiği, 28 Şubat ve Kahramanmaraş BRIGHT Dice/P/R yalnız raporlanır.
+- **Taslakta açık olmayan, betikte seçilen ayrıntılar (onayda bakılmalı):** ortalama, poligon + 3 m payın bütün piksellerinden alınır; bina iki görüntüde de tamamen kaplanmışsa sayılır; harita her görüntüye tek bir kaymayla oturtulur; mozaik 11 Şubat ile, 28 Şubat 2022-07-26 ile karşılaştırılır. Bu seçimler provadan önce yapıldı ve sonra değiştirilmedi.
+
+### Kayma (model yok; `scripts/kayma_olc.py`, `dr/kayma.py`, değerler `docs/son_olcum_kayma.json`)
+Harita bu kadar kaydırılınca görüntüye oturuyor. Kalan: düzeltmeden sonra 250 m'lik parçalarda yeniden ölçülen medyan.
+
+| Görüntü | Güneye (m) | Doğuya (m) | Önce medyan (m) | Kalan medyan (m) | Güvenilir / toplam parça |
+|---|---|---|---|---|---|
+| Kahramanmaraş 2022-07-26 | +1,2 | +0,6 | 1,6 | 0,9 | 11/16 |
+| Kahramanmaraş 2023-02-11 | +3,4 | −0,6 | 3,6 | 1,1 | 15/16 |
+| Kahramanmaraş 2023-02-28 | +4,0 | +0,6 | 4,3 | 0,4 | 16/16 |
+| KATE önce mozaiği | +2,7 | +1,8 | 3,3 | 0,4 | 16/16 |
+| Adıyaman 2023-01-18 | −0,3 | +1,2 | 2,0 | 0,9 | 16/16 |
+| **Adıyaman 2023-02-08** | **+9,4** | **+15,6** | **17,3** | 2,3 | 12/16 |
+| BRIGHT Kahramanmaraş …4400 (rapor) | +0,9 | +0,6 | 2,0 | 1,4 | 110/130 |
+| BRIGHT Kahramanmaraş …D100 (rapor) | +1,2 | +0,6 | 1,7 | 2,0 | 26/30 |
+
+- Hiçbir görüntüde kalan medyan 3 m'yi geçmiyor. BRIGHT …D100'de düzeltme medyanı iyileştirmedi (1,7 → 2,0).
+- Yöntem İslahiye'de sınandı: bilinen kaymadan sapma medyan 0,15 m (55 karo). Üç sahnede BRIGHT etiketinden ölçülen kaymayla fark 0,4 m'den az. Kalan medyan 0,6–0,9 m.
+- Adıyaman 8 Şubat ayrıca denetlendi: ±45 m aramada aynı tepe, 18 Ocak görüntüsüyle doğrudan karşılaştırmada 8,8 / 11,9 m, büyütülmüş resimde çizgiler çatılara oturuyor. Görüntü 43° eğik; bazı parçalarda 4 m'den büyük sapma kalıyor.
+
+### Prova: yalnız İslahiye (`logs/son_olcum_prova.md`)
+| Model | Sağlam bina yanlış işaretlenen | Yıkık bina bulunan | Piksel Dice / P / R |
+|---|---|---|---|
+| temiz_seed1 | 12 / 3341 (%0,4) | 37 / 81 (%45,7) | 0,452 / 0,446 / 0,457 |
+| temiz_seed2 | 11 / 3341 (%0,3) | 35 / 81 (%43,2) | 0,438 / 0,441 / 0,434 |
+| temiz_seed3 | 16 / 3341 (%0,5) | 38 / 81 (%46,9) | 0,430 / 0,402 / 0,462 |
+
+- Payda: tamamı görünen ve BRIGHT binasıyla en az %30 örtüşen Microsoft binaları. Haritada olmayan yıkık binalar bu orana girmiyor. BRIGHT ile eşleşmeyen Microsoft binaları da girmiyor; son ölçümde ise onlar da sayılacak.
+- Prova bağımsız test değildir: epoch seçimi İslahiye'de yapıldı.
+
+### Diğer
+- Veri: `inputs/kontrol/` 6 kare (maras 4, adiyaman 2), `outputs/kate_once_mozaik.tif` (kapsama %82,9), `ms_maras.geojson` 23.374 ve `ms_adiyaman.geojson` 2.805 bina. Boş disk 19 GB.
+- SHA256:
+  - `temiz_seed1.pth` `255619f0242daea5a5cf7399ab439a8fffa6075640993b6a2313808ce7fe3331`
+  - `temiz_seed2.pth` `99dffad6293ffb558f9e0f30ac1fe41531e5fc242bb1ab0966981921623831aa`
+  - `temiz_seed3.pth` `dea3b14e4806dc07180df85f1e384adb2ab08aa044682a62e8c9b68028719044`
+- Kahramanmaraş, Adıyaman, KATE mozaiği ve `inputs/` üzerinde model **çalıştırılmadı**. Son ölçümün kod yolu, model yerine rastgele sayı üreten sahte işlevle denendi. Varsayılan model `post_best.pth`.
+- Testler: `154 passed` (4 parça hâlinde aynı anda koşuldu: 61 + 36 + 31 + 26).
+- **Son ölçüm komutu (K-17 onaylanıp KARARLAR.md'ye yazıldıktan sonra, bir kez):**
+  `env -u PYTHONPATH LC_ALL=C PROJ_DATA=$HOME/miniconda3/envs/disaster/share/proj ~/miniconda3/envs/temiz/bin/python -m scripts.son_olcum son --onay K-17`

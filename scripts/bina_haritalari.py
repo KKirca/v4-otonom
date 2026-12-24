@@ -7,6 +7,7 @@ Haritalar (hepsi EPSG:4326 GeoJSON, data/bina_haritalari/ altina; git disi):
   ms            Microsoft Global ML Building Footprints (dataset-links.csv'den Turkiye quadkey dosyalari)
 OSM istekleri dr/overpass.istek uzerinden gider (sunucu listesi, sinirli tekrar, onbellek; K-4).
 Kullanim: LC_ALL=C python -m scripts.bina_haritalari [--sadece osm_bugun ms ...]
+          LC_ALL=C python -m scripts.bina_haritalari --saha maras   # son olcum sahasi: yalniz Microsoft -> ms_<saha>.geojson
 """
 import argparse
 import csv
@@ -35,6 +36,24 @@ def islahiye_kutusu():
     e = max(float(x["east"]) for x in r) + PAY_DERECE
     n = max(float(x["north"]) for x in r) + PAY_DERECE
     return w, s, e, n
+
+
+def saha_kutusu(saha):
+    """Son olcum sahasi: kontrol kareleri (inputs/kontrol) ve BRIGHT karolarinin (maras: Kahramanmaras) ortak kutusu."""
+    import rasterio
+    from rasterio.warp import transform_bounds
+    kutular = []
+    for yol in sorted((ROOT / "inputs/kontrol").glob(saha + "_*.tif")):
+        with rasterio.open(yol) as r:
+            kutular.append(transform_bounds(r.crs, "EPSG:4326", *r.bounds))
+    if saha == "maras":
+        with open(ROOT / "data/bright/karolar.csv") as f:
+            kutular += [tuple(float(x[k]) for k in ("west", "south", "east", "north"))
+                        for x in csv.DictReader(f) if x["sehir"] == "Kahramanmaras"]
+    if not kutular:
+        raise RuntimeError("inputs/kontrol altinda {} karesi yok; once scripts.kontrol_sahasi".format(saha))
+    w, s, e, n = (f(k[i] for k in kutular) for i, f in enumerate((min, min, max, max)))
+    return w - PAY_DERECE, s - PAY_DERECE, e + PAY_DERECE, n + PAY_DERECE
 
 
 def osm_sorgu(kutu, tarih=None):
@@ -101,8 +120,14 @@ def ms_indir(kutu):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--sadece", nargs="*")
+    ap.add_argument("--saha", choices=["maras", "adiyaman"])
     a = ap.parse_args(argv)
     HEDEF.mkdir(parents=True, exist_ok=True)
+    if a.saha:
+        fc = ms_indir(saha_kutusu(a.saha))
+        (HEDEF / "ms_{}.geojson".format(a.saha)).write_text(json.dumps(fc))
+        print("ms_{}: {} bina".format(a.saha, len(fc["features"])))
+        return
     kutu = islahiye_kutusu()
     print("kutu (w,s,e,n):", kutu)
     adlar = a.sadece or list(TARIHLER) + ["ms"]
