@@ -1,0 +1,33 @@
+{
+ "tasinan": 0,
+ "kural": {
+  "25m": {
+   "cift": 1000,
+   "tam_acik": 432,
+   "belirsizden": 206,
+   "rotasiz": 362,
+   "disaridan": 343,
+   "tam_acik_disaridan": 238,
+   "yol": 5150,
+   "kapanan": 154,
+   "belirsiz_yol": 32,
+   "kapanan_yikik_yakin": 130,
+   "ortak": 638,
+   "uzama_m": 376.50567638158594
+  },
+  "S7": {
+   "cift": 1000,
+   "tam_acik": 412,
+   "belirsizden": 484,
+   "rotasiz": 104,
+   "disaridan": 472,
+   "tam_acik_disaridan": 201,
+   "yol": 5150,
+   "kapanan": 66,
+   "belirsiz_yol": 88,
+   "kapanan_yikik_yakin": 61,
+   "ortak": 638,
+   "uzama_m": 247.72795488271046
+  }
+ }
+}
