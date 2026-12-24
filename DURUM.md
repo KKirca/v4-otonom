@@ -14,7 +14,15 @@ Son güncelleme: 2026-12-24
 
 - Kuzey'in kontrolü geldi (23 resim, `docs/yol_etiket/kuzey_cevap.csv`): uyum 7 / 10, öneri değişmedi (15 m: kapalı 5 / 5, açığı yanlış kapatma 26 / 44; S0 36 / 44). Karar hâlâ parça 48'e bağlı ve onu insan kontrol etmedi. Şart (1) sağlandı.
 
-**K-19 TASLAĞI (onaylanmadı, KARARLAR.md'ye yazılmadı):** Model ve EMSR yıkık binalarının yol kapatma mesafesi 25 m yerine 15 m olur. | İslahiye'de fotoğraf etiketleriyle: kapalıyı yakalama 3 / 3 (aynı), açığı yanlış kapatma 33 / 40 → 23 / 40; Elbistan 2023 enkaz ölçümü (Sustainability 17:1254) 7,8–11,3 m. Yalnız 3 kapalı örnek var, karar tek yola dayanıyor. | Şartlar: (1) Kuzey'in CSV'si öneriyi değiştirmemeli; (2) sonra Kahramanmaraş'ta bir kez ölçülür; (3) EMSR sahalarında 25 m'nin değişip değişmeyeceği ayrıca kararlaştırılır (AOI17 R=25 4522 m sonucu ona bağlı).
+- **Taze sınama (181 yeni yol parçası, `docs/YOL_KAPATMA.md` Bölüm 8–9):** yeni seçenek S7. Geçici seçim S7: uyarısız kapalı 0 (15 m: 0), açığı yanlış kapatma 15 / 79 (15 m: 34 / 79), ama kapalı 2 / 19 yola yalnız "belirsiz" dedi. Etiketler yalnız yapay zekânın. Testler: `250 passed`.
+- **Kuzey'den beklenen:** `outputs/yol_kontrol/yol_kontrol_2.html` (40 resim) → CSV → `python -m scripts.yol_taze cevap <csv>`.
+
+**K-19 TASLAĞI, sürüm 2 (onaylanmadı, KARARLAR.md'ye yazılmadı, uygulanmadı):**
+1. **Kapsam:** yalnız modelin tek tek işaretlediği binalar (K-18 "kapat" işaretleri). EMSR blokları 25 m'de kalır; AOI17 4522 m değişmez.
+2. **Kural (geçici: S7):** enkaz taşması (9,4 m) düşüldükten sonra yolda 3,5 m'den az yer kalıyorsa yol kapanır. Kapanmıyor ama bina yol çizgisine 15 m ya da daha yakınsa yol belirsiz olur, +50 m gecikme alır. Kuzey'in ikinci kontrolünden sonra seçim kuralı S1 derse: 15 m içindeki yol kapanır.
+3. **Açık rota yoksa:** sayfa "Açık rota yok" der, en az riskli geçişi çizer; engelleri haritada ve listede 1, 2, 3 diye numaralar, her birinin nedenini (EMSR / fay / model) ve uzunluğunu yazar. "Geçilebilir" demez.
+4. **Saha dışı:** yol ağı 1 km genişletilir; saha dışından geçen yol ayrı bir "bilinmiyor" renginde çizilir, "açık" denmez.
+5. **Şartlar:** Kuzey'in ikinci CSV'si; Kuzey'in, yalnız "belirsiz" denen kapalı yolları kabul edip etmediği; onaydan sonra Kahramanmaraş'ta tek ölçüm.
 
 ## 2026-12-15 — Otonom çalışma başlangıcı (Kuzey'in laptopu)
 - Adım 1 tamam sayıldı (kullanıcı notu): dosyalar Drive'da, checkpoint'ler `~/disaster_routing_V3/checkpoints`, tif'ler `~/disaster_routing_V3/inputs`.

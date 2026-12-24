@@ -3,14 +3,27 @@
   LC_ALL=C python -m scripts.yol_taze sec        # 181 parca -> docs/yol_etiket/taze_secim.csv
   LC_ALL=C python -m scripts.yol_taze kesit      # iki bakis icin levhalar -> outputs/yol_kontrol/taze/ (git disi)
   LC_ALL=C python -m scripts.yol_taze birlestir  # taze_bakis1.csv + taze_bakis2.csv -> taze_etiket.csv
+  LC_ALL=C python -m scripts.yol_taze sayfa      # Kuzey'in kor kontrolu -> outputs/yol_kontrol/yol_kontrol_2.html
+  LC_ALL=C python -m scripts.yol_taze olc        # gecici karsilastirma -> logs/yol_taze.md + outputs/yol_kapatma_karsilastirma_2.png
+  LC_ALL=C python -m scripts.yol_taze cevap <csv>  # Kuzey'in etiketleriyle HER SEY yeniden -> logs/yol_taze_kuzey.md
 """
 import argparse
+import base64
 import csv
+import json
 import random
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
+from dr import yol_kapatma as K
 from scripts import yol_etiket as E
+from scripts import yol_kontrol as C
 
+ROOT = Path(__file__).resolve().parents[1]
+ESKI_NO = 48                                   # ilk 60'tan; taze sinamaya karismaz
+SAYFA_N, DIGER_N, ACIK_N = 40, 12, 12          # en cok 40 resim; kapalilarin hepsi oncelikli
+KARSILASTIR = ("S0", "S1-10", "S1-15", "S3", "S7")
+ROTA = ("S0", "S1-15", "S7")
 TOHUM, ILK_NO, KARO, SUTUN, SATIR = 0, 101, 520, 3, 2
 
 
@@ -85,12 +98,214 @@ def birlestir():
     print("son:", dict(Counter(E.son_etiket(A[n], B[n]) for n in no)))
 
 
+def etiket_oku():
+    return {int(r["no"]): r["etiket"] for r in E.oku("taze_etiket.csv")}
+
+
+def liste(etiket, tohum=TOHUM):
+    """Ikinci kontrol sayfasinin sirasi: kapalilar + acik 12 + parca 48; kalan yer kismen ve kararsiza (en cok 12, yari yari)."""
+    rnd = random.Random(tohum)
+    G = {e: sorted(n for n, x in etiket.items() if x == e) for e in E.ETIKETLER}
+    kapali = G["kapali"] if len(G["kapali"]) < SAYFA_N else rnd.sample(G["kapali"], SAYFA_N - 1)
+    acik = rnd.sample(G["acik"], min(ACIK_N, len(G["acik"]), SAYFA_N - 1 - len(kapali)))
+    yer = min(DIGER_N, SAYFA_N - 1 - len(kapali) - len(acik))
+    kismen = rnd.sample(G["kismen"], min(yer - yer // 2, len(G["kismen"])))
+    out = kapali + acik + kismen + rnd.sample(G["kararsiz"], min(yer // 2, len(G["kararsiz"]))) + [ESKI_NO]
+    rnd.shuffle(out)
+    return out
+
+
+TANIM = """<p>Açık mavi çizgi bir yol parçasıdır. Fotoğraf depremden sonra uydudan çekildi. Çizgiyi <b>baştan sona, iki ucu dahil</b> izleyin
+ve <b>en kötü noktaya</b> göre karar verin.<br><b>Açık:</b> yolun hiçbir yerinde, kenarı dahil, moloz yok.
+<b>Kısmen:</b> yolda az da olsa moloz var ama bir araç geçebilir. <b>Kapalı:</b> bir noktada moloz yolu kesiyor ya da araç geçecek yer yok;
+çizgi molozun içinden geçiyor ya da içinde bitiyorsa da kapalıdır. Yandaki öbür yol, kaldırım ve boş arsa geçiş sayılmaz.
+Göremiyorsanız tahmin etmeyin, "görünmüyor" deyin.</p>
+"""
+
+
+def sayfa_html(R):
+    a, b = C.SAYFA.index("<p>Açık mavi"), C.SAYFA.index('<div class="g"><b id="n">')
+    s = C.SAYFA[:a] + TANIM + C.SAYFA[b:]
+    s = s.replace('"yol_kontrol"', '"yol_kontrol_2"').replace("yol_kontrol_cevap.csv", "yol_kontrol_2_cevap.csv")
+    return s.replace("<title>Yol kontrolü</title>", "<title>Yol kontrolü 2</title>").replace("__RESIMLER__", json.dumps(R))
+
+
+def _jpg(r):
+    import cv2
+    return base64.b64encode(cv2.imencode(".jpg", E.resim(r, numara=False)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 90])[1]).decode()
+
+
+def sayfa():
+    S = {int(r["no"]): r for r in E.oku("taze_secim.csv")}
+    S[ESKI_NO] = next(r for r in E.oku("secim.csv") if int(r["no"]) == ESKI_NO)
+    with ProcessPoolExecutor(6) as h:
+        R = list(h.map(_jpg, [S[n] for n in liste(etiket_oku())]))
+    yol = E.CIKTI / "yol_kontrol_2.html"
+    yol.write_text(sayfa_html(R), encoding="utf-8")
+    print(yol, len(R), "resim, {:.1f} MB".format(yol.stat().st_size / 1e6))
+
+
+def ozet(durum, etiket):
+    """durum: {no: "kapali" | "belirsiz" | ""} (kuralin dedigi); etiket: {no: etiket}. -> sayilar"""
+    def n(e, d):
+        return sum(durum[i] == d for i, x in etiket.items() if x == e)
+    top = {e: sum(x == e for x in etiket.values()) for e in ("kapali", "kismen", "acik")}
+    return {"kapali": top["kapali"], "kapali_kapatti": n("kapali", "kapali"), "kapali_belirsiz": n("kapali", "belirsiz"),
+            "uyarisiz_kapali": n("kapali", ""), "kismen": top["kismen"], "kismen_kapatti": n("kismen", "kapali"),
+            "kismen_belirsiz": n("kismen", "belirsiz"), "acik": top["acik"], "acik_kapatti": n("acik", "kapali"),
+            "acik_belirsiz": n("acik", "belirsiz")}
+
+
+def karar(T):
+    """Onceden sabitlenen secim kurali (docs/YOL_KAPATMA.md, 8.4)."""
+    a, b = T["S7"], T["S1-15"]
+    return "S7" if a["uyarisiz_kapali"] <= b["uyarisiz_kapali"] and a["acik_kapatti"] < b["acik_kapatti"] else "S1-15"
+
+
+def isle(etiket, cevap):
+    """Kuzey'in cevaplari yapay zekanin etiketinin yerine gecer; "gorunmuyor" = kararsiz. -> (yeni etiketler, {no: cevap}, 48'in cevabi)"""
+    L = liste(etiket)
+    if set(cevap) != set(range(1, len(L) + 1)) or set(cevap.values()) - set(C.CEVAPLAR):
+        raise SystemExit("CSV'de 1-{} arasi her resim icin bir cevap olmali: {}".format(len(L), ", ".join(C.CEVAPLAR)))
+    V = {L[i - 1]: ("kararsiz" if c == "gorunmuyor" else c) for i, c in cevap.items()}
+    eski = V.pop(ESKI_NO)
+    return {**etiket, **V}, V, eski
+
+
+def durumlar(G, br, engel):
+    """-> {secenek: {no: kapali/belirsiz/""}}, 181 taze parca. S3'un gecikmesi uyari sayilmaz (rota programi onu belirsiz gostermez)."""
+    from scripts import yol_kapatma as Y
+    P = [(int(r["no"]), (int(r["u"]), int(r["v"]), int(r["k"])), float(r["bas_m"]), float(r["son_m"]), None) for r in E.oku("taze_secim.csv")]
+    out = {}
+    for s in KARSILASTIR:
+        S = K.uygula(G, br, K.SECENEKLER[s], engel)
+        yer = {(u, v, k): r for r in S for u, v, k, _ in r["yol"]["kenarlar"]}
+        kapali = Y.etiket_karari(S, P)
+        out[s] = {no: "kapali" if kapali[no] else "belirsiz" if yer[a]["belirsiz"] else "" for no, a, *_ in P}
+    return out
+
+
+def belirsizden_gecen(G, S, cift):
+    """Acik rotalarin kacinda en az bir belirsiz yol var."""
+    import networkx as nx
+
+    from dr.routing import edge_cost
+    H, B = K.grafa_yaz(G, S), {(u, v) for r in S if r["belirsiz"] for u, v, *_ in r["yol"]["kenarlar"]}
+    n = 0
+    for s, t in cift:
+        try:
+            yol = nx.shortest_path(H, s, t, weight=edge_cost)
+        except nx.NetworkXNoPath:
+            continue
+        n += any(e in B for e in zip(yol[:-1], yol[1:]))
+    return n
+
+
+def tablo(T):
+    out = ["| Seçenek | Kapalıyı kapattı | Kapalıya yalnız belirsiz dedi | Uyarısız kapalı | Kısmeni kapattı / belirsiz | Açığı yanlış kapattı | Açığa belirsiz dedi |",
+           "|---|---|---|---|---|---|---|"]
+    for s, t in T.items():
+        out.append("| {} | {kapali_kapatti} / {kapali} | {kapali_belirsiz} | {uyarisiz_kapali} | {kismen_kapatti} / {kismen_belirsiz} ({kismen}) | {acik_kapatti} / {acik} | {acik_belirsiz} |".format(s, **t))
+    return out
+
+
+def hesapla(cevap=None):
+    from dr import islahiye as I
+    from dr.routing import load_graph
+    from scripts import yol_kapatma as Y
+    from scripts.model_rota_etkisi import ciftler
+    etiket = etiket_oku()
+    kim = "yapay zekâ (geçici)"
+    out = ["# Taze sınama: 181 yol parçası\n", "Yöntem ve seçim kuralı ölçümden önce yazıldı (docs/YOL_KAPATMA.md, Bölüm 8). Betik: `scripts/yol_taze.py`.\n"]
+    if cevap is not None:  # bos CSV de denetlenir (isle hata verir)
+        yeni, V, eski = isle(etiket, cevap)
+        kim = "Kuzey'in kontrolünden sonra"
+        g = {n: c for n, c in V.items() if etiket[n] != "kararsiz" and c != "kararsiz"}
+        out += ["## Uyum\n", "İkisinin de karar verdiği {} parçada uyum: {} / {}.\n".format(len(g), sum(etiket[n] == c for n, c in g.items()), len(g)),
+                "| Yapay zekâ | Kuzey: açık | kısmen | kapalı | görünmüyor |", "|---|---|---|---|---|"]
+        out += ["| {} | {} |".format(e, " | ".join(str(sum(etiket[n] == e and c == k for n, c in V.items())) for k in ("acik", "kismen", "kapali", "kararsiz")))
+                for e in ("acik", "kismen", "kapali", "kararsiz")]
+        E60, L60 = C.etiket_oku(), C.liste(C.etiket_oku())
+        ilk = {L60[i - 1]: ("kararsiz" if c == "gorunmuyor" else c) for i, c in C.cevap_oku(E.KLASOR / "kuzey_cevap.csv").items()}
+        kap = {s: v["kapatir"] for s, v in json.loads((ROOT / "logs/yol_kapatma_islahiye.json").read_text())["etiket"].items()}
+        s60, T60 = C.oneri(kap, {**E60, **ilk, ESKI_NO: eski})
+        out += ["", "## İlk 60: parça {} işlendi\n".format(ESKI_NO), "Yapay zekâ: {}, Kuzey: {}. İlk 60'ın seçim kuralı şimdi **{}** diyor.\n".format(E60[ESKI_NO], eski, s60),
+                "| Seçenek | Kapalıyı yakalama | Açığı yanlış kapatma |", "|---|---|---|"]
+        out += ["| {} | {} / {} | {} / {} |".format(s, *t) for s, t in T60.items()] + [""]
+        etiket = yeni
+    br, engel = I.bright(3)[0], I.binalar()
+    D = durumlar(load_graph(*I.genis_kutu(), tarih=I.TARIH), br, engel)
+    T = {s: ozet(d, etiket) for s, d in D.items()}
+    say = {e: sum(x == e for x in etiket.values()) for e in E.ETIKETLER}
+    out += ["## Etiketle karşılaştırma, {} (BRIGHT yıkık binalarıyla)\n".format(kim),
+            "Etiketler: {acik} açık, {kismen} kısmen, {kapali} kapalı, {kararsiz} kararsız (karşılaştırmaya girmez).\n".format(**say),
+            *tablo(T), "", "**Önceden yazılan kuralın seçtiği: {}**{}\n".format(karar(T), "" if cevap is not None else " (geçici; son karar Kuzey'in kontrolünden sonra)")]
+    G = Y.graf(I.MERKEZ)
+    kay = {"model": Y._kutuda(I.isaretler()["kapat"], I.MERKEZ), "bright": Y._kutuda(br, I.MERKEZ)}
+    with ProcessPoolExecutor(6) as h:
+        R = Y.olc("merkez", G, G, I.MERKEZ, kay, engel, ROTA, h)[0]
+    out += ["## Rota sonuçları (yalnız rapor, seçimde kullanılmaz)\n",
+            "İslahiye merkezi, 1 km × 1 km, 1000 çift, tohum 0. Etiketlerden bağımsızdır.\n",
+            "| Bina kaynağı | Seçenek | Kapanan yol | Belirsiz yol | Açık rota | Belirsiz yoldan geçen açık rota | Ort. uzama | Adres erişimi |", "|---|---|---|---|---|---|---|---|"]
+    cift, rota = ciftler(G), {}
+    for k, x in R["kaynak"].items():
+        for r in x["secenek"]:
+            S = K.uygula(G, kay[k], K.SECENEKLER[r["ad"]], engel)
+            r["belirsizden"] = belirsizden_gecen(G, S, cift) if any(q["belirsiz"] for q in S) else 0
+            rota.setdefault(k, {})[r["ad"]] = r
+            out.append("| {} | {} | {} / {} | {} | %{} | {} / {} | {} m | %{} |".format(
+                {"model": "Model işaretleri", "bright": "BRIGHT gerçek yıkık"}[k], r["ad"], r["kapanan"], r["yol"], r["gecikmeli"], Y.f(100 * r["acik"]),
+                r["belirsizden"], round(1000 * r["acik"]), Y.f(r["uzama_m"], 0), Y.f(100 * r["adres"])))
+    ad = "yol_taze_kuzey" if cevap is not None else "yol_taze"
+    (ROOT / "logs/{}.md".format(ad)).write_text("\n".join(out) + "\n")
+    (ROOT / "logs/{}.json".format(ad)).write_text(json.dumps({"etiket": T, "karar": karar(T), "rota": rota, "durum": D}, ensure_ascii=False, indent=1))
+    print("\n".join(out))
+    sekil(G, kay["model"], rota["model"])
+
+
+def sekil(G, P, rota):
+    """S0, S1 (15 m), S7 yan yana; siyah-beyaz baskida okunur."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
+    from dr import islahiye as I
+    from scripts.yol_kapatma import f
+    x0, y0, x1, y1 = I.MERKEZ
+    fig, ax = plt.subplots(1, 3, figsize=(18, 7))
+    for a, (s, ad) in zip(ax, (("S0", "S0: bugünkü kural, 25 m"), ("S1-15", "S1: 15 m"), ("S7", "S7: genişlik + 15 m belirsiz"))):
+        for r in K.uygula(G, P, K.SECENEKLER[s]):
+            stil = dict(color="black", lw=3.4, zorder=4) if r["kapali"] else dict(color="black", lw=1.8, ls=(0, (2, 1.4)), zorder=3) if r["belirsiz"] else dict(color="0.74", lw=1.1, zorder=2)
+            a.plot(*r["yol"]["cizgi"].xy, **stil)
+        for p in P:
+            a.fill(*p.exterior.xy, facecolor="white", edgecolor="black", hatch="/////", lw=0.8, zorder=5)
+        t = rota[s]
+        a.set_title("{}\n{} yol kapalı, {} belirsiz, açık rota %{}".format(ad, t["kapanan"], t["gecikmeli"], f(100 * t["acik"])), fontsize=13)
+        a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([])
+        a.set_xlim(x0 - 30, x1 + 30); a.set_ylim(y0 - 30, y1 + 30)
+        a.plot([x0, x0 + 200], [y0 - 12] * 2, color="black", lw=2)
+        a.text(x0 + 210, y0 - 18, "200 m", fontsize=10)
+    fig.legend(handles=[Line2D([], [], color="black", lw=3.4, label="Kapatılan yol"), Line2D([], [], color="black", lw=1.8, ls=(0, (2, 1.4)), label="Belirsiz yol (+50 m)"),
+                        Line2D([], [], color="0.74", lw=1.1, label="Açık sayılan yol"), Patch(facecolor="white", edgecolor="black", hatch="/////", label="Modelin yıkık dediği bina")],
+               loc="lower center", ncol=4, frameon=False, fontsize=11)
+    fig.text(0.5, 0.955, "İslahiye merkezi, 1 km × 1 km, 5 Şubat 2023 yol ağı (© OpenStreetMap katkıcıları)", ha="center", fontsize=11)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.86, bottom=0.07, wspace=0.03)
+    fig.savefig(ROOT / "outputs/yol_kapatma_karsilastirma_2.png", dpi=150)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("is_", choices=("sec", "kesit", "birlestir"))
+    p.add_argument("is_", choices=("sec", "kesit", "birlestir", "sayfa", "olc", "cevap"))
+    p.add_argument("csv", nargs="?")
     a = p.parse_args(argv)
+    if (a.is_ == "cevap") != bool(a.csv):
+        p.error("CSV dosyasi yalniz cevap icin verilir")
     import pyproj  # noqa: F401
-    {"sec": sec, "kesit": kesit, "birlestir": birlestir}[a.is_]()
+    if a.is_ == "cevap":
+        return hesapla(C.cevap_oku(a.csv))
+    {"sec": sec, "kesit": kesit, "birlestir": birlestir, "sayfa": sayfa, "olc": hesapla}[a.is_]()
 
 
 if __name__ == "__main__":

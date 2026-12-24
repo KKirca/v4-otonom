@@ -197,3 +197,49 @@ Ortak hata: yolun **ortasına** ve genel haline bakıldı, **en kötü noktasın
 - Son karar Kuzey'in ikinci kontrolünden sonra verilir; Kuzey'in etiketi yapay zekânınkinin yerine geçer.
 
 **Ölçmeden önce görülen sınır: bu kural S7'yi neredeyse tanımı gereği seçer.** S7, 15 m içindeki her yolu ya kapatır ya belirsiz yapar; bu yüzden uyarısız kapalısı S1'den (15 m) fazla olamaz. S7'nin kapattığı yollar da neredeyse her zaman S1'in kapattıklarının içindedir. Yani kural ancak eşitlikte S1 der. S7'nin bedeli başka yerde ortaya çıkar: **kapalı bir yolu kapatmayıp yalnız "belirsiz" demesi**, araç oradan geçirilebilir demektir. Seçim kuralı değiştirilmedi, ama her seçenek için şu ikisi de raporlanır: kapalı olup yalnız belirsiz denen yol sayısı ve açık olup belirsiz denen yol sayısı.
+
+---
+
+# 9. TAZE SINAMA: GEÇİCİ SONUÇ (2026-12-24; Bölüm 8 ve etiketlerden sonra ölçüldü)
+
+**Etiketler yalnız yapay zekânındır. Son karar Kuzey'in ikinci kontrolünden sonra verilir.** Yöntem `d4c0ae0`, etiketler `fb9b627` ile ölçümden önce gönderildi.
+
+- 181 parça: 79 açık, 36 kısmen, 19 kapalı, 47 kararsız. İki bakış 176 / 181 aynı. İki bakışı yine aynı yapay zekâ aynı oturumda yaptı; bu bağımsız bir uyum ölçüsü değildir (ilk 60'ta %100'dü, Kuzey'le uyum 7 / 10 çıktı).
+
+| Seçenek | Kapalıyı kapattı | Kapalıya yalnız belirsiz dedi | Uyarısız kapalı | Açığı yanlış kapattı | Açığa belirsiz dedi |
+|---|---|---|---|---|---|
+| S0, 25 m | 19 / 19 | 0 | 0 | 61 / 79 | 0 |
+| S1, 10 m | 17 / 19 | 0 | 2 | 15 / 79 | 0 |
+| S1, 15 m | 19 / 19 | 0 | 0 | 34 / 79 | 0 |
+| S3, genişlik | 17 / 19 | 0 | 2 | 15 / 79 | 0 |
+| **S7** | 17 / 19 | 2 | 0 | **15 / 79** | 19 |
+
+S3'ün +50 m gecikmesi uyarı sayılmadı, çünkü rota programı onu "belirsiz" diye göstermez.
+
+**Kuralın geçici seçimi: S7.** Uyarısız kapalı S1 (15 m) ile eşit (0), açığı yanlış kapatma 34 yerine 15.
+
+| Bina kaynağı | Seçenek | Kapanan / belirsiz yol (275) | Açık rota | Belirsiz yoldan geçen açık rota | Ort. uzama | Adres erişimi |
+|---|---|---|---|---|---|---|
+| Model | S0 | 54 / 0 | %63,7 | 0 | 139 m | %52,7 |
+| Model | S1, 15 m | 31 / 0 | %77,1 | 0 | 96 m | %66,2 |
+| Model | S7 | 20 / 11 | %80,7 | 142 / 807 | 77 m | %73,6 |
+| BRIGHT | S0 | 129 / 0 | %7,6 | 0 | 39 m | %4,1 |
+| BRIGHT | S1, 15 m | 110 / 0 | %15,6 | 0 | 39 m | %9,1 |
+| BRIGHT | S7 | 70 / 40 | %63,9 | 520 / 639 | 28 m | %41,3 |
+
+Rota sayıları yalnız rapordur, seçimde kullanılmadı. Şekil: `outputs/yol_kapatma_karsilastirma_2.png`. Tam çıktı: `logs/yol_taze.md`.
+
+**Zayıf yanları:**
+- Kural S7'yi neredeyse tanımı gereği seçiyor (Bölüm 8.4). Asıl soru, S7'nin kapatmayıp yalnız "belirsiz" dediği kapalı yolların kabul edilip edilmeyeceğidir: 2 / 19 (parça 190 ana cadde, 256 ara sokak). Araç bu yollara yönlendirilebilir.
+- Gerçek yıkık binalarla S7'nin açık rotalarının 520 / 639'u en az bir belirsiz yoldan geçiyor. "Açık rota arttı" diye okunmamalı.
+- 19 kapalı parça birbirinden bağımsız değil: bir kısmı aynı yıkıntının çevresinde. Bazılarında (159, 187, 280) harita çizgisi yolun biraz yanında, yıkılan binanın üstünde duruyor; tanım gereği kapalı sayıldılar.
+- Etiketin "bir araç geçecek yer" ölçütü ile S7'nin 3,5 m'si aynı düşünceye dayanıyor. Bu, S3 ve S7'nin işine yarayabilir.
+- 181 parça yeni ama aynı ilçeden. Başka ilçede sınanmadı; Kahramanmaraş'ta ölçülmedi.
+
+## 9.1 İkinci kontrol
+
+`outputs/yol_kontrol/yol_kontrol_2.html`: 40 resim = kapalıların hepsi (19) + rastgele 12 açık + rastgele 4 kısmen + rastgele 4 kararsız + ilk 60'tan parça 48. Kapalıların hepsi girsin diye kısmen ve kararsız toplamı 12 yerine 8 oldu. Hangi resmin hangisi olduğu sayfada yazmaz. CSV gelince tek komut:
+
+`LC_ALL=C python -m scripts.yol_taze cevap <csv>`
+
+Uyumu ölçer, Kuzey'in etiketini yapay zekânınkinin yerine koyar, parça 48'i yalnız ilk 60'a işler, bütün tabloları ve şekli yeniden üretir, seçim kuralını uygular (`logs/yol_taze_kuzey.md`).

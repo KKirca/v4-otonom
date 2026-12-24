@@ -4,7 +4,7 @@
 
 | # | Öneri | Fayda | Süre | Risk | Kanıt |
 |---|---|---|---|---|---|
-| 1 | **K-19'a karar verin** (23 resimlik kontrol bitti, öneri değişmedi) | Yol kapatma kuralı insan kontrolüne dayanır; jüri sorusunun cevabı olur | Kuzey: 1 karar | Öneri değişebilir (karar tek yola dayanıyor) | `docs/YOL_KAPATMA.md` |
+| 1 | **İkinci yol kontrolünü bitirin** (40 resim), sonra K-19'a karar verin | Yol kapatma kuralı insan kontrolüne dayanır; jüri sorusunun cevabı olur | Kuzey: 40 resim, 1 karar | Geçici seçim S7, kapalı yolların bir kısmına yalnız "belirsiz" diyor | `docs/YOL_KAPATMA.md` |
 | 2 | **Onaydan sonra yeni kuralı Kahramanmaraş'ta bir kez ölçün**, yol ağını 1 km geniş alın, dışarıyı "bilinmiyor" gösterin | Açık rotasız çiftlerin yaklaşık yarısı saha sınırından geliyor | Ölçüm 1 dakikadan az, sayfada gösterim ayrı iş | Dışarıdaki hasar bilinmiyor, "açık" sanılabilir | S0 %31,1 → S0+S6 %63,8 |
 | 3 | **Görüntüyü 8 yönde çevirip ortalayın** (eğitim yok) | İslahiye'de yanlış "kapat" 8 → 3, doğru 32 → 31 | Kod hazır, tahmin 8 kat uzun | Tek ilçede ölçüldü; T yeniden seçilmeli, yeni sahada doğrulanmalı | AP 0,570 → 0,617, fark aralığı 0,004 … 0,088 (`logs/islahiye_hata.md`) |
 | 4 | **Açık rota yoksa engelleri numaralı gösterin** | Kullanıcı kaç engel, nerede ve neden olduğunu görür | Küçük sayfa değişikliği | "Geçilebilir" sanılabilir | İslahiye'de medyan 2 engel |
@@ -35,7 +35,7 @@ Kural önceden yazılıp bir kez ölçülürse değerlidir. HOTOSM ile eğitim y
 
 ## Projenin bitmesi için kesin gerekenler
 
-1. Kuzey'in K-19 kararı (23 resimlik kontrol bitti) (kabul ya da ret; ikisi de projeyi bitirir).
+1. Kuzey'in ikinci kontrolü (40 resim) ve K-19 kararı (kabul ya da ret; ikisi de projeyi bitirir).
 2. `adim6-bright` ve bu dalın gözden geçirilip birleştirilmesi (Yusuf ve Kuzey).
 3. İkinci bilgisayarda README ile kurulum denemesi (`DURUM.md`, Adım 1'de açık kalan madde).
 4. Tez taslağındaki "KAYNAK YOK" notlarının kapatılması, köşeli parantezlerin silinmesi.
