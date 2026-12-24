@@ -1,0 +1,60 @@
+"""K-18: run_pipeline varsayilani temiz model + Microsoft; eski model yalniz acikca istenince (internetsiz, modelsiz)."""
+import sys
+
+import numpy as np
+import pytest
+
+rasterio = pytest.importorskip("rasterio")
+
+from dr import model_isaret as M
+from scripts import run_pipeline as P
+from tests.conftest import ADIM, CRS, X0, Y0, _geri, sahte_sehir
+
+
+@pytest.fixture
+def ortam(tmp_path, monkeypatch):
+    G, A, B = sahte_sehir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(P, "load_graph", lambda *a, **k: G)
+    monkeypatch.setitem(sys.modules, "dr.infer", None)  # eski model yolu acilirsa ImportError
+    with rasterio.open("g.tif", "w", driver="GTiff", height=60, width=60, count=3, dtype="uint8", crs=CRS,
+                       transform=rasterio.transform.from_origin(X0 - 50, Y0 + 550, 10, 10)) as r:
+        r.write(np.full((3, 60, 60), 90, "uint8"))
+    return G, A, B
+
+
+def test_varsayilan_isaret_dosyasini_kullanir(ortam):
+    from shapely.geometry import Point
+    from shapely.ops import transform
+    G, A, B = ortam
+    bina = [transform(_geri, Point(X0 + 2.5 * ADIM, Y0 + k * ADIM).buffer(12)) for k in (2, 4)]
+    M.yaz(M.dosya("s"), bina, [0.9, 0.55], 0.6)
+    img, prob, G2, yol, *_ = P.run("g.tif", None, A, B, isaret="s")
+    assert G2[14][15][0]["neden"] == "model" and G2[26][27][0]["uncertain"] and not G2[26][27][0].get("closed")
+    assert yol and np.unique(prob).tolist() == pytest.approx([0, 0.55, 1])
+
+
+def test_harita_yoksa_eski_modele_dusmez(ortam):
+    _, A, B = ortam
+    with pytest.raises(SystemExit, match="Microsoft bina haritasi"):
+        P.run("g.tif", None, A, B)
+
+
+def test_isaret_dosyasi_yoksa_acik_hata(ortam):
+    _, A, B = ortam
+    with pytest.raises(SystemExit, match="isaret dosyasi yok"):
+        P.run("g.tif", None, A, B, isaret="yok")
+
+
+def test_oncesi_goruntu_eski_model_ister(ortam):
+    _, A, B = ortam
+    with pytest.raises(SystemExit, match="--model eski"):
+        P.run("g.tif", None, A, B, pre_path="g.tif", isaret="s")
+
+
+def test_eski_model_yalniz_istenince(ortam, monkeypatch):
+    _, A, B = ortam
+    cagri = []
+    monkeypatch.setattr(P, "eski_model", lambda G, img, *a, **k: (cagri.append(1), (np.zeros(img.shape[:2]), 0, 0))[1])
+    P.run("g.tif", None, A, B, model="eski")
+    assert cagri == [1]
