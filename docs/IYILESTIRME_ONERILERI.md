@@ -6,10 +6,10 @@
 
 | # | Öneri | Fayda | Süre | Risk | Kanıt |
 |---|---|---|---|---|---|
-| 1 | **K-19'a karar verin** (ikinci kontrol bitti, seçilen kural S7) | Yol kapatma kuralı insan kontrolüne dayanır; jüri sorusunun cevabı olur | Kuzey: 1 karar | S7 kapalı 20 yolun 2'sine yalnız "belirsiz" dedi | `docs/YOL_KAPATMA.md` |
-| 2 | **Onaydan sonra yeni kuralı Kahramanmaraş'ta bir kez ölçün**, yol ağını 1 km geniş alın, dışarıyı "bilinmiyor" gösterin | Açık rotasız çiftlerin yaklaşık yarısı saha sınırından geliyor | Ölçüm 1 dakikadan az, sayfada gösterim ayrı iş | Dışarıdaki hasar bilinmiyor, "açık" sanılabilir | S0 %31,1 → S0+S6 %63,8 |
+| 1 | ~~K-19'a karar verin~~ (yapıldı, kural S7) | Yol kapatma kuralı insan kontrolüne dayanır; jüri sorusunun cevabı olur | Kuzey: 1 karar | S7 kapalı 20 yolun 2'sine yalnız "belirsiz" dedi | `docs/YOL_KAPATMA.md` |
+| 2 | ~~Onaydan sonra yeni kuralı Kahramanmaraş'ta bir kez ölçün~~ (yapıldı), yol ağını 1 km geniş alın, dışarıyı "bilinmiyor" gösterin | Açık rotasız çiftlerin yaklaşık yarısı saha sınırından geliyor | Ölçüm 1 dakikadan az, sayfada gösterim ayrı iş | Dışarıdaki hasar bilinmiyor, "açık" sanılabilir | S0 %31,1 → S0+S6 %63,8 |
 | 3 | **Görüntüyü 8 yönde çevirip ortalayın** (eğitim yok) | İslahiye'de yanlış "kapat" 8 → 3, doğru 32 → 31 | Kod hazır, tahmin 8 kat uzun | Tek ilçede ölçüldü; T yeniden seçilmeli, yeni sahada doğrulanmalı | AP 0,570 → 0,617, fark aralığı 0,004 … 0,088 (`logs/islahiye_hata.md`) |
-| 4 | **Açık rota yoksa engelleri numaralı gösterin** | Kullanıcı kaç engel, nerede ve neden olduğunu görür | Küçük sayfa değişikliği | "Geçilebilir" sanılabilir | İslahiye'de medyan 2 engel |
+| 4 | ~~Açık rota yoksa engelleri numaralı gösterin~~ (yapıldı) | Kullanıcı kaç engel, nerede ve neden olduğunu görür | Küçük sayfa değişikliği | "Geçilebilir" sanılabilir | İslahiye'de medyan 2 engel |
 | 5 | **HOTOSM Nurdağı'nı yalnız "yıkıkları buluyor mu" testi yapın** | Üçüncü şehirde bağımsız sayı | Karolar hazır, kural yazılmalı | Yanlış işaret ölçülemez (aşağıda) | 59 karo, 437 yıkık bina (`docs/HOTOSM_HAZIRLIK.md`) |
 
 ## Yapmaya değmeyenler
@@ -38,7 +38,7 @@ Kural önceden yazılıp bir kez ölçülürse değerlidir. HOTOSM ile eğitim y
 ## Projenin bitmesi için kesin gerekenler
 
 1. ~~K-19 kararı~~: kabul edildi ve uygulandı.
-2. `adim6-bright` ve bu dalın gözden geçirilip birleştirilmesi (Yusuf ve Kuzey).
+2. Tek PR: `iyilestirme-analiz` → `v4` (`docs/PR_ADIM6.md`). İnceleme ve birleştirme Yusuf ve Kuzey'de. Birleştirme provası 2026-12-25'te çakışmasız geçti.
 3. İkinci bilgisayarda README ile kurulum denemesi (`DURUM.md`, Adım 1'de açık kalan madde).
 4. Tez taslağındaki "KAYNAK YOK" notlarının kapatılması, köşeli parantezlerin silinmesi.
 5. Gösterim bilgisayarında internetsiz bir prova (`docs/DEMO_AKISI.md`).

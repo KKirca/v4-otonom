@@ -1,6 +1,6 @@
 # Adım 6d: Temiz eğitim (xBD + BRIGHT, K-12)
 
-**Sonuç: önceden yazılan ölçüt geçti, "yeterli".** Üç tohumun sahne dışı Dice ortalaması 0,408 (sınır 0,334), en düşük tohum 0,398 (sınır 0,25). Kahramanmaraş, Adıyaman ve enkazsız kontroller **ölçülmedi**; model sahada henüz kanıtlanmadı. Varsayılan model hâlâ `post_best.pth`.
+**Sonuç: önceden yazılan ölçüt geçti, "yeterli".** Üç tohumun sahne dışı Dice ortalaması 0,408 (sınır 0,334), en düşük tohum 0,398 (sınır 0,25). Kahramanmaraş, Adıyaman ve enkazsız kontroller **ölçülmedi**; bunlar bu adımdan sonra ölçüldü (`docs/ACIKLAMA_ADIM_6E.md`). Varsayılan model K-18 ile `temiz_seed1` oldu.
 
 ## Ne yapıldı
 

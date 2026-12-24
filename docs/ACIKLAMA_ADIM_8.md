@@ -35,6 +35,6 @@ Hatalı girdi (bozuk koordinat, bölge dışı nokta, bilinmeyen AOI, κ ∉ [0,
 ## Sınırlamalar
 
 - (2026-12-24) Leaflet 1.9.4 artık `web/static/leaflet/` içinde; internet yoksa OSM altlığı yerine yol ağı çizilir. Yalnız bir bölgenin ilk yüklenişinde yol ağı için internet gerekir.
-- EMSR648 AOI'leri (AOI17, AOI16, AOI04) ve bir model bölgesi (Kahramanmaraş, K-18; `docs/ACIKLAMA_ADIM_7_MODEL.md`) seçilebilir.
+- EMSR648 AOI'leri (AOI17, AOI16, AOI04) ve iki model bölgesi (Kahramanmaraş ve İslahiye; `docs/ACIKLAMA_ADIM_7_MODEL.md`) seçilebilir. Model bölgelerinde yol kapatma kuralı da seçilir: S7 (varsayılan, K-19) ya da 25 m; API'de `kural=S7` / `kural=25m`.
 - Geliştirme sunucusu (Flask), yalnızca yerel kullanım için (127.0.0.1). İnternete açılmamalı.
 - Birleşik senaryoda AOI17 A–B rotası 4522 m (sıvılaşma ve fay bu rotayı etkilemiyor, Adım 4–5).

@@ -1,20 +1,26 @@
-# Adım 6: Hasar modeli yeniden eğitildi, sınandı ve rotaya bağlandı (K-10 – K-18)
+# Adım 6–7: Hasar modeli yeniden eğitildi, sınandı, rotaya bağlandı; yol kapatma kuralı S7 (K-10 – K-19)
 
-PR: `adim6-bright` → `v4` · https://github.com/Meyusun/disaster-routing/compare/v4...adim6-bright
+PR: `iyilestirme-analiz` → `v4` · https://github.com/Meyusun/disaster-routing/compare/v4...iyilestirme-analiz
+
+Tek PR budur; `adim6-bright` dalının tamamını içerir. O dal için ayrı PR gerekmez.
 
 ## Özet
 
 - Hasar modeli yeni veriyle (xBD + BRIGHT) baştan eğitildi. Önceden yazılan son ölçüm kuralını (K-17) 3 tohum da geçti; **Adım 6 bitti**.
 - Model, Microsoft bina haritası süzgeciyle rota programına ve web'e bağlandı (K-18). Program modelin yazdığı dosyayı okur, PyTorch gerekmez.
 - Web sayfası internetsiz çalışıyor ve çift tıkla açılabiliyor.
-- **Bilinmesi gereken:** K-18'in 25 m kuralı çok yol kapatıyor: Kahramanmaraş merkezinde rastgele çiftlerin yalnız %31,1'inde rota kalıyor. K-19 ile (`iyilestirme-analiz` dalı, bu PR'da değil) kural S7 oldu; sonucu aşağıda. Model işareti kesin bilgi değildir; sayfada bu uyarı hep durur.
+- Modelin işaretlediği binalarda **varsayılan yol kapatma kuralı S7'dir** (K-19): yolun genişliğine ve ölçülmüş enkaz mesafesine bakar. Eski 25 m kuralı (K-18) çok yol kapatıyordu; sayfada ve `--kural 25m` ile seçenek olarak duruyor.
+- **Bilinmesi gereken:** S7 rotasız çifti azaltıyor, ama kazanılan rotaların neredeyse hepsi belirsiz yoldan geçiyor. İşaretlere göre açık rota oranı neredeyse aynı (%19,4 → %21,1). Model işareti kesin bilgi değildir; sayfada bu uyarı hep durur.
 
 ## Neler değişti
 
 - **Model (K-12):** `dr/temiz_model.py`, `scripts/train_temiz.py`. Kahramanmaraş eğitimin dışında tutuldu; KATE-CD ve EBD, sızıntı bulunduğu için kullanılmadı.
-- **Varsayılan (K-18):** `temiz_seed1` + Microsoft (3 m pay). `run_pipeline` bunu kullanır; eski model yalnız `--model eski` ile çalışır.
-- **İki seviye (K-18):** olasılık ≥ 0,60 ise 25 m içindeki yol kapanır; 0,50–0,60 ise yol belirsiz olur ve +50 m gecikme alır. 0,60 yalnız İslahiye'de, önceden yazılan kuralla seçildi.
-- **Rota ve web:** `dr/model_isaret.py`, `dr/senaryo.py`, "Kahramanmaraş (model)" bölgesi.
+- **Varsayılan model (K-18):** `temiz_seed1` + Microsoft (3 m pay). `run_pipeline` bunu kullanır; eski model yalnız `--model eski` ile çalışır.
+- **İki seviye (K-18):** olasılık ≥ 0,60 olan bina yolu S7 ile kapatır; 0,50–0,60 olanın 25 m içindeki yol belirsiz olur ve +50 m gecikme alır. 0,60 yalnız İslahiye'de, önceden yazılan kuralla seçildi.
+- **S7 (K-19):** enkazdan sonra yolda 3,5 m'den az yer kalıyorsa yol kapanır; kalıyorsa ama bina 15 m içindeyse belirsiz olur, +50 m gecikme alır. Yalnız modelin işaretlediği binalar için; EMSR blokları 25 m'de.
+- **Açık rota yoksa** en az riskli geçiş çizilir, engeller 1, 2, 3 diye numaralanır, nedeni ve uzunluğu yazılır. Belirsiz yoldan geçen rotaya "açık" denmez.
+- **Saha dışı:** model bölgelerinde yol ağı 1 km genişler, dışarısı "bilinmiyor" renginde çizilir.
+- **Rota ve web:** `dr/model_isaret.py`, `dr/senaryo.py`, "Kahramanmaraş (model)" ve "İslahiye (model)" bölgeleri.
 - **İnternetsiz sayfa:** Leaflet 1.9.4 depoda (`web/static/leaflet`, BSD-2 lisansıyla); internet yoksa yol ağı çizilir. `web/deprem-rota.desktop` ve README'de kurulum satırı.
 - **Adım 7–8 düzeltmeleri:** `duzeltme-adim78` dalı birleştirildi.
 - **Yol uzunluğu (K-15):** toplamlar çift yönlü yolu bir kez sayar.
@@ -30,7 +36,7 @@ PR: `adim6-bright` → `v4` · https://github.com/Meyusun/disaster-routing/compa
 | temiz_seed2 | 11 / 122 | 1 / 1160 | geçti |
 | temiz_seed3 | 29 / 118 | 3 / 1160 | geçti |
 
-**Modelin rotaya etkisi** (Kahramanmaraş 1 km², 2023-02-05 haritası, 1000 çift; uzunluklar üç durumda da açık rotası olan 311 çiftte):
+**Eski 25 m kuralıyla (K-18) modelin rotaya etkisi** (Kahramanmaraş 1 km², dar yol ağı, 2023-02-05 haritası, 1000 çift; uzunluklar üç durumda da açık rotası olan 311 çiftte). S7'ye geçişin nedeni bu sonuçtur:
 
 | Durum | Açık rota | Ort. uzunluk | Yıkık binaya 25 m'den yakın yol, ort. |
 |---|---|---|---|
@@ -40,9 +46,7 @@ PR: `adim6-bright` → `v4` · https://github.com/Meyusun/disaster-routing/compa
 
 Modelin kapattığı 143 yolun 121'inin (%84,6) 25 m yakınında gerçekten yıkık bina var; bütün yollarda bu oran %36,0.
 
-## K-19: yol kapatma kuralı S7 oldu (`iyilestirme-analiz` dalında)
-
-Yalnız modelin işaretlediği binalar için. Enkazdan sonra yolda 3,5 m'den az yer kalıyorsa yol kapanır; kalıyorsa ama bina 15 m içindeyse belirsiz olur. EMSR blokları 25 m'de, AOI17 4270 / 4522 m aynı. Kahramanmaraş bir kez ölçüldü (1000 çift, 1 km geniş yol ağı, 2023-02-05 haritası):
+**Varsayılan kural S7'nin sonucu (K-19).** Kural İslahiye'de 181 yeni yol parçasında, önceden yazılan seçim kuralıyla seçildi: kapalı 20 yolun 18'ini kapattı, 2'sine yalnız "belirsiz" dedi; açık 84 yolun 18'ini yanlış kapattı (25 m: 65). Kahramanmaraş bir kez ölçüldü (1000 çift, 1 km geniş yol ağı, 2023-02-05 haritası):
 
 | Ölçü | 25 m (eski kural) | S7 |
 |---|---|---|
@@ -62,24 +66,33 @@ Rotasız çift azaldı, ama kazanılan rotaların neredeyse hepsi belirsiz yolda
 ## Sınırlar
 
 - Yakınında yıkık bina olması, yolun kapalı olduğu anlamına gelmez; yol kapanmasını gösteren veri yok.
-- Yıkık binaların bir kısmı kaçıyor: yakınında yıkık bina olan 188 yolun 67'si açık kaldı.
+- Yıkık binaların bir kısmı kaçıyor: 25 m kuralında bile, yakınında yıkık bina olan 188 yolun 67'si açık kaldı.
 - 0,60 eşiği sınırda seçildi (32 / 40, tam %80).
-- K-18 ölçümünde karenin dışındaki yollar grafta yok. S7 yol ağını 1 km genişletir, ama saha dışında hasar bilinmiyor.
+- S7'nin seçildiği 181 yol parçasının 142'sinde etiketi yalnız yapay zekâ verdi, insan kontrol etmedi; hepsi tek ilçeden.
+- Eski 25 m ölçümünde karenin dışındaki yollar grafta yok. S7 yol ağını 1 km genişletir, ama saha dışında hasar bilinmiyor.
 - Model ve işaretler ticari kullanılamaz (Maxar ve xBD lisansları).
 
 ## Nasıl denenir
 
 ```bash
 env -u PYTHONPATH LC_ALL=C python -m pytest -q tests
-bash web/baslat.sh     # bölge: "Kahramanmaraş (model)", harita: 5 Şubat 2023, "Örnek A–B"
+bash web/baslat.sh     # model gerekmez; bölge: "Kahramanmaraş (model)", harita: 5 Şubat 2023, "Örnek A–B"
 ```
 
 `data/model_isaret/maras.geojson` git'te yok; ekip içinde paylaşılmalı. Dosya yoksa sayfa eksik katman uyarısı gösterir.
 
+## Birleştirme provası (2026-12-25)
+
+Ayrı bir klasörde `v4` (`296bdb1`) ile `iyilestirme-analiz` (`a33316c`) birleştirildi; prova gönderilmedi.
+
+- Çakışma yok: `v4`'ün bütün commit'leri zaten bu dalda. Birleşmiş hâl bu dalın aynısı (166 dosya, 61 commit).
+- Birleşmiş kopyada testler: `272 passed`, atlanan yok. AOI17: 4270 m / R=25 4522 m.
+- Birleştirmeyi Yusuf ve Kuzey yapacak.
+
 ## İnceleyen için
 
-- Kararlar: `KARARLAR.md` K-10 – K-18; S7 için K-19 (`iyilestirme-analiz`).
-- Açıklamalar: `docs/ACIKLAMA_ADIM_6D.md` (eğitim), `docs/ACIKLAMA_ADIM_6E.md` (son ölçüm), `docs/ACIKLAMA_ADIM_7_MODEL.md` (rotaya etkisi).
-- K-17 kuralı (`81c824d`), K-18 kuralı (`53c9e59`) ve rota ölçümünün yöntemi (`130331e`) ölçümlerden önce gönderildi.
+- Kararlar: `KARARLAR.md` K-10 – K-19 (K-16 yok; numara kullanılmadı).
+- Açıklamalar: `docs/ACIKLAMA_ADIM_6D.md` (eğitim), `docs/ACIKLAMA_ADIM_6E.md` (son ölçüm), `docs/ACIKLAMA_ADIM_7_MODEL.md` (rotaya etkisi), `docs/YOL_KAPATMA.md` (S7).
+- K-17 kuralı (`81c824d`), K-18 kuralı (`53c9e59`) ve rota ölçümünün yöntemi (`130331e`) ölçümlerden önce gönderildi. K-19 (`be4c4f7`) Kahramanmaraş'taki S7 ölçümünden (`6f1ef15`) önce yazıldı.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

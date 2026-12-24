@@ -18,6 +18,8 @@ Kaynak: Claude Code ile yapılan iki salt okuma taraması, 2026-11-27. Bir dosya
 
 ## Laptopta YOK, Kuzey'den alınacak
 
+> Bu bölüm 27 Kasım'ın durumudur. Bugün gereken dosyaların listesi ve Drive'daki yerleri: `README.md`, "Git'te olmayan dosyalar".
+
 | Dosya | V4'teki yeri | Hangi adımda |
 |---|---|---|
 | 3 kanal model | `checkpoints/post_best.pth` | 1 (model testi), 6 |

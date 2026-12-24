@@ -1,6 +1,6 @@
 # Yol kapatma kuralı: neden, seçenekler, öneri
 
-**Bölüm 0–3 ölçümden ÖNCE yazıldı ve gönderildi. Sonuçlar Bölüm 4'ten başlar.** Varsayılan kural (K-18, R = 25 m) bu çalışmada değişmez.
+**Bölüm 0–3 ölçümden ÖNCE yazıldı ve gönderildi. Sonuçlar Bölüm 4'ten başlar.** Bölüm 0–10 yazılırken varsayılan kural 25 m idi (K-18); K-19 ile S7 oldu (Bölüm 12).
 
 ## 0. Soru
 
@@ -299,7 +299,7 @@ Bu şart, yapay zekânın etiketleriyle çıkan geçici sonuç (S7: 17 / 19) gö
 ## 10.2 Ne söylenebilir, ne söylenemez?
 
 - Söylenebilir: İslahiye'de S7, 15 m kuralına göre açık yolları yarısından az yanlış kapatıyor ve kapalı yolların hepsine en azından uyarı veriyor.
-- Söylenemez: S7'nin "belirsiz" dediği yolların geçilebilir olduğu; kuralın başka ilçede aynı sonucu vereceği. Kahramanmaraş'ta henüz ölçülmedi.
+- Söylenemez: S7'nin "belirsiz" dediği yolların geçilebilir olduğu; kuralın başka ilçede aynı sonucu vereceği. Kahramanmaraş sonucu Bölüm 12'de.
 
 ---
 

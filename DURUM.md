@@ -1,7 +1,12 @@
 # DURUM
 
-**Aktif adım: `adim6-bright` → `v4` PR'ının incelenmesi** — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
-Son güncelleme: 2026-12-24
+**Aktif adım: `iyilestirme-analiz` → `v4` PR'ının incelenmesi (Yusuf ve Kuzey)** — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
+Son güncelleme: 2026-12-25
+
+**Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `272 passed`; AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
+
+## 2026-12-25 — Gece çalışması
+- İş 1 bitti: PR metni K-10 – K-19 oldu (tek PR), `v4` ile birleştirme provası çakışmasız, orada `272 passed`; eskimiş ifadeler düzeltildi.
 
 ## 2026-12-24 — K-19 uygulandı: S7 model binaları için varsayılan (dal `iyilestirme-analiz`)
 - Yusuf ve Kuzey onayladı, K-19 `KARARLAR.md`'de. Kahramanmaraş bir kez ölçüldü (`logs/maras_s7_olcum.md`, `docs/YOL_KAPATMA.md` Bölüm 12), sonuç kuralı değiştirmedi.
@@ -75,7 +80,7 @@ Son güncelleme: 2026-12-24
 - [ ] Model dosyaları ve Maxar görüntüleri ikinizin de erişebildiği bir yerde (aşağıdaki "Kuzey'den alınacaklar")
 - [ ] Kuzey sadece README'ye bakarak testleri ve `python -m scripts.run_emsr AOI17`'yi çalıştırdı
 
-## Kuzey'den alınacaklar (Yusuf'un laptopunda ve USB'de YOK)
+## Kuzey'den alınacaklar (27 Kasım'ın listesi; güncel liste ve Drive yerleri README'de)
 - `checkpoints/post_best.pth` (3 kanal model) ve `checkpoints/best_model.pth` (6 kanal model)
 - `inputs/maxar_2022-07-26_10300100D797E100.tif`, `inputs/maxar_2023-02-11_10300100E19A4400.tif`, `inputs/maxar_2023-02-28_10300100E3154100.tif`, `inputs/maxar_2023-02-07_1040010082698700.tif` (adlar: `docs/arsiv_v3/CANLI_AKIS.md`)
 - V3 notuna göre bunların hepsi `sunum_yedek.tar.gz` (367 MB) içindeydi.
@@ -94,7 +99,7 @@ Son güncelleme: 2026-12-24
 
 ## Açık sorunlar
 - `run_emsr` yol ağını internetten (Overpass) çekiyor; sunucu dolu olunca 502 hatası veriyor, tekrar denemek gerekiyor.
-- Model testi (T6) henüz hiçbir bilgisayarda V4 ile çalıştırılmadı. Model dosyaları gelince çalıştırılacak.
+- Model testi (T6) Kuzey'in bilgisayarında çalışıyor (2026-12-15'ten beri); Yusuf'unkinde eski model dosyası olmadığı için kendini atlar.
 
 ## 2026-12-15 — Adım 5: Sıvılaşma — TAMAM
 - Veri: USGS Ground Failure us6000jllz, Zhu 2017 → `data/sivilasma/`. `sivilasma_degerleri` (kenar boyunca en büyük), `sivilasma_geciktir` (eşik 0,10, gecikme = 1,0 × uzunluk; kapatmaz). Açıklama: `docs/ACIKLAMA_ADIM_5.md`.

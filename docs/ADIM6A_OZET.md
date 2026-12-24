@@ -59,7 +59,7 @@ Maxar "sonra" görüntüsü BRIGHT karosunun ızgarasına yeniden örneklendiği
 
 `outputs/bright_kontrol.png`: Antakya, Osmaniye ve İslahiye'den 4'er enkazlı karo (enkaz ≥ 1000 px, tohum 0 ile rastgele). Kırmızı: yıkılmış (3), camgöbeği: sağlam/hasarlı bina sınırı. Drive'a da yüklendi: "v4-otonom yedek 2026-12-15" klasöründe `bright_kontrol_2026-12-23.png`.
 
-Claude'un gözlemi (onay değil): Bina sınırları çoğunlukla binaların üstüne oturuyor. Kırmızı sınırlar birçok karoda çökmüş yapılara denk geliyor (Antakya 1042, İslahiye 919 ve 961). Bazı karolarda birkaç piksellik kayma var, yüksek binalar yandan çekim yüzünden eğik görünüyor (Osmaniye 789, Antakya 1064). **Resim insan onayı bekliyor.**
+Claude'un gözlemi (onay değil): Bina sınırları çoğunlukla binaların üstüne oturuyor. Kırmızı sınırlar birçok karoda çökmüş yapılara denk geliyor (Antakya 1042, İslahiye 919 ve 961). Bazı karolarda birkaç piksellik kayma var, yüksek binalar yandan çekim yüzünden eğik görünüyor (Osmaniye 789, Antakya 1064). Resmi Kuzey 2026-12-23'te onayladı (`DURUM.md`).
 
 ## Çakışma kontrolü (madde 12)
 

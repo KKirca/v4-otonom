@@ -4,7 +4,7 @@
 
 **Durum: madde 20 ve 21 bitti, madde 22 yapılmadı.** Etiket resmi (`outputs/bright_kontrol.png`) onaylanana kadar Kahramanmaraş, KATE test, `negatif_kontrol.py` ve `inputs/` Maxar görüntüleri kullanılmadı. Bu yüzden **Adım 6 ölçütü (enkazsız görüntüde açıkça daha az tespit) henüz ölçülmedi.** Sonuçlar adaydır: Eğitim, resim onaylanmadan önce Yusuf ve Kuzey'in kararıyla başladı (DURUM.md, 2026-12-23).
 
-Varsayılan model değişmedi: `dr/infer.load_model` hâlâ `checkpoints/post_best.pth`.
+Varsayılan model bu adımda değişmedi (`checkpoints/post_best.pth`). Sonradan K-18 ile `temiz_seed1` + Microsoft süzgeci oldu.
 
 ## Ayarlar (K-10)
 

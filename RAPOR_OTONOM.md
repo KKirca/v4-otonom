@@ -1,5 +1,7 @@
 # Otonom çalışma raporu: HEDEFLER.md Adım 2–8
 
+> **15 Aralık 2026'nın durumudur.** Adım 3 ve 6 sonradan bitti (K-11, K-17), varsayılan model `temiz_seed1` oldu (K-18), sayfa artık internetsiz çalışıyor. Güncel durum `DURUM.md`'de.
+
 - Tarih: 2026-12-15. Dal: `v4-otonom`. v4 ve main dallarına dokunulmadı.
 - Her sayı bir komut çıktısından alındı; ayrıntılar DURUM.md'de, yöntem açıklamaları `docs/ACIKLAMA_ADIM_<N>.md` dosyalarında.
 - Son durumda testler `52 passed`, `run_emsr AOI17` hasarsız 4270 m, R=25'te `25,26,282,ACIK,4522,253,0` veriyor. Bu temel değerler hiçbir adımda değişmedi.

@@ -1,5 +1,7 @@
 # Gidişat analizi (2026-12-24)
 
+> **Bu belge 24 Aralık sabahının durumunu anlatır.** "Kalan işler" listesindeki 1–7 o günden sonra yapıldı (K-17, K-18, K-19; `duzeltme-adim78` birleştirildi; sayfa internetsiz çalışıyor). Tek PR artık `iyilestirme-analiz` → `v4` (`docs/PR_ADIM6.md`). Güncel durum `DURUM.md`'de.
+
 ## En verimli yolda mıyız?
 
 **Bugünden sonra evet; bugüne kadar hayır.** En çok kazandıran iki şey yeni eğitim değil, ölçümdü: yanlış alarmların nerede olduğunu bulmak ve veri sızıntısını yakalamak. İlk iki eğitim turu (yaklaşık 8 saat GPU) kullanılmayan modeller üretti.
