@@ -59,11 +59,23 @@ def test_bos_csv_gecici_sonuc_gibi_yazilmaz():
         T.hesapla({})
 
 
+def test_belirsizlik_agirligi():
+    """10 acik parcanin 2'si kontrol edildi, biri kapali cikti: 5 kapali tahmin edilir. Kapali sinif tam kontrol edildi."""
+    e = {**{i: "acik" for i in range(10)}, 20: "kapali"}
+    D = {s: {i: "kapali" if i == 20 or s == "S1-15" else "" for i in e} for s in ("S1-15", "S7")}
+    b, pay = T.belirsizlik(e, {0: "acik", 1: "kapali", 20: "kapali"}, D, n=200)
+    assert b["S7"]["kapali"][0] == 6 and b["S7"]["kapali"][1:] == (1, 11)
+    assert b["S7"]["uyarisiz_kapali"][0] == 5 and b["S1-15"]["kapali_oran"] == (1, 1, 1) and b["S1-15"]["acik_oran"][0] == 1
+    assert 0 < pay < 1
+
+
 def test_ozet_ve_karar():
     e = {1: "kapali", 2: "kapali", 3: "acik", 4: "acik", 5: "kismen", 6: "kararsiz"}
     o = T.ozet({1: "kapali", 2: "", 3: "kapali", 4: "belirsiz", 5: "belirsiz", 6: "kapali"}, e)
     assert (o["kapali_kapatti"], o["kapali_belirsiz"], o["uyarisiz_kapali"], o["acik_kapatti"], o["acik_belirsiz"], o["kismen_belirsiz"]) == (1, 0, 1, 1, 1, 1)
-    k = lambda u, a: {"uyarisiz_kapali": u, "acik_kapatti": a}
+    k = lambda u, a, kk=8: {"uyarisiz_kapali": u, "acik_kapatti": a, "kapali": 10, "kapali_kapatti": kk}
+    assert T.karar({"S7": k(0, 0, 7), "S1-15": k(0, 9, 10)}) == "S1-15"  # ek sart: %70 yetmez, %80 yeter
+    assert not T.sart80({"kapali": 0, "kapali_kapatti": 0})
     assert T.karar({"S7": k(1, 3), "S1-15": k(1, 4)}) == "S7"
     assert T.karar({"S7": k(1, 4), "S1-15": k(1, 4)}) == "S1-15"   # esitlikte S1
     assert T.karar({"S7": k(2, 0), "S1-15": k(1, 9)}) == "S1-15"   # daha cok uyarisiz kapali

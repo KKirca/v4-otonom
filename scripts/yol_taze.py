@@ -21,6 +21,7 @@ from scripts import yol_kontrol as C
 
 ROOT = Path(__file__).resolve().parents[1]
 ESKI_NO = 48                                   # ilk 60'tan; taze sinamaya karismaz
+EN_AZ_YUZDE = 80                               # ek sart (docs/YOL_KAPATMA.md, 9.2)
 SAYFA_N, DIGER_N, ACIK_N = 40, 12, 12          # en cok 40 resim; kapalilarin hepsi oncelikli
 KARSILASTIR = ("S0", "S1-10", "S1-15", "S3", "S7")
 ROTA = ("S0", "S1-15", "S7")
@@ -156,10 +157,41 @@ def ozet(durum, etiket):
             "acik_belirsiz": n("acik", "belirsiz")}
 
 
+def sart80(t):
+    """9.2: "belirsiz" kapatmak sayilmaz; tam sayiyla karsilastirilir. Kapali yol yoksa sart tutmaz."""
+    return t["kapali"] > 0 and 100 * t["kapali_kapatti"] >= EN_AZ_YUZDE * t["kapali"]
+
+
+def belirsizlik(etiket, V, D, n=2000, tohum=TOHUM):
+    """Kontrol edilmeyen etiketler: her yapay zeka sinifindaki kontrol sonucu o sinifin butununu temsil eder sayilir (agirlik = sinif / kontrol).
+    Kontroller sinif icinde yeniden orneklenir; hepsi kontrol edilen sinif sabit kalir. -> {secenek: {olcu: (tahmin, alt, ust)}}, S7 secilme payi"""
+    grup = {e: [i for i, x in etiket.items() if x == e] for e in E.ETIKETLER}
+    kontrol = {e: [i for i in g if i in V] for e, g in grup.items()}
+
+    def say(ornek):
+        out = {}
+        for s in ("S1-15", "S7"):
+            t = dict.fromkeys(("kapali", "kapali_kapatti", "uyarisiz_kapali", "acik", "acik_kapatti"), 0.0)
+            for e, L in ornek.items():
+                for i in L:
+                    w, k, r = len(grup[e]) / len(L), V[i], D[s][i]
+                    if k in ("kapali", "acik"):
+                        t[k] += w
+                        t[k + "_kapatti"] += w * (r == "kapali")
+                    t["uyarisiz_kapali"] += w * (k == "kapali" and r == "")
+            out[s] = {**t, "kapali_oran": t["kapali_kapatti"] / t["kapali"] if t["kapali"] else 0.0,
+                      "acik_oran": t["acik_kapatti"] / t["acik"] if t["acik"] else 0.0}
+        return out
+    nokta, rnd = say(kontrol), random.Random(tohum)
+    B = [say({e: L if len(L) == len(grup[e]) else rnd.choices(L, k=len(L)) for e, L in kontrol.items() if L}) for _ in range(n)]
+    ara = lambda s, m: (nokta[s][m], *(sorted(b[s][m] for b in B)[int(q * (n - 1))] for q in (0.025, 0.975)))
+    return {s: {m: ara(s, m) for m in nokta[s]} for s in nokta}, sum(karar(b) == "S7" for b in B) / n
+
+
 def karar(T):
-    """Onceden sabitlenen secim kurali (docs/YOL_KAPATMA.md, 8.4)."""
+    """Onceden sabitlenen secim kurali (docs/YOL_KAPATMA.md, 8.4) ve ek sart (9.2): S7 kapalilarin en az %80'ini KAPATMALI."""
     a, b = T["S7"], T["S1-15"]
-    return "S7" if a["uyarisiz_kapali"] <= b["uyarisiz_kapali"] and a["acik_kapatti"] < b["acik_kapatti"] else "S1-15"
+    return "S7" if sart80(a) and a["uyarisiz_kapali"] <= b["uyarisiz_kapali"] and a["acik_kapatti"] < b["acik_kapatti"] else "S1-15"
 
 
 def isle(etiket, cevap):
@@ -240,6 +272,18 @@ def hesapla(cevap=None):
     out += ["## Etiketle karşılaştırma, {} (BRIGHT yıkık binalarıyla)\n".format(kim),
             "Etiketler: {acik} açık, {kismen} kısmen, {kapali} kapalı, {kararsiz} kararsız (karşılaştırmaya girmez).\n".format(**say),
             *tablo(T), "", "**Önceden yazılan kuralın seçtiği: {}**{}\n".format(karar(T), "" if cevap is not None else " (geçici; son karar Kuzey'in kontrolünden sonra)")]
+    a = T["S7"]
+    out += ["Ek şart (S7 kapalıların en az %80'ini kapatmalı): {} / {} = %{}, **{}**.\n".format(
+        a["kapali_kapatti"], a["kapali"], Y.f(100 * a["kapali_kapatti"] / max(a["kapali"], 1)), "tuttu" if sart80(a) else "TUTMADI")]
+    if cevap is not None:
+        b, pay = belirsizlik(etiket_oku(), V, D)
+        y = lambda x: "%{} (%{} – %{})".format(*(Y.f(100 * q, 0) for q in x))
+        z = lambda x: "{} ({} – {})".format(*(Y.f(q, 0) for q in x))
+        out += ["## Kontrol edilmeyen etiketlerin belirsizliği\n",
+                "Kuzey {} parçayı kontrol etti, {} parçada etiket yalnız yapay zekânın. Aşağıda kontrol sonuçları kendi sınıflarının bütününe yayıldı (%95 aralık).\n".format(len(V), len(etiket) - len(V)),
+                "| Seçenek | Tahmini kapalı yol | Kapattığı kapalı | Uyarısız kapalı | Açığı yanlış kapatma |", "|---|---|---|---|---|"]
+        out += ["| {} | {} | {} | {} | {} |".format(s, z(t["kapali"]), y(t["kapali_oran"]), z(t["uyarisiz_kapali"]), y(t["acik_oran"])) for s, t in b.items()]
+        out += ["", "Yeniden örneklemelerin %{} kadarında seçim kuralı S7 diyor.\n".format(Y.f(100 * pay, 0))]
     G = Y.graf(I.MERKEZ)
     kay = {"model": Y._kutuda(I.isaretler()["kapat"], I.MERKEZ), "bright": Y._kutuda(br, I.MERKEZ)}
     with ProcessPoolExecutor(6) as h:
