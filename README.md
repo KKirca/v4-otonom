@@ -81,6 +81,8 @@ Simgeye ilk tıklamada soru çıkarsa sağ tıklayıp "Başlatmaya izin ver" dey
 
 **İnternetsiz çalışma:** Sayfa internet istemez. İnternet varsa altta OpenStreetMap görünür, yoksa yol ağı gri çizgilerle çizilir. Bir bölgenin yol ağı ilk açılışta bir kez internetten iner ve `cache/` içinde saklanır; internetsiz kullanacağınız bölgeleri ve tarihleri önceden bir kez açın.
 
+**S7 yol kapatma seçeneği (deneme, varsayılan 25 m):** sayfada "Yol kapatma kuralı"ndan seçilir. Yalnız model bölgelerinde etkilidir: "İslahiye (model)" (`data/model_isaret/islahiye.geojson`). Kahramanmaraş'ta tek seferlik ölçüm yapılana kadar kilitlidir (`docs/YOL_KAPATMA.md`, Bölüm 11).
+
 **"Kahramanmaraş (model)" bölgesi:** `data/model_isaret/maras.geojson` dosyasını okur (git'te yok; ekip içinde paylaşın ya da `python -m scripts.model_isaret maras` ile üretin). Siyah yolları model kapattı. **Model işareti kesin değildir.** Ayrıntı: `docs/ACIKLAMA_ADIM_7_MODEL.md`.
 
 ## Model

@@ -300,3 +300,30 @@ Bu şart, yapay zekânın etiketleriyle çıkan geçici sonuç (S7: 17 / 19) gö
 
 - Söylenebilir: İslahiye'de S7, 15 m kuralına göre açık yolları yarısından az yanlış kapatıyor ve kapalı yolların hepsine en azından uyarı veriyor.
 - Söylenemez: S7'nin "belirsiz" dediği yolların geçilebilir olduğu; kuralın başka ilçede aynı sonucu vereceği. Kahramanmaraş'ta henüz ölçülmedi.
+
+---
+
+# 11. KAHRAMANMARAŞ ÖLÇÜMÜ: YÖNTEM (2026-12-24, ölçümden ÖNCE yazıldı; ölçüm YAPILMADI)
+
+**Bu ölçümün sonucu kuralı değiştirmez, yalnız raporlanır.** Kural (S7), eşik (0,60) ve ölçüler (9,4 m, 3,5 m, 15 m, 50 m) sonuç ne çıkarsa çıksın aynı kalır. Sonuç kötü çıkarsa o da olduğu gibi yazılır.
+
+- **Ne zaman:** Yusuf da onaylayıp K-19 `KARARLAR.md`'ye yazılınca, bir kez. Komut: `python -m scripts.maras_s7_olc --onay K-19`. Karar satırı yoksa ya da ölçüm dosyası varsa betik çalışmayı reddeder.
+- **Yol ağı:** 5 Şubat 2023 haritası, saha kutusunun her yandan 1 km genişletilmiş hâli. 25 m ve S7 **aynı** geniş ağda ölçülür.
+- **Çiftler:** `scripts/model_rota_etkisi.py` ile aynı 1000 kavşak çifti (tohum 0, dar ağdan seçilir). Geniş ağda bulunmayan kavşak en yakın kavşağa taşınır, sayısı yazılır.
+- **Hasar:** yalnız model işaretleri (`data/model_isaret/maras.geojson`). 0,50–0,60 arası işaretler iki kuralda da belirsizdir, bu yüzden 25 m'de de belirsiz yoldan geçen rota çıkabilir. Fay ve sıvılaşma katılmaz (önceki Kahramanmaraş ölçümleriyle aynı).
+- **Rota:** en kısa rota (uzunluk + gecikme, değişmeyen `edge_cost`). "En güvenli" rota ölçülmez.
+
+**Yazılacak sayılar (iki kural yan yana):**
+
+| Ölçü | Tanım |
+|---|---|
+| Tamamen açık rota | Rota var ve hiç belirsiz yoldan geçmiyor. Kaçının saha dışından geçtiği altına yazılır: orada hasar bilinmediği için onlara "açık" denemez |
+| Belirsiz yoldan geçen rota | Rota var ve en az bir belirsiz yoldan geçiyor |
+| Rotasız çift | Açık ya da belirsiz yoldan hiç rota yok. Bu üç sayının toplamı 1000'dir |
+| Ortalama uzama | Hasarsız geniş ağdaki rotaya göre fark (m), yalnız iki kuralda da rotası olan çiftlerde |
+| Kapanan yol | Çift yönlü yol bir kez. Kaçının 25 m yakınında BRIGHT'a göre gerçek yıkık bina olduğu ayrıca yazılır |
+| Saha dışından geçen rota | En az bir parçası saha kutusunun dışında olan rota |
+
+**Sınırlar:** yakınında yıkık bina olması yolun gerçekten kapalı olduğunu göstermez, yolların gerçek durumu bilinmiyor. Tek saha. Eski %31,1 (dar ağ, 25 m) ve %63,8 (geniş ağ, 25 m) sonuçları bilinirken yazıldı; S7'nin Kahramanmaraş sonucuna bakılmadı.
+
+**Önceden görülmesin diye:** web sayfasında S7, Kahramanmaraş için ölçüm dosyası oluşana kadar kilitlidir. Betik yalnız sahte veriyle denendi (`tests/test_maras_s7_olc.py`).

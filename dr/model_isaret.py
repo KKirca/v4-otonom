@@ -4,12 +4,15 @@ Dosya data/model_isaret/<saha>.geojson'dir; scripts/model_isaret.py yazar. Her b
 ortalama olasilik, seviye:
   "kapat"    olasilik >= T        -> R=25 m icindeki kenar kapanir (d["model"] = True, d["neden"] = "model")
   "belirsiz" 0,5 <= olasilik < T  -> kenar belirsiz + 50 m (kenar basina bir kez)
+Yukaridaki kural varsayilandir (KURALLAR[0]). kural="S7" (K-19 taslagi, SECENEK) yalniz "kapat" binalarinin yolu nasil kapattigini
+degistirir: enkazdan sonra 3,5 m'den az yer kalirsa kapali; kapanmiyor ama bina 15 m icindeyse belirsiz + 50 m (dr/yol_kapatma.py).
 T yalniz Islahiye'de secilir (docs/model_esik.json). T yoksa hicbir bina "kapat" olmaz.
 """
 import json
 from pathlib import Path
 
 KLASOR = "data/model_isaret"
+KURALLAR = ("25m", "S7")  # ilki varsayilan
 ALT, R_M, GECIKME_M = 0.5, 25.0, 50.0
 T_ADAYLARI = tuple(round(0.50 + 0.05 * i, 2) for i in range(10))  # 0,50 ... 0,95
 EN_AZ_ORAN, EN_AZ_YIKIK = 0.80, 10
@@ -73,7 +76,36 @@ def oku(yol, crs):
     return out
 
 
-def uygula(G, isaret, R=R_M, gecikme=GECIKME_M):
+def kural_denetle(kural):
+    if kural not in KURALLAR:
+        raise ValueError("Bilinmeyen yol kapatma kuralı: {}".format(kural))
+    return kural
+
+
+def _belirsiz_yap(d, gecikme):
+    d["uncertain"] = d["model_belirsiz"] = True
+    if not d.get("delay", 0.0) > 0:
+        d["delay"] = gecikme
+
+
+def _s7(G, binalar, gecikme):
+    """S7: kapanan kenara closed, 15 m icindeki obur kenara belirsiz yazar. Zaten kapali kenara dokunmaz. -> belirsiz yapilan kenarlar"""
+    from dr import yol_kapatma as K
+    belirsiz = set()
+    for r in K.uygula(G, binalar, K.SECENEKLER["S7"]):
+        for u, v, k, _ in r["yol"]["kenarlar"]:
+            d = G[u][v][k]
+            if d.get("closed", False):
+                continue
+            if r["kapali"]:
+                d["closed"] = True
+            elif r["belirsiz"]:
+                _belirsiz_yap(d, gecikme)
+                belirsiz.add((u, v, k))
+    return belirsiz
+
+
+def uygula(G, isaret, R=R_M, gecikme=GECIKME_M, kural=KURALLAR[0]):
     """Isaretleri grafa uygular. Kapali, belirsizden once gelir: kapali kenara belirsiz/gecikme yazilmaz.
 
     EMSR ya da fay zaten kapattiysa neden degismez. Gecikme bir kenara en cok bir kez eklenir; kenarda EMSR'nin
@@ -84,13 +116,15 @@ def uygula(G, isaret, R=R_M, gecikme=GECIKME_M):
 
     from dr.routing import close_edges_near
     once = {(u, v, k) for u, v, k, d in G.edges(keys=True, data=True) if d.get("closed", False)}
-    close_edges_near(G, isaret["kapat"], R=R)
+    s7 = kural_denetle(kural) == "S7"
+    belirsiz = _s7(G, isaret["kapat"], gecikme) if s7 else set()
+    if not s7:
+        close_edges_near(G, isaret["kapat"], R=R)
     kapanan = 0
     for u, v, k, d in G.edges(keys=True, data=True):
         if d.get("closed", False) and (u, v, k) not in once:
             d["model"], d["neden"] = True, "model"
             kapanan += 1
-    belirsiz = 0
     if isaret["belirsiz"]:
         kenar = ox.graph_to_gdfs(G, nodes=False)
         alan = unary_union([p.buffer(R) for p in isaret["belirsiz"]])
@@ -98,8 +132,6 @@ def uygula(G, isaret, R=R_M, gecikme=GECIKME_M):
             d = G[u][v][k]
             if d.get("closed", False):
                 continue
-            d["uncertain"] = d["model_belirsiz"] = True
-            if not d.get("delay", 0.0) > 0:
-                d["delay"] = gecikme
-            belirsiz += 1
-    return kapanan, belirsiz
+            _belirsiz_yap(d, gecikme)
+            belirsiz.add((u, v, k))
+    return kapanan, len(belirsiz)

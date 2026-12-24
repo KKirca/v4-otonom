@@ -29,7 +29,7 @@
 | 2:20 | Bölge: **Kahramanmaraş (model)**, **Deprem günü** | "Burada uzman haritası yerine kendi modelimiz var: uydu fotoğrafına bakıp yıkık binaları işaretledi. Siyah yolları o kapattı. Sarı uyarıya dikkat: bu işaret kesin değil." |
 | 3:00 | **Örnek A–B** | "Açık rota yok. Program rota uydurmuyor, en az temizlik isteyen geçişi gösteriyor: 7 kapalı parça, 350 metre." |
 | 3:30 | `outputs/yol_kapatma_karsilastirma.png` | "Çiftlerin %69'unda böyle oluyor. Nedenini araştırdık: gerçek yıkık binaları versek de rota kalmıyor. Demek ki asıl sorun modelde değil, 'yıkık binaya 25 metreden yakın yol kapanır' kuralında. Bir de sahanın kenarında yol ağını kesiyoruz." |
-| 4:20 | Aynı resim | "Fotoğraf etiketleriyle ve Elbistan'da ölçülmüş enkaz mesafeleriyle 15 metreyi öneriyoruz. Etiketleri yapay zekâ verdi, kontrol sürüyor. Bu yüzden kural henüz değişmedi." |
+| 4:20 | `outputs/yol_kapatma_karsilastirma_2.png` (isteğe bağlı canlı: Bölge **İslahiye (model)**, kural **S7**) | "Yolun genişliğine ve Elbistan'da ölçülmüş enkaz mesafesine bakan yeni bir kural seçtik: S7. 181 yeni yolda kapalı 20 yolun 18'ini kapattı, 2'sine yalnız belirsiz dedi. Etiketleri yapay zekâ verdi, 39'unu insan kontrol etti. Kural henüz varsayılan değil." |
 | 4:45 | — | "Özet: rota kısmı çalışıyor. Model yardımcı bilgi veriyor. İşaret olmaması yolun açık olduğu anlamına gelmez." |
 
 "Çiftlerin %69'u" Kahramanmaraş'taki 1 km karede ölçüldü (`logs/model_rota_etkisi.md`); şekil İslahiye'den. Sorulursa söyleyin.

@@ -50,11 +50,13 @@ def rota_riski(G, path, secim=None):
     """Rotanin gercek uzunlugu ve risk olculeri. secim: rota baska bir kopyada (guvenli_graf) bulunduysa o kopya."""
     if not path:
         return None
-    L = bel_m = gec_m = 0.0
+    L = bel_m = gec_m = dis_m = 0.0
     bel_n = gec_n = kap_n = 0
     for u, v in zip(path[:-1], path[1:]):
         d = _kullanilan(G, u, v, secim)
         L += d["length"]
+        if d.get("saha_disi", False):  # hasar bilgisi yok: "bilinmiyor"
+            dis_m += d["length"]
         if d.get("closed", False):
             kap_n += 1
         if d.get("uncertain", False):
@@ -64,7 +66,7 @@ def rota_riski(G, path, secim=None):
             gec_n += 1
             gec_m += d["length"]
     return {"uzunluk_m": L, "belirsiz_kenar": bel_n, "belirsiz_m": bel_m,
-            "gecikmeli_kenar": gec_n, "gecikmeli_m": gec_m, "kapali_kenar": kap_n}
+            "gecikmeli_kenar": gec_n, "gecikmeli_m": gec_m, "kapali_kenar": kap_n, "saha_disi_m": dis_m}
 
 
 def guvenli_graf(G, kappa=3.0):

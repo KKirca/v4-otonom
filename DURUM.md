@@ -17,7 +17,13 @@ Son güncelleme: 2026-12-24
 - **Taze sınama (181 yeni yol parçası, `docs/YOL_KAPATMA.md` Bölüm 8–9):** yeni seçenek S7. Geçici seçim S7: uyarısız kapalı 0 (15 m: 0), açığı yanlış kapatma 15 / 79 (15 m: 34 / 79), ama kapalı 2 / 19 yola yalnız "belirsiz" dedi. Etiketler yalnız yapay zekânın. Testler: `250 passed`.
 - **Kuzey'in ikinci kontrolü işlendi, son seçim S7** (`docs/YOL_KAPATMA.md` Bölüm 10): kapalıyı kapatma 18 / 20 (%90, ek şart %80 tuttu), uyarısız kapalı 0, açığı yanlış kapatma 18 / 84 (15 m: 38 / 84). Uyum: kapalı 18 / 19, kısmen 0 / 4, açık 10 / 12. 142 etiketi insan kontrol etmedi. Parça 48'i Kuzey "kısmen" gördü; ilk 60'ın önerisi 15 m'den S4'e döndü. Testler: `251 passed`.
 
-**K-19 KESİN TASLAĞI (Kuzey'in onayını bekliyor; KARARLAR.md'ye yazılmadı, uygulanmadı):**
+- **S7 seçenek olarak eklendi (2026-12-24; varsayılan 25 m):** `senaryo_kur(..., kural="S7")` ve sayfada "Yol kapatma kuralı". Yeni bölge "İslahiye (model)". Rota kodu 181 yolda `scripts/yol_taze.py` ile birebir aynı kararı veriyor (`tests/test_s7.py`). Ekran görüntüleri: `outputs/s7_ekran/` (git dışı).
+- Sayfada iki kural için de yeni: belirsiz yoldan geçen rotada uyarı, açık rota yoksa numaralı ve nedenli engeller. EMSR bölgelerinde S7 hiçbir şeyi değiştirmez.
+- **Kahramanmaraş ölçümü hazır, ÇALIŞTIRILMADI:** `scripts/maras_s7_olc.py`, yöntem `docs/YOL_KAPATMA.md` Bölüm 11. Sayfada S7 Kahramanmaraş için ölçüme kadar kilitli.
+- Testler: `271 passed`. AOI17: 4270 m / R=25 4522 m (değişmedi).
+- **Sırada:** Yusuf'un onayı → K-19 `KARARLAR.md`'ye yazılır → `python -m scripts.maras_s7_olc --onay K-19` (bir kez).
+
+**K-19 KESİN TASLAĞI (Kuzey onayladı 2026-12-24, Yusuf'un onayı bekleniyor; KARARLAR.md'ye yazılmadı, varsayılan değil):**
 1. **Kapsam:** yalnız modelin tek tek işaretlediği binalar (K-18 "kapat" işaretleri, p ≥ 0,60). EMSR blokları 25 m'de kalır; AOI17 4522 m değişmez. Modelin 0,50–0,60 işaretleri K-18'deki gibi belirsiz kalır.
 2. **Kural S7:** enkaz taşması (9,4 m) düşüldükten sonra yolda 3,5 m'den az yer kalıyorsa yol kapanır. Kapanmıyor ama bina yol çizgisine 15 m ya da daha yakınsa yol belirsiz olur, +50 m gecikme alır.
 3. **Belirsiz yol "açık" diye sunulmaz:** rota belirsiz yoldan geçiyorsa sayfa bunu yazar. Sınamada kapalı 20 yolun 2'sine yalnız "belirsiz" denmişti.

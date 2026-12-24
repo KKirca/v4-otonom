@@ -10,33 +10,37 @@ from flask import Flask, jsonify, request, send_from_directory
 from pyproj import Transformer
 from werkzeug.exceptions import HTTPException
 
-from dr.belirsiz import guvenli_graf, iki_rota, rota_farki
+from dr.belirsiz import guvenli_graf, iki_rota, rota_farki, rota_riski
 from dr.overpass import OverpassHatasi
 from dr.routing import clearing_route, nearest_node
-from dr.senaryo import MODEL_SAHALARI, graf_ozet_kutusu, katman_geojson, rota_geojson, yol_agi_geojson
+from dr.model_isaret import KURALLAR, kural_denetle
+from dr.senaryo import (MODEL_SAHALARI, bilinmiyor_geojson, engeller, graf_ozet_kutusu, katman_geojson, rota_geojson,
+                        rota_saha_disi_geojson, yol_agi_geojson)
 
 AOI_LISTESI = ["AOI17", "AOI16", "AOI04", *MODEL_SAHALARI]
 ADLAR = {ad: s["ad"] for ad, s in MODEL_SAHALARI.items()}  # listede gorunen ad; yoksa bolge kodu
 TARIHLER = {"bugun": None, "2023-02-05": "2023-02-05"}
 
 
-def _varsayilan_senaryo(aoi, tarih):
+def _varsayilan_senaryo(aoi, tarih, kural=KURALLAR[0]):
     from dr.senaryo import senaryo_kur
-    return senaryo_kur(aoi, tarih=tarih)
+    return senaryo_kur(aoi, tarih=tarih, kural=kural)
 
 
 def create_app(senaryo_fn=None):
     app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), "static"))
     senaryo_fn = senaryo_fn or _varsayilan_senaryo
-    onbellek, kilitler = {}, {(a, t): threading.Lock() for a in AOI_LISTESI for t in TARIHLER}  # bir bolge digerini bekletmez
+    onbellek, kilitler = {}, {(a, t, k): threading.Lock() for a in AOI_LISTESI for t in TARIHLER for k in KURALLAR}  # bir bolge digerini bekletmez
 
-    def senaryo(aoi, tarih_ad):
+    def senaryo(aoi, tarih_ad, kural=KURALLAR[0]):
         if aoi not in AOI_LISTESI or tarih_ad not in TARIHLER:
             raise ValueError("Bilinmeyen bolge veya tarih")
-        anahtar = (aoi, tarih_ad)
+        if kural_denetle(kural) != KURALLAR[0] and aoi not in MODEL_SAHALARI:
+            kural = KURALLAR[0]  # model isareti yok: EMSR bloklari iki kuralda da 25 m
+        anahtar = (aoi, tarih_ad, kural)
         with kilitler[anahtar]:
             if anahtar not in onbellek:
-                onbellek[anahtar] = senaryo_fn(aoi, TARIHLER[tarih_ad])
+                onbellek[anahtar] = senaryo_fn(aoi, TARIHLER[tarih_ad], **({} if kural == KURALLAR[0] else {"kural": kural}))
             return onbellek[anahtar]
 
     def on_yukle():
@@ -87,14 +91,19 @@ def create_app(senaryo_fn=None):
 
     @app.get("/api/senaryo")
     def api_senaryo():
-        G, ozet = senaryo(request.args.get("aoi", "AOI17"), request.args.get("tarih", "bugun"))
-        return jsonify({"ozet": ozet, "kutu": graf_ozet_kutusu(G),
+        kural = request.args.get("kural", KURALLAR[0])
+        G, ozet = senaryo(request.args.get("aoi", "AOI17"), request.args.get("tarih", "bugun"), kural)
+        saha = {}
+        if G.graph.get("genis"):
+            W, S, E, N = G.graph["kutu"]
+            saha = {"saha": [S, W, N, E], "bilinmiyor": bilinmiyor_geojson(G)}
+        return jsonify({**saha, "istenen_kural": kural, "ozet": ozet, "kutu": graf_ozet_kutusu(G),
                         "A": G.graph.get("varsayilan_A"), "B": G.graph.get("varsayilan_B"),
-                        "katmanlar": katman_geojson(G), "yollar": yol_agi_geojson(G)})
+                        "katmanlar": katman_geojson(G), "yollar": yol_agi_geojson(G, lambda d: not d.get("saha_disi"))})
 
     @app.get("/api/rota")
     def api_rota():
-        G, _ = senaryo(request.args.get("aoi", "AOI17"), request.args.get("tarih", "bugun"))
+        G, _ = senaryo(request.args.get("aoi", "AOI17"), request.args.get("tarih", "bugun"), request.args.get("kural", KURALLAR[0]))
         a, b = _nokta("a"), _nokta("b")
         kut = graf_ozet_kutusu(G)
         pay = 0.01
@@ -113,10 +122,12 @@ def create_app(senaryo_fn=None):
         for ad in ("en_kisa", "en_guvenli"):
             path, risk = r[ad]
             secim = guvenli_graf(G, kappa) if ad == "en_guvenli" else G  # paralel yollardan rotanin sectigi cizilir
-            out[ad] = None if path is None else {"geometri": rota_geojson(secim, path), "risk": risk}
+            out[ad] = None if path is None else {"geometri": rota_geojson(secim, path), "risk": risk,
+                                                    "saha_disi": rota_saha_disi_geojson(secim, path)}
         if r["en_kisa"][0] is None:  # acik rota yok: en az temizleme gerektiren rota
             path, temizle = clearing_route(G, a, b)
-            out["temizleme"] = {"geometri": rota_geojson(G, path), "kapali_segment": len(temizle),
+            out["temizleme"] = {"geometri": rota_geojson(G, path), "kapali_segment": len(temizle), "engeller": engeller(G, temizle),
+                                "risk": rota_riski(G, path), "saha_disi": rota_saha_disi_geojson(G, path),
                                 "temizlenecek_m": round(sum(min(d["length"] for d in G[u][v].values())
                                                             for u, v in temizle), 1)}
         return jsonify(out)

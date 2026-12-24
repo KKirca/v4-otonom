@@ -18,7 +18,7 @@ const katman = () => ({addTo(h) { h.ekli.add(this); return this; }, bindTooltip(
 const H = {ekli: new Set(), on() {}, createPane: () => ({style: {}}), removeLayer(k) { this.ekli.delete(k); }, removeControl(k) { this.ekli.delete(k); }, fitBounds() {}};
 const ALTLIK = {olay: {}, on(ad, f) { this.olay[ad] = f; }, addTo() {}};
 window.L = {map: () => H, canvas: () => ({}), tileLayer: () => ALTLIK, marker: katman, latLng: (lat, lng) => ({lat, lng}),
-  geoJSON: fc => Object.assign(katman(), {fc}), control: {layers: katman}};
+  geoJSON: (fc, ayar) => Object.assign(katman(), {fc, renk: ayar && ayar.style && ayar.style.color}), divIcon: a => a, control: {layers: katman}};
 const bekleyen = [];
 window.fetch = url => new Promise((tamam, hata) => bekleyen.push({url, hata,
   cevap: (durum, js) => tamam({ok: durum < 400, status: durum, json: async () => { if (js === undefined) throw new Error('JSON degil'); return js; }})}));
@@ -99,3 +99,41 @@ def test_model_uyarisi_ve_eksik_dosya_uyarisi(tmp_path):
     assert "Model işareti kesin değildir" in o["var_"]
     assert "Model işareti katmanı yok" in o["yok"] and "data/model_isaret/" in o["yok"] and not o["gizli"]
     assert "kesin değildir" not in o["yok"]
+
+
+def test_varsayilan_kural_25m_ve_secim_istekle_gider(tmp_path):
+    o = kostur(tmp_path, """
+      const ilk = son('/api/senaryo').url; $('kural').value = 'S7'; $('kural').onchange();
+      son('/api/senaryo').cevap(200, Object.assign(SEN('AOI17'), {istenen_kural: 'S7'})); await dur();
+      const o = {ilk, sonra: son('/api/senaryo').url, emsr: $('kural_notu').textContent};
+      $('ornek').onclick(); o.rota = son('/api/rota').url; return o;""")
+    assert "kural=25m" in o["ilk"] and "kural=S7" in o["sonra"] and "kural=S7" in o["rota"]
+    assert "sonuç aynıdır" in o["emsr"]
+
+
+S7 = "Object.assign(SEN('AOI17'), {istenen_kural: 'S7', saha: [0, 0, 1, 1], bilinmiyor: {tip: 'bilinmiyor'}})"
+
+
+def test_belirsiz_ve_saha_disi_rota_acik_denmez(tmp_path):
+    o = kostur(tmp_path, """
+      son('/api/senaryo').cevap(200, %s); await dur(); $('ornek').onclick();
+      const r = ROTA(1, 'x'); r.en_kisa.risk = {belirsiz_m: 120, saha_disi_m: 40}; r.en_kisa.saha_disi = {tip: 'disari'};
+      son('/api/rota').cevap(200, r); await dur();
+      const o = {t: $('durum').textContent, sinif: $('durum').className, not: $('kural_notu').textContent,
+        renk: ['bilinmiyor', 'disari'].map(t => [...H.ekli].find(k => k.fc && k.fc.tip === t).renk)};
+      $('ornek').onclick(); son('/api/rota').cevap(200, ROTA(1, 'x')); await dur(); o.acik = $('durum').textContent;
+      $('bolge').value = 'AOI04'; $('bolge').onchange(); o.kalan = H.ekli.size; return o;""" % S7)
+    assert "120 m belirsiz" in o["t"] and "40 m saha dışından" in o["t"] and "Açık sayılmaz" in o["t"] and o["sinif"] == "uyari"
+    assert "yeşil) belirsiz ya da bilinmeyen yola girmiyor" in o["t"] and o["acik"].startswith("İşaretlere göre açık rota var")
+    assert o["renk"] == ["#00acc1", "#00acc1"] and "varsayılan kural değildir" in o["not"] and o["kalan"] == 0
+
+
+def test_rota_yoksa_numarali_engeller(tmp_path):
+    o = kostur(tmp_path, """
+      son('/api/senaryo').cevap(200, %s); await dur(); $('ornek').onclick();
+      const E = (no, neden_metni, uzunluk_m) => ({no, neden_metni, uzunluk_m, yer: [0, 0]});
+      son('/api/rota').cevap(200, {en_kisa: null, en_guvenli: null, kavsak_uzakligi_m: {a: 1, b: 1}, temizleme: {geometri: 1, kapali_segment: 3,
+        temizlenecek_m: 90, risk: {belirsiz_m: 10, saha_disi_m: 0}, engeller: [E(1, 'EMSR: yıkılmış bina', 20), E(2, 'Fay kırığı', 30), E(3, 'Model: yıkık bina işareti', 40)]}});
+      await dur(); return {l: [...$('engeller').children].map(x => x.textContent), s: $('sonuc').textContent, n: H.ekli.size};""" % S7)
+    assert o["l"] == ["1 EMSR: yıkılmış bina, 20 m", "2 Fay kırığı, 30 m", "3 Model: yıkık bina işareti, 40 m"]
+    assert "Açık rota yok" in o["s"] and "10 m belirsiz" in o["s"] and "geçilebilir" not in o["s"].lower()
