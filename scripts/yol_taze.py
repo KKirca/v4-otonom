@@ -2,6 +2,7 @@
 
   LC_ALL=C python -m scripts.yol_taze sec        # 181 parca -> docs/yol_etiket/taze_secim.csv
   LC_ALL=C python -m scripts.yol_taze kesit      # iki bakis icin levhalar -> outputs/yol_kontrol/taze/ (git disi)
+  LC_ALL=C python -m scripts.yol_taze birlestir  # taze_bakis1.csv + taze_bakis2.csv -> taze_etiket.csv
 """
 import argparse
 import csv
@@ -65,12 +66,31 @@ def kesit():
                 cv2.imwrite(str(out / "b{}_{:02d}.jpg".format(b, i // n + 1)), lev[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
 
 
+def birlestir():
+    """Iki bakis -> taze_etiket.csv. Ikinci bakis K kodlariyla yazilir, numaraya burada cevrilir. Fark = kararsiz."""
+    from collections import Counter
+    S = E.oku("taze_secim.csv")
+    kod = {k: r["no"] for k, r, _ in sira(2, S)}
+    A = {r["no"]: r["etiket"] for r in E.oku("taze_bakis1.csv")}
+    B = {kod[r["kod"]]: r["etiket"] for r in E.oku("taze_bakis2.csv")}
+    no = [r["no"] for r in S]
+    if set(A) != set(no) or set(B) != set(no) or (set(A.values()) | set(B.values())) - set(E.ETIKETLER):
+        raise SystemExit("iki bakis da butun parcalari gecerli etiketle icermeli")
+    with open(E.KLASOR / "taze_etiket.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["no", "bakis1", "bakis2", "etiket"])
+        w.writerows([n, A[n], B[n], E.son_etiket(A[n], B[n])] for n in no)
+    print("uyum: {} / {}".format(sum(A[n] == B[n] for n in no), len(no)))
+    print("farklar:", dict(Counter((A[n], B[n]) for n in no if A[n] != B[n])))
+    print("son:", dict(Counter(E.son_etiket(A[n], B[n]) for n in no)))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("is_", choices=("sec", "kesit"))
+    p.add_argument("is_", choices=("sec", "kesit", "birlestir"))
     a = p.parse_args(argv)
     import pyproj  # noqa: F401
-    {"sec": sec, "kesit": kesit}[a.is_]()
+    {"sec": sec, "kesit": kesit, "birlestir": birlestir}[a.is_]()
 
 
 if __name__ == "__main__":
