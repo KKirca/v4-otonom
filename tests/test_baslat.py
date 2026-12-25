@@ -78,3 +78,23 @@ def test_baska_yerdeki_conda_conda_info_ile_bulunur(calistir, tmp_path):
     s, cagri = calistir()
     assert s.returncode == 0, s.stderr
     assert "python -m web.app ortam=baska" in cagri
+
+
+def test_sunucu_hatasi_bildirilir(calistir):
+    _sahte_conda(calistir.ev / "miniforge3", ortam_var=True)
+    _komut(calistir.bin / "python", "exit 3")
+    s, _ = calistir()
+    assert s.returncode != 0 and "sunucu çalışmadı" in s.stderr
+
+
+def test_masaustu_dosyasi_kurulum_satiriyla_dogru_yolu_alir(tmp_path):
+    """README'deki kurulum satiri: @KOK@ proje klasoruyle degisir (bosluklu klasor adi da calisir)."""
+    import shlex
+    metin = (BETIK.parent / "deprem-rota.desktop").read_text(encoding="utf-8")
+    kok = tmp_path / "proje klasoru"
+    (kok / "web").mkdir(parents=True)
+    (kok / "web" / "baslat.sh").write_text("echo acildi\n")
+    satir = next(x for x in metin.replace("@KOK@", str(kok)).splitlines() if x.startswith("Exec="))
+    r = subprocess.run(shlex.split(satir[5:]), capture_output=True, text=True)
+    assert r.stdout == "acildi\n" and "Terminal=true" in metin
+    assert "@KOK@" in (BETIK.parents[1] / "README.md").read_text(encoding="utf-8")

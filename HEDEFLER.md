@@ -25,7 +25,7 @@ Kural: Bir adım bitmeden sonrakine geçilmez. Her adımın sonunda "bitti sayı
 - Dikkat: Eski OSM, o günün gerçek haritası değil, OSM veritabanının o günkü hâlidir.
 - **Bitti sayılır eğer:** `load_graph` bir `tarih` parametresi alıyor ve aynı bölge için bugünkü harita ile 2023 haritası arasındaki yol sayısı farkı raporlanabiliyor.
 
-## Adım 3: Uzman hasar haritasını otomatik indir
+## Adım 3: Uzman hasar haritasını otomatik indir (TAMAM, K-11)
 
 - Copernicus API:
   - Liste: `https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/`
@@ -33,7 +33,8 @@ Kural: Bir adım bitmeden sonrakine geçilmez. Her adımın sonunda "bitti sayı
   - Ürünler `downloadPath` (tek ürün ZIP) veya `productsPath` (hepsi tek ZIP) alanında.
 - Şart: Veri ücretsiz ve paylaşılabilir; paylaşırken kaynak belirtmek zorunlu. Bazı veriler kayıt istiyor.
 - Bu API bu sürümü hazırlarken denenemedi (ortam siteye bağlanamadı). İlk denemeyi kendi bilgisayarınızda yapın.
-- **Bitti sayılır eğer:** `python -m scripts.fetch_emsr EMSR648` dosyaları `data/emsr648` içine indiriyor ve `python -m scripts.run_emsr AOI17` V3'teki sonucu veriyor (hasarsız 4270 m, R=25 m için 4522 m; `docs/arsiv_v3/TEZ_NOTLARI.md`).
+- **Bitti sayılır eğer (K-11):** Copernicus sitesinden hesapla elle indirilen ZIP'ler `python -m scripts.fetch_emsr EMSR648 --yerel <ZIP'ler> --hedef data/emsr648_indirilen` ile açılıyor ve `python -m scripts.run_emsr AOI17` bu veriyle V3'teki sonucu veriyor (hasarsız 4270 m, R=25 m için 4522 m; `docs/arsiv_v3/TEZ_NOTLARI.md`). Otomatik indirme yapılamıyor: EMSR648 herkese açık listede yok, API HTTP 403 veriyor.
+- **Durum: TAMAM (2026-12-23).** Yusuf orijinal ZIP'lerle (AOI04, AOI16, AOI17) denedi: `run_emsr AOI17 --veri data/emsr648_indirilen` → hasarsız 4270 m, R=25 için 4522 m (kanıt: DURUM.md, 2026-12-23).
 
 ## Adım 4: Fay hattı katmanı
 
@@ -48,7 +49,7 @@ Kural: Bir adım bitmeden sonrakine geçilmez. Her adımın sonunda "bitti sayı
 - Nasıl: Yolu kapatmadan, sadece `delay_edges_near` ile gecikme ekleyin. Başlangıç eşiği 0,10 (eski K-22). Eşiği birkaç değerle deneyin.
 - **Bitti sayılır eğer:** Seçilen eşik ve gecikme değeri gerekçesiyle yazılı ve kaç yolun etkilendiği raporlanıyor.
 
-## Adım 6: Hasar modelini sahada çalışır hale getir
+## Adım 6: Hasar modelini sahada çalışır hale getir — BİTTİ (K-17, 2026-12-24)
 
 - V3'ün bulgusu: Model kendi veri setinde makul (Dice 0,45–0,49), ama gerçek Maxar görüntüsünde enkazsız 2022 görüntüsünde 84, enkazlı 11 Şubat görüntüsünde 69 tespit üretti.
 - Yapılacaklar:
@@ -57,6 +58,10 @@ Kural: Bir adım bitmeden sonrakine geçilmez. Her adımın sonunda "bitti sayı
   3. Her modeli 3 farklı tohumla eğitmek: `python -m scripts.train --mode post --seed 1`, `2`, `3`.
   4. Gerçek negatif kontrol: Farklı tarihlerde çekilmiş iki enkazsız görüntü.
 - **Bitti sayılır eğer:** Aynı ayarlarla, enkazsız görüntüdeki tespit sayısı enkazlı görüntüdekinden açıkça az. Bu, 3 tohumun hepsinde geçerli.
+- İkinci deneme (K-10), ara adımlar. Bir ara adım geçmeden sonrakine başlanmaz:
+  - **6a: Veri.** BRIGHT Türkiye etiketleri indirilir, BRIGHT'ın radar görüntüsü yerine aynı yerin Maxar deprem sonrası fotoğrafı konur. Karolar koordinata göre ayrılır: Kahramanmaraş yalnız test, İslahiye doğrulama, Antakya/Osmaniye/Gaziantep eğitim, Adıyaman/Malatya ilk denemede yok. Etiketlerin görüntüye oturduğu resimle (`outputs/bright_kontrol.png`) gösterilir ve piksel boyları karşılaştırılır. Sonunda durulur, ekip "devam" der.
+  - **6b: Formül.** `scripts/train_bright.py`: Dice kaybı bütün grup üzerinden, etiket 2 (hasarlı) kayıpta yok sayılır, her 8'lik grupta en az 3 enkazlı karo, model seçimi doğrulama Dice'ına göre (İslahiye + KATE val ortalaması), çöküş alarmı.
+  - **6c: Eğitim ve kontrol.** Sıfırdan / `post_best.pth`'den devam kısa denemesi, seçilen yolla 3 tohum, eski modelle tek tabloda karşılaştırma ve negatif kontrol.
 
 ## Adım 7: "Emin değilim" bilgisi
 

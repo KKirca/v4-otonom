@@ -1,0 +1,39 @@
+{
+ "maras": {
+  "saha": "maras",
+  "kavsak": 382,
+  "yol": 522,
+  "kavsak_genis": 3462,
+  "tasinan_kavsak": 0,
+  "kaynak": {
+   "model": {
+    "yikik_bina": 69,
+    "secenek": [
+     {
+      "ad": "S0",
+      "kapanan": 143,
+      "gecikmeli": 0,
+      "yol": 522,
+      "acik": 0.311,
+      "adres": 0.248,
+      "uzama_m": 80.24927020602209,
+      "uzama_yuzde": 14.54238772299639,
+      "ortak": 311
+     },
+     {
+      "ad": "S6",
+      "kapanan": 154,
+      "gecikmeli": 0,
+      "yol": 5150,
+      "acik": 0.638,
+      "adres": null,
+      "uzama_m": 76.55757555623549,
+      "uzama_yuzde": 14.048861920991298,
+      "ortak": 311,
+      "disari": 339
+     }
+    ]
+   }
+  }
+ }
+}

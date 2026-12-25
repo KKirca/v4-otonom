@@ -1,5 +1,7 @@
 # Otonom çalışma raporu: HEDEFLER.md Adım 2–8
 
+> **15 Aralık 2026'nın durumudur.** Adım 3 ve 6 sonradan bitti (K-11, K-17), varsayılan model `temiz_seed1` oldu (K-18), sayfa artık internetsiz çalışıyor. Güncel durum `DURUM.md`'de.
+
 - Tarih: 2026-12-15. Dal: `v4-otonom`. v4 ve main dallarına dokunulmadı.
 - Her sayı bir komut çıktısından alındı; ayrıntılar DURUM.md'de, yöntem açıklamaları `docs/ACIKLAMA_ADIM_<N>.md` dosyalarında.
 - Son durumda testler `52 passed`, `run_emsr AOI17` hasarsız 4270 m, R=25'te `25,26,282,ACIK,4522,253,0` veriyor. Bu temel değerler hiçbir adımda değişmedi.
@@ -30,6 +32,8 @@
 - Deprem günü haritasıyla R=25: 10 kenar kapalı, temizleme gerekiyor (2 segment), 4391 m.
 
 ## Adım 3: EMSR otomatik indirme (ATLANDI: otomatik indirme)
+
+Güncelleme 2026-12-23: TAMAM (K-11)
 
 - Neden atlandı: EMSR648 için Copernicus API "Authentication credentials were not provided" (403) dönüyor. Açık listede yok (liste EMSR656'dan başlıyor). Eski portal, GDACS, HDX ve ürün zip adresleri de kapalı.
 - Ne çalışıyor:
@@ -114,3 +118,5 @@
    - Ayrıntılar: `docs/ACIKLAMA_ADIM_6.md`, "Alternatifler".
 4. **Birleştirme:** `v4-otonom` dalını inceleyip uygun görürseniz v4'e kendiniz birleştirin (otonom çalışmada v4/main'e dokunulmadı).
 5. Depoda git'e eklenmemiş 8 GB'lık `train_images_labels_targets.tar.tar` dosyası duruyor; ne yapılacağına siz karar verin.
+
+> **Not (2026-12-24, K-15):** Bu rapordaki yol uzunluğu toplamları (km) çift yönlü yolları iki kez sayar. Tek sayımla AOI17: bugün 105,57 km, 2023-02-05 66,44 km, fark 39,14 km; sıvılaşma eşiği 0,10'u aşan yol 25,3 km. Rota uzunlukları etkilenmez. Rapordaki sayılar değiştirilmedi.

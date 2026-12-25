@@ -56,3 +56,12 @@ def test_geojson_okunur_projeksiyon_ve_kirpma(tmp_path):
     assert len(cizgi) == 1  # uzak cizgi kirpildi
     assert abs(cizgi[0].coords[0][0] - XF) < 0.5  # UTM'e dogru cevrildi (m)
     assert G.graph["crs"] == CRS
+
+
+def test_20_m_kurali():
+    """Bir sokaga paralel kirik: 19 m'de sokagi kapatir, 21 m'de kapatmaz (K-6). Varsayilan R de 20 m olmali."""
+    for uzak, kapanan in ((19, 22), (21, 0)):
+        G, _, _ = sahte_sehir()
+        fay = LineString([(X0, Y0 - uzak), (X0 + 500, Y0 - uzak)])  # en alt sokagin guneyinde:
+        # 5 yatay blok + ucu bu sokakta olan 6 dikey blok, ikiser yon = 22
+        assert fay_kapat(G, [fay]) == kapanan

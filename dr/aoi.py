@@ -55,3 +55,21 @@ def rota_ozeti(G, A, B):
         return "ACIK", round(gercek_uzunluk(G, p)), p
     p, temizle = clearing_route(G, A, B)
     return "TEMIZLEME({})".format(len(temizle)), round(gercek_uzunluk(G, p)), p
+
+
+def yol_km(G, kosul=None):
+    """Toplam yol uzunlugu (km), TEK SAYIM (K-15): cift yonlu yol grafta iki kenardir (u->v ve v->u) ama bir kez sayilir.
+
+    Ayni iki kavsak arasindaki ters yonlu iki kenar, OSM kimligi ve uzunlugu (cm) ayniysa ayni yoldur; ayni iki
+    kavsagi baglayan farkli yollar ayri sayilir. kosul(d): yalniz bu kosulu saglayan kenarlar."""
+    gorulen, top = set(), 0.0
+    for u, v, d in G.edges(data=True):
+        if kosul is not None and not kosul(d):
+            continue
+        o = d.get("osmid")
+        o = tuple(sorted(o)) if isinstance(o, list) else o
+        a = (min(u, v), max(u, v), o, round(d["length"], 2))
+        if a not in gorulen:
+            gorulen.add(a)
+            top += d["length"]
+    return top / 1000

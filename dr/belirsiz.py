@@ -37,23 +37,26 @@ def belirsiz_isaretle(G, poligonlar, R=25.0):
     return len(secilen)
 
 
-def _kullanilan(G, u, v):
-    # edge_cost ile ayni secim: kapali olmayan paralel kenarlarin en ucuzu (hepsi kapaliysa en kisasi)
-    acik = [d for d in G[u][v].values() if not d.get("closed", False)]
-    if acik:
-        return min(acik, key=lambda d: d["length"] + d.get("delay", 0.0))
-    return min(G[u][v].values(), key=lambda d: d["length"])
+def _kullanilan(G, u, v, secim=None):
+    # edge_cost ile ayni secim: kapali olmayan paralel kenarlarin en ucuzu (hepsi kapaliysa en kisasi).
+    # secim: rotanin bulundugu graf (guvenli_graf kopyasi); paralel yollarda hangisinin secildigi ondan okunur.
+    D = (secim or G)[u][v]
+    acik = [k for k, d in D.items() if not d.get("closed", False)]
+    k = min(acik, key=lambda k: D[k]["length"] + D[k].get("delay", 0.0)) if acik else min(D, key=lambda k: D[k]["length"])
+    return G[u][v][k]
 
 
-def rota_riski(G, path):
-    """Rotanin gercek uzunlugu ve risk olculeri."""
+def rota_riski(G, path, secim=None):
+    """Rotanin gercek uzunlugu ve risk olculeri. secim: rota baska bir kopyada (guvenli_graf) bulunduysa o kopya."""
     if not path:
         return None
-    L = bel_m = gec_m = 0.0
+    L = bel_m = gec_m = dis_m = 0.0
     bel_n = gec_n = kap_n = 0
     for u, v in zip(path[:-1], path[1:]):
-        d = _kullanilan(G, u, v)
+        d = _kullanilan(G, u, v, secim)
         L += d["length"]
+        if d.get("saha_disi", False):  # hasar bilgisi yok: "bilinmiyor"
+            dis_m += d["length"]
         if d.get("closed", False):
             kap_n += 1
         if d.get("uncertain", False):
@@ -63,7 +66,7 @@ def rota_riski(G, path):
             gec_n += 1
             gec_m += d["length"]
     return {"uzunluk_m": L, "belirsiz_kenar": bel_n, "belirsiz_m": bel_m,
-            "gecikmeli_kenar": gec_n, "gecikmeli_m": gec_m, "kapali_kenar": kap_n}
+            "gecikmeli_kenar": gec_n, "gecikmeli_m": gec_m, "kapali_kenar": kap_n, "saha_disi_m": dis_m}
 
 
 def guvenli_graf(G, kappa=3.0):
@@ -78,8 +81,51 @@ def guvenli_graf(G, kappa=3.0):
 def iki_rota(G, a_latlon, b_latlon, kappa=3.0):
     """{'en_kisa': (path, risk), 'en_guvenli': (path, risk)}. Acik rota yoksa path None."""
     p1, _ = shortest_route(G, a_latlon, b_latlon)
-    p2, _ = shortest_route(guvenli_graf(G, kappa), a_latlon, b_latlon)
-    return {"en_kisa": (p1, rota_riski(G, p1)), "en_guvenli": (p2, rota_riski(G, p2))}
+    H = guvenli_graf(G, kappa)
+    p2, _ = shortest_route(H, a_latlon, b_latlon)
+    return {"en_kisa": (p1, rota_riski(G, p1)), "en_guvenli": (p2, rota_riski(G, p2, H))}
+
+
+def rota_farki(kisa, guvenli):
+    """Iki rotanin (rota_riski ciktilari) farki ve Turkce ozeti. Komut satiri ve web ayni metni kullanir.
+
+    "En kisa" rota gecikmeleri de sayar (uzunluk + gecikme); bu yuzden guvenli rota metre olarak daha kisa cikabilir."""
+    if kisa is None or guvenli is None:
+        return None
+    du = round(guvenli["uzunluk_m"] - kisa["uzunluk_m"])
+    db = round(guvenli["belirsiz_m"] - kisa["belirsiz_m"])
+    if du == 0 and db == 0:
+        ayni = kisa == guvenli
+        return {"uzunluk_m": 0, "belirsiz_m": 0,
+                "metin": "İki rota aynı." if ayni else "İki rotanın uzunluğu ve belirsiz yolu aynı."}
+    u = "aynı uzunlukta" if du == 0 else "{} m daha {}".format(abs(du), "uzun" if du > 0 else "kısa")
+    b = "belirsiz yol aynı" if db == 0 else "{} m daha {} belirsiz yol kullanıyor".format(abs(db), "az" if db < 0 else "çok")
+    ek = " (Gecikmeler de hesaba katıldığı için güvenli rota daha kısa çıkabilir.)" if du < 0 else ""
+    return {"uzunluk_m": du, "belirsiz_m": db, "metin": "Güvenli rota {}, {}.{}".format(u, b, ek)}
+
+
+def rastgele_ciftler(G, kappa=3.0, n=100, tohum=0):
+    """n rastgele dugum cifti icin (s, t, en kisa risk, en guvenli risk) listesi ve acik rotasi olmayan cift sayisi.
+    Acik rotasi olmayan ciftler atlanir (listeye girmez), program cokmez."""
+    import random
+
+    import networkx as nx
+
+    from dr.routing import edge_cost
+    rnd = random.Random(tohum)
+    dugum = sorted(G.nodes)
+    H = guvenli_graf(G, kappa)
+    out, yok = [], 0
+    for _ in range(n):
+        s, t = rnd.sample(dugum, 2)
+        try:
+            r0 = rota_riski(G, nx.shortest_path(G, s, t, weight=edge_cost))
+            r1 = rota_riski(G, nx.shortest_path(H, s, t, weight=edge_cost), H)
+        except nx.NetworkXNoPath:
+            yok += 1
+            continue
+        out.append((s, t, r0, r1))
+    return out, yok
 
 
 def kalibrasyon(prob, y, kutular=(0.0, 0.05, 0.2, 0.5, 0.8, 1.0001)):

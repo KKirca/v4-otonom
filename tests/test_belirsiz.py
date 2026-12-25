@@ -88,3 +88,51 @@ def test_rota_riski_olculeri():
         d["uncertain"] = True
     k = rota_riski(G, p)
     assert k["uzunluk_m"] == L and k["belirsiz_kenar"] == 1 and k["belirsiz_m"] == 100.0
+
+
+def test_rastgele_ciftler_yol_yokken_cokmez():
+    from dr.belirsiz import rastgele_ciftler
+    G, _, _ = sahte_sehir()
+    for u, v, d in G.edges(data=True):  # 2. ve 3. sutun arasi kapali: sehir ikiye bolunur
+        if {u % 6, v % 6} == {2, 3}:
+            d["closed"] = True
+    c, yok = rastgele_ciftler(G, n=60)
+    assert yok > 0 and len(c) == 60 - yok > 0
+    for *_, d in G.edges(data=True):
+        d["closed"] = True
+    assert rastgele_ciftler(G, n=10) == ([], 10)
+
+
+def _risk(u, b):
+    return {"uzunluk_m": u, "belirsiz_m": b}
+
+
+def test_rota_farki_metni_yonu_dogru_soyler():
+    from dr.belirsiz import rota_farki
+    f = rota_farki(_risk(4200, 300), _risk(3704, 0))  # gece raporundaki "-496 m daha uzun" durumu
+    assert f["uzunluk_m"] == -496 and "496 m daha kısa" in f["metin"] and "-" not in f["metin"] and "uzun," not in f["metin"]
+    f = rota_farki(_risk(2650, 919), _risk(3644, 0))
+    assert "994 m daha uzun" in f["metin"] and "919 m daha az belirsiz" in f["metin"]
+    assert rota_farki(_risk(10, 0), _risk(10, 0))["metin"] == "İki rota aynı."
+    assert rota_farki(None, _risk(1, 1)) is None
+
+
+def test_run_belirsiz_komut_satiri_farki_yazar(monkeypatch, tmp_path, capsys):
+    """Gercek betik, sahte sehirle: yol olmayan ciftler var, cokmez ve A-B farkini yazar."""
+    import runpy
+    import sys
+
+    import geopandas as gpd
+    from shapely.geometry import Point
+    from dr import aoi, routing
+    G, A, B = sahte_sehir()
+    G.add_node(99, x=X0 - 5000, y=Y0)  # hicbir yere bagli olmayan kavsak
+    blok = gpd.GeoDataFrame({"damage_gra": ["Possibly damaged"]}, geometry=[Point(X0 + 250, Y0).buffer(5)], crs=CRS)
+    monkeypatch.setattr(aoi, "kutu_ve_noktalar", lambda *a: ((0, 0, 1, 1), A, B))
+    monkeypatch.setattr(aoi, "hasar_bloklari", lambda *a: blok)
+    monkeypatch.setattr(routing, "load_graph", lambda *a, **k: G)
+    monkeypatch.setattr(sys, "argv", ["run_belirsiz", "SAHTE"])
+    monkeypatch.chdir(tmp_path)
+    runpy.run_module("scripts.run_belirsiz", run_name="__main__")
+    out = capsys.readouterr().out
+    assert "3.0,fark," in out and ("İki rota" in out or "Güvenli rota" in out)

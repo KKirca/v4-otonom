@@ -14,6 +14,7 @@ dr/          asıl kod (sistemin parçaları)
   aoi.py       EMSR648 bölgeleri: kutu, A/B, hasar kuralları
   katmanlar.py fay kırığı (kapatma) ve sıvılaşma (gecikme) katmanları
   belirsiz.py  "emin değilim" katmanı, en kısa ve en güvenli rota
+  model_isaret.py  modelin işaretlediği binaları dosyadan yola uygula (K-18, PyTorch gerekmez)
   senaryo.py   tüm katmanları birleştirir (web arayüzü için)
   georef.py    model çıktısını haritaya yerleştir, güçlü/zayıf hasar ayır
   infer.py     büyük görüntüyü parçalara bölüp modele ver
@@ -21,7 +22,9 @@ dr/          asıl kod (sistemin parçaları)
   unet.py      model (U-Net)
 web/         yerel harita arayüzü (Flask + Leaflet)
 scripts/     çalıştırılan komutlar
-  run_pipeline.py  görüntü + A/B noktası -> rota resmi
+  run_pipeline.py  görüntü + A/B noktası -> rota resmi (varsayılan model: temiz_seed1 + Microsoft, K-18)
+  model_isaret.py  işaretli binaları data/model_isaret/<saha>.geojson'a yaz; T eşiğini İslahiye'de seç
+  model_rota_etkisi.py  modelin rotaya etkisi (Kahramanmaraş, 1000 çift)
   run_emsr.py      uzman hasar haritası (EMSR648) ile rota
   train.py         modeli eğit (--mode post | prepost, --seed)
   evaluate.py      iki modeli test setinde karşılaştır
@@ -40,35 +43,118 @@ docs/arsiv_v3/   V3 kayıtları
 
 ## Kurulum
 
+İlk kez mi bakıyorsunuz? Kısa anlatım: `docs/HIZLI_BASLANGIC.md`.
+
+Bütün komutlar **proje klasöründe** açılmış bir terminalde çalışır. Klasörün adı ve yeri önemli değildir; aşağıdaki yollar hep bu klasöre göredir. Bilgisayarda eski depo (V1–V3) da varsa onun klasörüne değil, ayrı bir klasöre kurun.
+
+**1. Kodu indirin** (klasör adı serbest, burada `afet-rota`):
+
 ```bash
-conda env create -f environment.yml
+git clone -b iyilestirme-analiz https://github.com/Meyusun/disaster-routing.git afet-rota
+cd afet-rota
+```
+
+(`v4` dalına birleştirildikten sonra `-b v4` yazın.)
+
+**2. Ortamı kurun.** Önce [Miniforge](https://conda-forge.org/download/) ya da Miniconda kurulu olmalı.
+
+```bash
+conda env create -f environment.yml                 # "disaster" ortamı zaten varsa bunun yerine: conda env update -n disaster -f environment.yml
 conda activate disaster
-# PyTorch: kendi ekran kartınıza uygun komutu pytorch.org'dan alın.
 ```
 
-Tüm komutlar proje klasöründen çalıştırılır. V3 notuna göre GDAL Türkçe dil ayarında hata veriyor, bu yüzden komutların başına `LC_ALL=C` eklenir.
+PyTorch **gerekmez**: harita sayfası, rota komutları ve testler onsuz çalışır. Yalnız modeli çalıştırmak için gerekir (aşağıda, "Model").
 
-## Veri hazırlığı
+**3. Git'te olmayan dosyaları koyun** (sonraki bölüm).
 
-EMSR648 uzman hasar haritası (AOI04, AOI16, AOI17) `data/emsr648` içinde olmalı. Eski repodan kopyalamak için:
+**4. Deneyin:**
 
 ```bash
-mkdir -p data && cp -r ~/disaster-routing/data/emsr648 data/
+env -u PYTHONPATH LC_ALL=C python -m pytest -q tests                # FAILED olmamalı; model ve ölçüm dosyası isteyen testler "skipped" olur
+LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648       # beklenen: Hasarsiz rota: 4270 m, R=25 satırında 4522
+bash web/baslat.sh                                                  # harita sayfası
 ```
 
-(EMSR648 zip'leri Copernicus'tan da indirilebilir; bkz. `docs/DOSYA_HARITASI.md`.)
-`tests/test_kurulum.py` bu verinin yerinde olup olmadığını kontrol eder. Veri başka bir klasördeyse: `DR_VERI_KOK=<klasör>` (içinde `emsr648` olmalı).
+`LC_ALL=C` gerekli: GDAL, Türkçe dil ayarında hata veriyor. `env -u PYTHONPATH`, ROS kurulu bilgisayarda pytest'in çökmesini önler. `run_emsr` ve sayfa, bir bölgenin yol ağını ilk seferde internetten indirir ve `cache/` içinde saklar.
+
+## Git'te olmayan dosyalar
+
+Büyük ya da lisanslı oldukları için depoda yoklar. Kuzey'in Drive klasöründe: **"v4-otonom yedek 2026-12-15"** (Kuzey'in paylaşması gerekir).
+
+| Dosya | Konulacağı klasör | Ne işe yarar | Gerekli mi? | Nereden |
+|---|---|---|---|---|
+| `v4otonom_veri_onbellek.tar.gz` (3 parça) | proje klasörü; içinden `data/emsr648`, `data/fay`, `data/sivilasma`, `cache` çıkar | Uzman hasar haritası, fay, sıvılaşma, bazı yol ağları | **Evet** | Drive |
+| `maras.geojson` | `data/model_isaret/` | "Kahramanmaraş (model)" bölgesinin bina işaretleri | **Evet** (bu bölge için) | Drive |
+| `islahiye.geojson` | `data/model_isaret/` | "İslahiye (model)" bölgesinin bina işaretleri | **Evet** (bu bölge için) | Drive |
+| `temiz_seed1.pth` (17 parça) | `checkpoints/` | Varsayılan hasar modeli | Yalnız modeli çalıştırmak için | Drive, `modeller` |
+| `temiz_seed2.pth`, `temiz_seed3.pth` (17'şer parça) | `checkpoints/` | Son ölçümün öbür iki tohumu | Hayır | Drive, `modeller` |
+| `post_best.pth`, `best_model.pth` | `checkpoints/` | Eski modeller (`--model eski`) | Hayır | GitHub `KKirca/v4-otonom`, `yedek-2026-12-15` sürümü |
+| `maxar_2023-02-11_10300100E19A4400.tif` | `inputs/` | `run_pipeline` denemesinde arka plan fotoğrafı | Hayır | Kuzey'de; Drive'da yok |
+
+**Web sayfası için model gerekmez.** Sayfa yalnız hazır işaret dosyalarını (`maras.geojson`, `islahiye.geojson`) okur.
+
+**Veriyi yerleştirme.** Drive'dan üç veri parçasını ve iki `.geojson` dosyasını proje klasörüne indirin, sonra:
+
+```bash
+cat v4otonom_veri_onbellek.tar.gz.part0* > v4otonom_veri_onbellek.tar.gz
+sha256sum v4otonom_veri_onbellek.tar.gz        # aşağıdaki listeyle aynı olmalı
+tar xzf v4otonom_veri_onbellek.tar.gz
+mkdir -p data/model_isaret && mv maras.geojson islahiye.geojson data/model_isaret/
+rm v4otonom_veri_onbellek.tar.gz*
+```
+
+**Modeli birleştirme** (isteğe bağlı). Drive bağlantısı 7 MB'tan büyük dosya almadığı için her model 17 parçadır (`part00` – `part16`). 17 parçayı `checkpoints/` klasörüne indirin, sonra:
+
+```bash
+mkdir -p checkpoints
+cat checkpoints/temiz_seed1.pth.part* > checkpoints/temiz_seed1.pth
+sha256sum checkpoints/temiz_seed1.pth && rm checkpoints/temiz_seed1.pth.part*
+```
+
+**SHA256 listesi** (dosya bozuk mu, doğru mu):
+
+```
+38f779a02c6059899f7f4d2e00e2d821d08e428c2b9f93c71ce063e1374b60ad  v4otonom_veri_onbellek.tar.gz
+38539dfabc1d9ae65e94210a7a5b80a5dd852963a4aa0f800b2b8658e83ada44  data/model_isaret/maras.geojson
+64deaef2cdcd3a8786b4162c9133c704492d1343c273a2c31e0cca44c671820b  data/model_isaret/islahiye.geojson
+20f43d93afeaced6b8f7c5af1f11428eb934f526f73c581cbf82b5c83c0f759b  data/fay/surface_rupture_lines_v1.1_202402.geojson
+19ff037953a8368bd5a83eda8a1d5240e4cd342b5d3da5706a10046d71b6cfed  data/sivilasma/zhu_2017_general_model.tif
+255619f0242daea5a5cf7399ab439a8fffa6075640993b6a2313808ce7fe3331  checkpoints/temiz_seed1.pth
+99dffad6293ffb558f9e0f30ac1fe41531e5fc242bb1ab0966981921623831aa  checkpoints/temiz_seed2.pth
+dea3b14e4806dc07180df85f1e384adb2ab08aa044682a62e8c9b68028719044  checkpoints/temiz_seed3.pth
+b563b9042e2cd8ef1b0f19a111a49b612fd2e22550682acd75943aaef2c41c80  checkpoints/post_best.pth
+8e73eda466415e52a1333ec383c1f870e1bc546da57f803e0820fc102aa82c1f  checkpoints/best_model.pth
+8d956c7dcea016d4869401caa59cf5ca9ad8c5c28db12b22eda6ded85b7dc63d  inputs/maxar_2023-02-11_10300100E19A4400.tif
+```
+
+**Drive yoksa:** EMSR648 vektör ZIP'leri (AOI04, AOI16, AOI17) Copernicus sayfasından indirilir ve açılır: `LC_ALL=C python -m scripts.fetch_emsr EMSR648 --yerel <ZIP'ler> --hedef data/emsr648` (ayrıntı `docs/ACIKLAMA_ADIM_3.md`). Fay ve sıvılaşma için indirme komutları aşağıda, "Ek veriler" bölümünde. Veri başka klasördeyse testler için `DR_VERI_KOK=<klasör>` (içinde `emsr648` olmalı).
 
 ## Harita arayüzü (komut satırı bilmeyenler için)
 
-1. Terminalde bir kez: `bash web/baslat.sh` (ya da dosya yöneticisinde `web/baslat.sh`'e çift tıklayıp "Çalıştır").
+Çift tıkla açmak için kurulum (bir kez, proje klasöründe terminalde; masaüstüne "Deprem sonrası rota" simgesi koyar):
+
+```bash
+M="$(xdg-user-dir DESKTOP)/deprem-rota.desktop"; sed "s|@KOK@|$PWD|g" web/deprem-rota.desktop > "$M" && chmod +x "$M" && gio set "$M" metadata::trusted true
+```
+
+Simgeye ilk tıklamada soru çıkarsa sağ tıklayıp "Başlatmaya izin ver" deyin. Proje klasörünü taşırsanız satırı yeniden çalıştırın.
+
+1. Masaüstündeki simgeye çift tıklayın (ya da terminalde `bash web/baslat.sh`).
 2. Tarayıcı kendiliğinden açılır: http://127.0.0.1:5000 (açılmazsa bu adresi yazın).
 3. Sağdan bölgeyi seçin, haritada önce başlangıca (A) sonra varışa (B) tıklayın. Mavi = en kısa, yeşil kesikli = en güvenli rota.
-4. Kapatmak için terminalde Ctrl+C.
+4. Kapatmak için açılan terminal penceresinde Ctrl+C.
 
-İlk kez kurulumda Flask gerekir: `conda activate disaster && pip install flask`. Harita karoları için internet gerekir.
+**İnternetsiz çalışma:** Sayfa internet istemez. İnternet varsa altta OpenStreetMap görünür, yoksa yol ağı gri çizgilerle çizilir. Bir bölgenin yol ağı ilk açılışta bir kez internetten iner ve `cache/` içinde saklanır; internetsiz kullanacağınız bölgeleri ve tarihleri önceden bir kez açın.
 
-## Ek veriler (Adım 4–6)
+**Yol kapatma kuralı:** Modelin işaretlediği binalarda varsayılan S7'dir (K-19): enkazdan sonra yolda 3,5 m'den az yer kalıyorsa yol kapalı, kalıyorsa ama bina 15 m içindeyse belirsiz. Eski 25 metre kuralı sayfadaki "Yol kapatma kuralı"ndan (ya da `--kural 25m` ile) seçilebilir. EMSR blokları her zaman 25 m'dir. Model bölgeleri: "Kahramanmaraş (model)" ve "İslahiye (model)". Ayrıntı: `docs/YOL_KAPATMA.md`.
+
+**"Kahramanmaraş (model)" bölgesi:** `data/model_isaret/maras.geojson` dosyasını okur (git'te yok, bkz. "Git'te olmayan dosyalar"). Siyah yolları model kapattı. **Model işareti kesin değildir.** Ayrıntı: `docs/ACIKLAMA_ADIM_7_MODEL.md`.
+
+## Model
+
+Modeli çalıştırmak için PyTorch'a ek olarak `pip install segmentation-models-pytorch` (0.5.0 ile denendi), `checkpoints/temiz_seed1.pth` ve sahanın Microsoft bina haritası (`scripts/bina_haritalari.py`) gerekir. Rota programı ve web için bunlar gerekmez; hazır işaret dosyası yeter.
+
+## Ek veriler (Drive arşivini kullandıysanız gerekmez)
 
 ```bash
 # Fay kırığı (USGS, Reitman ve ark. 2023, DOI 10.5066/P985I7U2) -> data/fay/
@@ -77,7 +163,7 @@ mkdir -p data/fay && cd data/fay && curl -L -o rupture.zip "https://www.scienceb
 mkdir -p data/sivilasma && curl -L -o data/sivilasma/zhu_2017_general_model.tif "https://earthquake.usgs.gov/product/ground-failure/6000jllz_cloud/us/1681496767701/zhu_2017_general_model.tif"
 ```
 
-EBD verisi `data/ebd_turkey/EARTHQUAKE-TURKEY/{images,masks}`, Kilis deprem öncesi Maxar karoları `data/maxar_tiles/*_pre_*.png`, bölme listeleri `data/splits/` (Kuzey'in laptopunda).
+EBD verisi `data/ebd_turkey/EARTHQUAKE-TURKEY/{images,masks}`, Kilis deprem öncesi Maxar karoları `data/maxar_tiles/*_pre_*.png`, bölme listeleri `data/splits/` (Kuzey'in laptopunda). Yalnız eski eğitim betikleri için.
 Overpass notu: overpass-api.de bazı IP'leri engelliyor; `dr/overpass.py` otomatik olarak başka sunuculara geçer (K-4).
 
 ## Çalıştırma
@@ -86,7 +172,9 @@ Overpass notu: overpass-api.de bazı IP'leri engelliyor; `dr/overpass.py` otomat
 LC_ALL=C python -m pytest -q tests                  # kontroller (internet gerekmez)
 DR_CANLI=1 LC_ALL=C python -m pytest -q tests       # aynı kontroller gerçek Kahramanmaraş haritasında (internet gerekir)
 LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648
-LC_ALL=C python -m scripts.run_pipeline --image inputs/<goruntu>.tif --a <enlem> <boylam> --b <enlem> <boylam>
+LC_ALL=C python -m scripts.run_pipeline --image inputs/<goruntu>.tif --isaret maras --a <enlem> <boylam> --b <enlem> <boylam>   # hazır işaret dosyası; model çalışmaz
+LC_ALL=C python -m scripts.run_pipeline --image <goruntu>.tif --harita <ms.geojson> --a ... --b ...   # modeli çalıştırır (K-18); aynı adlı işaret dosyası varsa durur, değiştirmek için --uzerine-yaz
+LC_ALL=C python -m scripts.run_pipeline --image <goruntu>.tif --model eski --a ... --b ...             # eski model, yalnız istenirse
 LC_ALL=C python -m scripts.train --mode post --seed 42
 LC_ALL=C python -m scripts.evaluate
 LC_ALL=C python -m scripts.graf_karsilastir AOI17               # Adım 2
@@ -97,7 +185,7 @@ LC_ALL=C python -m scripts.run_fay AOI17 AOI16                   # Adım 4
 LC_ALL=C python -m scripts.run_sivilasma AOI17                   # Adım 5
 LC_ALL=C python -m scripts.train_ebd --seed 1                    # Adım 6 (GPU, ~1 saat)
 LC_ALL=C python -m scripts.negatif_kontrol --ckpt checkpoints/ebd_post_seed1.pth
-LC_ALL=C python -m scripts.model_karsilastir checkpoints/post_best.pth checkpoints/ebd_post_seed1.pth   # Adım 6 sonucu: eski model varsayılan (K-9)
+LC_ALL=C python -m scripts.model_karsilastir checkpoints/post_best.pth checkpoints/ebd_post_seed1.pth   # 15 Aralık karşılaştırması (güncel varsayılan: K-18)
 LC_ALL=C python -m scripts.run_belirsiz AOI17 --kalibrasyon      # Adım 7
 LC_ALL=C python -m web.app                                       # Adım 8
 ```

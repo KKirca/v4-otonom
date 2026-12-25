@@ -9,6 +9,7 @@ import os
 
 import geopandas as gpd
 
+from dr.aoi import yol_km
 from dr.routing import load_graph, shortest_route
 
 ap = argparse.ArgumentParser()
@@ -25,7 +26,7 @@ B = (N - 0.15 * (N - S), E - 0.15 * (E - W))
 
 def ozet(G):
     p, L = shortest_route(G, A, B)
-    km = sum(d["length"] for _, _, d in G.edges(data=True)) / 1000
+    km = yol_km(G)  # tek sayim (K-15)
     return len(G.nodes), len(G.edges), km, L
 
 

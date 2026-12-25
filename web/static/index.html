@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deprem sonrası rota</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="icon" href="/static/simge.svg">
+<link rel="stylesheet" href="/static/leaflet/leaflet.css">
+<script src="/static/leaflet/leaflet.js"></script>
 <style>
   html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
   #harita { position: absolute; inset: 0 340px 0 0; }
+  .leaflet-container { background: #f3f1ec; }
   #panel { position: absolute; top: 0; right: 0; width: 340px; bottom: 0; overflow-y: auto;
            padding: 14px 16px; box-sizing: border-box; background: #fafafa; border-left: 1px solid #ddd; }
   h1 { font-size: 18px; margin: 0 0 8px; }
@@ -21,11 +23,15 @@
   .uyari p { margin: 0 0 6px; }
   .uyari p:last-child { margin-bottom: 0; }
   .lejant div { font-size: 13px; margin: 3px 0; display: flex; align-items: center; gap: 8px; }
-  .cizgi { width: 28px; height: 0; border-top-width: 4px; border-top-style: solid; display: inline-block; }
+  .cizgi { flex: none; width: 28px; height: 0; border-top-width: 4px; border-top-style: solid; display: inline-block; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
   td, th { border-bottom: 1px solid #e3e3e3; padding: 4px 2px; text-align: right; }
   td:first-child, th:first-child { text-align: left; }
   .hata { color: #b00020; font-size: 13px; }
+  .engel { padding-left: 0; list-style: none; font-size: 13px; margin: 6px 0; }
+  .engel li { margin: 4px 0; }
+  .no { flex: none; display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+        background: #c2185b; color: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px #c2185b; font: bold 13px system-ui, sans-serif; }
   .kucuk { font-size: 12px; color: #666; }
 </style>
 </head>
@@ -40,10 +46,17 @@
     <option value="bugun">Bugünkü OpenStreetMap</option>
     <option value="2023-02-05">Deprem günü (5 Şubat 2023)</option>
   </select>
+  <label for="kural">Yol kapatma kuralı (model işaretleri için)</label>
+  <select id="kural">
+    <option value="S7">S7: yol genişliği ve enkaz (varsayılan)</option>
+    <option value="25m">25 metre (eski kural)</option>
+  </select>
+  <p class="kucuk" id="kural_notu" hidden></p>
   <label for="kappa">"Belirsiz" yollardan kaçınma (κ)</label>
   <input id="kappa" type="number" min="0" max="100" step="0.5" value="3">
   <div class="ipucu" id="ipucu">Bölge yükleniyor…</div>
   <div class="uyari" id="uyari" role="alert" hidden></div>
+  <p class="kucuk" id="altlik" hidden>İnternet yok ya da harita altlığı yüklenemedi: yol ağı gri çizgilerle gösteriliyor. Rota hesabı bundan etkilenmez.</p>
   <button id="sifirla">Noktaları sil</button>
   <button id="ornek">Örnek A–B</button>
   <div id="sonuc"></div>
@@ -53,31 +66,70 @@
     <div><span class="cizgi" style="border-color:#2e7d32;border-top-style:dashed"></span>En güvenli rota</div>
     <div><span class="cizgi" style="border-color:#d32f2f"></span>Kapalı (yıkılmış bina)</div>
     <div><span class="cizgi" style="border-color:#6a1b9a"></span>Kapalı (fay kırığı)</div>
+    <div><span class="cizgi" style="border-color:#111111"></span>Kapalı (model işareti, kesin değil)</div>
     <div><span class="cizgi" style="border-color:#f57c00"></span>Gecikmeli (hasar / sıvılaşma)</div>
-    <div><span class="cizgi" style="border-color:#fbc02d;border-top-style:dotted"></span>Belirsiz ("muhtemelen hasarlı")</div>
-    <div><span class="cizgi" style="border-color:#c2185b"></span>Temizlenmesi gereken (açık rota yoksa)</div>
+    <div><span class="cizgi" style="border-color:#fbc02d;border-top-style:dotted"></span>Belirsiz (kapalı olabilir: "muhtemelen hasarlı", yıkık binaya yakın ya da modelin emin olmadığı)</div>
+    <div><span class="cizgi" style="border-color:#00acc1;border-top-style:dashed"></span>Bilinmiyor (saha dışı, hasar bilgisi yok ya da eksik)</div>
+    <div><span class="cizgi" style="border-color:#c2185b"></span>En az riskli geçiş (açık rota yoksa)</div>
+    <div><span class="no">1</span>Bu geçişin üstündeki kapalı yol</div>
+    <div><span class="cizgi" style="border-color:#8a8a8a;border-top-width:2px"></span>İşaretsiz yol (açık olduğu kesin değil; internet varken harita altlığında görünür)</div>
+    <div><span class="cizgi" style="border-color:#333;border-top-width:2px;border-top-style:dashed"></span>Saha sınırı (model bölgelerinde, S7)</div>
   </div>
   <p class="kucuk">Kaynaklar: © OpenStreetMap katkıcıları (ODbL); Copernicus Emergency Management Service (EMSR648);
-  USGS fay kırığı (Reitman ve ark. 2023) ve sıvılaşma (Zhu 2017) modelleri.</p>
+  USGS fay kırığı (Reitman ve ark. 2023) ve sıvılaşma (Zhu 2017) modelleri; model işareti: Maxar Open Data görüntüsü
+  (CC BY-NC 4.0) ve Microsoft bina haritası (ODbL).</p>
 </div>
 <script>
-const harita = L.map('harita');
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-  {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(harita);
-const RENK = {kapali: '#d32f2f', fay: '#6a1b9a', gecikmeli: '#f57c00', belirsiz: '#fbc02d'};
-const AD = {kapali: 'Kapalı (hasar)', fay: 'Kapalı (fay)', gecikmeli: 'Gecikmeli', belirsiz: 'Belirsiz'};
-const EKSIK = {fay: ['Fay hattı', 'data/fay/'], sivilasma: ['Sıvılaşma', 'data/sivilasma/']};
-let katmanlar = {}, kontrol = null, noktalar = [], isaretler = [], rotalar = [], senaryo = null;
 const $ = id => document.getElementById(id);
+const harita = L.map('harita');
+// Harita altligi yalniz internet varken gorunur. Gelmezse yol agi (sunucudan) cizilir; sayfa bos kalmaz.
+harita.createPane('yollar').style.zIndex = 350;  // altligin ustunde, hasar katmanlarinin altinda
+const yolCizici = L.canvas({pane: 'yollar'});
+let yolAgi = null, altlikHata = 0, altlikTamam = false;
+const altlik = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {maxZoom: 19, attribution: '© OpenStreetMap'});
+altlik.on('loading', () => { altlikHata = 0; });
+altlik.on('tileerror', () => { altlikHata++; altlikTamam = false; yolAgiGoster(); });
+altlik.on('load', () => { altlikTamam = altlikHata === 0; yolAgiGoster(); });
+altlik.addTo(harita);
+function yolAgiGoster() {
+  $('altlik').hidden = altlikHata === 0;
+  if (!yolAgi) return;
+  if (altlikTamam) harita.removeLayer(yolAgi); else yolAgi.addTo(harita);
+}
+const RENK = {kapali: '#d32f2f', fay: '#6a1b9a', model: '#111111', gecikmeli: '#f57c00', belirsiz: '#fbc02d'};
+const AD = {kapali: 'Kapalı (hasar)', fay: 'Kapalı (fay)', model: 'Kapalı (model)', gecikmeli: 'Gecikmeli', belirsiz: 'Belirsiz'};
+const EKSIK = {fay: ['Fay hattı', 'data/fay/'], sivilasma: ['Sıvılaşma', 'data/sivilasma/'],
+  model: ['Model işareti', 'data/model_isaret/']};
+let sahaKatman = [];  // S7: bilinmiyor yollari ve saha siniri
+let katmanlar = {}, kontrol = null, noktalar = [], isaretler = [], rotalar = [], senaryo = null;
+let bolgeSira = 0, rotaSira = 0;  // yalniz en son istegin cevabi ekrana yazilir
+const BILINMIYOR = '#00acc1';
+const UZAK_M = 50;  // tiklanan nokta kavsaga bundan uzaksa uyarilir
+
+async function getir(url) {
+  let r;
+  try { r = await fetch(url); } catch (e) { throw new Error('Sunucuya ulaşılamadı. Sunucu penceresi açık mı?'); }
+  let js = null;
+  try { js = await r.json(); } catch (e) { /* JSON olmayan hata sayfasi */ }
+  if (!r.ok || !js) throw new Error((js && js.hata) || `Sunucu hatası (${r.status}).`);
+  return js;
+}
+function hataGoster(e) {
+  const s = document.createElement('span'); s.className = 'hata'; s.textContent = e.message;
+  $('ipucu').replaceChildren(s);
+}
 
 function temizle() {
   isaretler.forEach(m => harita.removeLayer(m)); rotalar.forEach(r => harita.removeLayer(r));
-  isaretler = []; rotalar = []; noktalar = []; $('sonuc').innerHTML = '';
+  rotaSira++; isaretler = []; rotalar = []; noktalar = []; $('sonuc').innerHTML = '';
   $('ipucu').textContent = 'Haritada başlangıç noktasına (A) tıklayın.';
 }
 
-// Eksik katman uyarisi: yalniz bolge yuklenirken degisir, haritaya tiklaninca (temizle) silinmez.
-function eksikGoster(liste) {
+const MODEL_UYARI = 'Model işareti kesin değildir. Bilgisayar, uydu görüntüsüne bakarak tahmin etti: kapalı görünen yol açık, '
+  + 'işaretsiz yol kapalı olabilir. Yola çıkmadan önce sahadan doğrulayın.';
+// Eksik katman ve model uyarisi: yalniz bolge yuklenirken degisir, haritaya tiklaninca (temizle) silinmez.
+function eksikGoster(liste, model) {
   const kutu = $('uyari');
   kutu.replaceChildren(...(Array.isArray(liste) ? liste : []).map(ad => {
     const [isim, klasor] = EKSIK[ad] || [ad, 'data/'];
@@ -85,6 +137,7 @@ function eksikGoster(liste) {
     p.textContent = `${isim} katmanı yok: ${klasor} içindeki dosya bulunamadı. Rota bu tehlikeyi hesaba katmıyor.`;
     return p;
   }));
+  if (model) { const p = document.createElement('p'); p.id = 'model_uyari'; p.textContent = MODEL_UYARI; kutu.prepend(p); }
   kutu.hidden = !kutu.children.length;
 }
 
@@ -94,52 +147,120 @@ async function bolgeYukle() {
   $('ipucu').textContent = 'Bölge yükleniyor (ilk açılışta 1 dakika sürebilir)…';
   Object.values(katmanlar).forEach(k => harita.removeLayer(k));
   if (kontrol) harita.removeControl(kontrol);
-  const r = await fetch(`/api/senaryo?aoi=${$('bolge').value}&tarih=${$('tarih').value}`);
-  const js = await r.json();
-  if (!r.ok) { $('ipucu').innerHTML = `<span class="hata">${js.hata}</span>`; return; }
+  if (yolAgi) harita.removeLayer(yolAgi);
+  sahaKatman.forEach(k => harita.removeLayer(k)); sahaKatman = [];
+  katmanlar = {}; kontrol = null; senaryo = null; yolAgi = null;
+  const sira = ++bolgeSira;
+  let js;
+  try { js = await getir(`/api/senaryo?aoi=${$('bolge').value}&tarih=${$('tarih').value}&kural=${$('kural').value}`); }
+  catch (e) { if (sira === bolgeSira) hataGoster(e); return; }
+  if (sira !== bolgeSira) return;  // bu arada baska bolge/tarih secildi
   senaryo = js;
-  katmanlar = {};
-  for (const sinif of ['gecikmeli', 'belirsiz', 'kapali', 'fay']) {
+  if (js.yollar) yolAgi = L.geoJSON(js.yollar, {pane: 'yollar', renderer: yolCizici, interactive: false, style: {color: '#8a8a8a', weight: 2}});
+  if (js.saha) {
+    sahaKatman.push(L.geoJSON(js.bilinmiyor, {pane: 'yollar', renderer: yolCizici, interactive: false,
+      style: {color: BILINMIYOR, weight: 2, dashArray: '6 4'}}).addTo(harita));
+    const [g, b, k, d] = js.saha;
+    sahaKatman.push(L.geoJSON({type: 'LineString', coordinates: [[b, g], [d, g], [d, k], [b, k], [b, g]]},
+      {pane: 'yollar', renderer: yolCizici, interactive: false, style: {color: '#333', weight: 1.5, dashArray: '2 4'}}).addTo(harita));
+  }
+  for (const sinif of ['gecikmeli', 'belirsiz', 'kapali', 'model', 'fay']) {
     const fc = {type: 'FeatureCollection', features: js.katmanlar.features.filter(f => f.properties.sinif === sinif)};
     katmanlar[sinif] = L.geoJSON(fc, {style: {color: RENK[sinif], weight: sinif === 'gecikmeli' ? 3 : 4,
       dashArray: sinif === 'belirsiz' ? '2 6' : null, opacity: 0.9}}).addTo(harita);
   }
   const ust = {};
   for (const s in katmanlar) ust[`${AD[s]} (${katmanlar[s].getLayers().length})`] = katmanlar[s];
-  kontrol = L.control.layers(null, ust, {collapsed: false}).addTo(harita);
-  const k = js.kutu; harita.fitBounds([[k[0], k[1]], [k[2], k[3]]]);
+  kontrol = L.control.layers(null, ust, {collapsed: false, position: 'bottomright'}).addTo(harita);
+  const k = js.saha || js.kutu; harita.fitBounds([[k[0], k[1]], [k[2], k[3]]]);
+  yolAgiGoster();
   const o = js.ozet;
-  eksikGoster(o.eksik_katmanlar);
-  $('ipucu').innerHTML = `Kapalı ${o.kapali} (fay ${o.fay_kapali}), gecikmeli ${o.gecikmeli}, belirsiz ${o.belirsiz} / ${o.kenar} yol.<br>Haritada başlangıç noktasına (A) tıklayın.`;
+  kuralNotu(js);
+  eksikGoster(o.eksik_katmanlar, o.model && !(o.eksik_katmanlar || []).includes('model'));
+  $('ipucu').innerHTML = `Kapalı ${o.kapali} (fay ${o.fay_kapali}${o.model ? `, model ${o.model_kapali}` : ''}), gecikmeli ${o.gecikmeli}, belirsiz ${o.belirsiz}${o.bilinmiyor ? `, bilinmiyor ${o.bilinmiyor}` : ''} / ${o.kenar} yönlü yol (gidiş ve dönüş ayrı sayılır).<br>Haritada başlangıç noktasına (A) tıklayın.`;
+}
+
+function kuralNotu(js) {
+  const p = $('kural_notu');
+  p.textContent = js.saha
+    ? 'S7: enkazdan sonra yolda 3,5 m\'den az yer kalıyorsa yol kapalı; kalıyorsa ama yıkık bina 15 m içindeyse belirsiz. Kesikli çerçeve saha sınırıdır. Dışındaki yollarda hasar bilgisi yok ya da eksik: "bilinmiyor" diye gösterilir.'
+    : js.ozet.model ? '25 metre eski kuraldır, karşılaştırma için durur: yıkık binaya 25 metreden yakın her yol kapalı sayılır.'
+    : 'Bu bölgede model işareti yok. Uzman haritasındaki (EMSR) bloklar iki kuralda da 25 metreyle kapatır, sonuç aynıdır.';
+  p.hidden = !p.textContent;
 }
 
 function m(x) { return x == null ? '–' : Math.round(x).toLocaleString('tr-TR'); }
 
+// Rotanin durumu. Belirsiz ya da saha disi yoldan gecen rota "acik" diye sunulmaz.
+function durumYazisi(r) {
+  const n = [];
+  if (r.belirsiz_m > 0) n.push(`${m(r.belirsiz_m)} m belirsiz yoldan geçiyor (yol kapalı olabilir)`);
+  if (r.saha_disi_m > 0) n.push(`${m(r.saha_disi_m)} m saha dışından geçiyor (orada hasar bilinmiyor)`);
+  return n.join(', ');
+}
+function paragraf(metin, sinif, id) {
+  const p = document.createElement('p'); p.textContent = metin; p.className = sinif; if (id) p.id = id; return p;
+}
+function sahaDisiCiz(r) {
+  if (r.saha_disi) rotalar.push(L.geoJSON(r.saha_disi, {style: {color: BILINMIYOR, weight: 5, dashArray: '8 6'}}).addTo(harita));
+}
+function rotaDurumu(js) {
+  const k = durumYazisi(js.en_kisa.risk), g = durumYazisi(js.en_guvenli.risk);
+  if (!k && !g) return paragraf('İşaretlere göre açık rota var: iki rota da kapalı, belirsiz ya da bilinmeyen yoldan geçmiyor.', 'ipucu', 'durum');
+  const kutu = document.createElement('div'); kutu.className = 'uyari'; kutu.id = 'durum';
+  kutu.append(paragraf(k ? `Dikkat: en kısa rota (mavi) ${k}. Açık sayılmaz, sahadan doğrulayın.` : 'En kısa rota (mavi) açık.', ''),
+    paragraf(g ? `En güvenli rota (yeşil) ${g}. Açık sayılmaz.` : 'En güvenli rota (yeşil) belirsiz ya da bilinmeyen yola girmiyor.', ''));
+  return kutu;
+}
+function engelListesi(t) {
+  const ul = document.createElement('ol'); ul.className = 'engel'; ul.id = 'engeller';
+  t.engeller.forEach(e => {
+    const li = document.createElement('li'), no = document.createElement('span');
+    no.className = 'no'; no.textContent = e.no; li.append(no, ` ${e.neden_metni}, ${m(e.uzunluk_m)} m`); ul.append(li);
+    rotalar.push(L.marker(e.yer, {title: `${e.no}: ${e.neden_metni}`, interactive: false,
+      icon: L.divIcon({className: '', html: `<span class="no">${Number(e.no)}</span>`, iconSize: [26, 26]})}).addTo(harita));
+  });
+  return ul;
+}
+
 async function rotaBul() {
   $('ipucu').textContent = 'Rota hesaplanıyor…';
   const [a, b] = noktalar;
-  const url = `/api/rota?aoi=${$('bolge').value}&tarih=${$('tarih').value}&a=${a.lat},${a.lng}&b=${b.lat},${b.lng}&kappa=${$('kappa').value}`;
-  const r = await fetch(url); const js = await r.json();
-  if (!r.ok) { $('ipucu').innerHTML = `<span class="hata">${js.hata}</span>`; return; }
+  const url = `/api/rota?aoi=${$('bolge').value}&tarih=${$('tarih').value}&a=${a.lat},${a.lng}&b=${b.lat},${b.lng}&kappa=${$('kappa').value}&kural=${$('kural').value}`;
+  const sira = ++rotaSira;
+  let js;
+  try { js = await getir(url); } catch (e) { if (sira === rotaSira) hataGoster(e); return; }
+  if (sira !== rotaSira) return;
   rotalar.forEach(x => harita.removeLayer(x)); rotalar = [];
   if (js.temizleme) {
     rotalar.push(L.geoJSON(js.temizleme.geometri, {style: {color: '#c2185b', weight: 6}}).addTo(harita));
-    $('sonuc').innerHTML = `<p><b>Açık rota yok.</b> En az temizleme gerektiren rota: ${js.temizleme.kapali_segment} kapalı parça (${m(js.temizleme.temizlenecek_m)} m) açılmalı.</p>`;
+    sahaDisiCiz(js.temizleme);
+    const t = js.temizleme, d = durumYazisi(t.risk);
+    $('sonuc').innerHTML = `<p><b>Açık rota yok.</b> En az riskli geçişte ${t.kapali_segment} kapalı parça (${m(t.temizlenecek_m)} m) var. Bu çizgi bir rota önerisi değildir; şu engeller açılmadan kullanılamaz:</p>`;
+    $('sonuc').append(engelListesi(t));
+    if (d) $('sonuc').append(paragraf(`Ayrıca bu geçiş ${d}.`, 'uyari', 'durum'));
   } else {
     rotalar.push(L.geoJSON(js.en_guvenli.geometri, {style: {color: '#2e7d32', weight: 7, opacity: 0.6, dashArray: '10 8'}}).addTo(harita));
     rotalar.push(L.geoJSON(js.en_kisa.geometri, {style: {color: '#1565c0', weight: 4}}).addTo(harita));
+    sahaDisiCiz(js.en_guvenli); sahaDisiCiz(js.en_kisa);
     const k = js.en_kisa.risk, g = js.en_guvenli.risk;
     $('sonuc').innerHTML = `<table><tr><th></th><th>En kısa</th><th>En güvenli</th></tr>
       <tr><td>Uzunluk (m)</td><td>${m(k.uzunluk_m)}</td><td>${m(g.uzunluk_m)}</td></tr>
       <tr><td>Belirsiz yol (m)</td><td>${m(k.belirsiz_m)}</td><td>${m(g.belirsiz_m)}</td></tr>
-      <tr><td>Gecikmeli yol (m)</td><td>${m(k.gecikmeli_m)}</td><td>${m(g.gecikmeli_m)}</td></tr></table>
-      <p class="kucuk">${k.uzunluk_m === g.uzunluk_m && k.belirsiz_m === g.belirsiz_m ? 'İki rota aynı.' :
-        `Güvenli rota ${m(g.uzunluk_m - k.uzunluk_m)} m daha uzun, ${m(k.belirsiz_m - g.belirsiz_m)} m daha az belirsiz yol kullanıyor.`}</p>`;
+      <tr><td>Gecikmeli yol (m)</td><td>${m(k.gecikmeli_m)}</td><td>${m(g.gecikmeli_m)}</td></tr>
+      ${senaryo && senaryo.saha ? `<tr><td>Saha dışı, bilinmiyor (m)</td><td>${m(k.saha_disi_m)}</td><td>${m(g.saha_disi_m)}</td></tr>` : ''}</table>
+      <p class="kucuk">${js.fark.metin.replace(/\d{4,}/g, x => m(Number(x)))}</p>`;
+    $('sonuc').prepend(rotaDurumu(js));
   }
+  const u = js.kavsak_uzakligi_m, p = document.createElement('p');
+  p.id = 'uzaklik'; p.className = Math.max(u.a, u.b) > UZAK_M ? 'uyari' : 'kucuk';
+  p.textContent = `Rota en yakın kavşaktan başlar ve biter: A'ya ${m(u.a)} m, B'ye ${m(u.b)} m uzakta. Bu mesafe rota uzunluğuna dahil değil.`;
+  $('sonuc').append(p);
   $('ipucu').textContent = 'Yeni rota için iki nokta daha tıklayın.';
 }
 
 function noktaEkle(latlng) {
+  if (!senaryo) return;  // bolge yuklenmeden rota istenmez
   if (noktalar.length === 2) temizle();
   noktalar.push(latlng);
   isaretler.push(L.marker(latlng, {title: noktalar.length === 1 ? 'A' : 'B'}).addTo(harita)
@@ -152,13 +273,13 @@ harita.on('click', e => noktaEkle(e.latlng));
 $('sifirla').onclick = temizle;
 $('ornek').onclick = () => { if (!senaryo) return; temizle();
   noktaEkle(L.latLng(senaryo.A[0], senaryo.A[1])); noktaEkle(L.latLng(senaryo.B[0], senaryo.B[1])); };
-$('bolge').onchange = bolgeYukle; $('tarih').onchange = bolgeYukle;
+$('bolge').onchange = bolgeYukle; $('tarih').onchange = bolgeYukle; $('kural').onchange = bolgeYukle;
 $('kappa').onchange = () => { if (noktalar.length === 2) rotaBul(); };
 
-fetch('/api/bolgeler').then(r => r.json()).then(js => {
-  js.bolgeler.forEach(b => $('bolge').add(new Option(b, b)));
-  bolgeYukle();
-});
+getir('/api/bolgeler').then(js => {
+  js.bolgeler.forEach(b => $('bolge').add(new Option((js.adlar || {})[b] || b, b)));
+  return bolgeYukle();
+}).catch(hataGoster);
 </script>
 </body>
 </html>

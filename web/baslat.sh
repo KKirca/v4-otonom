@@ -15,6 +15,9 @@ ortami_ac() {
 }
 
 # Yukaridaki denemeler PATH'i ve 'conda' fonksiyonunu degistirmis olabilir; ilk haliyle sor.
+# Cift tikla acilinca hata yazisi okunabilsin: pencere, Enter'a basilana kadar kapanmaz (yalniz gercek terminalde).
+bekle() { [ -t 0 ] && read -r -p "Kapatmak için Enter'a basın. " _; }
+
 conda_koku() { ( unset -f conda; PATH=$ILK_PATH; conda info --base 2>/dev/null ); }
 
 if ! ortami_ac "$HOME/miniforge3" && ! ortami_ac "$HOME/miniconda3" && ! ortami_ac "$(conda_koku)"; then
@@ -26,8 +29,17 @@ if ! ortami_ac "$HOME/miniforge3" && ! ortami_ac "$HOME/miniconda3" && ! ortami_
     echo "Ortamı kurmak için: conda env create -f environment.yml" >&2
   fi
   echo "Sunucu başlatılmadı." >&2
+  bekle
   exit 1
 fi
 
-( sleep 3; xdg-open http://127.0.0.1:5000 >/dev/null 2>&1 ) &
-LC_ALL=C python -m web.app
+# Sunucu cevap verince (en cok 60 sn) tarayiciyi ac.
+( for _ in {1..60}; do sleep 1; (: < /dev/tcp/127.0.0.1/5000) 2>/dev/null && break; done
+  xdg-open http://127.0.0.1:5000 >/dev/null 2>&1 ) &
+ACICI=$!
+if ! LC_ALL=C python -m web.app; then
+  kill "$ACICI" 2>/dev/null   # calismayan sayfayi acma
+  echo "HATA: sunucu çalışmadı ya da kapandı (nedeni yukarıda)." >&2
+  bekle
+  exit 1
+fi

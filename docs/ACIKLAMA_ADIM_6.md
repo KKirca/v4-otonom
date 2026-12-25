@@ -1,6 +1,6 @@
 # Adım 6: Modeli Türkiye verisiyle yeniden eğitmek (EBD + zor negatifler)
 
-**Sonuç: KISMİ. Eğitim yapıldı ve ölçüldü, ama kabul ölçütü tutmadı. Varsayılan model eski `post_best.pth` olarak kaldı.**
+**Sonuç: KISMİ. Eğitim yapıldı ve ölçüldü, ama kabul ölçütü tutmadı. Varsayılan model bu adımda eski `post_best.pth` olarak kaldı.** (Bugünkü varsayılan: `temiz_seed1` + Microsoft süzgeci, K-18. Adım 6 sonradan bitti: `docs/ACIKLAMA_ADIM_6E.md`.)
 
 ## Ne yapıldı
 

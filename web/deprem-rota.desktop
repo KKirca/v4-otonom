@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Deprem sonrası rota
+Comment=Hasarlı yollardan kaçan rota haritasını açar
+Exec=bash "@KOK@/web/baslat.sh"
+Icon=applications-internet
+Terminal=true
+Categories=Science;Geography;

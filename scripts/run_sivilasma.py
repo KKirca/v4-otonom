@@ -6,7 +6,7 @@ Cikti: ekrana tablo + outputs/sivilasma_<AOI>.csv
 import argparse
 import os
 
-from dr.aoi import emsr_uygula, gercek_uzunluk, hasar_bloklari, kutu_ve_noktalar, rota_ozeti
+from dr.aoi import emsr_uygula, gercek_uzunluk, hasar_bloklari, kutu_ve_noktalar, rota_ozeti, yol_km
 from dr.katmanlar import sivilasma_degerleri, sivilasma_geciktir
 from dr.routing import load_graph
 
@@ -31,7 +31,7 @@ for aoi in a.aoi:
     (W, S, E, N), A, B = kutu_ve_noktalar(aoi, a.veri)
     G0 = load_graph(W, S, E, N, tarih=a.tarih)
     deg = sivilasma_degerleri(G0)
-    toplam_km = sum(d["length"] for *_, d in G0.edges(data=True)) / 1000
+    toplam_km = yol_km(G0)  # tek sayim (K-15)
     bloklar = hasar_bloklari(aoi, G0.graph["crs"], a.veri)
     print("{} | kenar {} | toplam {:.1f} km | carpan {}".format(aoi, len(G0.edges), toplam_km, a.carpan))
     satir = ["senaryo,esik,etkilenen_kenar,etkilenen_yuzde,etkilenen_km,durum,rota_m,rota_riskli_km_(esik_0.10)"]
@@ -47,7 +47,7 @@ for aoi in a.aoi:
             if emsr:
                 emsr_uygula(G, bloklar, R=25)
             n = sivilasma_geciktir(G, deg, esik=esik, carpan=a.carpan)
-            km = sum(x["length"] for *_, x in G.edges(data=True) if x.get("liq", 0) > esik) / 1000
+            km = yol_km(G, lambda x: x.get("liq", 0) > esik)  # tek sayim (K-15)
             d, L, p = rota_ozeti(G, A, B)
             satir.append("{},{},{},{:.1f},{:.1f},{},{},{:.2f}".format(
                 ad, esik, n, 100 * n / len(G.edges), km, d, L, riskli_km(G, p, 0.10)))

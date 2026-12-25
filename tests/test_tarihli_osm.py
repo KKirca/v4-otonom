@@ -110,3 +110,42 @@ def test_osmnx_eski_onbellegi_once_kullanilir(tmp_path, monkeypatch):
     js = op.istek(data, onbellek=tmp_path / "yeni", osmnx_onbellegi=True,
                   post=lambda *a: pytest.fail("internete gidildi"), uyku=lambda s: None)
     assert js == BOS
+
+
+def test_internet_yoksa_beklemeden_hata(tmp_path, monkeypatch):
+    import requests
+
+    def post(url, data):
+        raise requests.ConnectionError("ag yok")
+    kw = dict(sunucular=["http://a", "http://b"], onbellek=tmp_path, post=post)
+    uyku = []
+    monkeypatch.setattr(op, "internet_var", lambda s: False)
+    with pytest.raises(op.OverpassHatasi, match="İnternet yok"):
+        op.istek({"data": "q9"}, uyku=uyku.append, **kw)
+    assert uyku == []
+    monkeypatch.setattr(op, "internet_var", lambda s: True)  # internet var, sunucu cevapsiz: K-4 (3 deneme) aynen
+    with pytest.raises(op.OverpassHatasi, match="Hicbir"):
+        op.istek({"data": "q9"}, uyku=uyku.append, **kw)
+    assert len(uyku) == 4
+
+
+def test_ayni_anda_iki_harita_birbirinin_tarihini_almaz(monkeypatch):
+    """Web sunucusu bolgeleri arka planda hazirlarken sayfa baska harita isteyebilir; OSMnx'in ayari ise geneldir."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    import osmnx as ox
+    from osmnx import _overpass
+    eski = ox.settings.overpass_settings, _overpass._overpass_request
+    monkeypatch.setattr(op, "istek", lambda data, **kw: data["ayar"])
+
+    def indir(tarih):
+        with op.overpass_yonlendir(tarih):
+            time.sleep(0.01)  # OSMnx sorguyu hazirlarken gecen sure
+            ayar = _overpass._overpass_request({"ayar": ox.settings.overpass_settings})
+            time.sleep(0.01)
+        return tarih, ayar
+    with ThreadPoolExecutor(6) as h:
+        sonuc = list(h.map(indir, [None, "2023-02-05"] * 6))
+    assert all(('[date:' in ayar) == (tarih is not None) for tarih, ayar in sonuc)
+    assert (ox.settings.overpass_settings, _overpass._overpass_request) == eski

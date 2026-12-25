@@ -10,6 +10,7 @@ indirme sirasinda, su ozelliklere sahip bir surumle degistirir:
   - "museum file" (gecmis veri yok) uyarisi donen sunucu hatali sayilir.
 """
 import json
+import threading
 import time
 from contextlib import contextmanager
 from hashlib import sha1
@@ -26,10 +27,24 @@ SUNUCULAR = [
 DENEME = 3
 TABAN = 5.0  # saniye; bekleme = TABAN * 2**i -> 5, 10, 20
 ONBELLEK = Path("cache/tarihli")
+_KILIT = threading.RLock()  # OSMnx ayari butun programda ortaktir: ayni anda tek indirme, yoksa haritalarin tarihi karisir
 
 
 class OverpassHatasi(RuntimeError):
     pass
+
+
+def internet_var(sunucular):
+    """Sunucu adlarindan en az biri cozulebiliyor mu? (Hicbiri cozulemiyorsa internet yok; beklemenin anlami yok.)"""
+    import socket
+    from urllib.parse import urlparse
+    for s in sunucular:
+        try:
+            socket.getaddrinfo(urlparse(s).hostname, 443)
+            return True
+        except OSError:
+            pass
+    return False
 
 
 def tarih_ayari(tarih):
@@ -102,6 +117,8 @@ def istek(data, sunucular=None, deneme=DENEME, taban=TABAN, onbellek=ONBELLEK, p
                 if kod not in (429, 502, 503, 504):
                     break  # 403 (engel) gibi kalici hatalar: tekrar deneme
             except (requests.RequestException, ValueError) as e:
+                if isinstance(e, requests.ConnectionError) and not internet_var(sunucular):
+                    raise OverpassHatasi("İnternet yok ve bu bölgenin yol haritası bu bilgisayara daha önce indirilmemiş.")
                 hatalar.append("{} {}".format(s, type(e).__name__))
             if i < deneme - 1:
                 uyku(taban * 2 ** i)
@@ -116,13 +133,14 @@ def overpass_yonlendir(tarih=None, **istek_kw):
     """
     import osmnx as ox
     from osmnx import _overpass
-    eski_ayar, eski_fn = ox.settings.overpass_settings, _overpass._overpass_request
-    if tarih is not None:
-        ox.settings.overpass_settings = tarih_ayari(tarih)
     istek_kw.setdefault("osmnx_onbellegi", True)
-    _overpass._overpass_request = lambda data: istek(dict(data), **istek_kw)
-    try:
-        yield
-    finally:
-        ox.settings.overpass_settings = eski_ayar
-        _overpass._overpass_request = eski_fn
+    with _KILIT:
+        eski_ayar, eski_fn = ox.settings.overpass_settings, _overpass._overpass_request
+        try:
+            if tarih is not None:
+                ox.settings.overpass_settings = tarih_ayari(tarih)
+            _overpass._overpass_request = lambda data: istek(dict(data), **istek_kw)
+            yield
+        finally:
+            ox.settings.overpass_settings = eski_ayar
+            _overpass._overpass_request = eski_fn
