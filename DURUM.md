@@ -1,9 +1,23 @@
 # DURUM
 
 **Aktif adım: `iyilestirme-analiz` → `v4` PR'ının incelenmesi (Yusuf ve Kuzey)** — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
-Son güncelleme: 2026-12-25
+Son güncelleme: 2026-12-27
 
 **Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `276 passed`; AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
+
+## 2026-12-27 — Yol kontrolü 3 bitti: iki kişinin cevabı (dal `yol-kontrol-3`)
+- S7'nin kapattığı 81 yol (56 yeni + Kuzey'in önceden baktığı 25 yol; bu 25'in cevabı iki satırda da Kuzey'indir):
+
+| Kim | Kapalı | Kısmen | Açık | Görünmüyor | Kısmen hariç kapalı | Kısmen açık sayılınca | Kısmen kapalı sayılınca |
+|---|---|---|---|---|---|---|---|
+| Kuzey | 34 | 9 | 37 | 1 | 34 / 71, %47,9 (%36,7 – %59,3) | 34 / 80, %42,5 (%32,3 – %53,4) | 43 / 80, %53,8 (%42,9 – %64,3) |
+| Yusuf | 33 | 14 | 30 | 4 | 33 / 63, %52,4 (%40,3 – %64,2) | 33 / 77, %42,9 (%32,4 – %54,0) | 47 / 77, %61,0 (%49,9 – %71,2) |
+
+- Yani S7'nin kapattığı yolların yaklaşık yarısı fotoğrafta kapalı görünüyor. S7'nin "kapalı" dediği yol "kapalı olabilir" diye okunmalı.
+- Uyum: 70 resimde 47 aynı cevap (%67,1, kappa 0,47); 56 yeni yolda 36 (%64,3, kappa 0,46). S7'nin kapatmadığı 14 kontrol yolunda iki kişi de hiç "kapalı" demedi.
+- Sınır: tek ilçe, tek görüntü; uydu fotoğrafında ince moloz görünmeyebilir; insan cevabı kesin gerçek değildir.
+- **Kural değişmedi:** S7 ve K-19 aynen duruyor, bu sonuç kuralı değiştirmek için kullanılmadı.
+- Cevaplar `docs/yol_etiket/yol_kontrol_3_kuzey.csv` ve `yol_kontrol_3_yusuf.csv`; yöntem `docs/YOL_KONTROL_3.md` (cevaplardan önce yazıldı). Tablo komutla yeniden üretilir: `LC_ALL=C python -m scripts.yol_kontrol_3 cevap docs/yol_etiket/yol_kontrol_3_kuzey.csv docs/yol_etiket/yol_kontrol_3_yusuf.csv` → `logs/yol_kontrol_3.md` (git'e eklenmedi).
 
 ## 2026-12-25 — Gece çalışması
 - İş 1 bitti: PR metni K-10 – K-19 oldu (tek PR), `v4` ile birleştirme provası çakışmasız, orada `272 passed`; eskimiş ifadeler düzeltildi.
