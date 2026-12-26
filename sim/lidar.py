@@ -8,8 +8,8 @@ import numpy as np
 
 @dataclass(frozen=True)
 class LidarAyar:
-    kanal: int = 32
-    alt: float = -30.0
+    kanal: int = 48
+    alt: float = -55.0               # genis dikey acili (kubbe tipi): on tamponun 0,6 m onune kadar yeri gorur
     ust: float = 2.0
     yatay: int = 720               # turdaki isin sayisi (0,5 derece)
     menzil: float = 60.0

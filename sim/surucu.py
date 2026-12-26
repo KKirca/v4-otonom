@@ -14,7 +14,7 @@ from sim.referans import yumusat
 HIZ = 30 / 3.6                # m/s, afet bolgesinde sokak hizi
 YANAL_IVME = 1.4
 DUR_PAY = 4.0                 # engelin onunde manevra icin birakilan yer
-BEKLE_MANEVRA, BEKLE_KAPALI = 2.0, 9.0   # s; gecici engel (insan, arac) bu surede cekilebilir
+BEKLE_MANEVRA, BEKLE_KAPALI = 4.0, 14.0   # s; gecici engel (insan, arac) bu surede cekilebilir
 GERI_PAY = 13.0               # yeni yola donebilmek icin kavsagin bu kadar gerisine cikilir
 GERI_HIZ, MANEVRA_HIZ = 2.0, 1.2
 

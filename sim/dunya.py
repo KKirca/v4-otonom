@@ -33,9 +33,16 @@ class Hareketli:
         if self.tetik is not None:
             self.t0 = np.inf
 
-    def izle(self, x, y, t):
-        if self.t0 == np.inf and np.hypot(x - self.izler[0][1], y - self.izler[0][2]) < self.tetik:
-            self.t0 = t
+    def izle(self, x, y, yon, t, dt, o=KAMYON):
+        """Her adimda cagrilir. Tetigi ve "kamyonun govdesine yurumez, durup bekler" davranisini isletir."""
+        on = (x + o.on * np.cos(yon), y + o.on * np.sin(yon))
+        if self.t0 == np.inf:
+            if np.hypot(on[0] - self.izler[0][1], on[1] - self.izler[0][2]) < self.tetik:
+                self.t0 = t
+            return
+        p, q = np.array(self.yer(t)), np.array(self.yer(t + 0.8))
+        if np.hypot(*(q - p)) > 0.05 and Polygon(kose(x, y, yon, o)).distance(shapely.LineString([p, q])) < self.r + 0.3:
+            self.t0 += dt
 
     def yer(self, t):
         a = np.asarray(self.izler, float)

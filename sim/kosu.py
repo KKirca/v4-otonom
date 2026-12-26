@@ -22,7 +22,7 @@ def kos(G, dunya, bas, hedef, poz, tohum=0, sure=600.0, olcu=KAMYON, lidar=LIDAR
     izler, t, n = [], 0.0, 0
     while t < sure:
         for h in dunya.hareketli:
-            h.izle(arac.x + olcu.on * np.cos(arac.yon), arac.y + olcu.on * np.sin(arac.yon), t)
+            h.izle(arac.x, arac.y, arac.yon, t, DT, olcu)
         nokta = L.tara(dunya, arac.x, arac.y, arac.yon, t) if n % 2 == 0 else None
         g = (arac.x + rng.normal(0, gnss), arac.y + rng.normal(0, gnss)) if n % 2 == 0 else None
         v_olcu = arac.v * (1 + rng.normal(0, 0.01)) if abs(arac.v) > 1e-3 else 0.0

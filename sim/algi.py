@@ -5,7 +5,8 @@ import numpy as np
 from sim.arac import KAMYON
 
 ACI_N, HALKA_M, MENZIL = 360, 0.5, 50.0
-HAREKET_TARAMA, HAREKET_PAY = 10, 0.9      # hareketli engel 1 s boyunca 0,9 m daha genis sayilir
+TAHMIN_S, IZ_YARI = 3.0, 0.55               # hareketlinin onumuzdeki 3 s'de gececegi serit de dolu sayilir
+HAREKET_TARAMA = 10
 
 
 def uzaklik_donusumu(dolu, h):
@@ -59,6 +60,7 @@ class EngelHaritasi:
         self.i0 = self.j0 = None       # sol alt hucrenin dunya izgarasindaki sirasi
         self.li, self.ly = lidar_ileri, lidar_yukseklik
         self.hareket = np.zeros((self.n, self.n), np.int8)   # kac tarama daha hareketli sayilacak
+        self.izler = []                # hareketliler: {"p": konum, "v": hiz, "n": kac kez goruldu, "yas": son gorulmeden beri tarama}
         self._uzak = None
 
     def _kaydir(self, x, y):
@@ -99,17 +101,48 @@ class EngelHaritasi:
         oran = np.clip((1 - np.array([0.0, 0.08, 0.16, 0.25]) / self.ly), 0, 1)
         bos = np.vstack([kaynak + (g[:, :2] - kaynak) * q for q in oran]) if len(g) else np.zeros((0, 2))
         bos = self._isaret(bos @ R + [x, y]) > 0
-        # Bos oldugu bilinen yerde beliren engel hareketlidir: cevresine ek pay konur (uzaklik()).
+        # Bos oldugu bilinen yerde beliren engel hareketlidir: izlenir, onune tahmin seridi konur.
         yeni = dolu & (self.L <= -0.7)
         if yeni.any():
-            duran = self.L > 1.0
+            duran = (self.L > 1.0) & (self.hareket == 0)      # hareketlinin kendi izi duran engel sayilmaz
             if duran.any():
-                yeni &= uzaklik_donusumu(duran, self.h) > 0.6
+                yeni &= uzaklik_donusumu(duran, self.h) > 0.4
         self.hareket = np.where(yeni, HAREKET_TARAMA, np.maximum(self.hareket - 1, 0)).astype(np.int8)
+        self._izle(dolu)
         self.L[dolu] += 0.8
         self.L[bos & ~dolu] -= 0.35
         np.clip(self.L, -1.5, 4.0, out=self.L)
         self._uzak = None
+
+    def _izle(self, dolu, dt=0.1):
+        """Bos yerde beliren hucre kumelerini taramadan taramaya esler, hizlarini kestirir (sabit hiz)."""
+        for z in self.izler:
+            z["yas"] += 1
+        self.izler = [z for z in self.izler if z["yas"] <= 4]
+        m = (self.hareket >= HAREKET_TARAMA - 2) & dolu
+        if not m.any():
+            return
+        n, no = cv2.connectedComponents(cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)))
+        for q in range(1, n):
+            i, j = np.nonzero((no == q) & m)
+            p = np.array([(i.mean() + self.i0 + 0.5) * self.h, (j.mean() + self.j0 + 0.5) * self.h])
+            en = min((z for z in self.izler if z["yas"] > 0), key=lambda z: np.hypot(*(z["p"] + z["v"] * dt * z["yas"] - p)), default=None)
+            if en is not None and np.hypot(*(en["p"] + en["v"] * dt * en["yas"] - p)) < 0.8:
+                sure = dt * en["yas"]
+                en["v"] = 0.7 * en["v"] + 0.3 * (p - en["p"]) / sure
+                en["p"], en["n"], en["yas"] = p, en["n"] + 1, 0
+            else:
+                self.izler.append({"p": p, "v": np.zeros(2), "n": 1, "yas": 0})
+
+    def _tahmin_maskesi(self):
+        m = np.zeros((self.n, self.n), np.uint8)
+        for z in self.izler:
+            w = float(np.hypot(*z["v"]))
+            if z["n"] >= 3 and 0.35 < w < 5.0:
+                a, b = z["p"], z["p"] + z["v"] * TAHMIN_S
+                u = [(int(q[1] / self.h - self.j0), int(q[0] / self.h - self.i0)) for q in (a, b)]
+                cv2.line(m, u[0], u[1], 1, max(1, int(2 * IZ_YARI / self.h)))
+        return m > 0
 
     @property
     def dolu(self):
@@ -127,9 +160,9 @@ class EngelHaritasi:
         if self._uzak is None:
             d = self.dolu
             u = uzaklik_donusumu(d, self.h) - self.h / 2
-            m = d & (self.hareket > 0)
-            if m.sum() >= 2:
-                u = np.minimum(u, uzaklik_donusumu(m, self.h) - self.h / 2 - HAREKET_PAY)
+            m = self._tahmin_maskesi()
+            if m.any():
+                u = np.minimum(u, uzaklik_donusumu(m, self.h) - self.h / 2)
             self._uzak = u.astype(np.float32)
         return self._uzak
 
