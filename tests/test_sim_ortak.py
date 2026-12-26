@@ -98,6 +98,20 @@ def test_ilk_kavsak_geride_kalinca_kavsak_yerleri_yigilmaz():
     assert s.kavsak_s[0] == 0 and all(b - a > 20 for a, b in zip(s.kavsak_s[:-1], s.kavsak_s[1:]))
 
 
+def test_yarida_kalan_yerinde_donus_yeniden_planlanir():
+    """Yerinde dönüş yarıda kalınca 'açık yol yok' denmez; aynı dönüş durulan yerden yeniden planlanır."""
+    from sim.referans import Alan
+    G = _yol()
+    s = Surucu(G, 0, 2, Alan(sehir.yol_alani(G)), (60.0, -1.0, 0.0), olcu=ortak.KAMYON, yol=[0, 1, 2])
+    s.harita.guncelle(np.array([[20.0, 0.0, 0.0]]), 60.0, -1.0, 0.0)
+    s.donus, s.sonra, s.durum = (1, [1, 2]), (lambda: None), "SUR"
+    s._yeniden_cik()
+    assert s.durum == "PARCA" and s.sonra is not None and s.olaylar[-1]["olay"] == "yerinde_don"
+    s.donus = (1, [1, 2]); s._rota_kur([0, 1, 2], None, (60.0, -1.0, 0.0))
+    s.yeniden = 2; s._yeniden_cik()
+    assert s.durum == "CARESIZ"                          # sonsuza kadar denenmez
+
+
 def test_varsayilan_son_care_kapali():
     import inspect
     assert inspect.signature(Surucu.__init__).parameters["son_care"].default is False
