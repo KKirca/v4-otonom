@@ -15,6 +15,7 @@ from dataclasses import replace
 
 import carla
 import numpy as np
+import shapely
 from shapely import affinity
 from shapely.geometry import LineString, Polygon, box
 
@@ -35,7 +36,32 @@ def esya_sekli(ad, x, y, yon):
     return affinity.translate(affinity.rotate(box(dx - a, dy - b, dx + a, dy + b), yon, (0, 0), use_radians=True), x, y)
 
 
-def uret(G, asama, tohum):
+def ust_temiz(d, alan, c, s, yukseklik=3.9):
+    """Senaryo üreticisinin denetimi (sürücü kullanmaz): boş yolun üstünde kamyon boyundan alçak dal, tabela var mı? Orada duran bir lidarla bakılır.
+
+    Neden: enkaz 3'te yola 3,6 m yükseklikte dal sarkıyordu, araç 3,83 m; sürücü haklı olarak "sığmıyor" dedi (B4)."""
+    p = c.interpolate(min(max(s, 0), c.length)); z = d.get_map().get_waypoint(carla.Location(p.x, -p.y, 0)).transform.location.z
+    L = d.get_blueprint_library().find("sensor.lidar.ray_cast")
+    for k, v in dict(channels=64, range=30, points_per_second=1300000, rotation_frequency=20, upper_fov=25, lower_fov=-45).items():
+        L.set_attribute(k, str(v))
+    P, a = [], d.spawn_actor(L, carla.Transform(carla.Location(p.x, -p.y, z + 3.0)))
+    try:
+        a.listen(lambda m: P.append(np.frombuffer(m.raw_data, np.float32).reshape(-1, 4)[:, :3].copy()))
+        for _ in range(6):
+            d.tick()
+        for _ in range(100):
+            if len(P) >= 4:
+                break
+            time.sleep(0.02)
+    finally:
+        a.stop(); a.destroy()
+    if len(P) < 4:
+        raise RuntimeError("lidar verisi gelmedi")
+    q = np.vstack(P); q = q[(q[:, 2] + 3.0 > 0.35) & (q[:, 2] + 3.0 < yukseklik) & (np.hypot(q[:, 0], q[:, 1]) < 16)]
+    return int(shapely.contains_xy(alan.buffer(-0.1), q[:, 0] + p.x, -q[:, 1] + p.y).sum()) == 0
+
+
+def uret(G, asama, tohum, denetle=None):
     """Town02 yol ağında senaryo. Boşluk, konan eşyaların gerçek dış çizgisinden ölçülür; istenen aralığa düşmeyen çekiliş atılır."""
     r = np.random.default_rng([{"surus": 51, "gecme": 52, "kapali": 53}[asama], tohum])
     tur, n = TUR[asama][tohum % len(TUR[asama])], sorted(G.nodes)
@@ -45,6 +71,8 @@ def uret(G, asama, tohum):
         if yol is None or not 180 < m < 420 or len(yol) < 3 or rota.secilen(G, yol[0], yol[1])[1]["length"] < 45:
             continue
         poz = kosu.bas_poz(G, yol, 14.0)
+        if dosya_rotasi(G, a, b, round(float(np.degrees(poz[2])), 1)) != yol:
+            continue
         S = dict(bas=a, hedef=b, yol=yol, poz=poz, moloz=[], kapali=set(), kesit=[], bosluk=[], tur=tur)
         if asama == "surus":
             return S
@@ -58,6 +86,8 @@ def uret(G, asama, tohum):
             H = G.copy(); rota.yolu_kapat(H, *k[:3])
             if rota.kamyon_rotasi(H, k[0], b, gelen=yol[yol.index(k[0]) - 1])[0] is None:
                 continue
+        if denetle and not all(denetle(c, x) for x in np.arange(k[3] + 7, k[4] - 6, 7.0)):
+            continue
         yan, adet = (1 if r.random() < 0.5 else -1), {"cift": 2, "park": 4, "uzun": 1, "cok": 2}.get(tur, 1)
         ara = {"cift": 24.0, "park": 9.0, "cok": 30.0}.get(tur, 0.0)
         bas = k[3] + (20.0 if tur == "kose" else (k[4] - k[3] - ara * (adet - 1)) / 2 + float(r.uniform(-4, 4)))
@@ -92,8 +122,8 @@ def _yigin(r, c, s, bosluk, yan, boy):
     return out
 
 
-def json_yap(G, asama, tohum):
-    S = uret(G, asama, tohum); n = lambda q: [round(float(G.nodes[q][e]), 2) for e in "xy"]
+def json_yap(d, G, alan, asama, tohum):
+    S = uret(G, asama, tohum, lambda c, s: ust_temiz(d, alan, c, s)); n = lambda q: [round(float(G.nodes[q][e]), 2) for e in "xy"]
     return {"surum": 1, "asama": asama, "tohum": tohum, "tur": S["tur"], "harita": {"ad": HARITA, "koordinat": "CARLA haritası; x = CARLA x, y = -CARLA y, metre"}, "A": n(S["bas"]), "B": n(S["hedef"]),
             "A_yon_derece": round(float(np.degrees(S["poz"][2])), 1), "baslangic": [round(float(q), 3) for q in S["poz"]], "sure_siniri_s": ortak.SURE,
             "engeller": [{"poligon": [[round(x, 3), round(y, 3)] for x, y in esya_sekli(m[3], *m[:3]).exterior.coords[:-1]], "yukseklik": 1.0} for m in S["moloz"]],
@@ -101,9 +131,14 @@ def json_yap(G, asama, tohum):
             "beklenen": {"varis": True, "bosluk_m": [round(q, 2) for q in S["bosluk"]], "kapali_yollar": [[n(q) for q in k] for k in S["kapali"]], "girilmemesi_gereken_kesit": [[[round(p, 2) for p in q] for q in d] for d in S["kesit"]]}}
 
 
+def dosya_rotasi(G, a, b, yon):
+    """Sürücünün senaryo dosyasından bulacağı ilk rota (A, B ve kamyonun baktığı yön)."""
+    return yon is not None and rota.kamyon_rotasi(G, a, b, gelen_yon=np.radians(yon), maks_donus=60)[0] or rota.kamyon_rotasi(G, a, b)[0]
+
+
 def hazirla(G, s):
     a, b = ortak_kos.dugum(G, s["A"])[0], ortak_kos.dugum(G, s["B"])[0]
-    yol = s.get("A_yon_derece") is not None and rota.kamyon_rotasi(G, a, b, gelen_yon=np.radians(s["A_yon_derece"]), maks_donus=60)[0] or rota.kamyon_rotasi(G, a, b)[0]
+    yol = dosya_rotasi(G, a, b, s.get("A_yon_derece"))
     bek = s.get("beklenen", {})
     moloz = [tuple(m) for m in s["carla_esya"]] if "carla_esya" in s else [m for e in s.get("engeller", []) for m in _doldur(Polygon(e["poligon"]))]
     return dict(bas=a, hedef=b, yol=yol, poz=tuple(s.get("baslangic") or kosu.bas_poz(G, yol, 14.0)), moloz=moloz, kesit=bek.get("girilmemesi_gereken_kesit", []),
@@ -162,7 +197,7 @@ def dayaniklilik(d, G, alan, dakika):
     """Aynı sunucuda arka arkaya yolculuklar; saat yalnız sürüş adımlarında işler (araç kurma ve silme arası sayılmaz, süresi ayrıca yazılır)."""
     bas, P, i, out = time.time(), [], 0, []
     while sum(p[-1] - p[0] for p in P) < 60 * dakika:
-        s, w = json_yap(G, "surus", i), []
+        s, w = json_yap(d, G, alan, "surus", i), []
         r = bir(d, G, alan, s, sayac=w); out.append(r); P.append(w); i += 1
         print(ortak_kos.satir(r), "kare/sn {:.1f}".format(kare_ozeti(w)[0]), flush=True)
     top = sum(p[-1] - p[0] for p in P); K = [kare_ozeti(p) for p in P]
@@ -188,7 +223,7 @@ def main():
                     if os.path.exists(yer):
                         raise SystemExit(yer + " zaten var")
                     with open(yer, "w", encoding="utf-8") as f:
-                        f.write(json.dumps(json_yap(G, k, t), ensure_ascii=False) + "\n")
+                        f.write(json.dumps(json_yap(d, G, alan, k, t), ensure_ascii=False) + "\n")
             return
         if a[0] == "dayaniklilik":
             o = dayaniklilik(d, G, alan, float(a[1]))
@@ -198,7 +233,7 @@ def main():
         if a[0] == "gelistirme":
             if int(a[3]) > 100:
                 raise SystemExit("geliştirme tohumları 0-99")
-            S = [json_yap(G, k, t) for k in a[1].split(",") for t in range(int(a[2]), int(a[3]))]
+            S = [json_yap(d, G, alan, k, t) for k in a[1].split(",") for t in range(int(a[2]), int(a[3]))]
         else:
             D = [x for k, n in ortak_senaryo.TAKIM.items() for x in ("{}/carla_{}_{}.json".format(ortak_senaryo.KLASOR, k, t) for t in range(int(a[1]), int(a[1]) + n))] if a[0] == "sinav" else a
             S = [json.load(open(x, encoding="utf-8")) for x in D]

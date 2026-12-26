@@ -73,12 +73,11 @@ class Surucu:
         ref, bilgi = hazir or yumusat(self._cizgi(yol, on_ek, poz)[0], self.alan, bas=poz, olcu=self.o)
         ref.kenar = bilgi["kenar_dizi"]
         self.ref, self.yol, self.s = ref, list(yol), 0.0
-        self.kavsak_s, s0 = [], 0.0              # her kavsagin referans uzerindeki yeri
-        for n in yol:
+        self.kavsak_s, s0 = [0.0], 0.0            # her kavsagin referans uzerindeki yeri
+        for n in yol[1:]:                        # ilk kavsak her zaman baslangicta ya da arkadadir: yeri 0 (aranirsa rotanin ileride yakinindan gecen yeri bulunabilir)
             p = self.G.nodes[n]
             u = np.hypot(ref.x - p["x"], ref.y - p["y"]) + np.where(ref.s < s0 - 1e-9, 1e6, 0) + 0.02 * np.maximum(ref.s - s0, 0)
             s0 = float(ref.s[int(np.argmin(u))]); self.kavsak_s.append(s0)
-        self.kavsak_s[0] = min(self.kavsak_s[0], self.kavsak_s[1] if len(yol) > 1 else 0.0)
         self.kavsak_s[-1] = ref.boy
         self.gecilen = 0
         self.plan, self.sinir, self.takildi, self.manevra_denendi = None, None, None, 0
@@ -350,7 +349,7 @@ class Surucu:
         self.direksiyon = float(np.clip(d, -self.o.maks_direksiyon, self.o.maks_direksiyon))
         hedef_k = abs(np.arctan(p.oku(self.ps)[3] * self.o.dingil) - self.teker)
         us = np.array([0.0, max(son - 0.05, 0.0)])
-        a = kontrol.hiz_komutu(abs(self.v), us, np.array([self.parca_hiz if hedef_k < 0.12 else 0.5 if hedef_k < 0.3 else 0.12, 0.0]), rahat=0.6, tepki=0.25 + self.o.gecikme)
+        a = kontrol.hiz_komutu(abs(self.v), us, np.array([(GERI_HIZ if self.yavas_hiz and p.boy > 15 else self.parca_hiz) if hedef_k < 0.12 else 0.5 if hedef_k < 0.3 else 0.12, 0.0]), rahat=0.6, tepki=0.25 + self.o.gecikme)
         if kalan > 0.25 and abs(self.v) < 0.05 and son > 0.3 and hedef_k < 0.3:
             a = max(a, 0.3)
         return p.isaret * a, self.direksiyon

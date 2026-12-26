@@ -7,7 +7,7 @@ from sim.arac import KAMYON
 ACI_N, HALKA_M, MENZIL = 360, 0.5, 50.0
 TAHMIN_S, IZ_YARI = 3.0, 0.55               # hareketlinin onumuzdeki 3 s'de gececegi serit de dolu sayilir
 HAREKET_TARAMA = 10
-DAR_DUZELTME = -0.05            # m; gecit esigini kaydirir (gelistirme tohumlarindaki gecit egrisiyle ayarlanir)
+DAR_DUZELTME = -0.10            # m; gecit esigini kaydirir (gelistirme tohumlarindaki gecit egrisiyle ayarlanir)
 
 IKI_HUCRE = (np.add.outer(np.arange(-2, 3) ** 2, np.arange(-2, 3) ** 2) <= 4).astype(np.uint8)
 

@@ -4,3 +4,14 @@
 - **Disk.** Arşiv açılınca 20,3 GB, boş yer 21 GB idi. Hata ayıklama dosyaları (`*.debug`, `*.sym`) ve `HDMaps` açılmadı; sürüş için gerekmiyorlar. Arşiv açıldıktan sonra silindi.
 - **`carla` ortamına osmnx de kuruldu**, çünkü `dr.routing` onu içe aktarıyor. "Plandaki pip paketleri" listesi elde olmadığı için bu, gereken en küçük kurulum olarak seçildi.
 - **CARLA'nın kamyonu daha geniş.** Uygun kamyon 2,9 m (basit ortamda 2,5 m); bu yüzden CARLA'da enkazın yanındaki boşluk 4,0–4,8 m alındı.
+
+# Ortak düzende çıkanlar (26 Aralık, `kamyon-ortak`)
+
+## 1. CARLA enkaz 3: "geçilebilir yol kapalı sanılıyor" (çözüldü, ilk denemede)
+- **Görülen:** Eski ayarla iki yineleme de "kapalı, 3,3–3,4 m boşluk" deyip durdu. Hakem 4 m'den geniş yer olduğunu söylüyordu.
+- **Neden:** Kamyonun engel haritasında sağdaki enkazdan başka, solda yola 1,3 m taşan bir cisim vardı. Orada duran bir lidarla bakıldı: yola yerden **3,6 m yükseklikte ağaç dalı** sarkıyor. İtfaiye aracı **3,83 m** yüksek. Sürücü doğru gördü; "geçilebilir" bilgisi ağacı saymadığı için yanlıştı.
+- **Çözüm:** Algı değişmedi, çünkü tavanı düşürmek kamyonu dala sürerdi. Ortak düzenin CARLA senaryo üreticisi yolun üstünü önceden tarar (`sim/ortak_carla.py`, `ust_temiz`) ve dal sarkan yere enkaz koymaz. Eski senaryo ve eski sonuç aynen durur.
+- **Kalan sınır:** Yumuşak yaprak ile sert cisim ayrılmıyor; ikisi de engel sayılıyor.
+
+## 2. Yerinde dönüşten sonra kapalı yol yanlış adla bildiriliyordu (çözüldü)
+Geliştirme tohumu `kapali_7`: yeni rota kamyonun önünden başlayınca ilk kavşak arkada kalıyor, bütün kavşak yerleri rotanın tek noktasına yığılıyordu. İlk kavşağın yeri artık 0 sayılıyor (`sim/surucu.py`, `_rota_kur`); testi var.

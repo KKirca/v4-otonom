@@ -88,6 +88,16 @@ def test_baslangicta_yol_yoksa(son_care):
         assert s.olaylar[-1]["neden"] == "açık yol yok" and s.adim(0.05, 0.0, 0.0) == (0.0, 0.0)
 
 
+def test_ilk_kavsak_geride_kalinca_kavsak_yerleri_yigilmaz():
+    """Kamyon ilk kavşağı geçmişken kurulan rotada kavşak yerleri artar (kapalı yol doğru adla bildirilir)."""
+    G = _yol(); yol = [0, 1, 3, 4, 2]
+    s = Surucu(G, 0, 2, ortak.harita("izgara")[2], (0.0, 0.0, 0.0), olcu=ortak.KAMYON)
+    from sim.referans import Alan
+    s.alan = Alan(sehir.yol_alani(G))
+    s._rota_kur(yol, None, (40.0, -1.0, 0.0))
+    assert s.kavsak_s[0] == 0 and all(b - a > 20 for a, b in zip(s.kavsak_s[:-1], s.kavsak_s[1:]))
+
+
 def test_varsayilan_son_care_kapali():
     import inspect
     assert inspect.signature(Surucu.__init__).parameters["son_care"].default is False

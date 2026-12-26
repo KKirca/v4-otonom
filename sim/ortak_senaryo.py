@@ -18,6 +18,30 @@ KAPALI = ("tek", "dar", "iki", "ilk", "tek")
 GECILIR, GECILMEZ = (3.4, 4.5), (1.5, 2.9)      # m; sınır 2,5 + 2 × 0,3 = 3,1 m
 
 
+def gecit_var(alan, sekiller, c, s, genislik, uzak=14.0, yan=14.0):
+    """Geometrik gerçek: yolun s noktasındaki engelin bir yanından öbür yanına `genislik` metrelik geçit var mı (yandaki bitişik yol alanı dahil)."""
+    from shapely.geometry import Point
+    from shapely.ops import substring, unary_union
+    a, b = max(s - uzak, 0.5), min(s + uzak, c.length - 0.5)
+    bolge = alan.intersection(substring(c, max(s - uzak - 4, 0), min(s + uzak + 4, c.length)).buffer(yan))
+    bos = bolge.buffer(-(genislik / 2 - 0.02)).difference(unary_union(sekiller).buffer(genislik / 2 - 0.02))
+    p, q = (Point(c.interpolate(x)).buffer(1.5) for x in (a, b))
+    return any(g.intersects(p) and g.intersects(q) for g in getattr(bos, "geoms", [bos]))
+
+
+def _dogru_mu(G, alan, E, gecilir, gecilmez):
+    """Yazılan beklenti gerçekten doğru mu: `gecilir` yollarda 3,3 m'lik geçit var, `gecilmez` yollarda 3,0 m'lik geçit yok."""
+    S = [e.sekil for e in E]
+    for L, w, istenen in ((gecilir, 3.3, True), (gecilmez, 3.0, False)):
+        for u, v in L:
+            c, _ = _kenar(G, u, v)
+            yer = sorted(c.project(q.centroid) for q in S if q.distance(c) < 6 and 0 < c.project(q.centroid) < c.length)
+            orta = [(yer[0] + yer[-1]) / 2] if yer else []
+            if not orta or gecit_var(alan, S, c, orta[0], w, uzak=min((yer[-1] - yer[0]) / 2 + 9, c.length / 2 - 1)) != istenen:
+                return False
+    return True
+
+
 def _cift(rng, G):
     n = sorted(G)
     while True:
@@ -30,17 +54,18 @@ def _cift(rng, G):
 def uret(asama, tohum):
     rng = np.random.default_rng([{"surus": 21, "gecme": 22, "kapali": 23}[asama], tohum])
     ad = ("izgara", "turkoglu")[tohum % 2]
-    G = ortak.harita(ad)[0]
+    G, alan, _ = ortak.harita(ad)
     tur = {"surus": "bos", "gecme": GECME[tohum % 10], "kapali": KAPALI[tohum % 5]}[asama]
     while True:
         a, b, yol = _cift(rng, G)
-        E, kapali, en_dar, dar = [], [], [], []
+        E, kapali, en_dar, dar, acik = [], [], [], [], []
         if asama == "gecme":
             K = _uzun_kenarlar(G, yol, 58.0)
             if not K:
                 continue
             i = int(rng.choice(K))
             c, w = _kenar(G, yol[i], yol[i + 1])
+            acik = [(yol[i], yol[i + 1])]
             yan, q = int(rng.choice([-1, 1])), float(rng.uniform(*GECILIR))
             if tur in ("tek", "uzun"):
                 E, en_dar = sehir.yandan_enkaz(rng, c, c.length * rng.uniform(0.4, 0.6), w, q, yan, rng.uniform(4, 9)), [q]
@@ -60,11 +85,12 @@ def uret(asama, tohum):
                     E.append(sehir.park_araci(c, s, w, yan, min(1.9, w - q))); s += rng.uniform(5.0, 11.0)
                 en_dar = [max(q, w - 1.9)]
             elif tur == "cok":
+                acik = [(yol[j], yol[j + 1]) for j in _uzun_kenarlar(G, yol, 50.0)]
                 for j in _uzun_kenarlar(G, yol, 50.0):
                     c, w = _kenar(G, yol[j], yol[j + 1]); q = float(rng.uniform(*GECILIR)); en_dar.append(q)
                     E += sehir.yandan_enkaz(rng, c, c.length * rng.uniform(0.42, 0.58), w, q, int(rng.choice([-1, 1])), rng.uniform(4, 8))
             else:                               # dar: geçilemez; başka yol kalmalı
-                q = float(rng.uniform(*GECILMEZ)); kapali = [(yol[i], yol[i + 1])]; en_dar = [q]
+                q = float(rng.uniform(*GECILMEZ)); kapali, acik = acik, []; en_dar = [q]
                 s = c.length * rng.uniform(0.45, 0.6)
                 E, dar = sehir.yandan_enkaz(rng, c, s, w, q, yan, 5), [_enine(c, s, w)]
         elif asama == "kapali":
@@ -86,6 +112,8 @@ def uret(asama, tohum):
                     q = float(rng.uniform(*GECILMEZ)); en_dar = [q]
                     delik = (float(rng.uniform(-1, 1)) * (w / 2 - q / 2), q); dar = [_enine(c, s, w)]
                 E += sehir.tam_kapat(rng, c, s, w, rng.uniform(4, 9), delik)
+        if not _dogru_mu(G, alan, E, acik, kapali):
+            continue
         if kapali:                              # sağ yönde ve 118 dereceden az dönüşle başka yol kalmalı
             H, (u, _) = _kapat(G, kapali), kapali[0]
             k = yol.index(u)
