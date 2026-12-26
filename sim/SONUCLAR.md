@@ -36,3 +36,40 @@ En dar an 0,10 m (kapali/ilk): ilk sokak kapalıyken yapılan dönüş manevras�
 | 2,8 | 10 | 2 | 0 | 0 |
 | 2,9 | 11 | 1 | 0 | 0 |
 | 3,0–3,6 (her biri) | 12 | 0 | 0 | 0 |
+
+## 2. Basit ortam, ikinci sınav (2026-12-26, bir kez, tohum 2000+)
+Sürücü ilk sınavdan sonra değiştiği için yeni tohumlarla yeniden ölçüldü. Komut: `python -m sim.sinav --sinav --ilk 2000`. Kod: `42331ba`. Ölçüt aynı.
+
+| Aile | Tür | Geçen / toplam | Çarpışma | Yanlış kapalı | En az boşluk (m) | Yol dışı en çok (m) | Ort. süre (s) |
+|---|---|---|---|---|---|---|---|
+| enkaz | insan | 10 / 10 | 0 | 0 | 0,94 | 0,00 | 94 |
+| enkaz | gecici | 9 / 10 | 0 | 0 | 1,00 | 0,51 | 103 |
+| enkaz | tek | 10 / 10 | 0 | 0 | 0,38 | 0,00 | 97 |
+| enkaz | cift | 10 / 10 | 0 | 0 | 0,32 | 0,00 | 97 |
+| enkaz | kose | 10 / 10 | 0 | 0 | 0,26 | 0,00 | 95 |
+| enkaz | park | 10 / 10 | 0 | 0 | 0,49 | 0,00 | 97 |
+| enkaz | cok | 10 / 10 | 0 | 0 | 0,29 | 0,04 | 121 |
+| kapali | tek | 10 / 10 | 0 | 0 | 1,13 | 0,00 | 147 |
+| kapali | dar | 10 / 10 | 0 | 0 | 0,90 | 0,00 | 150 |
+| kapali | iki | 10 / 10 | 0 | 0 | 0,81 | 0,00 | 232 |
+| kapali | ilk | 10 / 10 | 0 | 0 | 0,92 | 0,00 | 158 |
+| kapali | cikmaz | 10 / 10 | 0 | 0 | 0,91 | 0,00 | 203 |
+| surus | surus | 30 / 30 | 0 | 0 | 0,81 | 0,00 | 86 |
+
+Sürüş 30 / 30, enkaz 69 / 70, kapalı yol 50 / 50: üçü de **GEÇTİ**. Kalan E2001-gecici: kamyon yolu geçici kapatan aracın yanından manevrayla geçerken bir tekeri yolun 0,51 m dışına çıktı (sınır 0,30 m); hedefe çarpmadan vardı.
+
+## 3. Kahramanmaraş, birinci ölçüm (2026-12-26, bir kez, çift 1000–1019, enkaz tohumu 1): KALDI
+Komut: `python -m sim.maras --sinav`. Kod: `42331ba`.
+
+| Kip | Geçen | Eşik | Vardı | Çarpışma | Yanlış kapalı bildirilen koşu | Bildirilen kapalı yol | |
+|---|---|---|---|---|---|---|---|
+| bilgisiz (Aşama 6) | 11 / 20 | ≥ 17 | 13 | 0 | 6 | 72 | **KALDI** |
+| zincir (Aşama 7) | 12 / 20 | ≥ 16 | 12 | 0 | 4 | 54 | **KALDI** |
+
+İki kipte de varılan 9 çiftte ortalama: bilgisiz 240 s ve 781 m, zincir 228 s ve 837 m.
+
+Kalan 17 koşuda çarpışma yok. Nedenler (bir koşuda birden çok olabilir):
+- Geniş yolda yalnız ±3 m yana kaçış deneniyordu; 15 m'lik yolda yer varken kapalı dendi (ör. 1003).
+- Zincirde kamyonun bildirdikleri ile modelin işaretleri birleşince hiç rota kalmadı (1001, 1004, 1011, 1016).
+- Süre sınırı (1500 s) çok sayıda kapalı yol denenirken doldu.
+- Dar köşede ya da manevrada teker yolun 0,32–0,39 m dışına çıktı (sınır 0,30 m).
