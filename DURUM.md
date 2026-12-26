@@ -5,6 +5,11 @@ Son güncelleme: 2026-12-26
 
 **Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `299 passed` (`otonom-kamyon`); AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
 
+## 2026-12-27 — Yaya denemesi (dal `yaya-sinavi`, `kamyon-birlesik` 475a527 üstünden)
+- Ölçüt (çarpma 0) **tutmadı**. Hafif simülatör, durulabilir koşular: T4 27 / 107, Kuzey 10 / 115 çarpma. CARLA, T4: 1 / 15. T4'ün 27 çarpmasının hepsi yatan insan. Sürücü kodu değişmedi.
+- CARLA'daki alçak engel algısı yatan insanı 9 / 9 koşuda 13 m ve daha uzaktan gördü. Nedenler ve öneriler: `kamyon/yaya_sinavi/RAPOR.md`.
+- **Beklenen:** Yusuf'un düzeltmesi, sonra bir kez final (tohum 70000+, koşulmadı): `cd kamyon && bash yaya_sinavi/final.sh`.
+
 ## 2026-12-26 — Otonom kamyon simülasyonu (dal `otonom-kamyon`)
 - Son kod: basit ortam sürüş 30 / 30, enkaz 70 / 70, kapalı yol 50 / 50; CARLA 10, 10, 9 / 10; Kahramanmaraş işaretsiz 15 / 20 (eşik 17, **kaldı**), bütün zincir 20 / 20. 220 koşuda çarpışma yok. Önceki ölçümler ve kalanlar: `sim/SONUCLAR.md`.
 - Sade anlatım `docs/ACIKLAMA_KAMYON.md`, tasarım `sim/TASARIM.md`, çalıştırma `sim/README.md`. `dr/` ve `web/` değişmedi.
