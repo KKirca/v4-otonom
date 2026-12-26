@@ -156,6 +156,8 @@ class Surucu:
         self._takilma(engelli and son < 0.8, s, serbest)
 
     def _sur(self):
+        if self.v < -0.02:                       # geri kayarken once dur (ters yonde "fren" hizlandirir)
+            return 2.0, self.direksiyon
         if self.plan is None or self.sinir is None:
             return (-2.0 if self.v > 0.05 else 0.0), self.direksiyon
         p = self.plan
@@ -228,7 +230,9 @@ class Surucu:
         d, self.ps = self.izleyici((*self.konum.z, self.v), p, self.ps, self.teker, p.isaret, self.o)
         kalan = p.boy - p.izdusum(*self.konum.z[:2], self.ps)[0]
         son = min(kalan, self.parca_serbest - 0.8)
-        if kalan < 0.25 and abs(self.v) < 0.08 or kalan <= 0.02 and abs(self.v) < 0.3:
+        if self.v * p.isaret < -0.02:
+            return p.isaret * 2.0, self.direksiyon
+        if kalan < 0.25 and abs(self.v) < 0.05:
             self.parcalar.pop(0); self.ps = 0.0
             if not self.parcalar:
                 self.durum, self.plan, self.takildi = "SUR", None, None

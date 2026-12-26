@@ -50,15 +50,15 @@ def _parcalar(p):
     return list(p.geoms) if isinstance(p, MultiPolygon) else [p]
 
 
-def kenarlar(sekil, yukseklik):
-    """Saat yonunun tersine kenarlar: (n, 5) x1, y1, x2, y2, yukseklik."""
+def kenarlar(sekil, yukseklik, no=0):
+    """Saat yonunun tersine kenarlar: (n, 6) x1, y1, x2, y2, yukseklik, engel sirasi (yalniz isin hesabi icin)."""
     out = []
     for p in _parcalar(sekil):
         p = orient(p)
         for h in [p.exterior, *p.interiors]:
             c = np.asarray(h.coords)[:, :2]
-            out.append(np.column_stack([c[:-1], c[1:], np.full(len(c) - 1, yukseklik)]))
-    return np.vstack(out) if out else np.zeros((0, 5))
+            out.append(np.column_stack([c[:-1], c[1:], np.full(len(c) - 1, yukseklik), np.full(len(c) - 1, no)]))
+    return np.vstack(out) if out else np.zeros((0, 6))
 
 
 @dataclass
@@ -69,15 +69,15 @@ class Dunya:
 
     def __post_init__(self):
         self._agac = shapely.STRtree([e.sekil for e in self.engeller])
-        k = [kenarlar(e.sekil, e.yukseklik) for e in self.engeller]
-        self._k = np.vstack(k) if k else np.zeros((0, 5))
+        k = [kenarlar(e.sekil, e.yukseklik, i) for i, e in enumerate(self.engeller)]
+        self._k = np.vstack(k) if k else np.zeros((0, 6))
         self._orta = (self._k[:, :2] + self._k[:, 2:4]) / 2
         self._yari = np.hypot(*(self._k[:, 2:4] - self._k[:, :2]).T) / 2
         shapely.prepare(self.yol)
 
     def yakin_kenarlar(self, x, y, menzil, t):
         m = np.hypot(self._orta[:, 0] - x, self._orta[:, 1] - y) < menzil + self._yari
-        k = [self._k[m]] + [kenarlar(h.sekil(t), h.yukseklik) for h in self.hareketli]
+        k = [self._k[m]] + [kenarlar(h.sekil(t), h.yukseklik, len(self.engeller) + i) for i, h in enumerate(self.hareketli)]
         return np.vstack(k)
 
     def carpisma(self, x, y, yon, t, o=KAMYON):

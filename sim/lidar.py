@@ -49,10 +49,17 @@ class Lidar:
             i, j = np.nonzero((tt > 0.05) & (tt < a.menzil) & (uu >= 0) & (uu <= 1))
             m, H, cikis = tt[i, j], k[j, 4], payda[i, j] > 0
             z = a.yukseklik + m[:, None] * self.tan                # (carpma, kanal)
+            # Cikis kenari: isin engelin ustunden girip (giriste z > H) icerde tepenin altina indiyse ust yuze carpar.
+            no = i * 1_000_000 + k[j, 5].astype(int)
+            sira = np.argsort(no[~cikis], kind="stable")
+            gn, gm = no[~cikis][sira], m[~cikis][sira]
+            q = np.minimum(np.searchsorted(gn, no), max(len(gn) - 1, 0))
+            giris = np.where(gn[q] == no, gm[q], np.inf) if len(gn) else np.full(len(m), np.inf)
             with np.errstate(divide="ignore", invalid="ignore"):
-                tepe = (H[:, None] - a.yukseklik) / self.tan       # cikis kenarinda gorulen: engelin ust yuzu
-            uzak = np.where(cikis[:, None], np.where(tepe > 0, tepe, np.inf), m[:, None])
-            uzak = np.where((z <= H[:, None]) & (z >= 0), uzak, np.where((z < 0) & cikis[:, None] & (tepe > 0) & (tepe <= m[:, None]), tepe, np.inf))
+                tepe = np.where(self.tan < 0, (H[:, None] - a.yukseklik) / self.tan, np.inf)
+            ust = cikis[:, None] & (tepe >= giris[:, None]) & (tepe <= m[:, None])
+            on = ~cikis[:, None] & (z <= H[:, None]) & (z >= 0)
+            uzak = np.where(on, m[:, None], np.where(ust, tepe, np.inf))
             np.minimum.at(r, i, uzak)
         r = r + rng.normal(0, a.gurultu, r.shape)
         r[rng.random(r.shape) < a.kayip] = np.inf
