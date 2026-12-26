@@ -183,3 +183,19 @@ def test_surucu_kodu_engeli_simulatorden_almaz():
             assert not adlar & (yasak | {"carla"}), (ad, adlar)
     import inspect
     assert not {"dunya", "engeller", "kesitler", "izlenen", "beklenen"} & set(inspect.signature(Surucu.__init__).parameters)
+
+
+def test_osm_kirpma_ve_xml():
+    """Kutunun dışına çıkan yol, içerideki ardışık parçalara bölünür; XML okunabilir ve koordinat korunur."""
+    import xml.etree.ElementTree as ET
+
+    import pyproj
+
+    from sim import maras_xodr as M
+    ileri = pyproj.Transformer.from_crs(4326, M.PROJ, always_xy=True)
+    N = {i: (M.MERKEZ[0], M.MERKEZ[1] + d) for i, d in enumerate([0.0, 0.001, 0.02, 0.002, 0.003])}      # 2 numaralı düğüm kutunun dışında
+    P = M.kirp(N, [{"nodes": [0, 1, 2, 3, 4], "tags": {"highway": "residential", "name": 'A "B" & C'}}], ileri)
+    assert [p for p, _ in P] == [[0, 1], [3, 4]]
+    k = ET.fromstring(M.osm_xml(N, P))
+    assert len(k.findall("node")) == 4 and len(k.findall("way")) == 2 and float(k.find("node").get("lat")) == pytest.approx(M.MERKEZ[0])
+    assert ileri.transform(M.MERKEZ[1], M.MERKEZ[0]) == pytest.approx((0, 0), abs=1e-6)

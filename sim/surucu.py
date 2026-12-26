@@ -42,6 +42,7 @@ class Surucu:
         self.parcalar, self.sonra = [], None
         self.takildi = None                      # takilma ani
         self.manevra_denendi = 0
+        self.donus = None                        # suren yerinde donus: (kavsak, sonraki yol)
         self.plan, self.sinir = None, None
         self.durum = "SUR"
         yol = yol or rota.kamyon_rotasi(G, bas, hedef, gelen_yon=poz[2])[0] or rota.kamyon_rotasi(G, bas, hedef)[0]
@@ -295,6 +296,10 @@ class Surucu:
         if self.yeniden > 2:
             return self._caresiz("geri çıkış yolu kapandı")
         x, y, yon = self.konum.z
+        if self.donus:                           # yerinde donus yarida kaldi: ayni donus, simdiki yerden yeniden planlanir
+            (n, yol), self.donus = self.donus, None
+            if self._cikis_dene(n, None, 0.0, ("arka", 0), yol, np.array([[x, y, yon]]), np.zeros(1)):
+                return
         a = np.array([p[:3] for p in self.iz])
         q = int(np.argmin(np.hypot(a[:, 0] - x, a[:, 1] - y) + 3.0 * np.abs(aci(a[:, 2] - yon))))
         self.iz = self.iz[: q + 1]
@@ -460,6 +465,7 @@ class Surucu:
             def sonra():
                 self.iz, self.isaretler = [(*self.konum.z, 1)], [(n, None, 0)]
                 self._rota_kur(yol, None, tuple(self.konum.z))
+            self.donus = (n, yol)
             self._olay("yerinde_don", n=n, parca=len(p), geri=round(float(boy[-1] - boy[q]), 1))
             self._parca_baslat(parca, MANEVRA_HIZ, sonra)
             return True
@@ -480,6 +486,7 @@ class Surucu:
         def sonra():
             self.iz, self.isaretler = self.iz[: q + 1], tut
             self._rota_kur([gelen] + yol, None, tuple(self.konum.z), hazir if not parca else yumusat(self._cizgi(yol, on_ek, tuple(self.konum.z))[0], self.alan, bas=tuple(self.konum.z), olcu=self.o))
+        self.donus = None
         if parca:
             self._olay("geri_cik", n=n, metre=round(geri, 1))
             self._parca_baslat(parca, GERI_HIZ, sonra)
