@@ -13,7 +13,7 @@
 
 - **T4'ün 27 çarpmasının hepsi yatan insan** (35 koşuda 27). Ayakta duran, yürüyen ya da koşan insana durulabilir hiçbir koşuda çarpmadı (72 koşu).
 - **Kuzey'in sürücüsü** yola girip duran ve geri dönen yayaya 14 koşuda 7 kez, 25 cm'lik yatan insana 14 koşuda 2 kez çarptı; bir koşuda da arkadan yürüyen insan kamyona değdi.
-- **CARLA'daki alçak engel algısı yatan insanı görüyor:** 9 koşunun 9'unda, 13 m ve daha uzaktan. Yine de bir koşuda yanından geçerken değdi.
+- **CARLA'daki alçak engel algısı yatan insanı görüyor:** 9 koşunun 9'unda, 8,0–13,9 m kala (25 ve 30 cm'de 13,1–13,9 m; 45 cm'de 8,0–13,1 m). 45 cm'lik insanı normal engel algısı daha önce, 15,9–19,5 m'den görüyor. Yine de bir koşuda yanından geçerken değdi.
 
 ## 2. Hafif simülatör, durum başına
 Her durumdan tohum 0–9. T4 dört durumda bazı koşularda başka sokaktan gittiği için olay olmadı; o durumlarda iki sürücüye de tohum 10–13 eklendi. Bütün koşular tablodadır.

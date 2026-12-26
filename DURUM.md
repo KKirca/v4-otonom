@@ -7,7 +7,7 @@ Son güncelleme: 2026-12-26
 
 ## 2026-12-27 — Yaya denemesi (dal `yaya-sinavi`, `kamyon-birlesik` 475a527 üstünden)
 - Ölçüt (çarpma 0) **tutmadı**. Hafif simülatör, durulabilir koşular: T4 27 / 107, Kuzey 10 / 115 çarpma. CARLA, T4: 1 / 15. T4'ün 27 çarpmasının hepsi yatan insan. Sürücü kodu değişmedi.
-- CARLA'daki alçak engel algısı yatan insanı 9 / 9 koşuda 13 m ve daha uzaktan gördü. Nedenler ve öneriler: `kamyon/yaya_sinavi/RAPOR.md`.
+- CARLA'daki alçak engel algısı yatan insanı 9 / 9 koşuda, 8,0–13,9 m kala gördü. Nedenler ve öneriler: `kamyon/yaya_sinavi/RAPOR.md`.
 - **Beklenen:** Yusuf'un düzeltmesi, sonra bir kez final (tohum 70000+, koşulmadı): `cd kamyon && bash yaya_sinavi/final.sh`.
 
 ## 2026-12-26 — Otonom kamyon simülasyonu (dal `otonom-kamyon`)
