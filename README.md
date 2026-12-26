@@ -64,8 +64,15 @@ cd afet-rota
 **2. Ortamı kurun.** Önce [Miniforge](https://conda-forge.org/download/) ya da Miniconda kurulu olmalı.
 
 ```bash
-conda env create -f environment.yml                 # "disaster" ortamı zaten varsa bunun yerine: conda env update -n disaster -f environment.yml
+conda env create -f environment.yml
 conda activate disaster
+```
+
+"disaster" ortamı zaten varsa önce yedeğini alın, sonra güncelleyin:
+
+```bash
+conda env export -n disaster > yedek.yml
+conda env update -n disaster -f environment.yml
 ```
 
 PyTorch **gerekmez**: harita sayfası, rota komutları ve testler onsuz çalışır. Yalnız modeli çalıştırmak için gerekir (aşağıda, "Model").
@@ -80,11 +87,11 @@ LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648       # beklenen: 
 bash web/baslat.sh                                                  # harita sayfası
 ```
 
-`LC_ALL=C` gerekli: GDAL, Türkçe dil ayarında hata veriyor. `env -u PYTHONPATH`, ROS kurulu bilgisayarda pytest'in çökmesini önler. `run_emsr` ve sayfa, bir bölgenin yol ağını ilk seferde internetten indirir ve `cache/` içinde saklar.
+`LC_ALL=C` gerekli: GDAL, Türkçe dil ayarında hata veriyor. `env -u PYTHONPATH`, ROS kurulu bilgisayarda pytest'in çökmesini önler. Chrome kurulu değilse web testleri de atlanır. `run_emsr` ve sayfa, bir bölgenin yol ağını ilk seferde internetten indirir ve `cache/` içinde saklar.
 
 ## Git'te olmayan dosyalar
 
-Büyük ya da lisanslı oldukları için depoda yoklar. Kuzey'in Drive klasöründe: **"v4-otonom yedek 2026-12-15"** (Kuzey'in paylaşması gerekir).
+Büyük ya da lisanslı oldukları için depoda yoklar. Kuzey'in Drive klasöründe: [**"v4-otonom yedek 2026-12-15"**](https://drive.google.com/drive/folders/1BtGMfiZsfH_kxsMKD06fyXKdKhWfin-c) (açılmazsa Kuzey'in paylaşması gerekir).
 
 | Dosya | Konulacağı klasör | Ne işe yarar | Gerekli mi? | Nereden |
 |---|---|---|---|---|
@@ -174,8 +181,8 @@ Overpass notu: overpass-api.de bazı IP'leri engelliyor; `dr/overpass.py` otomat
 ## Çalıştırma
 
 ```bash
-LC_ALL=C python -m pytest -q tests                  # kontroller (internet gerekmez)
-DR_CANLI=1 LC_ALL=C python -m pytest -q tests       # aynı kontroller gerçek Kahramanmaraş haritasında (internet gerekir)
+env -u PYTHONPATH LC_ALL=C python -m pytest -q tests                  # kontroller (internet gerekmez)
+env -u PYTHONPATH DR_CANLI=1 LC_ALL=C python -m pytest -q tests       # aynı kontroller gerçek Kahramanmaraş haritasında (internet gerekir)
 LC_ALL=C python -m scripts.run_emsr AOI17 --veri data/emsr648
 LC_ALL=C python -m scripts.run_pipeline --image inputs/<goruntu>.tif --isaret maras --a <enlem> <boylam> --b <enlem> <boylam>   # hazır işaret dosyası; model çalışmaz
 LC_ALL=C python -m scripts.run_pipeline --image <goruntu>.tif --harita <ms.geojson> --a ... --b ...   # modeli çalıştırır (K-18); aynı adlı işaret dosyası varsa durur, değiştirmek için --uzerine-yaz

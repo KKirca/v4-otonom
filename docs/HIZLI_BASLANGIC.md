@@ -13,7 +13,7 @@
    cd afet-rota
    conda env create -f environment.yml
    ```
-3. Kuzey'den Drive klasörünün paylaşımını isteyin. Üç veri parçasını (`v4otonom_veri_onbellek.tar.gz.part00`, `01`, `02`), `maras.geojson` ve `islahiye.geojson` dosyalarını `afet-rota` klasörüne indirin, sonra:
+3. [Drive klasörünü](https://drive.google.com/drive/folders/1BtGMfiZsfH_kxsMKD06fyXKdKhWfin-c) açın (açılmazsa Kuzey'den paylaşım isteyin). Üç veri parçasını (`v4otonom_veri_onbellek.tar.gz.part00`, `01`, `02`), `maras.geojson` ve `islahiye.geojson` dosyalarını `afet-rota` klasörüne indirin, sonra:
    ```bash
    cat v4otonom_veri_onbellek.tar.gz.part0* | tar xz
    mkdir -p data/model_isaret && mv maras.geojson islahiye.geojson data/model_isaret/

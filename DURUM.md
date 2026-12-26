@@ -7,6 +7,8 @@ Son güncelleme: 2026-12-26
 
 ## 2026-12-26 — README düzeltmesi (dal `readme-duzeltme`)
 - Kurulum komutu artık `v4` dalını indiriyor (birleştirme yapıldı); dosya listesine bugünkü model, süzgeç ve S7 dosyaları eklendi. Testler `277 passed`.
+- Yusuf kendi laptopunda denedi: 243 geçti, 18 atlandı, FAILED yok.
+- README'ye Drive bağlantısı, ortam yedeği, Chrome notu ve pytest satırlarına `env -u PYTHONPATH` eklendi; DURUM'daki e-posta adresi kaldırıldı.
 
 ## 2026-12-25 — Gece çalışması
 - İş 1 bitti: PR metni K-10 – K-19 oldu (tek PR), `v4` ile birleştirme provası çakışmasız, orada `272 passed`; eskimiş ifadeler düzeltildi.
@@ -100,7 +102,7 @@ Son güncelleme: 2026-12-26
 ## Yusuf'un laptopundaki önemli şeyler
 - `~/disaster-routing` (eski repo, 9,6 GB): **silinmeyecek.** İçinde `data/emsr648` (AOI04, AOI16, AOI17), `data/zhu_2017_general_model.tif` (Adım 5), `data/maxar/`, takip edilmeyen 4 script ve eski `docs/Kararlar.md` var.
 - Disk: 19 GB boş (%87 dolu). Büyük veri indirmeden önce yer açılmalı.
-- Git: `user.name` = "Yusuf ...", `user.email` = myusufobak@gmail.com. GitHub, commit'i hesaba e-postaya bakarak bağlar. Bu e-posta GitHub hesabının e-posta ayarlarında kayıtlı değilse commit'ler hesaba bağlanmaz.
+- Git: `user.name` = "Yusuf ...", `user.email` ayarlı (adres burada yazılmaz). GitHub, commit'i hesaba e-postaya bakarak bağlar. Bu e-posta GitHub hesabının e-posta ayarlarında kayıtlı değilse commit'ler hesaba bağlanmaz.
 
 ## Son yapılanlar
 - 2026-11-27 — Adım 1: kurulum testi `tests/test_kurulum.py` eklendi (kütüphaneler, osmnx ≥ 2, EMSR648 verisi); README'ye "Veri hazırlığı" eklendi.
