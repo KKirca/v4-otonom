@@ -1,4 +1,22 @@
 # Simülasyon durumu
+
+## Ortak düzen (dal `kamyon-ortak`, 26 Aralık 2026): BİTTİ
+| İş | Sonuç | Kanıt |
+|---|---|---|
+| B1 plan farkları | tamam | `PLAN_FARK.md` |
+| B2 ortak ayar, iki harita | tamam; eski ayar da çalışıyor | `ortak.py`, `tests/test_sim_ortak.py` |
+| B3 son çare ayarı, bildirim dosyası | tamam; varsayılan KAPALI, iki hâlin testi var | `bildirim.py` |
+| B4 CARLA enkaz 3 | nedeni bulundu: yola sarkan dal kamyondan alçak; senaryo üreticisi düzeltildi | `ENGELLER.md` |
+| B5 senaryo ve sonuç dosyaları | tamam; `python -m sim.ortak_kos dosya.json` | `senaryolar/`, `sonuclar/` |
+| B6 sınav (basit ortam) | 10 / 10, 10 / 10, 5 / 5: GEÇTİ, ilk sınavda | `SONUCLAR.md` 8 |
+| B7 Kahramanmaraş | zincir AÇIK 4 / 5, KAPALI 0 / 5; son çare KAPALI 17 / 20, AÇIK 19 / 20: GEÇTİ | `SONUCLAR.md` 10 |
+| B8 CARLA | hız 28,8 (en düşük 23,6) kare/sn; sınav 10 / 10, 10 / 10, 5 / 5; OpenDRIVE hizası 1,67 / 1,71 m: GEÇTİ. Bu haritada sürüş denemesi 3'te 1, bir çarpma: açık sorun | `SONUCLAR.md` 9 ve 11 |
+
+Açık kalan (`ENGELLER.md`, `TASARIM.md`): kavşakta kapalı yol komşu yolun adıyla bildirilebiliyor (20 çiftin 2'sinde); 3,1 m geçit sınırı 10–20 cm bulanık; Kahramanmaraş OpenDRIVE haritasında sürüş güvenilir değil.
+
+**Kuzey'den beklenen:** son çare varsayılan olarak KAPALI kalsın mı; `kamyon-ortak` dalı birleştirilsin mi (PR açılmadı).
+
+## Önceki iş (dal `otonom-kamyon`)
 Başlangıç: 2026-12-26 04:28. Bitiş: 2026-12-26. Sıkıştırmadan sonra önce `sim/PLAN.md`, sonra bu dosya okunur.
 
 | Aşama | Durum | Kanıt |

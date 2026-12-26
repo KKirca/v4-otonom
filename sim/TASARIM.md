@@ -124,3 +124,28 @@ Hepsi Kahramanmaraş ve CARLA geliştirme koşularında görülen hatalardan ç�
 - Hareketlinin hızı sabit sayılır. Kamyon karşıdan gelen trafikle sınanmadı.
 - Yol yüzeyi düz sayılır; çukur, çöken yol ve havada sarkan kablo yok.
 - Gürültü modelleri varsayımdır, gerçek kamyonda ölçülmedi.
+
+## Ortak düzen (26 Aralık 2026, dal `kamyon-ortak`)
+Ayar `ortak.py`'dedir; eski ayar varsayılan olarak durur.
+
+| Konu | Yapılan | Neden / ölçüm |
+|---|---|---|
+| 0,2 s saf gecikme | Komut kuyruğu. Sürücü yoldaki komutları bilir ve kamyonun 0,2 s sonraki yerine göre karar verir | Gecikme öngörülmezse direksiyon geç kalır |
+| Dar geçit sınırı | 3,1 m çaplı dairenin sığmadığı yol yeri dolu sayılır; pay 0,10 m (`DAR_DUZELTME`) | **Sınır keskin değil:** aşağıdaki eğri. Olası neden 0,2 m'lik ızgara ve konum hatası; ayrıca sınanmadı |
+| Engel yanında 10 km/sa | Plandaki noktanın 2 m yakınında yoldaki engel varsa hız düşer | Yol dışındaki duvar yavaşlatmaz |
+| Son çare | Ayar, varsayılan KAPALI | Modelin kapattığı yola girmek insan kararı olmalı. Sayılar: `SONUCLAR.md` 10 |
+| Kavşak yerleri | İlk kavşağın yeri her zaman 0 | Yerinde dönüşten sonra yollar yanlış adla bildiriliyordu (`ENGELLER.md`) |
+| Yarım kalan yerinde dönüş | Aynı dönüş durulan yerden yeniden planlanır (en çok 2) | CARLA geliştirme `kapali_1`. Onarımın kendisi yalnız birim testiyle denendi: yeniden koşuda kamyon ona gerek kalmadan geçti |
+| Uzun geri gidiş | 15 m'den uzun parçada 1,2 yerine 2 m/s | Geliştirme `kapali_17`'de süre doluyordu |
+| CARLA senaryosu | Kamyon boyundan alçak dal sarkan yere enkaz konmaz | `ENGELLER.md`, CARLA enkaz 3 |
+
+**Geçit eğrisi** (son kod, geliştirme tohumları, genişlik başına 8 koşu; toplamı 8 etmeyenler ne girip geçti ne kapalı dedi; çarpma yok):
+
+| Kalan genişlik (m) | 2,9 | 3,0 | 3,1 | 3,2 | 3,3 | 3,4 |
+|---|---|---|---|---|---|---|
+| Girip geçti | 1 | 3 | 6 | 6 | 7 | 7 |
+| Kapalı dedi | 6 | 4 | 1 | 0 | 0 | 0 |
+
+Yani kamyon 3,1 m'den 10–20 cm dar yere bazen giriyor. Sınavdaki dar engeller en çok 2,71 m, geçilebilirler en az 3,42 m olduğu için sınav sonucu bu aralık hakkında bir şey söylemez.
+
+**Bilinen açık sorun:** kavşağın içinde duran kamyon kapalı yolu komşu yolun adıyla bildirebiliyor (Kahramanmaraş 4016, 4017).

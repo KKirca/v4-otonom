@@ -25,7 +25,7 @@ Plan bu gece okundu; sistem daha önce planı görmeden yapılmıştı (`ENGELLE
 | Kahramanmaraş | 37.5800, 36.9300, yarı 500 m | aynı yer (merkez farkı < 1 m) | Değişmez |
 | CARLA | Town02 ya da Town01 | Town02_Opt | Değişmez |
 | CARLA kamyonu | ölç, şeride sığanı seç | itfaiye 8,46 × 2,9 m | Değişmez; geçme sınırı 2,9 + 0,6 = 3,5 m |
-| OpenDRIVE ile gerçek mahalle | Aşama 6 | yapılmadı | Zaman kalırsa (B8) |
+| OpenDRIVE ile gerçek mahalle | Aşama 6 | yapılmadı | Yapıldı: `maras_xodr.py`, `carla_maras.py`; yalnız yol yüzeyi, bina ve enkaz yok |
 
 ## Kayıt
 | Konu | Plan | Eski | Ne yapılacak |

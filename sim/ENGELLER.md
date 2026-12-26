@@ -15,3 +15,9 @@
 
 ## 2. Yerinde dönüşten sonra kapalı yol yanlış adla bildiriliyordu (çözüldü)
 Geliştirme tohumu `kapali_7`: yeni rota kamyonun önünden başlayınca ilk kavşak arkada kalıyor, bütün kavşak yerleri rotanın tek noktasına yığılıyordu. İlk kavşağın yeri artık 0 sayılıyor (`sim/surucu.py`, `_rota_kur`); testi var.
+
+## 3. Kahramanmaraş OpenDRIVE haritasında sürüş (ÇÖZÜLMEDİ)
+- **Görülen:** Engelsiz 3 yolculuğun 1'inde vardı. Kamyon boş yolda takılıyor; bir kez boş yolu kapalı bildirdi, bir kez haritaya ait bir cisme çarptı.
+- **Bakılanlar:** (1) 60 rastgele yol noktasında duran lidar hiç sahte engel görmedi. (2) 3000 noktada yukarıdan ışın: 24 yerde yol yüzeyinde yaklaşık 0,2 m basamak var. (3) OSM çizgisinin %0,9'u CARLA'dan okunan yol alanının dışında kalıyor.
+- **Olası neden (sınanmadı):** kavşaklarda yol alanındaki boşluklar ve yüzeydeki basamaklar.
+- **Sonraki adım:** kavşak yüzeylerini birleştirmek ya da OSM'i sadeleştirip (çok yakın kavşakları birleştirip) yeniden çevirmek.

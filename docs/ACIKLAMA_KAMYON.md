@@ -2,13 +2,31 @@
 
 **Kısa sonuç:** Kamyon basit şehirlerde 150 koşunun 150'sini, CARLA'da 30 koşunun 29'unu geçti. Kahramanmaraş'ın gerçek yol ağında hasar modelinin işaretleriyle 20 çiftin 20'sinde, işaretler olmadan 15'inde hedefe vardı; işaretsiz kip önceden yazılan eşiğin (17) altında **kaldı**. Son kodla 220 koşuda çarpışma olmadı. Bunların hepsi simülasyondur.
 
+## Yeni: iki ekibin ortak koşulları (26 Aralık, dal `kamyon-ortak`)
+Aynı kamyon bu kez Yusuf'la ortak koşullarda sınandı: 25 km/sa, engel yanında 10 km/sa, 0,2 saniye gecikme, iki yanda en az 0,3 m boşluk. Yukarıdaki sayılar eski koşullarındır.
+
+| Deney | Sonuç | Gereken |
+|---|---|---|
+| Basit ortam: sürüş / engel geçme / kapalı yol | 10 / 10, 10 / 10, 5 / 5 | 9, 8, 4 |
+| CARLA: aynı üç sınav, daha geniş kamyonla | 10 / 10, 10 / 10, 5 / 5 | 9, 8, 4 |
+| Kahramanmaraş, kapalı yolu bildirip yeni rota **alırsa** | 5 yolculuğun 4'ünde vardı | 4 |
+| Kahramanmaraş, yeni rota **almazsa** | 5 yolculuğun 0'ında vardı | kıyas |
+
+Hiçbirinde çarpma yok. Hepsi simülasyondur. Ayrıca Kahramanmaraş'ın yolları CARLA'da açıldı; yollar yerinde, ama kamyon orada 3 denemenin yalnız 1'inde vardı ve birinde haritaya ait bir cisme çarptı. Bu iş bitmedi. Kahramanmaraş'ta yolu kapatan ek engelleri biz koyduk; enkazın yola ne kadar yayıldığı da varsayımdır (1,0–9,4 m).
+
+**Son çare kuralı artık bir ayar ve kapalı.** Hiç açık yol kalmazsa kamyon durur ve "açık yol yok" der. Ayar açılırsa hasar modelinin kapattığı yolları da dener. Aynı 20 çiftte kapalıyken 17, açıkken 19 kez vardı.
+
+**Bilinen eksik:** "iki yanda 0,3 m" sınırı keskin değil; kamyon 10–20 cm daha dar yere bazen giriyor.
+
+**Bilinen hata:** kamyon kavşakta durunca kapalı yolu bazen yandaki yolun adıyla bildiriyor (20 çiftin 2'sinde).
+
 ## Ne yapar
 1. Rota programından bir yol alır.
-2. O yolda kendi kendine sürer (en çok 30 km/sa).
+2. O yolda kendi kendine sürer (en çok 30 km/sa, ortak koşullarda 25).
 3. Önüne enkaz çıkarsa lidarıyla görür. Sığıyorsa yanından yavaşça geçer.
 4. Sığmıyorsa 14 saniye bekler (belki geçici bir engeldir), dar yerde manevra dener.
 5. Yine olmazsa yolu **kapalı** diye bildirir, geri çıkar, yeni rota alır ve devam eder.
-6. Gidecek yol kalmadıysa bunu söyler ve durur.
+6. Gidecek yol kalmadıysa "açık yol yok" der ve durur.
 
 ## Kamyon ne bilir, ne bilmez
 | Bilir | Bilmez |

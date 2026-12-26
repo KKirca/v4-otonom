@@ -145,3 +145,80 @@ Kalan kapali2006: kamyon yolu doğru bildirdi, kavşakta dönüş manevrasını 
 Son kodla yapılan 220 koşuda çarpışma yok.
 
 **Ölçümden sonra görülen hata:** video için son kodla bir kez daha koşulan CARLA geliştirme senaryosu enkaz 3 kaldı: kamyon geçilebilir yolu kapalı bildirdi ve güvenle durdu (çarpışma yok). Aynı senaryo önceki sürümde geçmişti. Yani CARLA'daki 10 / 10, yanlış "kapalı" bildirimi hiç olmaz demek değildir. Sürücü, `OLCUTLER.md`'deki söz gereği bundan sonra değiştirilmedi. Bu koşu yukarıdaki 220'ye dahil değildir.
+
+---
+
+# Ortak düzen (dal `kamyon-ortak`, 26 Aralık 2026)
+Yukarıdaki sonuçlar eski ayarın sonuçlarıdır ve değişmedi. Bu bölümün koşulları ve ölçütleri `OLCUTLER_ORTAK.md`'de; ölçüt ve senaryo dosyaları ölçümden önce gönderildi. Ham sayılar `sonuclar/*.csv`. Sürücü kodu `53eb909`'da donduruldu. **Hepsi simülasyondur; aşağıdaki senaryolarda çalıştı.** Birinci sınav geçtiği için ikinci ve üçüncü sınav yapılmadı.
+
+## 8. Basit ortam sınavı (tohum 4000+, bir kez)
+| Aşama | Geçti | Eşik | Çarpma | En yakın geçiş (m) | Engel yanında en çok (km/sa) | |
+|---|---|---|---|---|---|---|
+| surus | 10 / 10 | 9 | 0 | engel yok | – | **GEÇTİ** |
+| gecme | 10 / 10 | 8 | 0 | 0,39 | 9,8 | **GEÇTİ** |
+| kapali | 5 / 5 | 4 | 0 | 4,04 | – | **GEÇTİ** |
+
+`gecme` içinde 7 geçilebilir ve 3 geçilemeyecek kadar dar engel vardı. Kamyon üç dar engelin hiçbirine girmedi, üçünü de bildirip öbür yoldan vardı. Bu üç engelde 1,56–2,71 m yer kalıyordu. 2,9–3,0 m'lik geçitlere kamyon bazen giriyor (`TASARIM.md`, geçit eğrisi); sınav o aralığı sınamadı.
+
+## 9. CARLA 0.9.16, Town02 (tohum 4000+, bir kez)
+Kamyon CARLA'nın itfaiye aracıdır (8,46 × 2,9 m), basit ortamdakinden 40 cm geniştir; bu yüzden geçme sınırı 3,5 m ve senaryolar ayrıdır.
+
+| Aşama | Geçti | Eşik | Çarpma | En yakın geçiş (m) | Yol dışı en çok (m) | Engel yanında en çok (km/sa) | |
+|---|---|---|---|---|---|---|---|
+| surus | 10 / 10 | 9 | 0 | engel yok | 0,00 | – | **GEÇTİ** |
+| gecme | 10 / 10 | 8 | 0 | 0,32 | 0,16 | **10,5** | **GEÇTİ** |
+| kapali | 5 / 5 | 4 | 0 | 3,37 | 0,25 | – | **GEÇTİ** |
+
+Bir koşuda (`gecme_4007`) engel yanında hız 10 sınırını 0,5 km/sa aştı. Bu ayrı bir geçme şartı değildi, ama koşula tam uyulmadı.
+
+**Hız:** 617 saniye sürüşte ortalama **28,8** kare/sn; en düşük 5 saniyelik pencere **23,6**, en düşük 1 saniye 20,0 (eşik 10, **GEÇTİ**). Bu, tek bir yolculuk değil, aynı sunucuda arka arkaya 12 yolculuktur; aralardaki araç kurma süresi (toplam 13 s) sayılmadı. O sırada başka ağır iş çalışmıyordu.
+
+## 10. Kahramanmaraş, ortak düzen (bir kez, enkaz tohumu 4)
+Yol ağı, binalar ve yıkık binaların yeri gerçek. **Yola konan ek engeller bizimdir. Enkazın yola 1,0–9,4 m yayılması varsayımdır.** Bu ölçüm basit ortamdadır, CARLA'da değildir.
+
+**Zincir (aynı 5 yolculuk, 4100–4104; uydu rotasının üstüne bizim koyduğumuz kapalı yol):**
+
+| Bildirim ve yeni rota | Vardı | Çarpma | Güvenle durdu | Süre doldu |
+|---|---|---|---|---|
+| KAPALI | 0 / 5 | 0 | 5 | 0 |
+| **AÇIK** | **4 / 5** (eşik 4, **GEÇTİ**) | 0 | 0 | 1 |
+
+KAPALI hâlde 0 varış, engel yolu tümüyle kapattığı için beklenen sonuçtur. Kalan 4102: kamyon beş kapalı yol buldu ve 25 dakikası doldu.
+
+**Son çare (aynı 20 çift, 4000–4019):**
+
+| Son çare | Vardı (eşik 17) | Çarpma | Güvenle durdu | Süre doldu | Vardı ve yanlış bildirim yok |
+|---|---|---|---|---|---|
+| **KAPALI (varsayılan)** | **17 / 20, GEÇTİ** | 0 | 3 | 0 | 16 / 20 |
+| **AÇIK** | **19 / 20, GEÇTİ** | 0 | 0 | 1 | 17 / 20 |
+
+- Varış farkı 4003 ve 4017 çiftlerinden geliyor. KAPALI iken kamyon 4003, 4006 ve 4017'de "açık yol yok" deyip durdu (4003'te hiç hareket etmeden). AÇIK iken 4003 ve 4017'de vardı, 4006'da süre doldu.
+- Aynı tohum iki koşuda birebir aynı sonucu vermiyor: son çarenin hiç kullanılmadığı altı çiftte süre en çok 23 s oynadı. Varış hiçbirinde değişmedi. Bu oynama eski kodda da vardı; nedeni bulunmadı.
+- 20 çift azdır; 17 ile 19 arasındaki fark kesin kanıt sayılmaz.
+- **Yanlış "kapalı" bildirimi:** 4016 ve 4017'de, iki hâlde de birer tane. Kamyon kavşakta gerçekten kapalı bir yolun 1–2 m yakınında durdu, engeli doğru gördü ama komşu yolun adıyla bildirdi. Kod dondurulduğu için düzeltilmedi. Son sütun bu yüzden daha düşük.
+
+**Kahramanmaraş ölçümünün sınırları** (bağımsız denetimde çıktı):
+- **Beş kuralın hepsi denetlenmedi.** Çarpma, yol dışı, varış ve yanlış bildirim denetlendi. 3,1 m'den dar geçide girip girmediği ve engel yanındaki hız ölçülmedi; CSV'deki `dar_gecide_girdi = hayir` ve hız `0.0` ölçüm değil, boş değerdir. Bir kapalı yolun bildirilmemesi de ayrıca aranmadı. Yukarıdaki "GEÇTİ"ler bu eksikle okunmalı.
+- En yakın geçiş son çarede **0,25 m** (4016), zincirde 0,45 m; en çok yol dışı 0,13 m. 0,25 m, hedeflenen 0,3 m'nin altındadır.
+- Zincir yolculukları rastgele değil, seçilmiştir: engel olmasa rota gerçekten açıktır ve engelden sonra başka bir yol vardır. 4 / 5, rastgele yolculukların oranı değildir.
+- Kamyon başlangıçta yerini tam bilir ve gerçekte çıkışı olan bir sokakta durur; o sokak ona açık gösterilir.
+- Zincirin senaryo dosyaları ölçümden dakikalar önce üretildi ama sonuçla aynı anda gönderildi. Dosyalar tohumdan birebir yeniden üretilebiliyor.
+
+## 11. Kahramanmaraş yol ağı CARLA'da (OpenDRIVE)
+| Ölçü | Sonuç | Eşik | |
+|---|---|---|---|
+| Yol hizası medyanı | 1,67 m | ≤ 2,0 m | **GEÇTİ** |
+| Yol hizası p95 | 1,71 m | ≤ 2,5 m | **GEÇTİ** |
+| En çok | 7,32 m | yok | – |
+
+OSM çizgisi üstündeki 5327 noktadan ölçüldü. Şerit ortası yol ortasından zaten 1,7 m uzakta olduğu için bu değerler neredeyse kusursuz hizadır.
+
+**Sürüş denemesi (ölçütü yoktu, engelsiz, 3 yolculuk): 3'te 1.** Harita CARLA'da açıldı (603 kavşak; yalnız yol yüzeyi, bina ve enkaz yok).
+
+| Yolculuk | Sonuç | Süre (s) | Yol (m) |
+|---|---|---|---|
+| 1 | vardı, ama boş yolda birkaç kez takıldı | 351 | 327 |
+| 2 | varamadı, süre doldu; boş yolu yanlışlıkla kapalı bildirdi | 600 | 352 |
+| 3 | varamadı, haritaya ait bir cisme **çarptı** (`static.unknown`) | 560 | 519 |
+
+Yani gerçek mahalle CARLA'da açılıyor ve yolları yerinde, ama kamyon orada henüz güvenilir sürülmüyor. Neden bulunamadı (`ENGELLER.md`). Bu çarpma bölüm 8–10'daki "çarpma yok" sayımına dahil değildir.

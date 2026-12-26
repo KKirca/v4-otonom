@@ -1,9 +1,16 @@
 # DURUM
 
-**Aktif adım: otonom kamyon simülasyonu, Aşama C — bitti, inceleme ve birleştirme kararı bekliyor (`otonom-kamyon` dalı, `sim/DURUM_SIM.md`)** — `iyilestirme-analiz` `v4`'e birleşti (PR #3) — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
+**Aktif adım: otonom kamyon, ortak düzen — bitti, inceleme ve birleştirme kararı bekliyor (`kamyon-ortak` dalı, `sim/DURUM_SIM.md`)** — `iyilestirme-analiz` `v4`'e birleşti (PR #3) — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
 Son güncelleme: 2026-12-26
 
-**Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `299 passed` (`otonom-kamyon`); AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
+**Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `318 passed, 1 skipped` (`kamyon-ortak`); AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
+
+## 2026-12-26 — Otonom kamyon, ortak düzen (dal `kamyon-ortak`)
+- Basit ortam sınavı 10 / 10, 10 / 10, 5 / 5; CARLA aynı; Kahramanmaraş zinciri yeni rota açıkken 4 / 5, kapalıyken 0 / 5; son çare kapalı 17 / 20, açık 19 / 20 varış. Bu sınavlarda çarpma yok. Hepsi simülasyon (`sim/SONUCLAR.md` 8–11).
+- Kahramanmaraş yol ağı CARLA'da açıldı (hiza medyan 1,67 m), ama orada engelsiz sürüş 3'te 1 ve bir çarpma var: açık sorun (`sim/ENGELLER.md`).
+- Dışarıdan verilen senaryo: `python -m sim.ortak_kos dosya.json` (`sim/senaryolar/OKU.md`).
+- Testler `318 passed, 1 skipped`; AOI17 4270 m / R=25 4522 m (değişmedi). `dr/` ve `web/` değişmedi.
+- **Kuzey'den beklenen:** son çare ayarı ve birleştirme kararı.
 
 ## 2026-12-26 — Otonom kamyon simülasyonu (dal `otonom-kamyon`)
 - Son kod: basit ortam sürüş 30 / 30, enkaz 70 / 70, kapalı yol 50 / 50; CARLA 10, 10, 9 / 10; Kahramanmaraş işaretsiz 15 / 20 (eşik 17, **kaldı**), bütün zincir 20 / 20. 220 koşuda çarpışma yok. Önceki ölçümler ve kalanlar: `sim/SONUCLAR.md`.

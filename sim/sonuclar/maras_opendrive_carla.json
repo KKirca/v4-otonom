@@ -1,0 +1,44 @@
+[
+ {
+  "bas": 2215551283,
+  "hedef": 2216184811,
+  "vardi": true,
+  "carpma": false,
+  "yol_disi_m": 0.0,
+  "sure_s": 350.7,
+  "yol_m": 327,
+  "kare_sn": 27.4,
+  "gecti": true,
+  "neden": []
+ },
+ {
+  "bas": 2216184885,
+  "hedef": 2215551443,
+  "vardi": false,
+  "carpma": false,
+  "yol_disi_m": 0.0,
+  "sure_s": 600.0,
+  "yol_m": 352,
+  "kare_sn": 40.8,
+  "gecti": false,
+  "neden": [
+   "yanlış kapalı bildirimi",
+   "varamadı (PARCA)"
+  ]
+ },
+ {
+  "bas": 2215649528,
+  "hedef": 2216185088,
+  "vardi": false,
+  "carpma": true,
+  "yol_disi_m": 0.0,
+  "sure_s": 560.2,
+  "yol_m": 519,
+  "kare_sn": 45.8,
+  "gecti": false,
+  "neden": [
+   "çarpma: static.unknown",
+   "varamadı (PARCA)"
+  ]
+ }
+]
