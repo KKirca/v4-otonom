@@ -1,9 +1,12 @@
 # DURUM
 
-**Aktif adım: `iyilestirme-analiz` → `v4` PR'ının incelenmesi (Yusuf ve Kuzey)** — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
-Son güncelleme: 2026-12-25
+**Aktif adım: otonom kamyon simülasyonu, Aşama C (`otonom-kamyon` dalı, `sim/DURUM_SIM.md`)** — `iyilestirme-analiz` `v4`'e birleşti (PR #3) — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
+Son güncelleme: 2026-12-26
 
 **Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `276 passed`; AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
+
+## 2026-12-26 — README düzeltmesi (dal `readme-duzeltme`)
+- Kurulum komutu artık `v4` dalını indiriyor (birleştirme yapıldı); dosya listesine bugünkü model, süzgeç ve S7 dosyaları eklendi. Testler `277 passed`.
 
 ## 2026-12-25 — Gece çalışması
 - İş 1 bitti: PR metni K-10 – K-19 oldu (tek PR), `v4` ile birleştirme provası çakışmasız, orada `272 passed`; eskimiş ifadeler düzeltildi.

@@ -9,7 +9,7 @@
 1. [Miniforge](https://conda-forge.org/download/) kurun.
 2. Terminalde:
    ```bash
-   git clone -b iyilestirme-analiz https://github.com/Meyusun/disaster-routing.git afet-rota
+   git clone -b v4 https://github.com/Meyusun/disaster-routing.git afet-rota
    cd afet-rota
    conda env create -f environment.yml
    ```

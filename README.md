@@ -14,12 +14,16 @@ dr/          asıl kod (sistemin parçaları)
   aoi.py       EMSR648 bölgeleri: kutu, A/B, hasar kuralları
   katmanlar.py fay kırığı (kapatma) ve sıvılaşma (gecikme) katmanları
   belirsiz.py  "emin değilim" katmanı, en kısa ve en güvenli rota
+  yol_kapatma.py   yıkık bina yolu kapatır mı: S7 ve denenen öbür kurallar (K-19)
+  bina_maske.py    Microsoft bina haritasıyla süzgeç (K-18)
   model_isaret.py  modelin işaretlediği binaları dosyadan yola uygula (K-18, PyTorch gerekmez)
   senaryo.py   tüm katmanları birleştirir (web arayüzü için)
   georef.py    model çıktısını haritaya yerleştir, güçlü/zayıf hasar ayır
   infer.py     büyük görüntüyü parçalara bölüp modele ver
   data.py      KATE-CD veri setini oku
-  unet.py      model (U-Net)
+  temiz_model.py   bugünkü model (K-12, K-18)
+  unet.py      ilk model (U-Net, yalnız `--model eski`)
+  bright.py, islahiye.py, kayma.py, teshis.py   eğitim verisi ve ölçüm yardımcıları
 web/         yerel harita arayüzü (Flask + Leaflet)
 scripts/     çalıştırılan komutlar
   run_pipeline.py  görüntü + A/B noktası -> rota resmi (varsayılan model: temiz_seed1 + Microsoft, K-18)
@@ -37,6 +41,9 @@ scripts/     çalıştırılan komutlar
   train_ebd.py     EBD + enkazsız Maxar ile yeniden eğitim (Adım 6)
   negatif_kontrol.py  enkazsız/enkazlı Maxar tespit sayısı (Adım 6)
   run_belirsiz.py  en kısa / en güvenli rota (Adım 7)
+  train_temiz.py   bugünkü modelin eğitimi (Adım 6, GPU)
+  son_olcum.py     son ölçüm (K-17; bir kez yapıldı, yeniden çalıştırılmaz)
+  (listede olmayanlar tek seferlik ölçüm, çizim ve veri hazırlama betikleridir)
 tests/       otomatik kontroller (internetsiz)
 docs/arsiv_v3/   V3 kayıtları
 ```
@@ -50,11 +57,9 @@ Bütün komutlar **proje klasöründe** açılmış bir terminalde çalışır. 
 **1. Kodu indirin** (klasör adı serbest, burada `afet-rota`):
 
 ```bash
-git clone -b iyilestirme-analiz https://github.com/Meyusun/disaster-routing.git afet-rota
+git clone -b v4 https://github.com/Meyusun/disaster-routing.git afet-rota
 cd afet-rota
 ```
-
-(`v4` dalına birleştirildikten sonra `-b v4` yazın.)
 
 **2. Ortamı kurun.** Önce [Miniforge](https://conda-forge.org/download/) ya da Miniconda kurulu olmalı.
 
