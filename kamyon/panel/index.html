@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afet kamyonu paneli</title>
+<style>
+:root{--zemin:#f3f1ec;--kart:#fff;--yazi:#1d2125;--soluk:#5f676e;--cizgi:#d9d5cc;--yol:#c9c5bb;--kapali:#c62828;--belirsiz:#d98200;--rota:#1565c0;--kamyon:#0b3d91;--iyi:#1b7a3d;--uyari:#a85b00;--kotu:#b3211d;--bilgi:#1565c0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--zemin);color:var(--yazi);font:15px/1.45 system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:12px}
+header{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:650}
+select,button{font:inherit;color:inherit;background:var(--kart);border:1px solid var(--cizgi);border-radius:7px;padding:7px 11px;cursor:pointer}
+select{max-width:460px}
+button:hover,select:hover{border-color:#a9a397}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7fb0ea;outline-offset:1px}
+button[aria-pressed=true]{background:#1d2125;color:#fff;border-color:#1d2125}
+#durum{flex:1;min-width:330px;border-radius:9px;padding:9px 14px;color:#fff;background:var(--bilgi)}
+#durum b{font-size:19px;display:block;line-height:1.25}
+#durum.iyi{background:var(--iyi)}#durum.uyari{background:var(--uyari)}#durum.kotu{background:var(--kotu)}
+#harita{position:relative;min-height:0;border:1px solid var(--cizgi);border-radius:9px;overflow:hidden;background:#ebe8e0}
+canvas{display:block}
+#lejant{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.93);border:1px solid var(--cizgi);border-radius:7px;padding:8px 11px;font-size:13px}
+#lejant div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#lejant svg{flex:none}
+#gorunum{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+aside{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:9px;padding:11px 13px}
+.kart h2{font-size:13px;margin:0 0 7px;color:var(--soluk);font-weight:600}
+.sayilar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sayilar b{display:block;font-size:25px;font-variant-numeric:tabular-nums;line-height:1.1}
+.sayilar span{font-size:13px;color:var(--soluk)}
+#olaylar{list-style:none;margin:0;padding:0;font-size:14px}
+#olaylar li{display:flex;gap:10px;padding:4px 6px;border-radius:5px;cursor:pointer}
+#olaylar li:hover{background:#f1eee7}
+#olaylar li.simdi{background:#e3edf9;font-weight:600}
+#olaylar li.gelecek{color:#767e85}
+#olaylar time{width:44px;flex:none;color:var(--soluk);font-variant-numeric:tabular-nums}
+video{width:100%;border-radius:6px;display:block;background:#000}
+footer{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#cubuk{flex:1;min-width:200px;accent-color:#1565c0}
+#saat{font-variant-numeric:tabular-nums;min-width:104px;text-align:right}
+@media(max-width:900px){body{grid-template-columns:1fr;grid-template-rows:auto 56vh auto auto;height:auto}aside{overflow:visible}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Afet kamyonu</h1>
+  <select id="sec" aria-label="Yolculuk seç"></select>
+  <div id="durum" role="status"><b id="kisa">Yükleniyor</b><span id="cumle"></span></div>
+</header>
+<div id="harita"><canvas id="c"></canvas>
+  <div id="gorunum"><button id="takip" aria-pressed="true">Kamyonu izle</button><button id="hepsi" aria-pressed="false">Bütün harita</button></div>
+  <div id="lejant"></div>
+</div>
+<aside>
+  <div class="kart sayilar"><div><b id="hiz">0</b><span>km/sa</span></div><div><b id="kalan">0</b><span>m kaldı</span></div><div><b id="bildirim">0</b><span>kapalı yol bildirdi</span></div></div>
+  <div class="kart" id="vkart" hidden><h2>Kamera</h2><video id="v" muted playsinline preload="auto"></video></div>
+  <div class="kart"><h2>Lidar: kamyonun gördüğü noktalar</h2><canvas id="l" width="340" height="230"></canvas></div>
+  <div class="kart"><h2>Olaylar</h2><ol id="olaylar"></ol></div>
+</aside>
+<footer>
+  <button id="oynat">Oynat</button><button data-h="1">1×</button><button data-h="4" aria-pressed="true">4×</button><button data-h="12">12×</button>
+  <input id="cubuk" type="range" min="0" max="1000" value="0" step="1" aria-label="Zaman çubuğu"><span id="saat">0:00 / 0:00</span>
+</footer>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),c=$("c"),x=c.getContext("2d"),lx=$("l").getContext("2d");
+let D=null,t=0,son=0,oynuyor=false,hiz=4,takip=true,olc=5,cx=0,cy=0,arka=null,canli=null;
+const dk=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const LEJ=d=>[["Yol","#c9c5bb",7,0,1],["Uydu bilgisine göre kapalı","#c62828",3,1,Object.keys(d.kapali).length],["Belirsiz yol","#d98200",3,1,d.belirsiz.length],["Riskli yer (koyu: daha riskli)","#d98200",0,4,d.risk.length],["Kamyonun rotası","#1565c0",4,0,1],["Yoldaki engel ya da enkaz","#57412c",9,2,1],["Uydunun işaretlediği bina","#e6c08a",9,2,d.isaret.length],["Gerçekten yıkık bina (kamyon bilmez)","#a9907a",9,2,d.yikik.length&&d.isaret.length],["Yıkık işaretli bina","#a9907a",9,2,d.yikik.length&&!d.isaret.length],["Kamyonun kapalı bildirdiği yer","#c62828",0,3,1]].filter(q=>q[4]);
+const lejant=d=>$("lejant").innerHTML=LEJ(d).map(([a,r,g,k])=>`<div><svg width="26" height="14">${k==2?`<rect x="6" y="1" width="13" height="12" fill="${r}"/>`:k==4?`<circle cx="13" cy="7" r="5" fill="${r}" fill-opacity=".7"/>`:k==3?`<circle cx="13" cy="7" r="6.5" fill="${r}"/><path d="M10 4l6 6M16 4l-6 6" stroke="#fff" stroke-width="2"/>`:`<line x1="1" x2="25" y1="7" y2="7" stroke="${r}" stroke-width="${g}" ${k==1?'stroke-dasharray="6 3"':""}/>`}</svg>${a}</div>`).join("");
+function boyut(){const r=$("harita").getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;c.style.width=r.width+"px";c.style.height=r.height+"px";ciz()}
+const X=q=>(q-cx)*olc+c.width/2,Y=q=>c.height/2-(q-cy)*olc;
+function cizgi(P,r,g,kes){x.beginPath();for(let i=0;i<P.length;i++){const u=X(P[i][0]),v=Y(P[i][1]);i?x.lineTo(u,v):x.moveTo(u,v)}x.strokeStyle=r;x.lineWidth=g;x.setLineDash(kes||[]);x.stroke();x.setLineDash([])}
+function alan(P,r,k){x.beginPath();P.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.closePath();x.fillStyle=r;x.fill();if(k){x.strokeStyle=k;x.lineWidth=1;x.stroke()}}
+function kare(){const K=D.kareler;let a=0,b=K.length-1;while(a<b){const m=(a+b+1)>>1;K[m][0]<=t?a=m:b=m-1}return a}
+function ara(i){const K=D.kareler,p=K[i],q=K[Math.min(i+1,K.length-1)],w=q[0]>p[0]?Math.min(1,Math.max(0,(t-p[0])/(q[0]-p[0]))):0;let da=q[3]-p[3];da=Math.atan2(Math.sin(da),Math.cos(da));return[p[1]+(q[1]-p[1])*w,p[2]+(q[2]-p[2])*w,p[3]+da*w]}
+function ciz(){
+  if(!D||!c.width)return;const i=kare(),K=D.kareler[i],[mx,my,ma]=ara(i),d=devicePixelRatio||1;
+  if(takip){cx=mx;cy=my;olc=c.width/130}else{olc=Math.min(c.width/(D.k[2]-D.k[0]),c.height/(D.k[3]-D.k[1]))*.96;cx=(D.k[0]+D.k[2])/2;cy=(D.k[1]+D.k[3])/2}
+  x.fillStyle="#ebe8e0";x.fillRect(0,0,c.width,c.height);x.lineCap="round";x.lineJoin="round";
+  for(const p of D.isaret)alan(p,"rgba(217,130,0,.30)","#d98200");
+  for(const p of D.yikik)alan(p,"#a9907a","#7b6450");
+  for(const[g,k,P]of D.yollar)cizgi(P,"#c9c5bb",Math.max(g*olc,1.6*d));
+  for(const p of D.belirsiz)cizgi(D.yollar[p][2],"#d98200",Math.max(2.2*d,.8*olc),[7*d,5*d]);
+  for(const p in D.kapali)cizgi(D.yollar[p][2],"#c62828",Math.max(2.4*d,.9*olc),[7*d,5*d]);
+  for(const[a,b,p]of D.risk){x.beginPath();x.arc(X(a),Y(b),Math.max(3*d,1.7*olc),0,7);x.fillStyle=`rgba(217,130,0,${.25+.7*p})`;x.fill()}
+  const R=D.rotalar[K[5]];if(R)cizgi(R,"#1565c0",Math.max(3*d,1.1*olc));
+  for(const p of D.engeller)alan(p,"#57412c","#33251a");
+  const B=D.B;x.beginPath();x.arc(X(B[0]),Y(B[1]),Math.max(9*d,3*olc),0,7);x.fillStyle="#1b7a3d";x.fill();x.fillStyle="#fff";x.font=`600 ${Math.max(12*d,3.6*olc)}px system-ui`;x.textAlign="center";x.textBaseline="middle";x.fillText("B",X(B[0]),Y(B[1]));
+  let n=0;for(const b of D.bildirimler)if(b[0]<=t){n++;const u=X(b[1]),v=Y(b[2]),r=Math.max(9*d,2.6*olc);x.beginPath();x.arc(u,v,r,0,7);x.fillStyle="#c62828";x.fill();x.strokeStyle="#fff";x.lineWidth=r/3;x.beginPath();x.moveTo(u-r/2,v-r/2);x.lineTo(u+r/2,v+r/2);x.moveTo(u+r/2,v-r/2);x.lineTo(u-r/2,v+r/2);x.stroke()}
+  const[L,W,ark]=D.arac,s=takip?1:Math.max(1,16*d/(L*olc)),C=Math.cos(ma),S=Math.sin(ma),k=(u,v)=>[mx+(u*C-v*S)*s,my+(u*S+v*C)*s];
+  alan([k(L-ark,W/2),k(-ark,W/2),k(-ark,-W/2),k(L-ark,-W/2)],"#0b3d91","#fff");alan([k(L-ark-.3,W/2-.25),k(L-ark-1.5,W/2-.25),k(L-ark-1.5,-W/2+.25),k(L-ark-.3,-W/2+.25)],"#bcd4f3");
+  $("durum").className=K[9]||"bilgi";if($("kisa").textContent!==K[7])$("kisa").textContent=K[7];if($("cumle").textContent!==K[8])$("cumle").textContent=K[8];
+  $("hiz").textContent=Math.abs(Math.round(K[4]));$("kalan").textContent=K[6];$("bildirim").textContent=n;
+  lidar();$("saat").textContent=dk(t)+" / "+dk(son);if(document.activeElement!==$("cubuk")||oynuyor)$("cubuk").value=son?t/son*1000:0;
+  let e=-1;D.olaylar.forEach((o,j)=>{if(o[0]<=t+.05)e=j});if(e!==ciz.e){ciz.e=e;[...$("olaylar").children].forEach((l,j)=>{l.className=j===e?"simdi":j>e?"gelecek":""});}
+}
+function lidar(){const w=340,h=230;lx.fillStyle="#10161c";lx.fillRect(0,0,w,h);let L=null;for(const q of D.lidar){if(q[0]<=t+.01)L=q;else break}
+  const o=[w*.3,h/2],s=5;lx.strokeStyle="#2f3b46";for(const r of[10,20,30]){lx.beginPath();lx.arc(o[0],o[1],r*s,0,7);lx.stroke()}
+  lx.fillStyle="#9fb0bd";lx.font="11px system-ui";lx.fillText("10 m",o[0]+50-12,o[1]-5);lx.fillText("20 m",o[0]+100-12,o[1]-5);lx.fillText("30 m",o[0]+150-12,o[1]-5);
+  if(L&&t-L[0]<1){lx.fillStyle="#ffcf5c";for(const[a,b]of L[1])lx.fillRect(o[0]+a*s-1.5,o[1]-b*s-1.5,3,3)}
+  const[U,W,ark]=D.arac;lx.fillStyle="#5b9bf0";lx.fillRect(o[0]-ark*s,o[1]-W/2*s,U*s,W*s)}
+function video(){const V=D&&D.video,v=$("v");$("vkart").hidden=!V;if(V){const z=t/V.kat;if(Math.abs(v.currentTime-z)>.35)v.currentTime=z;}}
+let onceki=0;
+function don(z){const dt=Math.min(.2,(z-onceki)/1000);onceki=z;if(oynuyor&&D){t=Math.min(son,t+dt*hiz);if(t>=son&&!canli){oynuyor=false;dugme()}ciz();video()}requestAnimationFrame(don)}
+function dugme(){$("oynat").textContent=oynuyor?"Duraklat":(t>=son&&son?"Baştan oynat":"Oynat")}
+function git(z){t=Math.max(0,Math.min(son,z));ciz();video();dugme()}
+function ac(d,bastan=true){D=d;D.isaret=D.isaret||[];D.risk=D.risk||[];const P=d.yollar.flatMap(q=>q[2]),u=P.map(p=>p[0]),v=P.map(p=>p[1]);D.k=[u,v].map(a=>a.reduce((m,q)=>Math.min(m,q),1e9)).concat([u,v].map(a=>a.reduce((m,q)=>Math.max(m,q),-1e9)));
+  lejant(D);son=d.kareler[d.kareler.length-1][0];if(bastan)t=0;ciz.e=-2;$("olaylar").innerHTML="";for(const o of d.olaylar){const l=document.createElement("li"),a=document.createElement("time"),b=document.createElement("span");a.textContent=dk(o[0]);b.textContent=o[1];l.append(a,b);l.onclick=()=>git(o[0]);$("olaylar").append(l)}
+  if(d.video)$("v").src="/video/"+encodeURIComponent(d.video.dosya);boyut();dugme();window.hazir=true}
+async function yukle(ad){clearInterval(canli);canli=null;window.hazir=false;if(ad==="canli"){const c0=async()=>{const r=await fetch("/canli.json",{cache:"no-store"});if(r.ok){const d=await r.json();if(d&&d.kareler&&d.kareler.length){const ilk=!D||D.no!==d.no;ac(d,ilk);if(ilk||son-t>3)t=Math.max(0,son-1)}}else{$("kisa").textContent="Canlı yolculuk yok";$("cumle").textContent="Bir yolculuk başlayınca burada görünür."}};await c0();canli=setInterval(c0,1000);oynuyor=true;dugme();return}
+  const r=await fetch("/kayit/"+encodeURIComponent(ad));ac(await r.json());oynuyor=true;dugme()}
+$("oynat").onclick=()=>{if(t>=son)t=0;oynuyor=!oynuyor;dugme()};
+document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hiz=+b.dataset.h;document.querySelectorAll("[data-h]").forEach(q=>q.setAttribute("aria-pressed",q===b))});
+$("cubuk").oninput=e=>{oynuyor=false;git(e.target.value/1000*son)};
+const gor=k=>{takip=k;$("takip").setAttribute("aria-pressed",k);$("hepsi").setAttribute("aria-pressed",!k);ciz()};$("takip").onclick=()=>gor(true);$("hepsi").onclick=()=>gor(false);
+$("sec").onchange=e=>yukle(e.target.value);addEventListener("resize",boyut);
+addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.code==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();$("oynat").click()}if(e.target.tagName!=="INPUT"&&e.code==="ArrowRight")git(t+5);if(e.target.tagName!=="INPUT"&&e.code==="ArrowLeft")git(t-5)});
+fetch("/liste").then(r=>r.json()).then(L=>{for(const[a,b]of L){const o=document.createElement("option");o.value=a;o.textContent=b;$("sec").append(o)}const h=decodeURIComponent(location.hash.slice(1));if(h)$("sec").value=h;yukle($("sec").value)});
+requestAnimationFrame(don);
+</script>
+</body>
+</html>

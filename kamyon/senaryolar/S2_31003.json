@@ -1,0 +1,46 @@
+{
+ "ad": "S2_31003",
+ "asama": "S2",
+ "aciklama": "yanindan gecilebilen engel",
+ "harita": "harita/turkoglu.xodr",
+ "A": [
+  153.9781,
+  14.5775,
+  2.2105
+ ],
+ "B": [
+  170.2408,
+  149.4233,
+  0.6246
+ ],
+ "engeller": [
+  [
+   [
+    109.721,
+    103.52
+   ],
+   [
+    110.405,
+    104.013
+   ],
+   [
+    108.421,
+    106.561
+   ],
+   [
+    107.736,
+    106.067
+   ]
+  ]
+ ],
+ "arac": {
+  "uzunluk": 8.0,
+  "genislik": 2.5,
+  "dingil": 4.5,
+  "arka": 2.0,
+  "direksiyon": 0.61087
+ },
+ "sure_siniri_sn": 600,
+ "varis_yaricapi_m": 6.0,
+ "yol_disi_siniri_m": 0.5
+}

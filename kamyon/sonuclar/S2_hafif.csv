@@ -1,0 +1,11 @@
+sinav,tohum,harita,tur,bosluk_m,vardi,carpti,yol_disi,sure_sn,yol_m,en_yakin_m,en_cok_tasma_m,sapma_p95_m,bildirim,bitis,olaylar
+1,1000,izgara,devrilmis agac,4.74,1,0,0,68.5,354.0,0.55,0.09,0.12,0,BITTI,yeni_rota@0 gecis@30 BITTI@68
+1,1001,turkoglu,arac,3.64,1,0,0,57.8,254.7,0.58,0.02,0.12,0,BITTI,yeni_rota@0 gecis@25 bak@34 gecis@37 BITTI@57
+1,1002,izgara,arac,3.54,1,0,0,43.5,189.3,0.25,0.31,0.12,0,BITTI,yeni_rota@0 gecis@0 BITTI@43
+1,1003,turkoglu,konteyner,4.31,1,0,0,61.5,311.1,0.45,0.06,0.12,0,BITTI,yeni_rota@0 gecis@11 BITTI@61
+1,1004,izgara,moloz,3.7,1,0,0,45.4,200.2,0.56,-0.04,0.13,0,BITTI,yeni_rota@0 gecis@10 BITTI@45
+1,1005,turkoglu,tugla yigini,4.05,1,0,0,69.2,341.0,0.27,0.32,0.13,0,BITTI,yeni_rota@0 gecis@31 BITTI@69
+1,1006,izgara,devrilmis agac,4.51,1,0,0,45.9,199.0,0.48,0.14,0.13,0,BITTI,yeni_rota@0 gecis@12 BITTI@45
+1,1007,turkoglu,konteyner,3.55,1,0,0,89.8,482.8,0.38,0.0,0.12,0,BITTI,yeni_rota@0 gecis@46 BITTI@89
+1,1008,izgara,konteyner,4.08,1,0,0,67.5,323.1,0.33,0.37,0.13,0,BITTI,yeni_rota@0 gecis@29 BITTI@67
+1,1009,turkoglu,devrilmis agac,4.84,1,0,0,83.6,433.3,0.39,0.05,0.12,0,BITTI,yeni_rota@0 gecis@34 BITTI@83

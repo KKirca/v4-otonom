@@ -1,0 +1,46 @@
+{
+ "ad": "S3_31001",
+ "asama": "S3",
+ "aciklama": "yol kapali, baska yol var",
+ "harita": "harita/turkoglu.xodr",
+ "A": [
+  -1.3225,
+  46.0453,
+  -2.0925
+ ],
+ "B": [
+  -118.8603,
+  188.219,
+  -1.0719
+ ],
+ "engeller": [
+  [
+   [
+    -96.499,
+    122.319
+   ],
+   [
+    -97.512,
+    127.309
+   ],
+   [
+    -103.301,
+    125.46
+   ],
+   [
+    -102.287,
+    120.47
+   ]
+  ]
+ ],
+ "arac": {
+  "uzunluk": 8.0,
+  "genislik": 2.5,
+  "dingil": 4.5,
+  "arka": 2.0,
+  "direksiyon": 0.61087
+ },
+ "sure_siniri_sn": 600,
+ "varis_yaricapi_m": 6.0,
+ "yol_disi_siniri_m": 0.5
+}

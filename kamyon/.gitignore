@@ -1,0 +1,10 @@
+ortam/
+logs/
+veri/
+videolar/
+donmus/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pid
+*.log

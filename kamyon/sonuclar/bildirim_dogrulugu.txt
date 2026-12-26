@@ -1,0 +1,2 @@
+bildirim: 186 {'dogru': 186}
+donusten sonra: {'dogru': 36} | kavsakta dururken: {'dogru': 6}

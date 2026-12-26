@@ -1,0 +1,27 @@
+{
+ "ad": "S1_31003",
+ "asama": "S1",
+ "aciklama": "engelsiz yolculuk",
+ "harita": "harita/turkoglu.xodr",
+ "A": [
+  212.1786,
+  -320.3643,
+  0.8417
+ ],
+ "B": [
+  58.6449,
+  -242.4815,
+  -1.0178
+ ],
+ "engeller": [],
+ "arac": {
+  "uzunluk": 8.0,
+  "genislik": 2.5,
+  "dingil": 4.5,
+  "arka": 2.0,
+  "direksiyon": 0.61087
+ },
+ "sure_siniri_sn": 600,
+ "varis_yaricapi_m": 6.0,
+ "yol_disi_siniri_m": 0.5
+}

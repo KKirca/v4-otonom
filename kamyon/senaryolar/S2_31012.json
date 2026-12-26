@@ -1,0 +1,46 @@
+{
+ "ad": "S2_31012",
+ "asama": "S2",
+ "aciklama": "yanindan gecilebilen engel",
+ "harita": "harita/izgara.xodr",
+ "A": [
+  -109.5164,
+  43.1912,
+  -0.0
+ ],
+ "B": [
+  133.4917,
+  24.2165,
+  -1.5708
+ ],
+ "engeller": [
+  [
+   [
+    41.581,
+    -16.267
+   ],
+   [
+    41.581,
+    -21.302
+   ],
+   [
+    44.62,
+    -21.16
+   ],
+   [
+    44.62,
+    -16.125
+   ]
+  ]
+ ],
+ "arac": {
+  "uzunluk": 8.0,
+  "genislik": 2.5,
+  "dingil": 4.5,
+  "arka": 2.0,
+  "direksiyon": 0.61087
+ },
+ "sure_siniri_sn": 600,
+ "varis_yaricapi_m": 6.0,
+ "yol_disi_siniri_m": 0.5
+}

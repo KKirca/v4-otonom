@@ -1,0 +1,26 @@
+sinav,ayar,asama,hata,hata_m,duzeltme,tohum,harita,vardi,carpti,yol_disi,en_cok_tasma_m,yan_hata_ort_m,yan_hata_p95_m,sure_sn,bitis,olaylar
+1,TUR2,S1,sabit,0.6,açık,26000,Town02_Opt,1,0,0,0.16,0.06,0.14,77.5,BITTI,yeni_rota@1 gecis@7 BITTI@77
+1,TUR2,S1,sabit,0.6,açık,26002,Town02_Opt,1,0,0,0.11,0.05,0.08,56.2,BITTI,yeni_rota@1 BITTI@56
+1,TUR2,S1,sabit,0.6,açık,26004,Town02_Opt,1,0,0,0.4,0.09,0.15,103.7,BITTI,yeni_rota@1 gecis@31 BITTI@103
+1,TUR2,S1,sabit,0.6,açık,26006,Town02_Opt,1,0,0,-0.04,0.04,0.08,63.7,BITTI,yeni_rota@1 gecis@39 BITTI@63
+1,TUR2,S1,sabit,0.6,açık,26008,Town02_Opt,1,0,0,0.2,0.05,0.09,73.0,BITTI,yeni_rota@1 BITTI@72
+1,TUR2,S1,sabit,0.6,açık,26001,Town01_Opt,1,0,0,0.21,0.06,0.11,82.8,BITTI,yeni_rota@1 son_an_freni@30 BITTI@82
+1,TUR2,S1,sabit,0.6,açık,26003,Town01_Opt,1,0,0,0.15,0.06,0.12,78.2,BITTI,yeni_rota@1 BITTI@78
+1,TUR2,S1,sabit,0.6,açık,26005,Town01_Opt,1,0,0,0.04,0.08,0.15,98.4,BITTI,yeni_rota@1 gecis@10 BITTI@98
+1,TUR2,S1,sabit,0.6,açık,26007,Town01_Opt,1,0,0,-0.04,0.05,0.12,55.1,BITTI,yeni_rota@1 BITTI@55
+1,TUR2,S1,sabit,0.6,açık,26009,Town01_Opt,1,0,0,0.17,0.09,0.25,77.7,BITTI,yeni_rota@1 BITTI@77
+1,TUR2,S2,sabit,0.6,açık,26000,Town02_Opt,1,0,0,0.18,0.04,0.09,104.1,BITTI,yeni_rota@1 gecis@52 son_an_freni@81 BITTI@104
+1,TUR2,S2,sabit,0.6,açık,26002,Town02_Opt,1,0,0,-0.09,0.07,0.14,73.7,BITTI,yeni_rota@1 gecis@3 BITTI@73
+1,TUR2,S2,sabit,0.6,açık,26004,Town02_Opt,1,0,0,0.24,0.04,0.08,102.2,BITTI,yeni_rota@1 gecis@35 BITTI@102
+1,TUR2,S2,sabit,0.6,açık,26006,Town02_Opt,1,0,0,0.2,0.06,0.13,81.5,BITTI,yeni_rota@1 gecis@22 son_an_freni@50 BITTI@81
+1,TUR2,S2,sabit,0.6,açık,26008,Town02_Opt,1,0,0,0.25,0.05,0.09,77.9,BITTI,yeni_rota@1 gecis@38 BITTI@77
+1,TUR2,S2,sabit,0.6,açık,26001,Town01_Opt,1,0,0,-0.22,0.06,0.15,71.0,BITTI,yeni_rota@1 gecis@14 BITTI@70
+1,TUR2,S2,sabit,0.6,açık,26003,Town01_Opt,1,0,0,0.17,0.06,0.15,75.5,BITTI,yeni_rota@1 gecis@1 BITTI@75
+1,TUR2,S2,sabit,0.6,açık,26005,Town01_Opt,1,0,0,0.15,0.08,0.13,70.4,BITTI,yeni_rota@1 gecis@5 BITTI@70
+1,TUR2,S2,sabit,0.6,açık,26007,Town01_Opt,1,0,0,0.16,0.07,0.15,72.8,BITTI,yeni_rota@1 gecis@5 son_an_freni@19 son_an_freni@19 son_an_freni@19 BITTI@72
+1,TUR2,S2,sabit,0.6,açık,26009,Town01_Opt,1,0,0,-0.15,0.1,0.23,59.5,BITTI,yeni_rota@1 son_an_freni@17 gecis@19 BITTI@59
+1,TUR2,S3,sabit,0.6,açık,26000,Town02_Opt,1,0,0,0.36,0.04,0.08,107.8,BITTI,yeni_rota@1 bak@22 kapali_bildirildi@25 geri@25 yeni_rota@39 gecis@71 BITTI@107
+1,TUR2,S3,sabit,0.6,açık,26002,Town02_Opt,1,0,0,0.15,0.08,0.14,184.4,BITTI,yeni_rota@1 gecis@11 son_an_freni@60 bak@96 kapali_bildirildi@99 geri@99 yeni_rota@133 gecis@133 BITTI@184
+1,TUR2,S3,sabit,0.6,açık,26004,Town02_Opt,0,0,1,0.51,0.12,0.19,59.9,yol disi,yeni_rota@1 gecis@11 son_an_freni@55
+1,TUR2,S3,sabit,0.6,açık,26001,Town01_Opt,1,0,0,0.13,0.06,0.14,127.5,BITTI,yeni_rota@1 bak@32 kapali_bildirildi@35 geri@35 yeni_rota@55 BITTI@127
+1,TUR2,S3,sabit,0.6,açık,26003,Town01_Opt,1,0,0,0.1,0.09,0.16,168.8,BITTI,yeni_rota@1 bak@17 kapali_bildirildi@20 geri@20 yeni_rota@46 BITTI@168

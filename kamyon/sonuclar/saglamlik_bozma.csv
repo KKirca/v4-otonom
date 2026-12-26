@@ -1,0 +1,261 @@
+sinav,ayar,bozma,asama,tohum,harita,tur,bosluk_m,vardi,carpti,yol_disi,sure_sn,yol_m,en_yakin_m,en_cok_tasma_m,bitis,carpma_hizi,son_hiz,olaylar
+1,TUR2,lidar %30 kayıp,S3,20600,izgara,arac,0.71,1,0,0,216.9,809.2,,0.12,BITTI,,0.0,yeni_rota@0 bak@38 kapali_bildirildi@41 geri@41 yeni_rota@130 BITTI@216
+1,TUR2,lidar %30 kayıp,S1,20601,turkoglu,,,1,0,0,56.6,311.1,,-0.01,BITTI,,0.0,yeni_rota@0 BITTI@56
+1,TUR2,lidar %30 kayıp,S2,20602,izgara,moloz,4.09,1,0,0,49.8,241.6,0.53,0.07,BITTI,,0.0,yeni_rota@0 gecis@11 BITTI@49
+1,TUR2,lidar %30 kayıp,S3,20603,turkoglu,arac,1.46,1,0,0,109.1,486.6,,0.11,BITTI,,0.0,yeni_rota@0 bak@30 kapali_bildirildi@33 geri@33 yeni_rota@54 BITTI@109
+1,TUR2,lidar %30 kayıp,S1,20604,izgara,,,1,0,0,37.6,189.8,,0.05,BITTI,,0.0,yeni_rota@0 BITTI@37
+1,TUR2,lidar %30 kayıp,S2,20605,turkoglu,beton bariyer,3.81,1,0,0,86.3,430.0,0.19,0.14,BITTI,,0.0,yeni_rota@0 gecis@7 BITTI@86
+1,TUR2,lidar %30 kayıp,S3,20606,izgara,devrilmis agac,1.21,1,0,0,167.0,638.2,,0.16,BITTI,,0.0,yeni_rota@0 bak@29 kapali_bildirildi@32 geri@32 yeni_rota@92 BITTI@166
+1,TUR2,lidar %30 kayıp,S1,20607,turkoglu,,,1,0,0,47.5,250.7,,-0.04,BITTI,,0.0,yeni_rota@0 BITTI@47
+1,TUR2,lidar %30 kayıp,S2,20608,izgara,tugla yigini,4.79,1,0,0,70.8,376.7,0.6,0.1,BITTI,,0.0,yeni_rota@0 gecis@50 BITTI@70
+1,TUR2,lidar %30 kayıp,S3,20609,turkoglu,arac,1.8,1,0,0,163.9,702.1,6.44,0.14,BITTI,,0.0,yeni_rota@0 bak@55 kapali_bildirildi@58 geri@58 yeni_rota@98 BITTI@163
+1,TUR2,lidar %30 kayıp,S1,20610,izgara,,,1,0,0,77.9,436.4,,0.13,BITTI,,0.0,yeni_rota@0 BITTI@77
+1,TUR2,lidar %30 kayıp,S2,20611,turkoglu,konteyner,4.41,1,0,0,86.4,470.1,0.51,0.1,BITTI,,0.0,yeni_rota@0 gecis@16 BITTI@86
+1,TUR2,lidar %30 kayıp,S3,20612,izgara,tugla yigini,0.6,1,0,0,122.8,494.3,,0.28,BITTI,,0.0,yeni_rota@0 bak@23 kapali_bildirildi@26 geri@26 yeni_rota@63 BITTI@122
+1,TUR2,lidar %30 kayıp,S1,20613,turkoglu,,,1,0,0,40.4,208.7,,0.35,BITTI,,0.0,yeni_rota@0 BITTI@40
+1,TUR2,lidar %30 kayıp,S2,20614,izgara,konteyner,4.44,1,0,0,66.2,321.3,0.26,0.21,BITTI,,0.0,yeni_rota@0 gecis@24 BITTI@66
+1,TUR2,lidar %30 kayıp,S3,20615,turkoglu,moloz,1.45,1,0,0,196.8,1001.5,,0.31,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@72 BITTI@196
+1,TUR2,lidar %30 kayıp,S1,20616,izgara,,,1,0,0,68.0,335.5,,0.14,BITTI,,0.0,yeni_rota@0 BITTI@68
+1,TUR2,lidar %30 kayıp,S2,20617,turkoglu,devrilmis agac,3.68,1,0,0,72.9,331.6,0.39,0.15,BITTI,,0.0,yeni_rota@0 gecis@48 BITTI@72
+1,TUR2,lidar %30 kayıp,S3,20618,izgara,devrilmis agac,1.41,1,0,0,100.0,376.5,,0.11,BITTI,,0.0,yeni_rota@0 bak@16 kapali_bildirildi@19 geri@19 yeni_rota@52 BITTI@100
+1,TUR2,lidar %30 kayıp,S1,20619,turkoglu,,,1,0,0,81.6,490.6,,0.08,BITTI,,0.0,yeni_rota@0 BITTI@81
+1,TUR2,lidar %30 kayıp,S2,20620,izgara,moloz,4.41,1,0,0,55.8,236.5,0.27,0.14,BITTI,,0.0,yeni_rota@0 gecis@30 BITTI@55
+1,TUR2,lidar %30 kayıp,S3,20621,turkoglu,beton bariyer,1.21,1,0,0,153.6,601.2,6.84,0.02,BITTI,,0.0,yeni_rota@0 bak@45 kapali_bildirildi@48 geri@48 yeni_rota@108 BITTI@153
+1,TUR2,lidar %30 kayıp,S1,20622,izgara,,,1,0,0,57.9,295.2,,0.15,BITTI,,0.0,yeni_rota@0 BITTI@57
+1,TUR2,lidar %30 kayıp,S2,20623,turkoglu,moloz,3.79,1,0,0,62.9,316.6,0.57,0.1,BITTI,,0.0,yeni_rota@0 gecis@32 BITTI@62
+1,TUR2,lidar %30 kayıp,S3,20624,izgara,moloz,2.13,1,0,0,148.2,713.4,,0.15,BITTI,,0.0,yeni_rota@0 bak@51 kapali_bildirildi@54 geri@54 yeni_rota@78 BITTI@148
+1,TUR2,lidar %30 kayıp,S1,20625,turkoglu,,,1,0,0,62.5,295.0,,0.16,BITTI,,0.0,yeni_rota@0 BITTI@62
+1,TUR2,lidar %30 kayıp,S2,20626,izgara,moloz,4.35,1,0,0,69.6,346.4,0.51,-0.05,BITTI,,0.0,yeni_rota@0 gecis@40 BITTI@69
+1,TUR2,lidar %30 kayıp,S3,20627,turkoglu,moloz,1.85,1,0,0,221.5,824.5,,0.16,BITTI,,0.0,yeni_rota@0 bak@36 kapali_bildirildi@39 geri@39 yeni_rota@126 BITTI@221
+1,TUR2,lidar %30 kayıp,S1,20628,izgara,,,1,0,0,78.6,445.6,,-0.03,BITTI,,0.0,yeni_rota@0 BITTI@78
+1,TUR2,lidar %30 kayıp,S2,20629,turkoglu,devrilmis agac,3.88,1,0,0,91.6,460.2,0.51,0.07,BITTI,,0.0,yeni_rota@0 gecis@12 BITTI@91
+1,TUR2,lidar %30 kayıp,S3,20630,izgara,moloz,0.67,1,0,0,132.1,534.5,,0.29,BITTI,,0.0,yeni_rota@0 bak@48 kapali_bildirildi@51 geri@51 yeni_rota@86 BITTI@132
+1,TUR2,lidar %30 kayıp,S1,20631,turkoglu,,,1,0,0,86.4,469.2,,0.15,BITTI,,0.0,yeni_rota@0 BITTI@86
+1,TUR2,lidar %30 kayıp,S2,20632,izgara,konteyner,4.77,1,0,0,81.2,383.3,0.52,0.19,BITTI,,0.0,yeni_rota@0 gecis@57 BITTI@81
+1,TUR2,lidar %30 kayıp,S3,20633,turkoglu,beton bariyer,1.62,1,0,0,186.6,710.4,,0.15,BITTI,,0.0,yeni_rota@0 bak@56 kapali_bildirildi@59 geri@59 yeni_rota@121 BITTI@186
+1,TUR2,lidar %30 kayıp,S1,20634,izgara,,,1,0,0,42.8,202.8,,0.14,BITTI,,0.0,yeni_rota@0 BITTI@42
+1,TUR2,lidar %30 kayıp,S2,20635,turkoglu,devrilmis agac,4.29,1,0,0,67.4,337.4,0.28,0.13,BITTI,,0.0,yeni_rota@0 gecis@24 BITTI@67
+1,TUR2,lidar %30 kayıp,S3,20636,izgara,arac,1.73,1,0,0,176.6,642.5,,0.34,BITTI,,0.0,yeni_rota@0 bak@28 kapali_bildirildi@31 geri@31 yeni_rota@102 BITTI@176
+1,TUR2,lidar %30 kayıp,S1,20637,turkoglu,,,1,0,0,73.9,380.0,,0.16,BITTI,,0.0,yeni_rota@0 BITTI@73
+1,TUR2,lidar %30 kayıp,S2,20638,izgara,arac,3.67,1,0,0,70.5,355.3,0.27,0.11,BITTI,,0.0,yeni_rota@0 gecis@13 BITTI@70
+1,TUR2,lidar %30 kayıp,S3,20639,turkoglu,arac,2.24,1,0,0,232.3,801.3,6.83,0.06,BITTI,,0.0,yeni_rota@0 bak@43 kapali_bildirildi@46 geri@46 yeni_rota@162 BITTI@232
+1,TUR2,lidar %30 kayıp,S1,20640,izgara,,,1,0,0,86.1,475.8,,0.13,BITTI,,0.0,yeni_rota@0 BITTI@86
+1,TUR2,lidar %30 kayıp,S2,20641,turkoglu,tugla yigini,4.64,1,0,0,56.0,280.5,0.57,-0.02,BITTI,,0.0,yeni_rota@0 gecis@14 BITTI@56
+1,TUR2,lidar %30 kayıp,S3,20642,izgara,devrilmis agac,0.1,1,0,0,155.3,744.2,,0.13,BITTI,,0.0,yeni_rota@0 bak@62 kapali_bildirildi@65 geri@65 yeni_rota@82 BITTI@155
+1,TUR2,lidar %30 kayıp,S1,20643,turkoglu,,,1,0,0,73.9,379.8,,0.31,BITTI,,0.0,yeni_rota@0 BITTI@73
+1,TUR2,lidar %30 kayıp,S2,20644,izgara,devrilmis agac,4.88,1,0,0,72.0,349.2,0.49,0.32,BITTI,,0.0,yeni_rota@0 gecis@13 BITTI@72
+1,TUR2,lidar %30 kayıp,S3,20645,turkoglu,beton bariyer,0.62,1,0,0,130.1,615.0,6.58,0.16,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@64 BITTI@130
+1,TUR2,lidar %30 kayıp,S1,20646,izgara,,,1,0,0,79.0,441.2,,0.11,BITTI,,0.0,yeni_rota@0 BITTI@79
+1,TUR2,lidar %30 kayıp,S2,20647,turkoglu,devrilmis agac,4.45,1,0,0,75.7,365.9,0.44,0.09,BITTI,,0.0,yeni_rota@0 gecis@46 BITTI@75
+1,TUR2,lidar %30 kayıp,S3,20648,izgara,arac,1.82,1,0,0,113.1,480.3,,0.31,BITTI,,0.0,yeni_rota@0 bak@20 kapali_bildirildi@23 geri@23 yeni_rota@40 BITTI@113
+1,TUR2,lidar %30 kayıp,S1,20649,turkoglu,,,1,0,0,54.2,293.5,,0.0,BITTI,,0.0,yeni_rota@0 BITTI@54
+1,TUR2,1 sn tarama yok,S3,20600,izgara,arac,0.71,1,0,0,220.3,806.4,,0.14,BITTI,,0.0,yeni_rota@0 lidar_yok@15 lidar_geldi@16 lidar_yok@40 lidar_geldi@41 bak@41 kapali_bildirildi@44 geri@44 lidar_yok@60 lidar_geldi@61 lidar_yok@86 lidar_geldi@87 lidar_yok@100 lidar_geldi@101 lidar_yok@124 lidar_geldi@125 yeni_rota@134 lidar_yok@140 lidar_geldi@140 lidar_yok@154 lidar_geldi@155 lidar_yok@172 lidar_geldi@173 lidar_yok@198 lidar_geldi@199 lidar_yok@209 lidar_geldi@210 BITTI@220
+1,TUR2,1 sn tarama yok,S1,20601,turkoglu,,,1,0,0,58.6,311.1,,-0.0,BITTI,,0.0,yeni_rota@0 lidar_yok@25 lidar_geldi@26 lidar_yok@38 lidar_geldi@39 lidar_yok@47 lidar_geldi@48 BITTI@58
+1,TUR2,1 sn tarama yok,S2,20602,izgara,moloz,4.09,1,0,0,51.7,241.6,0.52,0.07,BITTI,,0.0,yeni_rota@0 gecis@11 lidar_yok@24 lidar_geldi@25 lidar_yok@40 lidar_geldi@41 BITTI@51
+1,TUR2,1 sn tarama yok,S3,20603,turkoglu,arac,1.46,1,0,0,114.6,486.4,6.66,0.32,BITTI,,0.0,yeni_rota@0 lidar_yok@16 lidar_geldi@17 lidar_yok@28 lidar_geldi@28 bak@32 kapali_bildirildi@35 geri@35 lidar_yok@38 lidar_geldi@38 lidar_yok@49 lidar_geldi@49 yeni_rota@55 lidar_yok@62 lidar_geldi@63 lidar_yok@74 lidar_geldi@74 lidar_yok@92 lidar_geldi@93 lidar_yok@106 lidar_geldi@106 BITTI@114
+1,TUR2,1 sn tarama yok,S1,20604,izgara,,,1,0,0,38.9,189.8,,0.05,BITTI,,0.0,yeni_rota@0 lidar_yok@28 lidar_geldi@28 BITTI@38
+1,TUR2,1 sn tarama yok,S2,20605,turkoglu,beton bariyer,3.81,1,0,0,88.1,430.0,0.19,0.14,BITTI,,0.0,yeni_rota@0 gecis@7 lidar_yok@24 lidar_geldi@24 lidar_yok@40 lidar_geldi@41 lidar_yok@62 lidar_geldi@62 lidar_yok@76 lidar_geldi@77 BITTI@88
+1,TUR2,1 sn tarama yok,S3,20606,izgara,devrilmis agac,1.21,1,0,0,173.0,636.2,,0.16,BITTI,,0.0,yeni_rota@0 lidar_yok@23 lidar_geldi@24 bak@29 kapali_bildirildi@32 geri@32 lidar_yok@36 lidar_geldi@37 lidar_yok@59 lidar_geldi@59 lidar_yok@84 lidar_geldi@84 yeni_rota@93 lidar_yok@99 lidar_geldi@99 lidar_yok@114 lidar_geldi@114 lidar_yok@132 lidar_geldi@132 lidar_yok@155 lidar_geldi@156 BITTI@172
+1,TUR2,1 sn tarama yok,S1,20607,turkoglu,,,1,0,0,48.4,250.7,,-0.04,BITTI,,0.0,yeni_rota@0 lidar_yok@17 lidar_geldi@18 lidar_yok@37 lidar_geldi@38 BITTI@48
+1,TUR2,1 sn tarama yok,S2,20608,izgara,tugla yigini,4.79,1,0,0,71.1,377.2,0.23,0.08,BITTI,,0.0,yeni_rota@0 lidar_yok@11 lidar_geldi@12 lidar_yok@27 lidar_geldi@28 gecis@50 lidar_yok@51 lidar_geldi@51 BITTI@71
+1,TUR2,1 sn tarama yok,S3,20609,turkoglu,arac,1.8,1,0,0,168.8,701.6,6.46,0.13,BITTI,,0.0,yeni_rota@0 lidar_yok@23 lidar_geldi@24 lidar_yok@42 lidar_geldi@43 bak@56 lidar_yok@56 lidar_geldi@57 kapali_bildirildi@59 geri@59 lidar_yok@66 lidar_geldi@66 lidar_yok@78 lidar_geldi@79 lidar_yok@89 lidar_geldi@89 yeni_rota@100 lidar_yok@102 lidar_geldi@103 lidar_yok@124 lidar_geldi@124 lidar_yok@135 lidar_geldi@136 lidar_yok@147 lidar_geldi@148 BITTI@168
+1,TUR2,1 sn tarama yok,S1,20610,izgara,,,1,0,0,78.9,436.4,,0.14,BITTI,,0.0,yeni_rota@0 lidar_yok@15 lidar_geldi@15 lidar_yok@27 lidar_geldi@28 lidar_yok@51 lidar_geldi@52 lidar_yok@70 lidar_geldi@70 BITTI@78
+1,TUR2,1 sn tarama yok,S2,20611,turkoglu,konteyner,4.41,1,0,0,89.0,470.1,0.53,0.11,BITTI,,0.0,yeni_rota@0 gecis@16 lidar_yok@24 lidar_geldi@25 lidar_yok@45 lidar_geldi@45 lidar_yok@59 lidar_geldi@59 lidar_yok@75 lidar_geldi@76 BITTI@88
+1,TUR2,1 sn tarama yok,S3,20612,izgara,tugla yigini,0.6,1,0,0,126.5,499.4,,0.13,BITTI,,0.0,yeni_rota@0 lidar_yok@9 lidar_geldi@10 bak@23 lidar_yok@25 lidar_geldi@25 kapali_bildirildi@26 geri@26 lidar_yok@34 lidar_geldi@35 lidar_yok@43 lidar_geldi@44 lidar_yok@55 lidar_geldi@55 yeni_rota@66 lidar_yok@78 lidar_geldi@79 lidar_yok@101 lidar_geldi@102 lidar_yok@122 lidar_geldi@123 BITTI@126
+1,TUR2,1 sn tarama yok,S1,20613,turkoglu,,,1,0,0,40.6,208.7,,0.33,BITTI,,0.0,yeni_rota@0 lidar_yok@9 lidar_geldi@10 lidar_yok@33 lidar_geldi@34 BITTI@40
+1,TUR2,1 sn tarama yok,S2,20614,izgara,konteyner,4.44,1,0,0,67.8,321.3,0.29,0.12,BITTI,,0.0,yeni_rota@0 lidar_yok@21 lidar_geldi@22 gecis@24 lidar_yok@34 lidar_geldi@35 lidar_yok@57 lidar_geldi@58 BITTI@67
+1,TUR2,1 sn tarama yok,S3,20615,turkoglu,moloz,1.45,1,0,0,193.3,1002.4,,0.15,BITTI,,0.0,yeni_rota@0 lidar_yok@21 lidar_geldi@22 lidar_yok@39 lidar_geldi@39 bak@49 kapali_bildirildi@52 geri@52 lidar_yok@61 lidar_geldi@62 yeni_rota@74 lidar_yok@77 lidar_geldi@77 lidar_yok@101 lidar_geldi@102 lidar_yok@122 lidar_geldi@123 lidar_yok@132 lidar_geldi@133 lidar_yok@155 lidar_geldi@155 lidar_yok@168 lidar_geldi@168 lidar_yok@181 lidar_geldi@182 BITTI@193
+1,TUR2,1 sn tarama yok,S1,20616,izgara,,,1,0,0,70.0,334.5,,0.14,BITTI,,0.0,yeni_rota@0 lidar_yok@15 lidar_geldi@15 lidar_yok@31 lidar_geldi@32 lidar_yok@43 lidar_geldi@44 lidar_yok@54 lidar_geldi@55 lidar_yok@69 lidar_geldi@69 BITTI@70
+1,TUR2,1 sn tarama yok,S2,20617,turkoglu,devrilmis agac,3.68,1,0,0,74.2,331.6,0.27,0.15,BITTI,,0.0,yeni_rota@0 lidar_yok@21 lidar_geldi@22 lidar_yok@33 lidar_geldi@34 gecis@49 lidar_yok@58 lidar_geldi@58 BITTI@74
+1,TUR2,1 sn tarama yok,S3,20618,izgara,devrilmis agac,1.41,1,0,0,104.4,381.9,,0.16,BITTI,,0.0,yeni_rota@0 lidar_yok@15 lidar_geldi@16 bak@16 kapali_bildirildi@18 geri@18 lidar_yok@34 lidar_geldi@35 yeni_rota@54 lidar_yok@56 lidar_geldi@56 lidar_yok@74 lidar_geldi@74 lidar_yok@92 lidar_geldi@93 lidar_yok@103 lidar_geldi@104 BITTI@104
+1,TUR2,1 sn tarama yok,S1,20619,turkoglu,,,1,0,0,82.9,490.6,,0.08,BITTI,,0.0,yeni_rota@0 lidar_yok@14 lidar_geldi@14 lidar_yok@35 lidar_geldi@35 lidar_yok@47 lidar_geldi@48 lidar_yok@62 lidar_geldi@62 BITTI@82
+1,TUR2,1 sn tarama yok,S2,20620,izgara,moloz,4.41,1,0,0,58.4,236.5,0.32,0.14,BITTI,,0.0,yeni_rota@0 lidar_yok@13 lidar_geldi@14 gecis@31 lidar_yok@31 lidar_geldi@32 lidar_yok@50 lidar_geldi@51 BITTI@58
+1,TUR2,1 sn tarama yok,S3,20621,turkoglu,beton bariyer,1.21,1,0,0,154.1,601.0,6.84,0.04,BITTI,,0.0,yeni_rota@0 lidar_yok@29 lidar_geldi@30 bak@45 kapali_bildirildi@48 geri@48 lidar_yok@53 lidar_geldi@54 lidar_yok@77 lidar_geldi@78 lidar_yok@92 lidar_geldi@93 lidar_yok@108 lidar_geldi@108 yeni_rota@111 lidar_yok@126 lidar_geldi@127 lidar_yok@151 lidar_geldi@152 BITTI@154
+1,TUR2,1 sn tarama yok,S1,20622,izgara,,,1,0,0,58.2,295.2,,0.14,BITTI,,0.0,yeni_rota@0 lidar_yok@10 lidar_geldi@10 lidar_yok@27 lidar_geldi@28 lidar_yok@52 lidar_geldi@53 BITTI@58
+1,TUR2,1 sn tarama yok,S2,20623,turkoglu,moloz,3.79,1,0,0,89.0,338.0,0.11,0.07,BITTI,,0.0,yeni_rota@0 lidar_yok@10 lidar_geldi@11 lidar_yok@31 lidar_geldi@32 gecis@33 lidar_yok@46 lidar_geldi@47 bak@47 biraz_geri@50 lidar_yok@57 lidar_geldi@57 yeni_rota@64 gecis@64 lidar_yok@71 lidar_geldi@72 BITTI@88
+1,TUR2,1 sn tarama yok,S3,20624,izgara,moloz,2.13,1,0,0,153.7,718.2,,0.15,BITTI,,0.0,yeni_rota@0 lidar_yok@21 lidar_geldi@22 lidar_yok@46 lidar_geldi@47 bak@52 kapali_bildirildi@55 geri@55 lidar_yok@71 lidar_geldi@71 yeni_rota@79 lidar_yok@87 lidar_geldi@88 lidar_yok@106 lidar_geldi@106 lidar_yok@118 lidar_geldi@118 lidar_yok@141 lidar_geldi@141 BITTI@153 lidar_yok@153
+1,TUR2,1 sn tarama yok,S1,20625,turkoglu,,,1,0,0,64.7,295.0,,0.16,BITTI,,0.0,yeni_rota@0 lidar_yok@16 lidar_geldi@16 lidar_yok@34 lidar_geldi@35 lidar_yok@51 lidar_geldi@52 lidar_yok@62 lidar_geldi@63 BITTI@64
+1,TUR2,1 sn tarama yok,S2,20626,izgara,moloz,4.35,1,0,0,69.7,346.4,0.51,-0.05,BITTI,,0.0,yeni_rota@0 lidar_yok@24 lidar_geldi@25 gecis@40 lidar_yok@42 lidar_geldi@42 lidar_yok@54 lidar_geldi@55 BITTI@69
+1,TUR2,1 sn tarama yok,S3,20627,turkoglu,moloz,1.85,1,0,0,220.0,824.8,,0.08,BITTI,,0.0,yeni_rota@0 lidar_yok@23 lidar_geldi@24 bak@36 kapali_bildirildi@39 geri@39 lidar_yok@48 lidar_geldi@48 lidar_yok@57 lidar_geldi@58 lidar_yok@80 lidar_geldi@80 lidar_yok@89 lidar_geldi@90 lidar_yok@110 lidar_geldi@110 yeni_rota@128 lidar_yok@132 lidar_geldi@133 lidar_yok@153 lidar_geldi@154 lidar_yok@177 lidar_geldi@178 lidar_yok@186 lidar_geldi@187 lidar_yok@197 lidar_geldi@198 lidar_yok@217 lida
+1,TUR2,1 sn tarama yok,S1,20628,izgara,,,1,0,0,79.5,445.6,,-0.03,BITTI,,0.0,yeni_rota@0 lidar_yok@21 lidar_geldi@22 lidar_yok@39 lidar_geldi@39 lidar_yok@59 lidar_geldi@60 lidar_yok@76 lidar_geldi@76 BITTI@79
+1,TUR2,1 sn tarama yok,S2,20629,turkoglu,devrilmis agac,3.88,1,0,0,94.6,460.3,0.55,0.08,BITTI,,0.0,yeni_rota@0 gecis@12 lidar_yok@25 lidar_geldi@26 lidar_yok@50 lidar_geldi@51 lidar_yok@76 lidar_geldi@77 BITTI@94
+1,TUR2,1 sn tarama yok,S3,20630,izgara,moloz,0.67,1,0,0,143.0,561.2,,0.15,BITTI,,0.0,yeni_rota@0 lidar_yok@11 lidar_geldi@12 lidar_yok@29 lidar_geldi@30 bak@49 lidar_yok@52 lidar_geldi@53 kapali_bildirildi@53 geri@53 lidar_yok@76 lidar_geldi@76 yeni_rota@95 lidar_yok@98 lidar_geldi@99 lidar_yok@118 lidar_geldi@119 lidar_yok@137 lidar_geldi@138 BITTI@143
+1,TUR2,1 sn tarama yok,S1,20631,turkoglu,,,1,0,0,88.4,469.2,,0.15,BITTI,,0.0,yeni_rota@0 lidar_yok@18 lidar_geldi@18 lidar_yok@38 lidar_geldi@39 lidar_yok@58 lidar_geldi@59 lidar_yok@75 lidar_geldi@76 BITTI@88 lidar_yok@88
+1,TUR2,1 sn tarama yok,S2,20632,izgara,konteyner,4.77,1,0,0,81.8,382.0,0.44,0.19,BITTI,,0.0,yeni_rota@0 lidar_yok@24 lidar_geldi@25 lidar_yok@44 lidar_geldi@44 lidar_yok@56 lidar_geldi@56 gecis@58 lidar_yok@67 lidar_geldi@68 lidar_yok@80 lidar_geldi@81 BITTI@81
+1,TUR2,1 sn tarama yok,S3,20633,turkoglu,beton bariyer,1.62,1,0,0,192.7,710.2,,0.16,BITTI,,0.0,yeni_rota@0 lidar_yok@20 lidar_geldi@21 lidar_yok@34 lidar_geldi@35 bak@57 lidar_yok@60 lidar_geldi@60 kapali_bildirildi@60 geri@60 lidar_yok@82 lidar_geldi@82 lidar_yok@103 lidar_geldi@104 lidar_yok@113 lidar_geldi@113 yeni_rota@123 lidar_yok@135 lidar_geldi@136 lidar_yok@160 lidar_geldi@161 lidar_yok@170 lidar_geldi@171 BITTI@192 lidar_yok@192
+1,TUR2,1 sn tarama yok,S1,20634,izgara,,,1,0,0,43.3,202.8,,0.13,BITTI,,0.0,yeni_rota@0 lidar_yok@21 lidar_geldi@22 BITTI@43
+1,TUR2,1 sn tarama yok,S2,20635,turkoglu,devrilmis agac,4.29,1,0,0,70.2,337.7,0.24,0.13,BITTI,,0.0,yeni_rota@0 lidar_yok@18 lidar_geldi@18 gecis@25 lidar_yok@41 lidar_geldi@41 lidar_yok@56 lidar_geldi@57 lidar_yok@68 lidar_geldi@68 BITTI@70
+1,TUR2,1 sn tarama yok,S3,20636,izgara,arac,1.73,1,0,0,182.9,642.5,,0.3,BITTI,,0.0,yeni_rota@0 lidar_yok@15 lidar_geldi@15 bak@28 kapali_bildirildi@31 geri@31 lidar_yok@34 lidar_geldi@35 lidar_yok@53 lidar_geldi@53 lidar_yok@68 lidar_geldi@69 lidar_yok@86 lidar_geldi@87 yeni_rota@104 lidar_yok@106 lidar_geldi@107 lidar_yok@124 lidar_geldi@125 lidar_yok@135 lidar_geldi@135 lidar_yok@145 lidar_geldi@146 lidar_yok@156 lidar_geldi@157 lidar_yok@180 lidar_geldi@181 BITTI@182
+1,TUR2,1 sn tarama yok,S1,20637,turkoglu,,,1,0,0,76.8,380.0,,0.16,BITTI,,0.0,yeni_rota@0 lidar_yok@14 lidar_geldi@14 lidar_yok@38 lidar_geldi@39 lidar_yok@48 lidar_geldi@49 lidar_yok@69 lidar_geldi@69 BITTI@76
+1,TUR2,1 sn tarama yok,S2,20638,izgara,arac,3.67,1,0,0,72.2,355.3,0.28,0.09,BITTI,,0.0,yeni_rota@0 gecis@13 lidar_yok@21 lidar_geldi@22 lidar_yok@36 lidar_geldi@37 lidar_yok@51 lidar_geldi@52 BITTI@72
+1,TUR2,1 sn tarama yok,S3,20639,turkoglu,arac,2.24,1,0,0,240.6,801.7,6.76,0.06,BITTI,,0.0,yeni_rota@0 lidar_yok@11 lidar_geldi@12 lidar_yok@36 lidar_geldi@37 bak@44 kapali_bildirildi@48 geri@48 lidar_yok@51 lidar_geldi@52 lidar_yok@68 lidar_geldi@68 lidar_yok@86 lidar_geldi@87 lidar_yok@96 lidar_geldi@97 lidar_yok@110 lidar_geldi@111 lidar_yok@134 lidar_geldi@135 lidar_yok@151 lidar_geldi@152 yeni_rota@166 lidar_yok@169 lidar_geldi@170 lidar_yok@189 lidar_geldi@190 lidar_yok@207 lidar_
+1,TUR2,1 sn tarama yok,S1,20640,izgara,,,1,0,0,87.0,475.8,,0.14,BITTI,,0.0,yeni_rota@0 lidar_yok@23 lidar_geldi@24 lidar_yok@40 lidar_geldi@40 lidar_yok@62 lidar_geldi@63 lidar_yok@80 lidar_geldi@80 BITTI@86
+1,TUR2,1 sn tarama yok,S2,20641,turkoglu,tugla yigini,4.64,1,0,0,57.9,280.5,0.53,-0.03,BITTI,,0.0,yeni_rota@0 gecis@14 lidar_yok@16 lidar_geldi@17 lidar_yok@27 lidar_geldi@28 lidar_yok@42 lidar_geldi@42 lidar_yok@52 lidar_geldi@53 BITTI@57
+1,TUR2,1 sn tarama yok,S3,20642,izgara,devrilmis agac,0.1,1,0,0,157.6,746.0,,0.29,BITTI,,0.0,yeni_rota@0 lidar_yok@24 lidar_geldi@25 lidar_yok@43 lidar_geldi@44 bak@62 lidar_yok@62 lidar_geldi@63 kapali_bildirildi@65 geri@65 lidar_yok@75 lidar_geldi@75 yeni_rota@82 lidar_yok@97 lidar_geldi@97 lidar_yok@119 lidar_geldi@119 lidar_yok@133 lidar_geldi@134 lidar_yok@145 lidar_geldi@146 BITTI@157
+1,TUR2,1 sn tarama yok,S1,20643,turkoglu,,,1,0,0,74.3,379.8,,0.31,BITTI,,0.0,yeni_rota@0 lidar_yok@29 lidar_geldi@30 lidar_yok@55 lidar_geldi@56 lidar_yok@68 lidar_geldi@68 BITTI@74
+1,TUR2,1 sn tarama yok,S2,20644,izgara,devrilmis agac,4.88,1,0,0,74.1,349.2,0.49,0.31,BITTI,,0.0,yeni_rota@0 gecis@13 lidar_yok@17 lidar_geldi@18 lidar_yok@38 lidar_geldi@39 lidar_yok@49 lidar_geldi@50 lidar_yok@66 lidar_geldi@66 BITTI@74
+1,TUR2,1 sn tarama yok,S3,20645,turkoglu,beton bariyer,0.62,1,0,0,136.4,615.4,6.27,0.11,BITTI,,0.0,yeni_rota@0 lidar_yok@24 lidar_geldi@25 lidar_yok@44 lidar_geldi@45 bak@51 kapali_bildirildi@54 geri@54 lidar_yok@55 lidar_geldi@56 yeni_rota@66 lidar_yok@74 lidar_geldi@74 lidar_yok@92 lidar_geldi@93 lidar_yok@118 lidar_geldi@118 BITTI@136
+1,TUR2,1 sn tarama yok,S1,20646,izgara,,,1,0,0,79.9,441.2,,0.11,BITTI,,0.0,yeni_rota@0 lidar_yok@23 lidar_geldi@24 lidar_yok@38 lidar_geldi@39 lidar_yok@49 lidar_geldi@50 lidar_yok@71 lidar_geldi@72 BITTI@79
+1,TUR2,1 sn tarama yok,S2,20647,turkoglu,devrilmis agac,4.45,1,0,0,77.0,366.2,0.38,0.08,BITTI,,0.0,yeni_rota@0 lidar_yok@10 lidar_geldi@10 lidar_yok@21 lidar_geldi@22 lidar_yok@42 lidar_geldi@42 gecis@47 lidar_yok@55 lidar_geldi@56 BITTI@77
+1,TUR2,1 sn tarama yok,S3,20648,izgara,arac,1.82,1,0,0,117.6,477.4,,0.39,BITTI,,0.0,yeni_rota@0 lidar_yok@14 lidar_geldi@15 bak@21 kapali_bildirildi@24 geri@24 lidar_yok@34 lidar_geldi@35 yeni_rota@42 lidar_yok@49 lidar_geldi@50 lidar_yok@70 lidar_geldi@71 lidar_yok@82 lidar_geldi@83 lidar_yok@96 lidar_geldi@97 BITTI@117
+1,TUR2,1 sn tarama yok,S1,20649,turkoglu,,,1,0,0,54.6,293.5,,0.03,BITTI,,0.0,yeni_rota@0 lidar_yok@23 lidar_geldi@24 lidar_yok@44 lidar_geldi@45 BITTI@54
+1,TUR2,gürültü 3 kat,S3,20600,izgara,arac,0.71,1,0,0,218.0,813.5,,0.13,BITTI,,0.0,yeni_rota@0 bak@38 kapali_bildirildi@42 geri@42 yeni_rota@132 BITTI@217
+1,TUR2,gürültü 3 kat,S1,20601,turkoglu,,,1,0,0,56.6,311.1,,-0.01,BITTI,,0.0,yeni_rota@0 BITTI@56
+1,TUR2,gürültü 3 kat,S2,20602,izgara,moloz,4.09,1,0,0,50.1,241.7,0.64,0.06,BITTI,,0.0,yeni_rota@0 gecis@11 BITTI@50
+1,TUR2,gürültü 3 kat,S3,20603,turkoglu,arac,1.46,1,0,0,109.6,488.7,,0.07,BITTI,,0.0,yeni_rota@0 bak@30 kapali_bildirildi@33 geri@33 yeni_rota@54 BITTI@109
+1,TUR2,gürültü 3 kat,S1,20604,izgara,,,1,0,0,37.6,189.8,,0.05,BITTI,,0.0,yeni_rota@0 BITTI@37
+1,TUR2,gürültü 3 kat,S2,20605,turkoglu,beton bariyer,3.81,1,0,0,85.6,429.9,0.45,0.14,BITTI,,0.0,yeni_rota@0 gecis@7 BITTI@85
+1,TUR2,gürültü 3 kat,S3,20606,izgara,devrilmis agac,1.21,1,0,0,164.0,630.8,,0.16,BITTI,,0.0,yeni_rota@0 bak@29 kapali_bildirildi@32 geri@32 yeni_rota@90 BITTI@164
+1,TUR2,gürültü 3 kat,S1,20607,turkoglu,,,1,0,0,47.5,250.7,,-0.04,BITTI,,0.0,yeni_rota@0 BITTI@47
+1,TUR2,gürültü 3 kat,S2,20608,izgara,tugla yigini,4.79,1,0,0,70.1,376.7,0.77,0.07,BITTI,,0.0,yeni_rota@0 gecis@50 BITTI@70
+1,TUR2,gürültü 3 kat,S3,20609,turkoglu,arac,1.8,1,0,0,165.5,696.8,6.72,0.13,BITTI,,0.0,yeni_rota@0 bak@55 kapali_bildirildi@58 geri@58 yeni_rota@96 BITTI@165
+1,TUR2,gürültü 3 kat,S1,20610,izgara,,,1,0,0,77.9,436.4,,0.13,BITTI,,0.0,yeni_rota@0 BITTI@77
+1,TUR2,gürültü 3 kat,S2,20611,turkoglu,konteyner,4.41,1,0,0,102.4,488.6,0.55,0.07,BITTI,,0.0,yeni_rota@0 gecis@16 bak@28 biraz_geri@31 yeni_rota@39 gecis@39 BITTI@102
+1,TUR2,gürültü 3 kat,S3,20612,izgara,tugla yigini,0.6,1,0,0,123.0,494.3,,0.28,BITTI,,0.0,yeni_rota@0 bak@23 kapali_bildirildi@26 geri@26 yeni_rota@63 BITTI@123
+1,TUR2,gürültü 3 kat,S1,20613,turkoglu,,,1,0,0,40.4,208.7,,0.35,BITTI,,0.0,yeni_rota@0 BITTI@40
+1,TUR2,gürültü 3 kat,S2,20614,izgara,konteyner,4.44,1,0,0,90.7,342.4,0.48,0.3,BITTI,,0.0,yeni_rota@0 gecis@23 bak@34 biraz_geri@37 yeni_rota@45 gecis@45 BITTI@90
+1,TUR2,gürültü 3 kat,S3,20615,turkoglu,moloz,1.45,1,0,0,189.5,1002.8,,0.16,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@74 BITTI@189
+1,TUR2,gürültü 3 kat,S1,20616,izgara,,,1,0,0,68.0,335.5,,0.14,BITTI,,0.0,yeni_rota@0 BITTI@68
+1,TUR2,gürültü 3 kat,S2,20617,turkoglu,devrilmis agac,3.68,1,0,0,72.9,331.4,0.32,0.15,BITTI,,0.0,yeni_rota@0 gecis@48 BITTI@72
+1,TUR2,gürültü 3 kat,S3,20618,izgara,devrilmis agac,1.41,1,0,0,92.0,360.6,,0.32,BITTI,,0.0,yeni_rota@0 bak@16 kapali_bildirildi@19 geri@19 yeni_rota@47 BITTI@92
+1,TUR2,gürültü 3 kat,S1,20619,turkoglu,,,1,0,0,81.6,490.6,,0.08,BITTI,,0.0,yeni_rota@0 BITTI@81
+1,TUR2,gürültü 3 kat,S2,20620,izgara,moloz,4.41,1,0,0,56.0,236.5,0.39,0.14,BITTI,,0.0,yeni_rota@0 gecis@30 BITTI@56
+1,TUR2,gürültü 3 kat,S3,20621,turkoglu,beton bariyer,1.21,1,0,0,150.7,600.7,,0.08,BITTI,,0.0,yeni_rota@0 bak@44 kapali_bildirildi@47 geri@47 yeni_rota@108 BITTI@150
+1,TUR2,gürültü 3 kat,S1,20622,izgara,,,1,0,0,57.9,295.2,,0.15,BITTI,,0.0,yeni_rota@0 BITTI@57
+1,TUR2,gürültü 3 kat,S2,20623,turkoglu,moloz,3.79,1,0,0,62.7,316.7,0.43,0.03,BITTI,,0.0,yeni_rota@0 gecis@32 BITTI@62
+1,TUR2,gürültü 3 kat,S3,20624,izgara,moloz,2.13,1,0,0,148.2,713.4,,0.15,BITTI,,0.0,yeni_rota@0 bak@51 kapali_bildirildi@54 geri@54 yeni_rota@78 BITTI@148
+1,TUR2,gürültü 3 kat,S1,20625,turkoglu,,,1,0,0,62.5,295.0,,0.16,BITTI,,0.0,yeni_rota@0 BITTI@62
+1,TUR2,gürültü 3 kat,S2,20626,izgara,moloz,4.35,1,0,0,70.1,346.5,0.5,-0.05,BITTI,,0.0,yeni_rota@0 gecis@40 BITTI@70
+1,TUR2,gürültü 3 kat,S3,20627,turkoglu,moloz,1.85,1,0,0,221.4,824.0,,0.16,BITTI,,0.0,yeni_rota@0 bak@36 kapali_bildirildi@39 geri@39 yeni_rota@126 BITTI@221
+1,TUR2,gürültü 3 kat,S1,20628,izgara,,,1,0,0,78.6,445.6,,-0.03,BITTI,,0.0,yeni_rota@0 BITTI@78
+1,TUR2,gürültü 3 kat,S2,20629,turkoglu,devrilmis agac,3.88,1,0,0,92.1,460.1,0.79,0.06,BITTI,,0.0,yeni_rota@0 gecis@12 BITTI@92
+1,TUR2,gürültü 3 kat,S3,20630,izgara,moloz,0.67,1,0,0,129.2,532.8,,0.3,BITTI,,0.0,yeni_rota@0 bak@48 kapali_bildirildi@51 geri@51 yeni_rota@86 BITTI@129
+1,TUR2,gürültü 3 kat,S1,20631,turkoglu,,,1,0,0,86.4,469.2,,0.15,BITTI,,0.0,yeni_rota@0 BITTI@86
+1,TUR2,gürültü 3 kat,S2,20632,izgara,konteyner,4.77,1,0,0,81.2,383.3,0.56,0.19,BITTI,,0.0,yeni_rota@0 gecis@57 BITTI@81
+1,TUR2,gürültü 3 kat,S3,20633,turkoglu,beton bariyer,1.62,1,0,0,188.2,716.3,,0.15,BITTI,,0.0,yeni_rota@0 bak@56 kapali_bildirildi@59 geri@59 yeni_rota@122 BITTI@188
+1,TUR2,gürültü 3 kat,S1,20634,izgara,,,1,0,0,42.8,202.8,,0.14,BITTI,,0.0,yeni_rota@0 BITTI@42
+1,TUR2,gürültü 3 kat,S2,20635,turkoglu,devrilmis agac,4.29,1,0,0,67.4,337.4,0.49,0.09,BITTI,,0.0,yeni_rota@0 gecis@24 BITTI@67
+1,TUR2,gürültü 3 kat,S3,20636,izgara,arac,1.73,1,0,0,176.6,642.5,,0.34,BITTI,,0.0,yeni_rota@0 bak@28 kapali_bildirildi@31 geri@31 yeni_rota@102 BITTI@176
+1,TUR2,gürültü 3 kat,S1,20637,turkoglu,,,1,0,0,73.9,380.0,,0.16,BITTI,,0.0,yeni_rota@0 BITTI@73
+1,TUR2,gürültü 3 kat,S2,20638,izgara,arac,3.67,1,0,0,70.5,355.4,0.46,0.1,BITTI,,0.0,yeni_rota@0 gecis@13 BITTI@70
+1,TUR2,gürültü 3 kat,S3,20639,turkoglu,arac,2.24,1,0,0,231.2,800.7,7.07,0.05,BITTI,,0.0,yeni_rota@0 bak@43 kapali_bildirildi@46 geri@46 yeni_rota@162 BITTI@231
+1,TUR2,gürültü 3 kat,S1,20640,izgara,,,1,0,0,86.1,475.8,,0.13,BITTI,,0.0,yeni_rota@0 BITTI@86
+1,TUR2,gürültü 3 kat,S2,20641,turkoglu,tugla yigini,4.64,1,0,0,56.3,280.5,0.65,-0.03,BITTI,,0.0,yeni_rota@0 gecis@14 BITTI@56
+1,TUR2,gürültü 3 kat,S3,20642,izgara,devrilmis agac,0.1,1,0,0,155.3,744.2,,0.13,BITTI,,0.0,yeni_rota@0 bak@62 kapali_bildirildi@65 geri@65 yeni_rota@82 BITTI@155
+1,TUR2,gürültü 3 kat,S1,20643,turkoglu,,,1,0,0,73.9,379.8,,0.31,BITTI,,0.0,yeni_rota@0 BITTI@73
+1,TUR2,gürültü 3 kat,S2,20644,izgara,devrilmis agac,4.88,1,0,0,72.0,349.2,0.59,0.32,BITTI,,0.0,yeni_rota@0 gecis@13 BITTI@72
+1,TUR2,gürültü 3 kat,S3,20645,turkoglu,beton bariyer,0.62,1,0,0,129.8,614.4,6.79,0.15,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@64 BITTI@129
+1,TUR2,gürültü 3 kat,S1,20646,izgara,,,1,0,0,79.0,441.2,,0.11,BITTI,,0.0,yeni_rota@0 BITTI@79
+1,TUR2,gürültü 3 kat,S2,20647,turkoglu,devrilmis agac,4.45,1,0,0,76.0,365.9,0.39,0.09,BITTI,,0.0,yeni_rota@0 gecis@46 BITTI@76
+1,TUR2,gürültü 3 kat,S3,20648,izgara,arac,1.82,1,0,0,110.9,482.3,,0.15,BITTI,,0.0,yeni_rota@0 bak@20 kapali_bildirildi@23 geri@23 yeni_rota@42 BITTI@110
+1,TUR2,gürültü 3 kat,S1,20649,turkoglu,,,1,0,0,54.2,293.5,,0.0,BITTI,,0.0,yeni_rota@0 BITTI@54
+1,TUR2,"gecikme 0,4 sn",S3,20600,izgara,arac,0.71,1,0,0,217.9,808.8,,0.12,BITTI,,0.0,yeni_rota@0 bak@39 kapali_bildirildi@42 geri@42 yeni_rota@131 BITTI@217
+1,TUR2,"gecikme 0,4 sn",S1,20601,turkoglu,,,1,0,0,57.3,311.5,,-0.12,BITTI,,0.0,yeni_rota@0 BITTI@57
+1,TUR2,"gecikme 0,4 sn",S2,20602,izgara,moloz,4.09,1,0,0,50.3,241.9,0.61,0.21,BITTI,,0.0,yeni_rota@0 gecis@12 BITTI@50
+1,TUR2,"gecikme 0,4 sn",S3,20603,turkoglu,arac,1.46,1,0,0,110.6,487.4,,0.08,BITTI,,0.0,yeni_rota@0 bak@31 kapali_bildirildi@34 geri@34 yeni_rota@54 BITTI@110
+1,TUR2,"gecikme 0,4 sn",S1,20604,izgara,,,1,0,0,38.0,190.0,,-0.04,BITTI,,0.0,yeni_rota@0 BITTI@38
+1,TUR2,"gecikme 0,4 sn",S2,20605,turkoglu,beton bariyer,3.81,1,0,0,86.5,430.4,0.41,0.04,BITTI,,0.0,yeni_rota@0 gecis@7 BITTI@86
+1,TUR2,"gecikme 0,4 sn",S3,20606,izgara,devrilmis agac,1.21,1,0,0,172.6,637.3,,0.21,BITTI,,0.0,yeni_rota@0 bak@29 kapali_bildirildi@32 geri@32 yeni_rota@90 BITTI@172
+1,TUR2,"gecikme 0,4 sn",S1,20607,turkoglu,,,1,0,0,48.1,251.1,,-0.14,BITTI,,0.0,yeni_rota@0 BITTI@48
+1,TUR2,"gecikme 0,4 sn",S2,20608,izgara,tugla yigini,4.79,1,0,0,71.0,377.0,0.3,-0.08,BITTI,,0.0,yeni_rota@0 gecis@50 BITTI@70
+1,TUR2,"gecikme 0,4 sn",S3,20609,turkoglu,arac,1.8,1,0,0,163.5,696.9,6.44,-0.04,BITTI,,0.0,yeni_rota@0 bak@55 kapali_bildirildi@58 geri@58 yeni_rota@97 BITTI@163
+1,TUR2,"gecikme 0,4 sn",S1,20610,izgara,,,1,0,0,78.7,436.9,,-0.01,BITTI,,0.0,yeni_rota@0 BITTI@78
+1,TUR2,"gecikme 0,4 sn",S2,20611,turkoglu,konteyner,4.41,1,0,0,87.0,470.4,0.5,0.07,BITTI,,0.0,yeni_rota@0 gecis@16 BITTI@86
+1,TUR2,"gecikme 0,4 sn",S3,20612,izgara,tugla yigini,0.6,1,0,0,125.6,500.3,,0.18,BITTI,,0.0,yeni_rota@0 bak@23 kapali_bildirildi@26 geri@26 yeni_rota@65 BITTI@125
+1,TUR2,"gecikme 0,4 sn",S1,20613,turkoglu,,,1,0,0,41.0,209.0,,0.2,BITTI,,0.0,yeni_rota@0 BITTI@40
+1,TUR2,"gecikme 0,4 sn",S2,20614,izgara,konteyner,4.44,1,0,0,66.9,321.7,0.33,0.2,BITTI,,0.0,yeni_rota@0 gecis@24 BITTI@66
+1,TUR2,"gecikme 0,4 sn",S3,20615,turkoglu,moloz,1.45,1,0,0,193.4,1009.0,,0.09,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@76 BITTI@193
+1,TUR2,"gecikme 0,4 sn",S1,20616,izgara,,,1,0,0,69.3,336.3,,-0.02,BITTI,,0.0,yeni_rota@0 BITTI@69
+1,TUR2,"gecikme 0,4 sn",S2,20617,turkoglu,devrilmis agac,3.68,1,0,0,74.1,332.0,0.31,-0.01,BITTI,,0.0,yeni_rota@0 gecis@49 BITTI@74
+1,TUR2,"gecikme 0,4 sn",S3,20618,izgara,devrilmis agac,1.41,1,0,0,105.7,377.8,,0.21,BITTI,,0.0,yeni_rota@0 bak@16 kapali_bildirildi@19 geri@19 yeni_rota@52 BITTI@105
+1,TUR2,"gecikme 0,4 sn",S1,20619,turkoglu,,,1,0,0,82.2,490.9,,-0.08,BITTI,,0.0,yeni_rota@0 BITTI@82
+1,TUR2,"gecikme 0,4 sn",S2,20620,izgara,moloz,4.41,1,0,0,57.2,237.0,0.59,0.06,BITTI,,0.0,yeni_rota@0 gecis@30 BITTI@57
+1,TUR2,"gecikme 0,4 sn",S3,20621,turkoglu,beton bariyer,1.21,1,0,0,152.6,601.5,6.81,-0.01,BITTI,,0.0,yeni_rota@0 bak@45 kapali_bildirildi@48 geri@48 yeni_rota@108 BITTI@152
+1,TUR2,"gecikme 0,4 sn",S1,20622,izgara,,,1,0,0,58.7,295.7,,0.02,BITTI,,0.0,yeni_rota@0 BITTI@58
+1,TUR2,"gecikme 0,4 sn",S2,20623,turkoglu,moloz,3.79,1,0,0,66.0,317.0,0.55,0.09,BITTI,,0.0,yeni_rota@0 gecis@33 BITTI@65
+1,TUR2,"gecikme 0,4 sn",S3,20624,izgara,moloz,2.13,1,0,0,151.2,718.8,,0.06,BITTI,,0.0,yeni_rota@0 bak@51 kapali_bildirildi@54 geri@54 yeni_rota@79 BITTI@151
+1,TUR2,"gecikme 0,4 sn",S1,20625,turkoglu,,,1,0,0,64.0,295.7,,0.08,BITTI,,0.0,yeni_rota@0 BITTI@63
+1,TUR2,"gecikme 0,4 sn",S2,20626,izgara,moloz,4.35,1,0,0,70.7,346.8,0.55,-0.09,BITTI,,0.0,yeni_rota@0 gecis@40 BITTI@70
+1,TUR2,"gecikme 0,4 sn",S3,20627,turkoglu,moloz,1.85,1,0,0,214.8,823.8,,0.14,BITTI,,0.0,yeni_rota@0 bak@36 kapali_bildirildi@40 geri@40 yeni_rota@127 BITTI@214
+1,TUR2,"gecikme 0,4 sn",S1,20628,izgara,,,1,0,0,79.4,446.1,,-0.12,BITTI,,0.0,yeni_rota@0 BITTI@79
+1,TUR2,"gecikme 0,4 sn",S2,20629,turkoglu,devrilmis agac,3.88,1,0,0,92.9,461.1,0.63,0.06,BITTI,,0.0,yeni_rota@0 gecis@12 BITTI@92
+1,TUR2,"gecikme 0,4 sn",S3,20630,izgara,moloz,0.67,1,0,0,135.9,547.7,,0.22,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@90 BITTI@135
+1,TUR2,"gecikme 0,4 sn",S1,20631,turkoglu,,,1,0,0,87.6,469.8,,0.04,BITTI,,0.0,yeni_rota@0 BITTI@87
+1,TUR2,"gecikme 0,4 sn",S2,20632,izgara,konteyner,4.77,1,0,0,81.7,383.3,0.59,0.25,BITTI,,0.0,yeni_rota@0 gecis@57 BITTI@81
+1,TUR2,"gecikme 0,4 sn",S3,20633,turkoglu,beton bariyer,1.62,1,0,0,187.8,711.9,,0.06,BITTI,,0.0,yeni_rota@0 bak@57 kapali_bildirildi@60 geri@60 yeni_rota@122 BITTI@187
+1,TUR2,"gecikme 0,4 sn",S1,20634,izgara,,,1,0,0,43.6,203.2,,-0.02,BITTI,,0.0,yeni_rota@0 BITTI@43
+1,TUR2,"gecikme 0,4 sn",S2,20635,turkoglu,devrilmis agac,4.29,1,0,0,67.9,337.8,0.31,0.03,BITTI,,0.0,yeni_rota@0 gecis@24 BITTI@67
+1,TUR2,"gecikme 0,4 sn",S3,20636,izgara,arac,1.73,1,0,0,173.4,632.1,,0.21,BITTI,,0.0,yeni_rota@0 bak@28 kapali_bildirildi@31 geri@31 yeni_rota@99 BITTI@173
+1,TUR2,"gecikme 0,4 sn",S1,20637,turkoglu,,,1,0,0,75.1,380.7,,0.1,BITTI,,0.0,yeni_rota@0 BITTI@75
+1,TUR2,"gecikme 0,4 sn",S2,20638,izgara,arac,3.67,1,0,0,71.4,355.8,0.23,-0.07,BITTI,,0.0,yeni_rota@0 gecis@14 BITTI@71
+1,TUR2,"gecikme 0,4 sn",S3,20639,turkoglu,arac,2.24,1,0,0,234.5,807.3,6.8,0.05,BITTI,,0.0,yeni_rota@0 bak@44 kapali_bildirildi@47 geri@47 yeni_rota@163 BITTI@234
+1,TUR2,"gecikme 0,4 sn",S1,20640,izgara,,,1,0,0,87.1,476.5,,-0.02,BITTI,,0.0,yeni_rota@0 BITTI@87
+1,TUR2,"gecikme 0,4 sn",S2,20641,turkoglu,tugla yigini,4.64,1,0,0,56.7,280.8,0.49,-0.09,BITTI,,0.0,yeni_rota@0 gecis@15 BITTI@56
+1,TUR2,"gecikme 0,4 sn",S3,20642,izgara,devrilmis agac,0.1,1,0,0,157.0,747.7,,0.17,BITTI,,0.0,yeni_rota@0 bak@62 kapali_bildirildi@65 geri@65 yeni_rota@82 BITTI@156
+1,TUR2,"gecikme 0,4 sn",S1,20643,turkoglu,,,1,0,0,74.7,380.2,,0.23,BITTI,,0.0,yeni_rota@0 BITTI@74
+1,TUR2,"gecikme 0,4 sn",S2,20644,izgara,devrilmis agac,4.88,1,0,0,72.9,349.8,0.51,0.24,BITTI,,0.0,yeni_rota@0 gecis@14 BITTI@72
+1,TUR2,"gecikme 0,4 sn",S3,20645,turkoglu,beton bariyer,0.62,1,0,0,131.9,616.3,6.59,-0.0,BITTI,,0.0,yeni_rota@0 bak@50 kapali_bildirildi@53 geri@53 yeni_rota@65 BITTI@131
+1,TUR2,"gecikme 0,4 sn",S1,20646,izgara,,,1,0,0,79.9,441.8,,-0.05,BITTI,,0.0,yeni_rota@0 BITTI@79
+1,TUR2,"gecikme 0,4 sn",S2,20647,turkoglu,devrilmis agac,4.45,1,0,0,76.9,366.7,0.27,-0.01,BITTI,,0.0,yeni_rota@0 gecis@47 BITTI@76
+1,TUR2,"gecikme 0,4 sn",S3,20648,izgara,arac,1.82,1,0,0,110.9,477.6,,-0.02,BITTI,,0.0,yeni_rota@0 bak@20 kapali_bildirildi@23 geri@23 yeni_rota@40 BITTI@110
+1,TUR2,"gecikme 0,4 sn",S1,20649,turkoglu,,,1,0,0,54.8,293.7,,0.07,BITTI,,0.0,yeni_rota@0 BITTI@54
+1,TUR2,fren %40 zayıf,S3,20600,izgara,arac,0.71,1,0,0,207.6,783.5,,0.14,BITTI,,0.0,yeni_rota@0 bak@38 kapali_bildirildi@41 geri@41 yeni_rota@123 BITTI@207
+1,TUR2,fren %40 zayıf,S1,20601,turkoglu,,,1,0,0,55.6,311.4,,-0.01,BITTI,,0.0,yeni_rota@0 BITTI@55
+1,TUR2,fren %40 zayıf,S2,20602,izgara,moloz,4.09,1,0,0,49.2,241.9,0.57,0.07,BITTI,,0.0,yeni_rota@0 gecis@11 BITTI@49
+1,TUR2,fren %40 zayıf,S3,20603,turkoglu,arac,1.46,1,0,0,108.4,487.7,6.04,0.06,BITTI,,0.0,yeni_rota@0 bak@30 kapali_bildirildi@33 geri@33 yeni_rota@54 BITTI@108
+1,TUR2,fren %40 zayıf,S1,20604,izgara,,,1,0,0,36.9,190.1,,0.05,BITTI,,0.0,yeni_rota@0 BITTI@36
+1,TUR2,fren %40 zayıf,S2,20605,turkoglu,beton bariyer,3.81,1,0,0,84.9,430.3,0.19,0.14,BITTI,,0.0,yeni_rota@0 gecis@7 BITTI@84
+1,TUR2,fren %40 zayıf,S3,20606,izgara,devrilmis agac,1.21,1,0,0,167.9,638.2,,0.33,BITTI,,0.0,yeni_rota@0 bak@28 kapali_bildirildi@31 geri@31 yeni_rota@90 BITTI@167
+1,TUR2,fren %40 zayıf,S1,20607,turkoglu,,,1,0,0,46.8,251.1,,-0.04,BITTI,,0.0,yeni_rota@0 BITTI@46
+1,TUR2,fren %40 zayıf,S2,20608,izgara,tugla yigini,4.79,1,0,0,69.5,377.1,0.22,0.09,BITTI,,0.0,yeni_rota@0 gecis@49 BITTI@69
+1,TUR2,fren %40 zayıf,S3,20609,turkoglu,arac,1.8,1,0,0,163.2,702.3,5.41,0.15,BITTI,,0.0,yeni_rota@0 bak@55 kapali_bildirildi@58 geri@58 yeni_rota@98 BITTI@162
+1,TUR2,fren %40 zayıf,S1,20610,izgara,,,1,0,0,76.5,436.7,,0.13,BITTI,,0.0,yeni_rota@0 BITTI@76
+1,TUR2,fren %40 zayıf,S2,20611,turkoglu,konteyner,4.41,1,0,0,85.1,470.5,0.51,0.12,BITTI,,0.0,yeni_rota@0 gecis@16 BITTI@84
+1,TUR2,fren %40 zayıf,S3,20612,izgara,tugla yigini,0.6,1,0,0,123.2,500.2,,0.14,BITTI,,0.0,yeni_rota@0 bak@23 kapali_bildirildi@26 geri@26 yeni_rota@64 BITTI@123
+1,TUR2,fren %40 zayıf,S1,20613,turkoglu,,,1,0,0,39.6,209.0,,0.37,BITTI,,0.0,yeni_rota@0 BITTI@39
+1,TUR2,fren %40 zayıf,S2,20614,izgara,konteyner,4.44,1,0,0,65.5,321.7,0.35,0.2,BITTI,,0.0,yeni_rota@0 gecis@23 BITTI@65
+1,TUR2,fren %40 zayıf,S3,20615,turkoglu,moloz,1.45,1,0,0,195.7,1020.2,5.55,0.3,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@80 BITTI@195
+1,TUR2,fren %40 zayıf,S1,20616,izgara,,,1,0,0,66.5,335.8,,0.15,BITTI,,0.0,yeni_rota@0 BITTI@66
+1,TUR2,fren %40 zayıf,S2,20617,turkoglu,devrilmis agac,3.68,1,0,0,71.2,332.1,0.55,0.15,BITTI,,0.0,yeni_rota@0 gecis@47 BITTI@71
+1,TUR2,fren %40 zayıf,S3,20618,izgara,devrilmis agac,1.41,1,0,0,97.6,372.9,,0.28,BITTI,,0.0,yeni_rota@0 bak@16 kapali_bildirildi@19 geri@19 yeni_rota@51 BITTI@97
+1,TUR2,fren %40 zayıf,S1,20619,turkoglu,,,1,0,0,80.7,490.9,,0.05,BITTI,,0.0,yeni_rota@0 BITTI@80
+1,TUR2,fren %40 zayıf,S2,20620,izgara,moloz,4.41,1,0,0,54.7,236.9,0.17,0.15,BITTI,,0.0,yeni_rota@0 gecis@29 BITTI@54
+1,TUR2,fren %40 zayıf,S3,20621,turkoglu,beton bariyer,1.21,1,0,0,150.4,601.5,6.08,0.08,BITTI,,0.0,yeni_rota@0 bak@44 kapali_bildirildi@47 geri@47 yeni_rota@108 BITTI@150
+1,TUR2,fren %40 zayıf,S1,20622,izgara,,,1,0,0,56.6,295.5,,0.15,BITTI,,0.0,yeni_rota@0 BITTI@56
+1,TUR2,fren %40 zayıf,S2,20623,turkoglu,moloz,3.79,1,0,0,62.2,317.0,0.33,0.04,BITTI,,0.0,yeni_rota@0 gecis@32 BITTI@62
+1,TUR2,fren %40 zayıf,S3,20624,izgara,moloz,2.13,1,0,0,149.0,719.4,5.12,0.28,BITTI,,0.0,yeni_rota@0 bak@51 kapali_bildirildi@54 geri@54 yeni_rota@78 BITTI@148
+1,TUR2,fren %40 zayıf,S1,20625,turkoglu,,,1,0,0,61.2,295.4,,0.17,BITTI,,0.0,yeni_rota@0 BITTI@60
+1,TUR2,fren %40 zayıf,S2,20626,izgara,moloz,4.35,1,0,0,83.5,365.4,0.18,-0.05,BITTI,,0.0,yeni_rota@0 gecis@39 son_an_freni@49 bak@50 biraz_geri@53 yeni_rota@61 gecis@61 BITTI@83
+1,TUR2,fren %40 zayıf,S3,20627,turkoglu,moloz,1.85,1,0,0,210.9,824.1,5.77,0.08,BITTI,,0.0,yeni_rota@0 bak@36 kapali_bildirildi@39 geri@39 yeni_rota@126 BITTI@210
+1,TUR2,fren %40 zayıf,S1,20628,izgara,,,1,0,0,77.4,445.9,,-0.02,BITTI,,0.0,yeni_rota@0 BITTI@77
+1,TUR2,fren %40 zayıf,S2,20629,turkoglu,devrilmis agac,3.88,1,0,0,90.1,460.7,0.55,0.08,BITTI,,0.0,yeni_rota@0 gecis@12 BITTI@89
+1,TUR2,fren %40 zayıf,S3,20630,izgara,moloz,0.67,1,0,0,128.7,534.9,,0.26,BITTI,,0.0,yeni_rota@0 bak@48 kapali_bildirildi@51 geri@51 yeni_rota@86 BITTI@128
+1,TUR2,fren %40 zayıf,S1,20631,turkoglu,,,1,0,0,84.8,469.5,,0.16,BITTI,,0.0,yeni_rota@0 BITTI@84
+1,TUR2,fren %40 zayıf,S2,20632,izgara,konteyner,4.77,1,0,0,79.7,383.5,0.44,0.19,BITTI,,0.0,yeni_rota@0 gecis@56 BITTI@79
+1,TUR2,fren %40 zayıf,S3,20633,turkoglu,beton bariyer,1.62,1,0,0,185.4,711.4,5.43,0.16,BITTI,,0.0,yeni_rota@0 bak@55 kapali_bildirildi@58 geri@58 yeni_rota@120 BITTI@185
+1,TUR2,fren %40 zayıf,S1,20634,izgara,,,1,0,0,41.7,203.2,,0.14,BITTI,,0.0,yeni_rota@0 BITTI@41
+1,TUR2,fren %40 zayıf,S2,20635,turkoglu,devrilmis agac,4.29,1,0,0,66.2,337.8,0.31,0.13,BITTI,,0.0,yeni_rota@0 gecis@24 BITTI@66
+1,TUR2,fren %40 zayıf,S3,20636,izgara,arac,1.73,1,0,0,175.4,643.2,,0.31,BITTI,,0.0,yeni_rota@0 bak@28 kapali_bildirildi@31 geri@31 yeni_rota@102 BITTI@175
+1,TUR2,fren %40 zayıf,S1,20637,turkoglu,,,1,0,0,72.3,380.3,,0.17,BITTI,,0.0,yeni_rota@0 BITTI@72
+1,TUR2,fren %40 zayıf,S2,20638,izgara,arac,3.67,1,0,0,69.3,355.7,0.28,0.11,BITTI,,0.0,yeni_rota@0 gecis@13 BITTI@69
+1,TUR2,fren %40 zayıf,S3,20639,turkoglu,arac,2.24,1,0,0,232.2,808.1,5.81,0.14,BITTI,,0.0,yeni_rota@0 bak@43 kapali_bildirildi@46 geri@46 yeni_rota@162 BITTI@232
+1,TUR2,fren %40 zayıf,S1,20640,izgara,,,1,0,0,84.6,476.2,,0.14,BITTI,,0.0,yeni_rota@0 BITTI@84
+1,TUR2,fren %40 zayıf,S2,20641,turkoglu,tugla yigini,4.64,1,0,0,55.3,280.8,0.53,-0.01,BITTI,,0.0,yeni_rota@0 gecis@14 BITTI@55
+1,TUR2,fren %40 zayıf,S3,20642,izgara,devrilmis agac,0.1,1,0,0,153.1,747.6,,0.28,BITTI,,0.0,yeni_rota@0 bak@61 kapali_bildirildi@64 geri@64 yeni_rota@81 BITTI@152
+1,TUR2,fren %40 zayıf,S1,20643,turkoglu,,,1,0,0,72.3,380.1,,0.3,BITTI,,0.0,yeni_rota@0 BITTI@72
+1,TUR2,fren %40 zayıf,S2,20644,izgara,devrilmis agac,4.88,1,0,0,70.7,349.6,0.49,0.32,BITTI,,0.0,yeni_rota@0 gecis@13 BITTI@70
+1,TUR2,fren %40 zayıf,S3,20645,turkoglu,beton bariyer,0.62,1,0,0,129.6,621.7,5.73,0.12,BITTI,,0.0,yeni_rota@0 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@66 BITTI@129
+1,TUR2,fren %40 zayıf,S1,20646,izgara,,,1,0,0,77.8,441.5,,0.13,BITTI,,0.0,yeni_rota@0 BITTI@77
+1,TUR2,fren %40 zayıf,S2,20647,turkoglu,devrilmis agac,4.45,1,0,0,74.5,366.1,0.42,0.1,BITTI,,0.0,yeni_rota@0 gecis@46 BITTI@74
+1,TUR2,fren %40 zayıf,S3,20648,izgara,arac,1.82,1,0,0,110.3,485.8,,0.13,BITTI,,0.0,yeni_rota@0 bak@20 kapali_bildirildi@23 geri@23 yeni_rota@42 BITTI@110
+1,TUR2,fren %40 zayıf,S1,20649,turkoglu,,,1,0,0,53.4,293.8,,0.03,BITTI,,0.0,yeni_rota@0 BITTI@53
+1,TUR2,lidar kalıcı kesik,S3,20600,izgara,arac,0.71,0,0,0,60.0,71.6,,-0.04,sure doldu,,0.0,yeni_rota@0 lidar_yok@15
+1,TUR2,lidar kalıcı kesik,S1,20601,turkoglu,,,0,0,0,60.0,142.5,,-0.03,sure doldu,,0.0,yeni_rota@0 lidar_yok@25
+1,TUR2,lidar kalıcı kesik,S2,20602,izgara,moloz,4.09,0,0,0,60.0,88.9,0.52,0.07,sure doldu,,0.0,yeni_rota@0 gecis@11 lidar_yok@24
+1,TUR2,lidar kalıcı kesik,S3,20603,turkoglu,arac,1.46,0,0,0,60.0,71.6,,-0.02,sure doldu,,0.0,yeni_rota@0 lidar_yok@16
+1,TUR2,lidar kalıcı kesik,S1,20604,izgara,,,0,0,0,60.0,146.3,,0.05,sure doldu,,0.0,yeni_rota@0 lidar_yok@28
+1,TUR2,lidar kalıcı kesik,S2,20605,turkoglu,beton bariyer,3.81,0,0,0,60.0,101.1,0.19,-0.13,sure doldu,,0.0,yeni_rota@0 gecis@7 lidar_yok@24
+1,TUR2,lidar kalıcı kesik,S3,20606,izgara,devrilmis agac,1.21,0,0,0,60.0,122.8,,0.15,sure doldu,,0.0,yeni_rota@0 lidar_yok@23
+1,TUR2,lidar kalıcı kesik,S1,20607,turkoglu,,,0,0,0,60.0,90.0,,-0.04,sure doldu,,0.0,yeni_rota@0 lidar_yok@17
+1,TUR2,lidar kalıcı kesik,S2,20608,izgara,tugla yigini,4.79,0,0,0,60.0,57.8,,-0.11,sure doldu,,0.0,yeni_rota@0 lidar_yok@11
+1,TUR2,lidar kalıcı kesik,S3,20609,turkoglu,arac,1.8,0,0,0,60.0,130.0,,-0.16,sure doldu,,0.0,yeni_rota@0 lidar_yok@23

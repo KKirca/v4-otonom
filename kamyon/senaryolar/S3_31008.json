@@ -1,0 +1,46 @@
+{
+ "ad": "S3_31008",
+ "asama": "S3",
+ "aciklama": "yol kapali, baska yol var",
+ "harita": "harita/izgara.xodr",
+ "A": [
+  -84.7062,
+  -132.9206,
+  3.1416
+ ],
+ "B": [
+  -15.4047,
+  132.9213,
+  0.0
+ ],
+ "engeller": [
+  [
+   [
+    -41.48,
+    73.74
+   ],
+   [
+    -41.48,
+    79.292
+   ],
+   [
+    -47.796,
+    79.257
+   ],
+   [
+    -47.797,
+    73.705
+   ]
+  ]
+ ],
+ "arac": {
+  "uzunluk": 8.0,
+  "genislik": 2.5,
+  "dingil": 4.5,
+  "arka": 2.0,
+  "direksiyon": 0.61087
+ },
+ "sure_siniri_sn": 600,
+ "varis_yaricapi_m": 6.0,
+ "yol_disi_siniri_m": 0.5
+}

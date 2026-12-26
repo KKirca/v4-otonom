@@ -1,0 +1,13 @@
+olcu,deger
+serit_noktasi,37441
+eslesen_nokta_orani,0.991
+kutudaki_kapali_yol,64
+bunlardan_arac_yolu (serit haritasina giren turler),64
+arac_yolundan_karsiligi_olan,62
+serit_haritasinda_karsiligi_olan,62
+kapali_yol_m,4124
+karsiligi_olan_m,4097
+bina,85
+kapat_bina,69
+yola_tasan_enkaz,20
+uydu_ozeti,"{""kural"": ""S7"", ""bilinmiyor"": 8554, ""aoi"": ""MARAS_MODEL"", ""tarih"": ""2023-02-05"", ""kenar"": 9529, ""fay_kapali"": 0, ""sivilasma_gecikmeli"": 0, ""model"": true, ""model_kapali"": 117, ""model_belirsiz"": 142, ""eksik_katmanlar"": [], ""kapali"": 117, ""gecikmeli"": 142, ""belirsiz"": 142}"

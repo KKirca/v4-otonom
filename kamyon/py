@@ -1,0 +1,3 @@
+#!/bin/bash
+# Projenin Python'u: ROS yolu ve Turkce dil ayari olmadan calisir.   ./py -m pytest -q
+exec env -u PYTHONPATH LC_ALL=C "$(dirname "$(readlink -f "$0")")/ortam/bin/python" "$@"

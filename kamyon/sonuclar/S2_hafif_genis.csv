@@ -1,0 +1,61 @@
+sinav,tohum,harita,tur,bosluk_m,vardi,carpti,yol_disi,sure_sn,yol_m,en_yakin_m,en_cok_tasma_m,sapma_p95_m,bildirim,bitis,olaylar
+1,5000,izgara,arac,4.64,1,0,0,80.7,414.5,0.52,-0.04,0.12,0,BITTI,yeni_rota@0 gecis@40 BITTI@80
+1,5001,turkoglu,moloz,4.47,1,0,0,88.3,473.8,0.44,-0.06,0.12,0,BITTI,yeni_rota@0 gecis@12 BITTI@88
+1,5002,izgara,beton bariyer,3.85,1,0,0,42.1,181.3,0.32,0.34,0.13,0,BITTI,yeni_rota@0 gecis@0 BITTI@42
+1,5003,turkoglu,arac,4.59,1,0,0,80.3,444.6,0.49,0.01,0.12,0,BITTI,yeni_rota@0 gecis@42 BITTI@80
+1,5004,izgara,konteyner,4.09,1,0,0,57.8,264.8,0.51,0.31,0.13,0,BITTI,yeni_rota@0 gecis@13 BITTI@57
+1,5005,turkoglu,tugla yigini,3.58,1,0,0,72.8,362.6,0.38,0.06,0.13,0,BITTI,yeni_rota@0 gecis@34 BITTI@72
+1,5006,izgara,devrilmis agac,3.66,1,0,0,47.1,206.0,0.37,0.15,0.13,0,BITTI,yeni_rota@0 gecis@19 BITTI@47
+1,5007,turkoglu,tugla yigini,3.55,1,0,0,67.9,336.6,0.51,0.38,0.13,0,BITTI,yeni_rota@0 gecis@15 BITTI@67
+1,5008,izgara,tugla yigini,4.42,1,0,0,57.2,258.6,0.52,0.1,0.15,0,BITTI,yeni_rota@0 gecis@6 BITTI@57
+1,5009,turkoglu,beton bariyer,3.66,1,0,0,47.9,225.6,0.54,0.09,0.12,0,BITTI,yeni_rota@0 gecis@0 BITTI@47
+1,5010,izgara,moloz,4.42,0,0,1,51.4,233.0,0.27,0.56,0.13,0,yol disi,yeni_rota@0 gecis@33
+1,5011,turkoglu,moloz,4.53,1,0,0,47.0,228.7,0.48,-0.05,0.12,0,BITTI,yeni_rota@0 gecis@28 BITTI@46
+1,5012,izgara,devrilmis agac,4.7,1,0,0,54.1,249.9,0.5,0.33,0.12,0,BITTI,yeni_rota@0 gecis@13 BITTI@54
+1,5013,turkoglu,devrilmis agac,4.16,1,0,0,66.6,371.6,0.37,-0.05,0.12,0,BITTI,yeni_rota@0 gecis@27 BITTI@66
+1,5014,izgara,konteyner,3.83,1,0,0,45.7,189.0,0.45,0.14,0.12,0,BITTI,yeni_rota@0 gecis@14 BITTI@45
+1,5015,turkoglu,konteyner,4.68,1,0,0,74.0,383.3,0.39,0.15,0.12,0,BITTI,yeni_rota@0 gecis@35 BITTI@74
+1,5016,izgara,moloz,4.86,1,0,0,69.8,361.0,0.57,-0.02,0.13,0,BITTI,yeni_rota@0 gecis@9 BITTI@69
+1,5017,turkoglu,moloz,4.36,1,0,0,46.8,211.5,0.27,0.05,0.13,0,BITTI,yeni_rota@0 gecis@19 BITTI@46
+1,5018,izgara,moloz,4.52,1,0,0,55.1,244.9,0.59,0.1,0.13,0,BITTI,yeni_rota@0 gecis@29 BITTI@55
+1,5019,turkoglu,tugla yigini,4.19,1,0,0,41.6,193.9,0.51,0.06,0.12,0,BITTI,yeni_rota@0 gecis@14 BITTI@41
+1,5020,izgara,konteyner,4.29,1,0,0,63.5,295.0,0.5,0.39,0.13,0,BITTI,yeni_rota@0 gecis@24 BITTI@63
+1,5021,turkoglu,konteyner,4.68,1,0,0,76.3,389.4,0.41,0.01,0.12,0,BITTI,yeni_rota@0 gecis@2 BITTI@76
+1,5022,izgara,devrilmis agac,3.9,1,0,0,74.7,368.9,0.51,0.14,0.13,0,BITTI,yeni_rota@0 gecis@42 BITTI@74
+1,5023,turkoglu,arac,4.02,1,0,0,62.2,293.4,0.48,0.15,0.13,0,BITTI,yeni_rota@0 gecis@7 BITTI@62
+1,5024,izgara,tugla yigini,4.01,1,0,0,54.4,256.5,0.45,-0.02,0.14,0,BITTI,yeni_rota@0 gecis@25 BITTI@54
+1,5025,turkoglu,arac,3.88,1,0,0,82.7,449.0,0.55,0.2,0.12,0,BITTI,yeni_rota@0 gecis@8 BITTI@82
+1,5026,izgara,devrilmis agac,4.0,1,0,0,81.7,414.5,0.56,0.39,0.13,0,BITTI,yeni_rota@0 gecis@54 BITTI@81
+1,5027,turkoglu,arac,3.93,1,0,0,60.3,301.6,0.54,0.07,0.13,0,BITTI,yeni_rota@0 gecis@38 BITTI@60
+1,5028,izgara,beton bariyer,3.45,1,0,0,51.7,258.6,0.58,0.26,0.12,0,BITTI,yeni_rota@0 gecis@27 BITTI@51
+1,5029,turkoglu,arac,4.59,1,0,0,86.2,485.4,0.53,0.09,0.12,0,BITTI,yeni_rota@0 gecis@41 BITTI@86
+1,5030,izgara,beton bariyer,4.55,1,0,0,59.4,263.6,0.37,0.32,0.13,0,BITTI,yeni_rota@0 gecis@14 BITTI@59
+1,5031,turkoglu,beton bariyer,4.06,1,0,0,65.1,347.8,0.42,0.05,0.12,0,BITTI,yeni_rota@0 gecis@27 BITTI@65
+1,5032,izgara,beton bariyer,4.02,1,0,0,89.6,474.6,0.3,0.14,0.14,0,BITTI,yeni_rota@0 gecis@13 BITTI@89
+1,5033,turkoglu,arac,3.88,1,0,0,51.7,246.5,0.33,0.16,0.13,0,BITTI,yeni_rota@0 gecis@18 BITTI@51
+1,5034,izgara,moloz,4.12,1,0,0,88.4,469.8,0.58,0.31,0.13,0,BITTI,yeni_rota@0 gecis@27 BITTI@88
+1,5035,turkoglu,konteyner,4.74,1,0,0,70.1,345.1,0.39,0.16,0.13,0,BITTI,yeni_rota@0 gecis@7 BITTI@70
+1,5036,izgara,moloz,4.72,1,0,0,71.6,358.7,0.33,0.07,0.12,0,BITTI,yeni_rota@0 gecis@45 BITTI@71
+1,5037,turkoglu,arac,4.11,1,0,0,86.0,439.1,0.53,0.14,0.12,0,BITTI,yeni_rota@0 gecis@23 BITTI@86
+1,5038,izgara,devrilmis agac,3.71,1,0,0,60.4,268.7,0.49,0.16,0.14,0,BITTI,yeni_rota@0 gecis@31 BITTI@60
+1,5039,turkoglu,devrilmis agac,3.53,1,0,0,74.8,416.6,0.57,-0.07,0.12,0,BITTI,yeni_rota@0 gecis@24 BITTI@74
+1,5040,izgara,konteyner,4.12,1,0,0,54.8,239.6,0.57,0.14,0.13,0,BITTI,yeni_rota@0 gecis@25 BITTI@54
+1,5041,turkoglu,konteyner,4.18,1,0,0,46.3,214.4,0.39,0.09,0.13,0,BITTI,yeni_rota@0 gecis@23 BITTI@46
+1,5042,izgara,arac,3.82,1,0,0,41.9,183.8,0.41,0.14,0.12,0,BITTI,yeni_rota@0 gecis@13 BITTI@41
+1,5043,turkoglu,arac,3.56,1,0,0,75.9,398.0,0.56,0.04,0.12,0,BITTI,yeni_rota@0 gecis@19 BITTI@75
+1,5044,izgara,devrilmis agac,4.13,1,0,0,44.7,195.7,0.47,0.16,0.13,0,BITTI,yeni_rota@0 gecis@0 BITTI@44
+1,5045,turkoglu,moloz,3.58,1,0,0,85.7,430.3,0.49,0.18,0.13,0,BITTI,yeni_rota@0 gecis@3 BITTI@85
+1,5046,izgara,konteyner,4.83,1,0,0,74.9,390.5,0.42,0.15,0.12,0,BITTI,yeni_rota@0 gecis@30 BITTI@74
+1,5047,turkoglu,moloz,4.65,1,0,0,83.5,411.3,0.43,0.16,0.14,0,BITTI,yeni_rota@0 gecis@54 BITTI@83
+1,5048,izgara,tugla yigini,3.71,1,0,0,75.4,410.6,0.36,0.15,0.12,0,BITTI,yeni_rota@0 gecis@22 BITTI@75
+1,5049,turkoglu,arac,3.75,1,0,0,77.5,402.0,0.45,0.09,0.12,0,BITTI,yeni_rota@0 gecis@36 BITTI@77
+1,5050,izgara,beton bariyer,3.45,1,0,0,73.8,369.5,0.35,0.05,0.12,0,BITTI,yeni_rota@0 gecis@29 BITTI@73
+1,5051,turkoglu,konteyner,3.77,1,0,0,77.9,414.6,0.5,0.14,0.13,0,BITTI,yeni_rota@0 gecis@36 BITTI@77
+1,5052,izgara,arac,4.39,1,0,0,89.7,465.1,0.27,0.15,0.12,0,BITTI,yeni_rota@0 gecis@13 BITTI@89
+1,5053,turkoglu,konteyner,4.81,1,0,0,71.1,358.0,0.31,0.18,0.13,0,BITTI,yeni_rota@0 gecis@33 BITTI@71
+1,5054,izgara,moloz,4.81,1,0,0,60.0,298.3,0.55,0.11,0.14,0,BITTI,yeni_rota@0 gecis@26 BITTI@60
+1,5055,turkoglu,konteyner,3.89,1,0,0,44.1,186.0,0.52,0.28,0.14,0,BITTI,yeni_rota@0 gecis@22 BITTI@44
+1,5056,izgara,beton bariyer,4.82,1,0,0,43.9,183.2,0.5,0.06,0.13,0,BITTI,yeni_rota@0 gecis@17 BITTI@43
+1,5057,turkoglu,moloz,3.65,1,0,0,49.9,248.6,0.52,-0.03,0.12,0,BITTI,yeni_rota@0 gecis@16 BITTI@49
+1,5058,izgara,devrilmis agac,3.74,1,0,0,43.1,208.5,0.52,-0.13,0.12,0,BITTI,yeni_rota@0 gecis@21 BITTI@43
+1,5059,turkoglu,devrilmis agac,4.03,1,0,0,64.9,315.7,0.31,0.17,0.13,0,BITTI,yeni_rota@0 gecis@3 BITTI@64

@@ -1,0 +1,241 @@
+beyin,takim,senaryo,tur,alt_tur,hata,engelsiz,vardi,carpti,teker_disi,govde_disi,en_yakin,yanlis_kapali,bildirim,manevra,sure_sn,yol_m,hedefe_m,neden,duvar_sn,olay
+kuzey,son3_bizim,S1_46000,S1,,beyaz,0,1,0,0.0,0.693,9.0,0,0,0,62.0,288.845,3.07,VARDI,33.8,rota@0 vardi@61
+kuzey,son3_bizim,S1_46001,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,57.7,354.188,1.84,VARDI,36.7,rota@0 vardi@57
+kuzey,son3_bizim,S1_46002,S1,,beyaz,0,1,0,0.0,0.088,9.0,0,0,0,83.1,409.884,3.01,VARDI,48.2,rota@0 takildi@69 vardi@83
+kuzey,son3_bizim,S1_46003,S1,,beyaz,0,1,0,0.0,0.609,9.0,0,0,0,101.3,439.394,2.98,VARDI,62.4,rota@0 vardi@101
+kuzey,son3_bizim,S1_46004,S1,,beyaz,0,1,0,0.0,0.603,9.0,0,0,0,86.0,381.001,1.72,VARDI,43.3,rota@0 vardi@85
+kuzey,son3_bizim,S1_46005,S1,,beyaz,0,1,0,0.0,0.532,9.0,0,0,0,76.2,432.454,3.03,VARDI,40.0,rota@0 vardi@76
+kuzey,son3_bizim,S1_46006,S1,,beyaz,0,1,0,0.0,0.591,9.0,0,0,0,46.1,189.387,3.09,VARDI,23.6,rota@0 vardi@46
+kuzey,son3_bizim,S1_46007,S1,,beyaz,0,1,0,0.0,0.757,9.0,0,0,0,96.3,450.545,1.74,VARDI,57.8,rota@0 takildi@72 vardi@96
+kuzey,son3_bizim,S1_46008,S1,,beyaz,0,1,0,0.0,0.504,9.0,0,0,0,89.5,434.164,3.08,VARDI,45.5,rota@0 takildi@18 vardi@89
+kuzey,son3_bizim,S1_46009,S1,,beyaz,0,1,0,0.0,0.677,9.0,0,0,0,40.2,189.771,2.95,VARDI,19.7,rota@0 vardi@40
+kuzey,son3_bizim,S1_46010,S1,,beyaz,0,1,0,0.0,0.219,9.0,0,0,0,84.5,373.18,3.11,VARDI,42.0,rota@0 vardi@84
+kuzey,son3_bizim,S1_46011,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,60.1,308.078,1.97,VARDI,34.5,rota@0 vardi@59
+kuzey,son3_bizim,S1_46012,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,37.6,179.788,1.84,VARDI,17.9,rota@0 vardi@37
+kuzey,son3_bizim,S1_46013,S1,,beyaz,0,1,0,0.0,0.743,9.0,0,0,0,47.2,202.749,3.13,VARDI,28.3,rota@0 vardi@47
+kuzey,son3_bizim,S1_46014,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,44.8,234.514,1.82,VARDI,23.8,rota@0 vardi@44
+kuzey,son3_bizim,S1_46015,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,82.7,499.593,1.71,VARDI,58.2,rota@0 vardi@82
+kuzey,son3_bizim,S1_46016,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,36.8,153.105,3.04,VARDI,20.3,rota@0 vardi@36
+kuzey,son3_bizim,S1_46017,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,75.4,496.059,3.12,VARDI,44.4,rota@0 vardi@75
+kuzey,son3_bizim,S1_46018,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,61.7,357.01,3.02,VARDI,31.3,rota@0 vardi@61
+kuzey,son3_bizim,S1_46019,S1,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,56.0,336.388,3.05,VARDI,34.0,rota@0 vardi@55
+kuzey,son3_bizim,S2_46000,S2,,beyaz,0,1,0,0.0,0.451,0.461,0,0,0,61.1,298.651,1.79,VARDI,30.9,rota@0 vardi@61
+kuzey,son3_bizim,S2_46001,S2,,beyaz,0,1,0,0.0,0.25,9.0,0,0,0,48.6,226.394,3.0,VARDI,23.8,rota@0 vardi@48
+kuzey,son3_bizim,S2_46002,S2,,beyaz,0,1,0,0.0,0.626,0.422,0,0,0,79.6,295.049,1.73,VARDI,43.2,rota@0 vardi@79
+kuzey,son3_bizim,S2_46003,S2,,beyaz,0,1,0,0.029,0.43,0.583,0,0,0,154.0,727.435,1.76,VARDI,77.7,rota@0 vardi@153
+kuzey,son3_bizim,S2_46004,S2,,beyaz,0,1,0,0.0,0.431,0.405,0,0,0,63.1,276.715,1.93,VARDI,33.9,rota@0 vardi@62
+kuzey,son3_bizim,S2_46005,S2,,beyaz,0,1,0,0.0,0.0,0.544,0,0,0,56.5,286.805,3.14,VARDI,34.3,rota@0 vardi@56
+kuzey,son3_bizim,S2_46006,S2,,beyaz,0,1,0,0.0,0.744,0.414,0,0,0,63.2,200.36,1.78,VARDI,33.1,rota@0 takildi@39 takildi@41 vardi@63
+kuzey,son3_bizim,S2_46007,S2,,beyaz,0,1,0,0.0,0.623,0.527,0,0,0,86.8,431.033,3.14,VARDI,48.6,rota@0 vardi@86
+kuzey,son3_bizim,S2_46008,S2,,beyaz,0,1,0,0.0,0.593,9.0,0,0,0,34.1,155.076,1.99,VARDI,18.9,rota@0 vardi@33
+kuzey,son3_bizim,S2_46009,S2,,beyaz,0,1,0,0.0,0.027,0.493,0,0,0,89.5,495.135,1.91,VARDI,56.7,rota@0 vardi@89
+kuzey,son3_bizim,S2_46010,S2,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,72.7,334.381,1.92,VARDI,34.2,rota@0 vardi@72
+kuzey,son3_bizim,S2_46011,S2,,beyaz,0,1,0,0.0,0.578,0.715,0,0,0,69.9,357.685,3.09,VARDI,38.5,rota@0 vardi@69
+kuzey,son3_bizim,S2_46012,S2,,beyaz,0,1,0,0.039,0.025,0.461,0,0,0,61.8,270.398,3.16,VARDI,36.1,rota@0 takildi@23 vardi@61
+kuzey,son3_bizim,S2_46013,S2,,beyaz,0,1,0,0.0,0.604,0.438,0,0,0,48.7,200.421,1.86,VARDI,24.2,rota@0 vardi@48
+kuzey,son3_bizim,S2_46014,S2,,beyaz,0,1,0,0.0,0.665,0.367,0,0,0,75.1,333.9,3.08,VARDI,40.4,rota@0 vardi@74
+kuzey,son3_bizim,S2_46015,S2,,beyaz,0,1,0,0.0,0.648,9.0,0,0,0,131.9,822.151,1.85,VARDI,76.8,rota@0 vardi@131
+kuzey,son3_bizim,S2_46016,S2,,beyaz,0,1,0,0.0,0.204,0.42,0,0,0,79.2,383.824,1.89,VARDI,42.7,rota@0 vardi@79
+kuzey,son3_bizim,S2_46017,S2,,beyaz,0,1,0,0.0,0.597,0.456,0,0,0,58.7,238.548,1.82,VARDI,30.0,rota@0 vardi@58
+kuzey,son3_bizim,S2_46018,S2,,beyaz,0,1,0,0.0,0.643,9.0,0,0,0,63.6,367.425,1.86,VARDI,31.2,rota@0 vardi@63
+kuzey,son3_bizim,S2_46019,S2,,beyaz,0,1,0,0.0,0.325,0.348,0,0,0,73.4,371.745,1.55,VARDI,44.8,rota@0 vardi@73
+kuzey,son3_bizim,S3_46000,S3,,beyaz,0,1,0,0.0,0.403,2.484,0,1,0,148.1,493.477,3.04,VARDI,93.4,rota@0 takildi@41 kapali@55 geri_cik@55 rota@83 vardi@148
+kuzey,son3_bizim,S3_46001,S3,,beyaz,0,0,0,0.0,0.0,4.351,0,1,0,30.8,46.213,231.44,YOL_YOK,72.1,rota@0 takildi@16 kapali@30 caresiz@30
+kuzey,son3_bizim,S3_46002,S3,,beyaz,0,1,0,0.0,0.209,9.0,0,0,0,60.1,334.49,1.78,VARDI,27.2,rota@0 takildi@55 vardi@60
+kuzey,son3_bizim,S3_46003,S3,,beyaz,0,1,0,0.0,0.749,4.431,0,1,0,146.4,548.879,1.8,VARDI,76.6,rota@0 takildi@22 kapali@36 geri_cik@36 rota@64 vardi@146
+kuzey,son3_bizim,S3_46004,S3,,beyaz,0,1,0,0.0,0.618,9.0,0,1,0,138.9,453.062,3.17,VARDI,73.3,rota@0 takildi@26 kapali@41 geri_cik@41 rota@66 vardi@138
+kuzey,son3_bizim,S3_46005,S3,,beyaz,0,1,0,0.0,0.721,9.0,0,0,0,60.4,273.416,1.61,VARDI,28.0,rota@0 vardi@60
+kuzey,son3_bizim,S3_46006,S3,,beyaz,0,1,0,0.0,0.583,9.0,0,0,0,46.1,179.072,1.74,VARDI,23.0,rota@0 vardi@46
+kuzey,son3_bizim,S3_46007,S3,,beyaz,0,1,0,0.0,0.7,4.391,0,1,0,181.5,725.218,1.79,VARDI,96.8,rota@0 takildi@65 kapali@80 geri_cik@80 rota@110 vardi@181
+kuzey,son3_bizim,S3_46008,S3,,beyaz,0,1,0,0.0,0.645,9.0,0,1,0,193.9,646.357,1.82,VARDI,138.3,rota@0 takildi@28 kapali@42 geri_cik@42 rota@98 vardi@193
+kuzey,son3_bizim,S3_46009,S3,,beyaz,0,1,0,0.0,0.574,3.939,0,1,0,143.5,554.324,1.79,VARDI,76.9,rota@0 takildi@19 kapali@33 geri_cik@33 rota@64 vardi@143
+kuzey,son3_bizim,S3_46010,S3,,beyaz,0,1,0,0.0,0.93,1.505,0,1,0,192.1,373.449,3.07,VARDI,128.6,rota@0 takildi@28 kapali@43 yerinde_don@43 rota@163 vardi@191
+kuzey,son3_bizim,S3_46011,S3,,beyaz,0,1,0,0.0,0.779,2.438,0,1,0,195.5,603.565,3.07,VARDI,118.9,rota@0 takildi@36 takildi@38 kapali@52 geri_cik@52 rota@135 vardi@195
+kuzey,son3_bizim,S3_46012,S3,,beyaz,0,1,0,0.0,0.799,9.0,0,1,0,135.9,517.122,3.05,VARDI,71.2,rota@0 takildi@50 kapali@64 geri_cik@64 rota@84 vardi@135
+kuzey,son3_bizim,S3_46013,S3,,beyaz,0,1,0,0.0,0.576,9.0,0,0,0,53.6,273.298,1.71,VARDI,29.3,rota@0 vardi@53
+kuzey,son3_bizim,S3_46014,S3,,beyaz,0,1,0,0.068,0.59,9.0,0,1,0,140.8,500.619,3.02,VARDI,75.4,rota@0 takildi@29 kapali@43 geri_cik@43 rota@73 vardi@140
+kuzey,son3_bizim,S3_46015,S3,,beyaz,0,1,0,0.0,0.436,4.657,0,1,0,166.1,662.547,3.02,VARDI,80.3,rota@0 takildi@54 kapali@68 geri_cik@68 rota@111 vardi@165
+kuzey,son3_bizim,S3_46016,S3,,beyaz,0,1,0,0.0,0.667,9.0,0,0,0,96.1,463.207,1.88,VARDI,44.2,rota@0 vardi@95
+kuzey,son3_bizim,S3_46017,S3,,beyaz,0,0,0,0.0,0.0,2.085,0,1,0,46.5,106.016,170.89,YOL_YOK,50.3,rota@0 takildi@28 takildi@32 kapali@46 caresiz@46
+kuzey,son3_bizim,S3_46018,S3,,beyaz,0,1,0,0.0,0.744,9.0,0,1,0,125.8,455.401,1.82,VARDI,49.8,rota@0 takildi@31 kapali@45 geri_cik@45 rota@60 vardi@125
+kuzey,son3_bizim,S3_46019,S3,,beyaz,0,1,0,0.0,0.0,9.0,0,0,0,71.1,428.887,1.7,VARDI,26.0,rota@0 vardi@71
+kuzey,son3_bizim,S1_46000,S1,,gezen,0,1,0,0.0,0.842,9.0,0,0,0,63.1,289.559,2.24,VARDI,37.7,rota@0 vardi@63
+kuzey,son3_bizim,S1_46001,S1,,gezen,0,1,0,0.0,0.0,9.0,0,0,2,94.3,356.34,2.13,VARDI,54.6,rota@0 takildi@0 manevra@4 parca_birakildi@16 takildi@16 manevra@20 parca_birakildi@35 vardi@94
+kuzey,son3_bizim,S1_46002,S1,,gezen,0,1,0,0.334,0.714,9.0,0,0,0,81.9,411.591,3.05,VARDI,49.0,rota@0 vardi@81
+kuzey,son3_bizim,S1_46003,S1,,gezen,0,1,0,0.513,1.481,9.0,0,0,0,94.5,441.948,3.04,VARDI,55.5,rota@0 vardi@94
+kuzey,son3_bizim,S1_46004,S1,,gezen,0,1,0,0.148,1.105,9.0,0,0,1,99.6,383.598,2.15,VARDI,52.8,rota@0 takildi@0 manevra@4 takildi@19 vardi@99
+kuzey,son3_bizim,S1_46005,S1,,gezen,0,1,0,0.0,0.232,9.0,0,0,0,75.7,433.771,2.84,VARDI,43.1,rota@0 vardi@75
+kuzey,son3_bizim,S1_46006,S1,,gezen,0,1,0,0.119,0.967,9.0,0,0,0,43.6,190.405,3.39,VARDI,23.8,rota@0 vardi@43
+kuzey,son3_bizim,S1_46007,S1,,gezen,0,1,0,0.025,0.533,9.0,0,0,0,95.2,452.313,1.79,VARDI,58.9,rota@0 vardi@95
+kuzey,son3_bizim,S1_46008,S1,,gezen,0,1,0,0.208,0.393,9.0,0,0,0,87.6,434.057,2.86,VARDI,43.7,rota@0 vardi@87
+kuzey,son3_bizim,S1_46009,S1,,gezen,0,1,0,0.149,1.02,9.0,0,0,0,40.3,189.853,2.96,VARDI,22.4,rota@0 vardi@40
+kuzey,son3_bizim,S1_46010,S1,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,81.2,371.042,3.75,VARDI,44.8,rota@0 vardi@81
+kuzey,son3_bizim,S1_46011,S1,,gezen,0,1,0,0.0,0.012,9.0,0,0,0,67.6,307.22,1.99,VARDI,39.1,rota@0 vardi@67
+kuzey,son3_bizim,S1_46012,S1,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,37.6,180.375,1.87,VARDI,18.5,rota@0 vardi@37
+kuzey,son3_bizim,S1_46013,S1,,gezen,0,1,0,0.0,0.486,9.0,0,0,0,44.2,203.07,2.98,VARDI,24.5,rota@0 vardi@44
+kuzey,son3_bizim,S1_46014,S1,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,45.0,234.712,1.94,VARDI,24.1,rota@0 vardi@44
+kuzey,son3_bizim,S1_46015,S1,,gezen,0,1,0,0.0,0.013,9.0,0,0,0,82.8,500.782,1.63,VARDI,51.9,rota@0 vardi@82
+kuzey,son3_bizim,S1_46016,S1,,gezen,0,1,0,0.0,0.052,9.0,0,0,0,37.3,154.191,1.89,VARDI,19.6,rota@0 vardi@37
+kuzey,son3_bizim,S1_46017,S1,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,75.8,495.339,3.37,VARDI,42.0,rota@0 vardi@75
+kuzey,son3_bizim,S1_46018,S1,,gezen,0,1,0,0.414,0.444,9.0,0,0,0,62.6,356.597,2.77,VARDI,37.2,rota@0 vardi@62
+kuzey,son3_bizim,S1_46019,S1,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,55.5,335.674,2.77,VARDI,29.2,rota@0 vardi@55
+kuzey,son3_bizim,S2_46000,S2,,gezen,0,1,0,0.0,0.309,0.544,0,0,0,62.5,298.436,1.72,VARDI,34.8,rota@0 vardi@62
+kuzey,son3_bizim,S2_46001,S2,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,49.9,226.282,2.86,VARDI,24.5,rota@0 vardi@49
+kuzey,son3_bizim,S2_46002,S2,,gezen,0,1,0,0.221,1.172,0.49,0,0,0,82.7,294.37,1.76,VARDI,44.3,rota@0 vardi@82
+kuzey,son3_bizim,S2_46003,S2,,gezen,0,1,0,0.133,0.647,0.415,0,0,0,155.1,728.134,2.33,VARDI,84.7,rota@0 vardi@154
+kuzey,son3_bizim,S2_46004,S2,,gezen,0,1,0,0.19,0.845,0.519,0,0,0,62.6,273.951,2.24,VARDI,36.8,rota@0 vardi@62
+kuzey,son3_bizim,S2_46005,S2,,gezen,0,1,0,0.0,0.0,0.585,0,0,0,57.1,286.634,3.28,VARDI,32.2,rota@0 vardi@56
+kuzey,son3_bizim,S2_46006,S2,,gezen,0,1,0,0.199,0.709,0.425,0,0,0,61.9,198.409,2.72,VARDI,34.1,rota@0 takildi@40 vardi@61
+kuzey,son3_bizim,S2_46007,S2,,gezen,0,1,0,0.539,1.232,0.462,0,0,0,105.7,432.603,2.87,VARDI,82.7,rota@0 takildi@32 takildi@43 vardi@105
+kuzey,son3_bizim,S2_46008,S2,,gezen,0,1,0,0.631,1.52,9.0,0,0,0,33.0,155.643,1.61,VARDI,14.2,rota@0 vardi@32
+kuzey,son3_bizim,S2_46009,S2,,gezen,0,1,0,0.0,0.0,0.671,0,0,0,83.7,495.224,2.29,VARDI,53.3,rota@0 vardi@83
+kuzey,son3_bizim,S2_46010,S2,,gezen,0,1,0,0.0,0.183,9.0,0,0,0,70.2,334.618,1.71,VARDI,36.6,rota@0 takildi@0 vardi@70
+kuzey,son3_bizim,S2_46011,S2,,gezen,0,1,0,0.0,0.496,0.59,0,0,0,80.4,358.606,3.53,VARDI,43.6,rota@0 vardi@80
+kuzey,son3_bizim,S2_46012,S2,,gezen,0,1,0,0.327,1.327,0.322,0,0,0,58.8,274.898,2.91,VARDI,30.1,rota@0 vardi@58
+kuzey,son3_bizim,S2_46013,S2,,gezen,0,1,0,0.0,0.3,0.364,0,0,0,62.9,200.458,1.68,VARDI,36.1,rota@0 takildi@22 takildi@29 vardi@62
+kuzey,son3_bizim,S2_46014,S2,,gezen,0,1,0,0.211,0.944,0.459,1,1,1,252.5,761.07,0.79,VARDI,178.6,rota@0 takildi@38 kapali@53 geri_cik@53 rota@146 takildi@173 manevra@177 vardi@252
+kuzey,son3_bizim,S2_46015,S2,,gezen,0,1,0,0.641,1.153,9.0,0,0,0,134.1,821.757,1.42,VARDI,85.9,rota@0 vardi@134
+kuzey,son3_bizim,S2_46016,S2,,gezen,0,1,0,0.312,0.756,0.425,0,0,0,81.2,383.196,1.54,VARDI,43.2,rota@0 vardi@80
+kuzey,son3_bizim,S2_46017,S2,,gezen,0,1,0,0.203,0.744,0.488,0,0,0,60.0,239.826,2.23,VARDI,31.2,rota@0 vardi@59
+kuzey,son3_bizim,S2_46018,S2,,gezen,0,1,0,0.491,1.437,9.0,0,0,0,64.5,368.67,0.71,VARDI,32.3,rota@0 vardi@64
+kuzey,son3_bizim,S2_46019,S2,,gezen,0,1,0,0.0,0.151,0.501,0,0,0,71.3,372.957,1.37,VARDI,41.9,rota@0 vardi@71
+kuzey,son3_bizim,S3_46000,S3,,gezen,0,1,0,1.231,1.799,0.348,0,0,0,70.1,273.951,1.07,VARDI,34.2,rota@0 takildi@43 vardi@69
+kuzey,son3_bizim,S3_46001,S3,,gezen,0,0,0,0.0,0.001,3.107,0,1,1,48.9,47.338,232.03,YOL_YOK,54.9,rota@0 takildi@0 manevra@4 parca_birakildi@18 takildi@18 takildi@34 kapali@48 caresiz@48
+kuzey,son3_bizim,S3_46002,S3,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,57.0,334.956,1.65,VARDI,26.7,rota@0 vardi@56
+kuzey,son3_bizim,S3_46003,S3,,gezen,0,1,0,0.252,0.677,3.937,0,1,0,154.3,551.25,2.37,VARDI,90.6,rota@0 takildi@28 kapali@42 geri_cik@42 rota@73 vardi@154
+kuzey,son3_bizim,S3_46004,S3,,gezen,0,0,0,0.509,1.489,9.0,0,1,0,149.7,124.542,98.97,YOL_YOK,97.0,rota@0 takildi@28 kapali@42 geri_cik@42 parca_onarildi@59 parca_onarildi@85 parca_onarildi@113 parca_birakildi@129 yerinde_don@129 parca_birakildi@141 yerinde_don@141 parca_birakildi@149 caresiz@149
+kuzey,son3_bizim,S3_46005,S3,,gezen,0,1,0,0.388,0.855,9.0,0,0,0,62.9,273.372,1.79,VARDI,34.8,rota@0 vardi@62
+kuzey,son3_bizim,S3_46006,S3,,gezen,0,1,0,0.0,0.9,9.0,0,0,0,43.2,179.983,0.27,VARDI,20.9,rota@0 vardi@43
+kuzey,son3_bizim,S3_46007,S3,,gezen,0,1,0,0.304,1.185,4.197,0,1,0,226.1,725.41,1.42,VARDI,108.3,rota@0 takildi@67 kapali@81 geri_cik@81 parca_onarildi@114 rota@154 vardi@225
+kuzey,son3_bizim,S3_46008,S3,,gezen,0,1,0,0.279,0.533,9.0,0,1,1,207.1,642.814,1.89,VARDI,136.2,rota@0 takildi@28 kapali@43 geri_cik@43 rota@99 takildi@125 manevra@129 vardi@206
+kuzey,son3_bizim,S3_46009,S3,,gezen,0,1,0,0.596,1.358,3.988,0,1,0,163.9,560.918,0.97,VARDI,116.4,rota@0 takildi@20 kapali@34 geri_cik@34 parca_onarildi@63 rota@83 vardi@163
+kuzey,son3_bizim,S3_46010,S3,,gezen,0,0,0,0.0,0.523,2.988,0,1,0,235.3,200.11,153.24,YOL_YOK,135.3,rota@0 takildi@17 takildi@28 kapali@42 yerinde_don@42 parca_onarildi@84 parca_onarildi@107 parca_onarildi@134 parca_birakildi@152 yerinde_don@152 parca_onarildi@164 parca_birakildi@235 caresiz@235
+kuzey,son3_bizim,S3_46011,S3,,gezen,0,1,0,0.183,0.641,3.986,0,1,0,195.4,602.174,2.77,VARDI,94.6,rota@0 takildi@41 kapali@55 geri_cik@55 rota@137 vardi@195
+kuzey,son3_bizim,S3_46012,S3,,gezen,0,1,0,0.0,0.817,9.0,0,1,0,132.7,520.085,3.59,VARDI,71.9,rota@0 takildi@44 takildi@46 kapali@60 geri_cik@60 rota@81 vardi@132
+kuzey,son3_bizim,S3_46013,S3,,gezen,0,1,0,0.0,0.591,9.0,0,0,0,53.7,272.659,2.17,VARDI,25.3,rota@0 vardi@53
+kuzey,son3_bizim,S3_46014,S3,,gezen,0,1,0,0.302,0.182,9.0,0,1,1,159.6,500.952,2.08,VARDI,92.8,rota@0 takildi@27 kapali@41 geri_cik@41 rota@82 takildi@104 manevra@108 vardi@159
+kuzey,son3_bizim,S3_46015,S3,,gezen,0,1,0,0.0,0.565,4.634,0,1,0,170.7,665.719,3.75,VARDI,78.8,rota@0 takildi@53 kapali@67 geri_cik@67 rota@114 vardi@170
+kuzey,son3_bizim,S3_46016,S3,,gezen,0,1,0,0.363,0.599,9.0,0,0,0,89.9,462.051,2.48,VARDI,50.2,rota@0 vardi@89
+kuzey,son3_bizim,S3_46017,S3,,gezen,0,0,0,0.0,0.239,3.938,0,1,0,44.7,103.796,171.77,YOL_YOK,17.9,rota@0 takildi@30 kapali@44 caresiz@44
+kuzey,son3_bizim,S3_46018,S3,,gezen,0,1,0,1.509,1.999,0.339,0,0,0,90.4,416.066,1.82,VARDI,53.2,rota@0 vardi@90
+kuzey,son3_bizim,S3_46019,S3,,gezen,0,1,0,0.0,0.0,9.0,0,0,0,72.1,429.064,1.6,VARDI,35.5,rota@0 vardi@71
+kuzey,son3_kuzey,E46000-park,enkaz,park,beyaz,0,1,0,0.0,0.192,0.488,0,0,0,94.3,416.724,1.82,VARDI,50.2,rota@0 vardi@94
+kuzey,son3_kuzey,E46001-cok,enkaz,cok,beyaz,0,1,0,0.0,0.399,0.324,0,0,0,111.5,393.663,1.67,VARDI,84.5,rota@0 vardi@111
+kuzey,son3_kuzey,E46002-insan,enkaz,insan,beyaz,0,1,0,0.0,0.308,1.985,0,0,0,86.1,409.285,1.76,VARDI,48.9,rota@0 vardi@86
+kuzey,son3_kuzey,E46003-gecici,enkaz,gecici,beyaz,0,1,0,0.0,0.612,1.641,0,0,0,96.6,416.204,1.88,VARDI,72.5,rota@0 takildi@81 vardi@96
+kuzey,son3_kuzey,E46004-tek,enkaz,tek,beyaz,0,1,0,0.0,0.672,0.813,0,0,0,85.9,454.409,1.92,VARDI,40.0,rota@0 vardi@85
+kuzey,son3_kuzey,E46005-cift,enkaz,cift,beyaz,0,1,0,0.0,0.674,0.524,0,0,0,96.3,405.749,1.86,VARDI,65.2,rota@0 vardi@96
+kuzey,son3_kuzey,E46006-kose,enkaz,kose,beyaz,0,1,0,0.0,0.828,0.745,0,0,0,83.5,421.399,1.95,VARDI,55.1,rota@0 vardi@83
+kuzey,son3_kuzey,E46007-park,enkaz,park,beyaz,0,1,0,0.0,0.504,0.578,0,0,0,95.7,400.55,1.91,VARDI,66.1,rota@0 vardi@95
+kuzey,son3_kuzey,E46008-cok,enkaz,cok,beyaz,0,1,0,0.0,0.622,0.411,0,0,0,107.4,427.637,2.04,VARDI,73.6,rota@0 takildi@47 vardi@107
+kuzey,son3_kuzey,E46009-insan,enkaz,insan,beyaz,0,1,0,0.0,0.649,2.012,0,0,0,101.5,431.235,1.98,VARDI,69.6,rota@0 vardi@101
+kuzey,son3_kuzey,E46010-gecici,enkaz,gecici,beyaz,0,1,0,0.0,0.553,1.966,0,0,0,98.9,418.149,1.96,VARDI,74.0,rota@0 vardi@98
+kuzey,son3_kuzey,E46011-tek,enkaz,tek,beyaz,0,1,0,0.0,0.444,0.507,0,0,0,75.9,427.225,2.0,VARDI,42.1,rota@0 vardi@75
+kuzey,son3_kuzey,E46012-cift,enkaz,cift,beyaz,0,1,0,0.0,0.307,0.358,0,0,0,96.4,447.754,1.9,VARDI,61.1,rota@0 vardi@96
+kuzey,son3_kuzey,E46013-kose,enkaz,kose,beyaz,0,1,0,0.0,0.45,0.87,0,0,1,125.7,428.945,1.83,VARDI,77.8,rota@0 takildi@16 takildi@19 manevra@23 vardi@125
+kuzey,son3_kuzey,E46014-park,enkaz,park,beyaz,0,1,0,0.0,0.656,0.618,0,0,0,94.3,417.818,1.76,VARDI,44.7,rota@0 vardi@94
+kuzey,son3_kuzey,E46015-cok,enkaz,cok,beyaz,0,1,0,0.0,0.46,0.854,0,0,0,104.9,410.272,1.87,VARDI,58.3,rota@0 vardi@104
+kuzey,son3_kuzey,E46016-insan,enkaz,insan,beyaz,0,1,0,0.0,0.736,0.91,0,0,0,89.1,431.454,1.89,VARDI,46.5,rota@0 vardi@89
+kuzey,son3_kuzey,E46017-gecici,enkaz,gecici,beyaz,0,1,0,0.0,0.0,2.219,0,0,0,95.3,428.837,1.72,VARDI,58.2,rota@0 takildi@53 takildi@56 vardi@95
+kuzey,son3_kuzey,E46018-tek,enkaz,tek,beyaz,0,1,0,0.0,0.519,0.322,0,0,0,87.9,443.032,1.84,VARDI,62.8,rota@0 vardi@87
+kuzey,son3_kuzey,E46019-cift,enkaz,cift,beyaz,0,1,0,0.0,0.705,0.342,0,0,0,104.7,446.731,1.83,VARDI,75.4,rota@0 takildi@101 vardi@104
+kuzey,son3_kuzey,K46000-tek,kapali,tek,beyaz,0,1,0,0.0,0.531,2.102,0,1,0,185.3,661.124,1.82,VARDI,120.9,rota@0 takildi@59 kapali@73 cikis_uygun_degil@73 cikis_uygun_degil@73 geri_cik@73 rota@129 vardi@185
+kuzey,son3_kuzey,K46001-dar,kapali,dar,beyaz,0,1,0,0.0,0.673,1.893,0,1,0,139.5,521.622,1.74,VARDI,90.5,rota@0 takildi@21 kapali@36 geri_cik@36 rota@60 vardi@139
+kuzey,son3_kuzey,K46002-iki,kapali,iki,beyaz,0,1,0,0.0,0.352,1.015,0,2,0,222.8,702.094,1.71,VARDI,154.7,rota@0 takildi@40 kapali@54 geri_cik@54 rota@80 takildi@125 kapali@139 geri_cik@139 rota@167 vardi@222
+kuzey,son3_kuzey,K46003-ilk,kapali,ilk,beyaz,0,1,0,0.0,0.276,1.91,0,1,0,153.6,499.561,1.93,VARDI,100.6,rota@0 takildi@10 kapali@24 yerinde_don@24 rota@66 vardi@153
+kuzey,son3_kuzey,K46004-cikmaz,kapali,cikmaz,beyaz,0,1,0,0.0,0.363,1.07,0,2,0,199.2,614.875,42.75,YOL_YOK,122.4,rota@0 takildi@74 kapali@89 geri_cik@89 rota@153 takildi@185 kapali@199 caresiz@199
+kuzey,son3_kuzey,K46005-tek,kapali,tek,beyaz,0,1,0,0.0,0.65,1.095,0,1,0,187.5,679.293,1.85,VARDI,119.2,rota@0 takildi@44 kapali@58 geri_cik@58 rota@127 vardi@187
+kuzey,son3_kuzey,K46006-dar,kapali,dar,beyaz,0,1,0,0.0,0.0,1.933,0,1,0,140.3,555.99,2.01,VARDI,94.9,rota@0 takildi@27 kapali@41 geri_cik@41 rota@68 vardi@140
+kuzey,son3_kuzey,K46007-iki,kapali,iki,beyaz,0,1,0,0.0,0.636,1.816,0,2,0,197.7,610.887,1.92,VARDI,102.0,rota@0 takildi@27 kapali@41 geri_cik@41 rota@74 takildi@97 kapali@111 geri_cik@111 rota@136 takildi@194 vardi@197
+kuzey,son3_kuzey,K46008-ilk,kapali,ilk,beyaz,0,1,0,0.0,1.237,1.609,0,1,0,165.6,514.138,1.88,VARDI,90.9,rota@0 takildi@12 kapali@26 yerinde_don@26 rota@78 vardi@165
+kuzey,son3_kuzey,K46009-cikmaz,kapali,cikmaz,beyaz,0,1,0,0.0,0.364,1.957,0,2,0,208.6,623.005,40.7,YOL_YOK,103.5,rota@0 takildi@79 kapali@93 geri_cik@93 rota@162 takildi@194 kapali@208 caresiz@208
+kuzey,son3_kuzey,K46010-tek,kapali,tek,beyaz,0,1,0,0.0,0.508,0.981,0,1,0,132.6,494.122,1.94,VARDI,72.3,rota@0 takildi@46 kapali@60 geri_cik@60 rota@81 vardi@132
+kuzey,son3_kuzey,K46011-dar,kapali,dar,beyaz,0,1,0,0.0,0.617,0.835,0,1,0,185.3,620.668,1.8,VARDI,89.6,rota@0 takildi@59 kapali@73 cikis_uygun_degil@73 geri_cik@73 rota@135 vardi@185
+kuzey,son3_kuzey,K46012-iki,kapali,iki,beyaz,0,1,0,0.0,0.496,1.594,0,2,0,245.9,719.966,1.82,VARDI,158.2,rota@0 takildi@59 kapali@73 geri_cik@73 rota@103 takildi@147 kapali@161 geri_cik@161 rota@184 vardi@245
+kuzey,son3_kuzey,K46013-ilk,kapali,ilk,beyaz,0,1,0,0.0,0.588,1.645,0,1,0,134.9,453.653,1.86,VARDI,97.2,rota@0 takildi@9 kapali@23 yerinde_don@23 rota@58 vardi@134
+kuzey,son3_kuzey,K46014-cikmaz,kapali,cikmaz,beyaz,0,1,0,0.0,0.616,1.52,0,2,0,158.2,552.918,43.54,YOL_YOK,92.3,rota@0 takildi@61 kapali@75 geri_cik@75 rota@95 takildi@144 kapali@158 caresiz@158
+kuzey,son3_kuzey,K46015-tek,kapali,tek,beyaz,0,1,0,0.0,0.593,1.12,0,1,0,147.7,600.423,1.87,VARDI,101.3,rota@0 takildi@64 kapali@78 geri_cik@78 rota@110 vardi@147
+kuzey,son3_kuzey,K46016-dar,kapali,dar,beyaz,0,1,0,0.0,0.713,0.981,0,1,0,129.6,484.33,1.9,VARDI,90.9,rota@0 takildi@64 kapali@79 geri_cik@79 rota@97 vardi@129
+kuzey,son3_kuzey,K46017-iki,kapali,iki,beyaz,0,1,0,0.0,0.563,1.605,0,2,0,281.0,921.463,1.78,VARDI,164.3,rota@0 takildi@32 kapali@46 geri_cik@46 rota@63 takildi@92 kapali@107 geri_cik@107 rota@208 vardi@280
+kuzey,son3_kuzey,K46018-ilk,kapali,ilk,beyaz,0,1,0,0.0,0.645,0.853,0,1,0,145.6,474.325,2.0,VARDI,92.4,rota@0 takildi@12 kapali@26 yerinde_don@26 rota@71 vardi@145
+kuzey,son3_kuzey,K46019-cikmaz,kapali,cikmaz,beyaz,0,1,0,0.0,0.44,1.155,0,2,0,208.0,635.677,47.34,YOL_YOK,129.6,rota@0 takildi@73 takildi@86 kapali@100 geri_cik@100 rota@165 takildi@165 takildi@193 kapali@207 caresiz@207
+kuzey,son3_kuzey,S46000,surus,surus,beyaz,0,1,0,0.0,0.785,1.202,0,0,0,76.3,372.659,1.91,VARDI,36.6,rota@0 vardi@76
+kuzey,son3_kuzey,S46001,surus,surus,beyaz,0,1,0,0.0,0.529,2.752,0,0,0,82.8,430.252,1.93,VARDI,35.7,rota@0 vardi@82
+kuzey,son3_kuzey,S46002,surus,surus,beyaz,0,1,0,0.0,0.709,1.606,0,0,0,74.5,406.479,1.77,VARDI,30.9,rota@0 vardi@74
+kuzey,son3_kuzey,S46003,surus,surus,beyaz,0,1,0,0.0,0.399,1.378,0,0,0,91.4,455.579,1.96,VARDI,40.7,rota@0 vardi@91
+kuzey,son3_kuzey,S46004,surus,surus,beyaz,0,1,0,0.0,0.226,2.19,0,0,0,82.1,396.011,1.84,VARDI,34.4,rota@0 takildi@26 vardi@82
+kuzey,son3_kuzey,S46005,surus,surus,beyaz,0,1,0,0.0,0.66,2.113,0,0,0,85.8,461.105,1.82,VARDI,33.7,rota@0 vardi@85
+kuzey,son3_kuzey,S46006,surus,surus,beyaz,0,1,0,0.0,0.282,2.249,0,0,0,86.1,413.158,1.95,VARDI,38.4,rota@0 vardi@85
+kuzey,son3_kuzey,S46007,surus,surus,beyaz,0,1,0,0.0,0.375,1.02,0,0,0,89.9,470.432,1.94,VARDI,40.1,rota@0 vardi@89
+kuzey,son3_kuzey,S46008,surus,surus,beyaz,0,1,0,0.0,0.292,0.867,0,0,0,74.8,427.867,1.75,VARDI,32.8,rota@0 vardi@74
+kuzey,son3_kuzey,S46009,surus,surus,beyaz,0,1,0,0.0,0.46,1.973,0,0,0,78.1,424.217,1.95,VARDI,35.5,rota@0 vardi@77
+kuzey,son3_kuzey,S46010,surus,surus,beyaz,0,1,0,0.0,0.344,1.81,0,0,0,94.2,433.866,1.95,VARDI,39.6,rota@0 vardi@94
+kuzey,son3_kuzey,S46011,surus,surus,beyaz,0,1,0,0.0,0.62,1.79,0,0,0,81.7,447.082,1.79,VARDI,53.4,rota@0 vardi@81
+kuzey,son3_kuzey,S46012,surus,surus,beyaz,0,1,0,0.0,0.629,2.279,0,0,0,86.4,406.526,1.92,VARDI,34.1,rota@0 vardi@86
+kuzey,son3_kuzey,S46013,surus,surus,beyaz,0,1,0,0.0,0.665,2.14,0,0,0,86.8,406.737,1.94,VARDI,38.7,rota@0 vardi@86
+kuzey,son3_kuzey,S46014,surus,surus,beyaz,0,1,0,0.0,0.61,1.93,0,0,0,85.4,404.783,1.93,VARDI,41.1,rota@0 vardi@85
+kuzey,son3_kuzey,S46015,surus,surus,beyaz,0,1,0,0.0,0.564,2.017,0,0,0,87.8,439.179,1.99,VARDI,38.8,rota@0 vardi@87
+kuzey,son3_kuzey,S46016,surus,surus,beyaz,0,1,0,0.0,0.674,2.471,0,0,0,87.3,443.803,1.86,VARDI,36.8,rota@0 vardi@87
+kuzey,son3_kuzey,S46017,surus,surus,beyaz,0,1,0,0.0,0.269,2.222,0,0,0,83.9,444.083,1.73,VARDI,38.8,rota@0 vardi@83
+kuzey,son3_kuzey,S46018,surus,surus,beyaz,0,1,0,0.0,0.641,2.199,0,0,0,81.2,444.853,1.9,VARDI,34.1,rota@0 vardi@81
+kuzey,son3_kuzey,S46019,surus,surus,beyaz,0,1,0,0.0,0.513,2.187,0,0,0,88.0,444.388,1.8,VARDI,31.4,rota@0 vardi@87
+kuzey,son3_kuzey,E46000-park,enkaz,park,gezen,0,1,0,0.0,0.056,0.468,0,0,0,107.6,417.095,0.67,VARDI,50.5,rota@0 takildi@39 takildi@52 vardi@107
+kuzey,son3_kuzey,E46001-cok,enkaz,cok,gezen,0,1,0,0.0,0.45,0.23,0,0,1,136.9,394.036,1.4,VARDI,91.3,rota@0 takildi@11 takildi@35 takildi@48 manevra@52 takildi@104 vardi@136
+kuzey,son3_kuzey,E46002-insan,enkaz,insan,gezen,0,1,0,0.0,0.373,2.024,0,0,0,96.8,410.428,1.85,VARDI,56.4,rota@0 takildi@77 vardi@96
+kuzey,son3_kuzey,E46003-gecici,enkaz,gecici,gezen,0,1,0,0.4,0.719,0.96,1,1,0,398.7,892.614,2.22,VARDI,326.2,rota@0 takildi@81 takildi@81 takildi@83 kapali@97 geri_cik@97 parca_onarildi@113 parca_onarildi@131 parca_onarildi@184 parca_birakildi@210 geri_cik@210 parca_onarildi@221 parca_onarildi@250 rota@308 vardi@398
+kuzey,son3_kuzey,E46004-tek,enkaz,tek,gezen,0,1,0,0.188,1.089,0.916,0,0,0,87.8,456.616,2.12,VARDI,55.9,rota@0 vardi@87
+kuzey,son3_kuzey,E46005-cift,enkaz,cift,gezen,0,1,0,0.0,0.555,0.495,0,0,0,99.3,406.467,1.8,VARDI,73.6,rota@0 vardi@99
+kuzey,son3_kuzey,E46006-kose,enkaz,kose,gezen,0,1,0,0.797,1.082,1.14,0,0,0,85.1,421.708,3.05,VARDI,56.3,rota@0 vardi@84
+kuzey,son3_kuzey,E46007-park,enkaz,park,gezen,0,1,0,0.212,0.604,0.616,0,0,0,94.6,400.01,1.8,VARDI,62.0,rota@0 takildi@72 vardi@94
+kuzey,son3_kuzey,E46008-cok,enkaz,cok,gezen,0,1,0,0.27,1.12,0.311,0,0,0,110.8,427.944,2.79,VARDI,78.5,rota@0 vardi@110
+kuzey,son3_kuzey,E46009-insan,enkaz,insan,gezen,0,1,0,0.24,1.107,1.9,0,0,0,98.6,432.701,1.98,VARDI,75.6,rota@0 takildi@39 vardi@98
+kuzey,son3_kuzey,E46010-gecici,enkaz,gecici,gezen,0,1,0,0.068,0.558,1.519,0,0,0,99.4,418.183,0.93,VARDI,82.0,rota@0 takildi@82 vardi@99
+kuzey,son3_kuzey,E46011-tek,enkaz,tek,gezen,0,1,0,0.0,0.077,0.336,0,0,0,84.1,427.248,1.99,VARDI,42.7,rota@0 takildi@81 vardi@83
+kuzey,son3_kuzey,E46012-cift,enkaz,cift,gezen,0,1,0,0.0,0.165,0.329,0,0,0,102.9,448.615,2.01,VARDI,70.7,rota@0 takildi@58 vardi@102
+kuzey,son3_kuzey,E46013-kose,enkaz,kose,gezen,0,1,0,0.0,0.351,0.508,0,0,1,115.1,428.869,2.22,VARDI,53.1,rota@0 takildi@86 manevra@90 vardi@114
+kuzey,son3_kuzey,E46014-park,enkaz,park,gezen,0,1,0,0.107,0.963,0.426,0,0,0,97.9,419.333,1.65,VARDI,82.0,rota@0 vardi@97
+kuzey,son3_kuzey,E46015-cok,enkaz,cok,gezen,0,1,0,0.47,1.187,0.709,0,0,0,107.7,409.111,3.44,VARDI,64.0,rota@0 vardi@107
+kuzey,son3_kuzey,E46016-insan,enkaz,insan,gezen,0,1,0,0.0,0.379,1.48,0,0,0,89.4,429.777,2.39,VARDI,51.1,rota@0 vardi@89
+kuzey,son3_kuzey,E46017-gecici,enkaz,gecici,gezen,0,1,0,0.0,0.366,1.474,0,0,0,100.2,425.513,2.73,VARDI,68.0,rota@0 takildi@59 vardi@100
+kuzey,son3_kuzey,E46018-tek,enkaz,tek,gezen,0,1,0,0.307,1.302,0.432,0,0,0,101.0,442.419,1.45,VARDI,68.3,rota@0 takildi@97 vardi@100
+kuzey,son3_kuzey,E46019-cift,enkaz,cift,gezen,0,0,0,0.0,0.709,0.755,1,1,0,123.2,134.729,287.95,YOL_YOK,105.6,rota@0 takildi@23 kapali@37 geri_cik@37 parca_onarildi@53 parca_onarildi@74 parca_onarildi@99 parca_birakildi@123 caresiz@123
+kuzey,son3_kuzey,K46000-tek,kapali,tek,gezen,0,1,0,0.44,0.98,1.599,0,1,0,177.5,711.64,1.61,VARDI,132.7,rota@0 takildi@62 kapali@76 geri_cik@76 rota@103 vardi@177
+kuzey,son3_kuzey,K46001-dar,kapali,dar,gezen,0,1,0,0.353,1.321,0.845,0,1,0,177.5,521.252,2.34,VARDI,119.1,rota@0 takildi@23 kapali@37 geri_cik@37 parca_onarildi@63 rota@93 vardi@177
+kuzey,son3_kuzey,K46002-iki,kapali,iki,gezen,0,1,0,0.073,0.666,0.99,0,2,0,313.1,702.406,0.66,VARDI,214.3,rota@0 takildi@37 kapali@51 geri_cik@51 parca_onarildi@76 parca_onarildi@111 parca_onarildi@145 rota@165 takildi@210 kapali@224 geri_cik@224 rota@251 vardi@312
+kuzey,son3_kuzey,K46003-ilk,kapali,ilk,gezen,0,1,0,0.47,0.932,1.054,0,1,0,190.9,502.011,1.9,VARDI,128.1,rota@0 takildi@10 kapali@24 yerinde_don@24 parca_onarildi@58 rota@95 vardi@190
+kuzey,son3_kuzey,K46004-cikmaz,kapali,cikmaz,gezen,0,1,0,0.076,0.827,0.393,0,2,0,221.0,616.013,42.85,YOL_YOK,143.8,rota@0 takildi@75 kapali@89 geri_cik@89 parca_onarildi@100 rota@175 takildi@206 kapali@220 caresiz@220
+kuzey,son3_kuzey,K46005-tek,kapali,tek,gezen,0,1,0,0.0,0.967,1.584,0,1,0,210.7,679.552,2.51,VARDI,142.2,rota@0 takildi@44 takildi@46 kapali@61 geri_cik@61 parca_onarildi@77 rota@148 vardi@210
+kuzey,son3_kuzey,K46006-dar,kapali,dar,gezen,0,1,0,0.0,0.308,1.426,0,1,0,167.9,557.125,2.24,VARDI,117.4,rota@0 takildi@27 kapali@41 geri_cik@41 parca_onarildi@55 rota@94 takildi@166 vardi@167
+kuzey,son3_kuzey,K46007-iki,kapali,iki,gezen,0,1,0,0.447,1.334,1.119,0,2,0,242.7,610.824,3.07,VARDI,176.1,rota@0 takildi@24 kapali@39 geri_cik@39 parca_onarildi@49 parca_onarildi@87 rota@113 takildi@139 kapali@153 geri_cik@153 rota@181 vardi@242
+kuzey,son3_kuzey,K46008-ilk,kapali,ilk,gezen,0,1,0,0.229,0.76,0.659,0,1,0,249.3,519.073,1.31,VARDI,144.8,rota@0 takildi@9 takildi@14 kapali@28 yerinde_don@28 parca_onarildi@60 parca_onarildi@84 parca_onarildi@113 parca_birakildi@136 yerinde_don@136 parca_onarildi@159 rota@171 vardi@249
+kuzey,son3_kuzey,K46009-cikmaz,kapali,cikmaz,gezen,0,1,0,0.806,1.213,1.042,0,2,0,213.4,625.244,40.39,YOL_YOK,162.6,rota@0 takildi@84 kapali@98 geri_cik@98 rota@167 takildi@199 kapali@213 caresiz@213
+kuzey,son3_kuzey,K46010-tek,kapali,tek,gezen,0,1,0,0.006,0.676,1.036,0,1,0,280.8,517.462,2.53,VARDI,125.9,rota@0 takildi@50 kapali@64 geri_cik@64 parca_onarildi@78 parca_onarildi@113 parca_onarildi@130 parca_birakildi@145 geri_cik@145 parca_onarildi@156 parca_onarildi@174 parca_onarildi@194 rota@228 vardi@280
+kuzey,son3_kuzey,K46011-dar,kapali,dar,gezen,0,1,0,0.463,0.961,0.828,0,1,0,248.5,630.101,2.34,VARDI,147.9,rota@0 takildi@59 kapali@73 cikis_uygun_degil@73 geri_cik@73 parca_onarildi@146 parca_onarildi@166 rota@190 vardi@248
+kuzey,son3_kuzey,K46012-iki,kapali,iki,gezen,0,1,0,0.0,0.529,1.359,0,2,0,245.4,714.724,1.75,VARDI,178.4,rota@0 takildi@59 kapali@74 geri_cik@74 rota@104 takildi@146 kapali@160 geri_cik@160 rota@182 takildi@225 vardi@245
+kuzey,son3_kuzey,K46013-ilk,kapali,ilk,gezen,0,1,0,0.0,0.842,1.164,0,1,0,151.5,454.499,1.49,VARDI,109.3,rota@0 takildi@10 kapali@24 yerinde_don@24 parca_birakildi@64 yerinde_don@64 rota@69 vardi@151
+kuzey,son3_kuzey,K46014-cikmaz,kapali,cikmaz,gezen,0,1,0,0.296,1.137,0.655,0,2,0,262.9,683.452,43.71,YOL_YOK,173.5,rota@0 takildi@63 kapali@78 geri_cik@78 parca_onarildi@91 parca_onarildi@116 parca_birakildi@151 geri_cik@151 rota@195 takildi@247 kapali@262 caresiz@262
+kuzey,son3_kuzey,K46015-tek,kapali,tek,gezen,0,1,0,0.0,0.0,2.3,0,1,0,223.1,601.671,1.38,VARDI,149.8,rota@0 takildi@68 kapali@82 geri_cik@82 parca_onarildi@95 parca_onarildi@111 parca_onarildi@125 parca_birakildi@159 geri_cik@159 rota@183 vardi@222
+kuzey,son3_kuzey,K46016-dar,kapali,dar,gezen,0,1,0,0.798,1.753,0.618,0,1,0,139.1,483.684,1.99,VARDI,94.0,rota@0 takildi@71 kapali@86 geri_cik@86 rota@104 vardi@138
+kuzey,son3_kuzey,K46017-iki,kapali,iki,gezen,0,1,0,0.027,0.963,1.205,0,2,0,297.1,921.158,2.43,VARDI,176.0,rota@0 takildi@35 kapali@49 geri_cik@49 rota@68 takildi@99 kapali@113 geri_cik@113 rota@227 takildi@293 vardi@296
+kuzey,son3_kuzey,K46018-ilk,kapali,ilk,gezen,0,0,0,0.078,1.071,0.894,0,1,0,238.9,76.676,310.33,YOL_YOK,127.9,rota@0 takildi@14 kapali@28 yerinde_don@28 parca_onarildi@40 parca_onarildi@54 parca_onarildi@79 parca_birakildi@95 yerinde_don@95 parca_onarildi@139 parca_onarildi@162 parca_onarildi@175 parca_birakildi@191 yerinde_don@191 parca_birakildi@238 caresiz@238
+kuzey,son3_kuzey,K46019-cikmaz,kapali,cikmaz,gezen,0,1,0,0.0,0.836,0.288,0,2,0,239.2,632.646,47.73,YOL_YOK,119.1,rota@0 takildi@86 kapali@100 geri_cik@100 parca_onarildi@134 rota@198 takildi@225 kapali@239 caresiz@239
+kuzey,son3_kuzey,S46000,surus,surus,gezen,0,1,0,0.0,0.415,1.676,0,0,0,77.7,371.846,2.16,VARDI,33.9,rota@0 vardi@77
+kuzey,son3_kuzey,S46001,surus,surus,gezen,0,1,0,0.623,1.414,2.214,0,0,0,84.3,431.784,1.91,VARDI,37.8,rota@0 vardi@84
+kuzey,son3_kuzey,S46002,surus,surus,gezen,0,1,0,0.0,0.07,0.949,0,0,0,75.5,405.447,1.61,VARDI,34.6,rota@0 vardi@75
+kuzey,son3_kuzey,S46003,surus,surus,gezen,0,1,0,0.0,0.49,1.929,0,0,0,91.1,456.482,0.75,VARDI,39.0,rota@0 vardi@91
+kuzey,son3_kuzey,S46004,surus,surus,gezen,0,1,0,0.0,0.0,1.664,0,0,0,79.3,396.402,0.97,VARDI,38.1,rota@0 vardi@79
+kuzey,son3_kuzey,S46005,surus,surus,gezen,0,1,0,0.038,0.89,1.817,0,0,0,86.0,460.797,2.38,VARDI,58.2,rota@0 vardi@85
+kuzey,son3_kuzey,S46006,surus,surus,gezen,0,1,0,0.01,0.248,1.165,0,0,0,87.7,412.995,2.1,VARDI,35.8,rota@0 takildi@85 vardi@87
+kuzey,son3_kuzey,S46007,surus,surus,gezen,0,1,0,0.0,0.702,0.816,0,0,0,84.7,469.952,1.5,VARDI,37.8,rota@0 vardi@84
+kuzey,son3_kuzey,S46008,surus,surus,gezen,0,1,0,0.0,0.065,1.129,0,0,0,75.4,427.815,2.28,VARDI,38.3,rota@0 vardi@75
+kuzey,son3_kuzey,S46009,surus,surus,gezen,0,1,0,0.0,0.0,1.871,0,0,0,79.3,422.438,2.13,VARDI,32.3,rota@0 vardi@79
+kuzey,son3_kuzey,S46010,surus,surus,gezen,0,1,0,0.013,0.241,1.147,0,0,0,104.4,432.925,3.11,VARDI,51.9,rota@0 vardi@104
+kuzey,son3_kuzey,S46011,surus,surus,gezen,0,1,0,0.0,0.009,1.814,0,0,0,82.0,445.776,2.13,VARDI,35.5,rota@0 vardi@81
+kuzey,son3_kuzey,S46012,surus,surus,gezen,0,1,0,0.0,0.732,1.948,0,0,0,95.8,405.18,1.63,VARDI,45.0,rota@0 vardi@95
+kuzey,son3_kuzey,S46013,surus,surus,gezen,0,1,0,0.513,1.391,2.242,0,0,0,80.7,407.27,1.91,VARDI,34.7,rota@0 vardi@80
+kuzey,son3_kuzey,S46014,surus,surus,gezen,0,1,0,0.0,0.795,1.674,0,0,0,82.9,405.683,2.38,VARDI,33.6,rota@0 vardi@82
+kuzey,son3_kuzey,S46015,surus,surus,gezen,0,1,0,0.0,0.675,2.123,0,0,0,85.6,439.561,2.19,VARDI,58.4,rota@0 vardi@85
+kuzey,son3_kuzey,S46016,surus,surus,gezen,0,1,0,0.214,1.038,1.779,0,0,0,95.3,444.014,0.7,VARDI,42.1,rota@0 takildi@11 vardi@95
+kuzey,son3_kuzey,S46017,surus,surus,gezen,0,1,0,0.135,1.05,1.96,0,0,0,87.0,445.449,0.87,VARDI,36.2,rota@0 vardi@86
+kuzey,son3_kuzey,S46018,surus,surus,gezen,0,1,0,0.589,1.264,1.128,0,0,0,90.0,443.545,2.05,VARDI,35.2,rota@0 vardi@89
+kuzey,son3_kuzey,S46019,surus,surus,gezen,0,1,0,0.151,1.102,1.545,0,0,0,87.1,445.736,1.65,VARDI,29.9,rota@0 vardi@86

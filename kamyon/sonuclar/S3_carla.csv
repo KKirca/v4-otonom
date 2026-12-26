@@ -1,0 +1,6 @@
+sinav,tohum,harita,tur,bosluk_m,vardi,carpti,yol_disi,sure_sn,yol_m,en_yakin_m,en_cok_tasma_m,sapma_p95_m,bildirim,bitis,carpanlar,kare_sn,olaylar
+1,1000,Town02_Opt,moloz yigini,0.72,1,0,0,180.1,624.6,7.43,0.07,0.19,1,BITTI,,65.4,yeni_rota@0 bak@33 kapali_bildirildi@36 geri@36 yeni_rota@109 BITTI@180
+1,1002,Town02_Opt,bariyer,1.86,1,0,0,116.0,435.1,7.37,0.07,0.2,1,BITTI,,73.7,yeni_rota@0 bak@43 kapali_bildirildi@46 geri@46 yeni_rota@81 BITTI@116
+1,1004,Town02_Opt,bariyer,0.98,1,0,0,113.6,479.3,7.61,0.01,0.19,1,BITTI,,76.0,yeni_rota@0 bak@40 kapali_bildirildi@43 geri@43 yeni_rota@66 BITTI@113
+1,1001,Town01_Opt,arac,1.42,1,0,0,160.8,676.3,7.32,0.08,0.17,1,BITTI,,76.5,yeni_rota@0 bak@29 kapali_bildirildi@32 geri@32 yeni_rota@82 BITTI@160
+1,1003,Town01_Opt,konteyner,0.38,1,0,0,136.1,668.1,8.34,0.0,0.15,1,BITTI,,70.5,yeni_rota@0 bak@24 kapali_bildirildi@27 geri@27 yeni_rota@50 BITTI@136

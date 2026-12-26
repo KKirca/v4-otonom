@@ -1,0 +1,26 @@
+asama,tohum,vardi_mi,carpti_mi,sure_s,yol_m,en_yakin_gecis_m,gecti,neden,tur,harita,yol_disi_m,dar_gecide_girdi,engel_yani_en_cok_kmsa,bildirilen_kapali_yol,durum
+gecme,4000,evet,hayir,69.1,365.3,,evet,,tek,izgara,0.0,hayir,0.0,0,VARDI
+gecme,4001,evet,hayir,99.1,555.1,,hayir,kapalı yolu bildirmedi,dar,turkoglu,0.0,hayir,0.0,0,VARDI
+gecme,4002,evet,hayir,85.3,294.9,0.33,evet,,cift,izgara,0.0,hayir,12.4,0,VARDI
+gecme,4003,evet,hayir,235.3,1405.8,,evet,,park,turkoglu,0.0,hayir,0.0,0,VARDI
+gecme,4004,evet,hayir,118.5,364.0,,evet,,dar,izgara,0.0,hayir,0.0,2,VARDI
+gecme,4005,evet,hayir,88.4,505.0,0.52,evet,,kose,turkoglu,0.0,hayir,13.2,0,VARDI
+gecme,4006,evet,hayir,108.1,298.4,0.15,evet,,uzun,izgara,0.0,hayir,12.5,0,VARDI
+gecme,4007,evet,hayir,330.3,1466.2,0.18,evet,,cok,turkoglu,0.0,hayir,12.4,0,VARDI
+gecme,4008,evet,hayir,58.3,313.2,,hayir,kapalı yolu bildirmedi,dar,izgara,0.0,hayir,0.0,0,VARDI
+gecme,4009,evet,hayir,73.0,360.4,0.97,evet,,tek,turkoglu,0.0,hayir,11.1,0,VARDI
+kapali,4000,evet,hayir,107.2,437.6,,evet,,tek,izgara,0.0,hayir,0.0,2,VARDI
+kapali,4001,evet,hayir,213.3,765.2,2.2,evet,,dar,turkoglu,0.09,hayir,0.0,2,VARDI
+kapali,4002,evet,hayir,272.2,986.7,,evet,,iki,izgara,0.03,hayir,0.0,4,VARDI
+kapali,4003,evet,hayir,227.7,640.7,,evet,,ilk,turkoglu,0.0,hayir,0.0,2,VARDI
+kapali,4004,evet,hayir,106.1,388.1,,evet,,tek,izgara,0.0,hayir,0.0,2,VARDI
+surus,4000,evet,hayir,58.5,292.0,,evet,,bos,izgara,0.0,hayir,0.0,0,VARDI
+surus,4001,evet,hayir,136.9,789.2,,evet,,bos,turkoglu,0.0,hayir,0.0,0,VARDI
+surus,4002,evet,hayir,85.5,439.5,,evet,,bos,izgara,0.0,hayir,0.0,0,VARDI
+surus,4003,evet,hayir,51.7,294.0,,evet,,bos,turkoglu,0.0,hayir,0.0,0,VARDI
+surus,4004,evet,hayir,57.1,302.0,,evet,,bos,izgara,0.0,hayir,0.0,0,VARDI
+surus,4005,evet,hayir,287.7,1587.3,,evet,,bos,turkoglu,0.0,hayir,0.0,0,VARDI
+surus,4006,evet,hayir,56.0,294.9,,evet,,bos,izgara,0.0,hayir,0.0,0,VARDI
+surus,4007,evet,hayir,250.3,1490.0,,evet,,bos,turkoglu,0.13,hayir,0.0,0,VARDI
+surus,4008,evet,hayir,56.7,299.4,,evet,,bos,izgara,0.0,hayir,0.0,0,VARDI
+surus,4009,evet,hayir,146.3,592.6,,evet,,bos,turkoglu,0.0,hayir,0.0,0,VARDI

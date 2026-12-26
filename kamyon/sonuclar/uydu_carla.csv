@@ -1,0 +1,7 @@
+sinav,sahne,tohum,yontem,kamyon,engel,vardi,carpti,yol_disi,sure_sn,yol_m,en_yakin_m,en_cok_tasma_m,yan_hata_ort_m,yan_hata_p95_m,bildirim,bitis,carpanlar,kare_sn,olaylar
+1,dunya,23000,a_uydu_yok,carlacola,dunya,1,0,0,424.2,1777.6,5.13,0.25,0.07,0.17,3,BITTI,,65.3,yeni_rota@1 bak@26 kapali_bildirildi@29 geri@29 yeni_rota@74 bak@110 kapali_bildirildi@113 geri@113 yeni_rota@118 bak@128 kapali_bildirildi@131 geri@131 yeni_rota@208 BITTI@424
+1,dunya,23000,c1_beklenen,carlacola,dunya,1,0,0,234.6,1371.7,8.92,0.2,0.06,0.11,0,BITTI,,85.2,yeni_rota@1 BITTI@234
+1,dunya,23012,a_uydu_yok,carlacola,dunya,1,0,0,640.9,2226.5,3.54,0.27,0.1,0.25,6,BITTI,,67.9,yeni_rota@1 bak@47 kapali_bildirildi@50 geri@50 yeni_rota@180 bak@303 kapali_bildirildi@306 geri@306 yeni_rota@342 bak@342 kapali_bildirildi@345 geri@345 yeni_rota@366 bak@407 kapali_bildirildi@410 geri@410 yeni_rota@458 bak@498 kapali_bildirildi@501 geri@501 yeni_rota@510 bak@522 kapali_bildirildi@525 geri@525 yeni_rota@534 BITTI@640
+1,dunya,23012,c1_beklenen,carlacola,dunya,1,0,0,305.8,1456.0,3.57,0.2,0.06,0.13,2,BITTI,,65.3,yeni_rota@1 bak@162 kapali_bildirildi@165 geri@165 yeni_rota@173 bak@186 kapali_bildirildi@189 geri@189 yeni_rota@197 BITTI@305
+1,dunya,23006,a_uydu_yok,carlacola,dunya,0,0,1,105.2,597.3,73.23,0.5,0.07,0.2,0,yol disi,,65.3,yeni_rota@1
+1,dunya,23006,c1_beklenen,carlacola,dunya,1,0,0,148.6,715.4,49.33,0.19,0.08,0.18,0,BITTI,,65.3,yeni_rota@1 BITTI@148

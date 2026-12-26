@@ -1,0 +1,64 @@
+sinav,ne,tohum,harita,yukseklik_m,goruldu,ilk_gorulme_m,ustunden_gecti,vardi,carpti,yol_disi,en_yakin_m,yanlis_alarm,sure_sn,yol_m,bitis,olaylar
+1,engel,28002,Town01_Opt,0.25,1,13.7,0,1,0,0,0.15,4,76.3,324.6,BITTI,yeni_rota@1 alcak_engel@12 alcak_engel@12 alcak_engel@12 alcak_engel@12 gecis@24 son_an_freni@24 alcak_engel@32 alcak_engel@32 BITTI@76
+1,bos,28202,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,76.4,310.9,BITTI,yeni_rota@1 BITTI@76
+1,engel,28003,Town01_Opt,0.19,1,13.5,0,1,0,0,0.4,17,79.0,298.2,BITTI,yeni_rota@1 gecis@28 alcak_engel@32 alcak_engel@32 alcak_engel@32 alcak_engel@32 alcak_engel@32 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@33 alcak_engel@38 alcak_eng
+1,bos,28203,Town01_Opt,0.0,0,,0,1,0,0,99.0,18,80.2,312.2,BITTI,yeni_rota@1 gecis@7 alcak_engel@66 alcak_engel@66 alcak_engel@66 alcak_engel@66 alcak_engel@66 alcak_engel@66 alcak_engel@66 alcak_engel@66 alcak_engel@67 alcak_engel@67 alcak_engel@67 alcak_engel@67 alcak_engel@67 alcak_engel@67 alcak_engel@67 alcak_engel@67 alcak_engel@67 alcak_engel@68 BITTI@80
+1,bos,28206,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,82.0,380.8,BITTI,yeni_rota@1 BITTI@82
+1,engel,28006,Town01_Opt,0.29,1,13.5,0,1,0,0,0.42,0,98.6,418.3,BITTI,yeni_rota@1 alcak_engel@53 alcak_engel@53 gecis@53 son_an_freni@81 BITTI@98
+1,engel,28007,Town01_Opt,0.2,1,13.6,0,1,0,0,0.48,0,59.6,216.8,BITTI,yeni_rota@1 alcak_engel@41 alcak_engel@41 gecis@41 alcak_engel@41 BITTI@59
+1,bos,28207,Town01_Opt,0.0,0,,0,1,0,0,99.0,2,86.1,393.5,BITTI,yeni_rota@1 alcak_engel@63 alcak_engel@63 BITTI@86
+1,engel,28000,Town02_Opt,0.26,1,13.7,0,1,0,0,0.56,23,86.2,354.6,BITTI,yeni_rota@1 alcak_engel@7 alcak_engel@7 alcak_engel@7 alcak_engel@7 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_engel@8 alcak_en
+1,engel,28001,Town02_Opt,0.2,1,13.2,0,1,0,0,0.42,0,85.0,274.3,BITTI,yeni_rota@1 gecis@12 alcak_engel@34 alcak_engel@34 alcak_engel@35 BITTI@84
+1,bos,28200,Town02_Opt,0.0,0,,0,1,0,0,99.0,45,132.7,276.1,BITTI,yeni_rota@1 gecis@41 alcak_engel@56 alcak_engel@56 alcak_engel@57 son_an_freni@57 alcak_engel@57 bak@57 alcak_engel@57 alcak_engel@59 alcak_engel@61 biraz_geri@90 alcak_engel@91 alcak_engel@91 alcak_engel@92 geride_engel@92 yeni_rota@92 alcak_engel@92 gecis@92 alcak_engel@95 alcak_engel@97 alcak_eng
+1,engel,28004,Town02_Opt,0.27,1,13.4,0,1,0,0,0.52,0,59.2,203.9,BITTI,yeni_rota@1 alcak_engel@38 gecis@38 alcak_engel@38 alcak_engel@43 BITTI@59
+1,bos,28201,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,79.1,351.3,BITTI,yeni_rota@1 son_an_freni@17 BITTI@79
+1,bos,28204,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,67.0,278.4,BITTI,yeni_rota@1 gecis@12 BITTI@67
+1,engel,28005,Town02_Opt,0.16,1,13.2,0,1,0,0,0.53,0,99.2,397.9,BITTI,yeni_rota@1 alcak_engel@74 gecis@74 alcak_engel@74 BITTI@99
+1,engel,28008,Town02_Opt,0.16,1,13.9,0,1,0,0,0.45,0,107.8,371.8,BITTI,yeni_rota@1 gecis@12 alcak_engel@66 alcak_engel@66 BITTI@107
+1,bos,28205,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,118.2,351.5,BITTI,yeni_rota@1 gecis@17 BITTI@118
+1,engel,28009,Town02_Opt,0.24,1,13.5,0,1,0,0,0.14,0,159.8,317.5,BITTI,yeni_rota@1 alcak_engel@41 gecis@41 alcak_engel@41 alcak_engel@52 alcak_engel@60 BITTI@159
+1,on,28102,Town01_Opt,0.1,1,4.9,1,0,0,0,0.0,0,38.5,59.3,YOL_YOK,yeni_rota@1 insan@11 yol_bosaldi@16 alcak_engel@17 alcak_engel@17 son_an_freni@17 bak@18 biraz_geri@21 geride_engel@21 yeni_rota@21 bak@22 biraz_geri@24 geride_engel@25 yeni_rota@25 son_an_freni@25 biraz_geri@28 geride_engel@28 kapali_bildirildi@28 yeni_rota@28 bak@28 biraz_geri@31 geride_engel@31 y
+1,on,28103,Town01_Opt,0.1,1,6.4,0,1,0,0,0.37,0,51.2,193.8,BITTI,yeni_rota@1 alcak_engel@32 alcak_engel@32 son_an_freni@32 bak@33 alcak_engel@33 gecis@36 BITTI@51
+1,on,28100,Town02_Opt,0.1,1,5.6,0,1,0,0,0.44,0,84.6,290.8,BITTI,yeni_rota@1 gecis@14 alcak_engel@38 alcak_engel@38 son_an_freni@38 BITTI@84
+2,bos,28602,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,60.7,271.5,BITTI,yeni_rota@1 BITTI@60
+1,on,28101,Town02_Opt,0.1,1,5.9,0,1,0,0,0.44,0,89.5,341.2,BITTI,yeni_rota@1 alcak_engel@6 son_an_freni@6 alcak_engel@6 bak@6 gecis@9 son_an_freni@55 BITTI@89
+2,bos,28603,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,102.7,367.8,BITTI,yeni_rota@1 BITTI@102
+1,on,28104,Town02_Opt,0.1,1,6.2,0,0,0,1,0.37,1,92.0,176.2,yol disi,yeni_rota@1 gecis@31 alcak_engel@31 alcak_engel@31 son_an_freni@31 alcak_engel@31 bak@32 gecis@35 alcak_engel@35 son_an_freni@55 son_an_freni@56 alcak_engel@57 bak@57 biraz_geri@90
+2,bos,28606,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,97.7,413.9,BITTI,yeni_rota@1 son_an_freni@33 gecis@83 BITTI@97
+2,engel,28402,Town01_Opt,0.22,1,13.5,0,1,0,0,0.69,0,66.5,252.0,BITTI,yeni_rota@1 alcak_engel@25 alcak_engel@25 gecis@25 alcak_engel@27 alcak_engel@29 alcak_engel@29 BITTI@66
+2,bos,28607,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,63.7,297.8,BITTI,yeni_rota@1 BITTI@63
+2,bos,28600,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,60.2,260.1,BITTI,yeni_rota@1 son_an_freni@55 BITTI@60
+2,engel,28403,Town01_Opt,0.21,1,13.2,0,1,0,0,0.65,0,114.9,390.2,BITTI,yeni_rota@1 alcak_engel@27 gecis@27 alcak_engel@27 alcak_engel@31 alcak_engel@31 BITTI@114
+2,bos,28601,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,110.5,394.1,BITTI,yeni_rota@1 gecis@6 BITTI@110
+2,engel,28406,Town01_Opt,0.25,1,13.4,0,1,0,0,0.47,0,102.0,412.6,BITTI,yeni_rota@1 alcak_engel@16 alcak_engel@16 alcak_engel@16 gecis@16 BITTI@102
+2,engel,28407,Town01_Opt,0.22,1,13.6,0,1,0,0,0.42,0,81.2,274.0,BITTI,yeni_rota@1 alcak_engel@39 alcak_engel@39 gecis@39 alcak_engel@44 BITTI@81
+2,bos,28604,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,83.0,360.9,BITTI,yeni_rota@1 son_an_freni@22 BITTI@82
+2,engel,28400,Town02_Opt,0.19,1,13.4,0,1,0,0,0.55,0,83.0,275.3,BITTI,yeni_rota@1 gecis@5 alcak_engel@29 alcak_engel@29 BITTI@82
+2,bos,28605,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,94.6,269.5,BITTI,yeni_rota@1 insan@5 yol_bosaldi@32 BITTI@94
+2,engel,28401,Town02_Opt,0.18,1,9.7,0,1,0,0,0.47,0,76.2,261.8,BITTI,yeni_rota@1 alcak_engel@11 gecis@11 alcak_engel@11 BITTI@76
+2,engel,28404,Town02_Opt,0.23,1,13.3,0,1,0,0,0.27,0,50.9,204.2,BITTI,yeni_rota@1 alcak_engel@15 gecis@15 alcak_engel@15 alcak_engel@16 alcak_engel@17 alcak_engel@17 alcak_engel@18 alcak_engel@18 BITTI@50
+2,engel,28405,Town02_Opt,0.21,0,,0,0,0,1,35.56,0,18.2,73.2,yol disi,yeni_rota@1 gecis@14
+2,engel,28408,Town02_Opt,0.3,1,13.5,0,1,0,0,0.51,1,54.8,190.0,BITTI,yeni_rota@1 gecis@11 alcak_engel@12 alcak_engel@25 alcak_engel@25 alcak_engel@26 alcak_engel@26 BITTI@54
+2,engel,28409,Town02_Opt,0.25,1,12.6,0,1,0,0,0.37,0,49.7,174.5,BITTI,yeni_rota@1 alcak_engel@15 alcak_engel@15 gecis@16 alcak_engel@17 alcak_engel@19 BITTI@49
+2,on,28502,Town01_Opt,0.1,1,5.5,0,1,0,0,0.41,0,65.4,252.2,BITTI,yeni_rota@1 alcak_engel@12 alcak_engel@12 gecis@12 BITTI@65
+2,on,28503,Town01_Opt,0.1,1,7.5,0,1,0,0,0.43,0,134.2,229.8,BITTI,yeni_rota@1 alcak_engel@22 alcak_engel@22 son_an_freni@22 alcak_engel@22 bak@22 gecis@25 alcak_engel@26 insan@40 yol_bosaldi@70 insan@72 yol_bosaldi@103 BITTI@134
+2,on,28500,Town02_Opt,0.1,1,9.1,0,1,0,0,0.43,0,65.9,252.5,BITTI,yeni_rota@1 alcak_engel@39 gecis@39 alcak_engel@40 BITTI@65
+2,on,28501,Town02_Opt,0.1,1,6.6,0,1,0,0,0.14,0,74.8,261.5,BITTI,yeni_rota@1 alcak_engel@38 gecis@38 son_an_freni@38 alcak_engel@39 alcak_engel@39 BITTI@74
+2,on,28504,Town02_Opt,0.1,1,5.9,0,1,0,0,0.37,0,58.8,207.8,BITTI,yeni_rota@1 son_an_freni@25 alcak_engel@29 alcak_engel@29 son_an_freni@29 alcak_engel@29 bak@29 alcak_engel@30 gecis@32 son_an_freni@41 BITTI@58
+3,engel,28702,Town01_Opt,0.3,1,13.1,0,1,0,0,0.04,0,70.9,279.4,BITTI,yeni_rota@1 alcak_engel@8 gecis@8 alcak_engel@8 son_an_freni@14 BITTI@70
+3,engel,28703,Town01_Opt,0.2,1,13.5,0,1,0,0,0.63,0,95.2,372.8,BITTI,yeni_rota@1 alcak_engel@32 gecis@32 alcak_engel@32 alcak_engel@32 alcak_engel@36 BITTI@95
+3,engel,28706,Town01_Opt,0.21,1,13.2,0,1,0,0,0.41,0,82.3,318.6,BITTI,yeni_rota@1 alcak_engel@45 alcak_engel@45 gecis@45 son_an_freni@78 son_an_freni@78 BITTI@82
+3,engel,28707,Town01_Opt,0.19,1,13.5,0,1,0,0,0.41,1,103.7,365.3,BITTI,yeni_rota@1 alcak_engel@25 gecis@25 alcak_engel@25 alcak_engel@62 son_an_freni@85 BITTI@103
+3,engel,28700,Town02_Opt,0.15,1,13.7,0,1,0,0,0.29,0,62.8,243.1,BITTI,yeni_rota@1 alcak_engel@43 gecis@43 alcak_engel@44 alcak_engel@48 BITTI@62
+3,engel,28701,Town02_Opt,0.24,1,13.1,0,1,0,0,0.49,0,74.9,290.4,BITTI,yeni_rota@1 alcak_engel@25 alcak_engel@25 alcak_engel@25 gecis@25 alcak_engel@27 BITTI@74
+3,engel,28704,Town02_Opt,0.18,1,13.4,0,1,0,0,0.48,0,61.1,210.8,BITTI,yeni_rota@1 alcak_engel@38 alcak_engel@38 gecis@38 alcak_engel@39 BITTI@61
+3,engel,28705,Town02_Opt,0.18,1,14.3,0,1,0,0,0.46,0,80.5,266.3,BITTI,yeni_rota@1 alcak_engel@15 gecis@15 alcak_engel@15 alcak_engel@15 alcak_engel@19 BITTI@80
+3,engel,28708,Town02_Opt,0.22,1,14.0,0,1,0,0,0.45,0,56.6,208.8,BITTI,yeni_rota@1 alcak_engel@29 gecis@29 alcak_engel@29 alcak_engel@30 alcak_engel@35 BITTI@56
+3,engel,28709,Town02_Opt,0.28,1,13.7,0,1,0,0,0.47,0,62.1,209.6,BITTI,yeni_rota@1 alcak_engel@9 alcak_engel@9 gecis@9 alcak_engel@9 BITTI@62
+3,bos,28802,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,108.6,345.9,BITTI,yeni_rota@1 insan@1 yol_bosaldi@32 BITTI@108
+3,bos,28803,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,71.0,282.9,BITTI,yeni_rota@1 BITTI@70
+3,bos,28806,Town01_Opt,0.0,0,,0,1,0,0,99.0,0,80.2,317.4,BITTI,yeni_rota@1 BITTI@80
+3,bos,28800,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,91.8,384.0,BITTI,yeni_rota@1 son_an_freni@62 BITTI@91
+3,bos,28801,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,80.6,351.8,BITTI,yeni_rota@1 son_an_freni@50 BITTI@80
+3,bos,28804,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,88.6,368.8,BITTI,yeni_rota@1 son_an_freni@60 BITTI@88
+3,bos,28805,Town02_Opt,0.0,0,,0,1,0,0,99.0,0,115.0,364.7,BITTI,yeni_rota@1 gecis@74 BITTI@114

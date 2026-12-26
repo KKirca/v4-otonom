@@ -1,0 +1,13 @@
+sinav,sahne,tohum,yontem,kamyon,engel,vardi,carpti,yol_disi,sure_sn,yol_m,en_yakin_m,en_cok_tasma_m,yan_hata_ort_m,yan_hata_p95_m,bildirim,bitis,carpanlar,kare_sn,olaylar
+1,gercek,25000,s7,carlacola,,1,0,0,175.9,976.0,43.15,0.24,0.05,0.11,0,BITTI,,82.9,yeni_rota@1 BITTI@175
+1,gercek,25001,s7,carlacola,varil ve kutu,0,0,1,270.9,1124.3,7.06,0.55,0.07,0.23,1,yol disi,,89.0,yeni_rota@1 bak@83 kapali_bildirildi@86 geri@86 yeni_rota@173
+1,gercek,25002,s7,carlacola,,1,0,0,168.7,960.6,66.82,0.1,0.06,0.13,0,BITTI,,88.4,yeni_rota@1 BITTI@168
+1,gercek,25003,s7,carlacola,bariyer,1,0,0,174.2,794.3,6.06,0.22,0.05,0.12,1,BITTI,,87.7,yeni_rota@1 bak@52 kapali_bildirildi@55 geri@55 yeni_rota@77 BITTI@174
+1,gercek,25004,s7,carlacola,,1,0,0,146.7,722.3,13.11,0.18,0.07,0.19,0,BITTI,,84.7,yeni_rota@1 BITTI@146
+1,gercek,25005,s7,carlacola,konteyner,1,0,0,214.6,1162.2,7.63,0.16,0.07,0.13,1,BITTI,,87.4,yeni_rota@1 bak@83 kapali_bildirildi@86 geri@86 yeni_rota@97 BITTI@214
+1,gercek,25006,s7,carlacola,,1,0,0,210.9,1229.2,6.35,0.16,0.07,0.14,0,BITTI,,78.0,yeni_rota@1 BITTI@210
+1,gercek,25007,s7,carlacola,moloz yigini,1,0,0,118.2,543.0,7.41,0.16,0.07,0.17,1,BITTI,,78.8,yeni_rota@1 bak@54 kapali_bildirildi@58 geri@58 yeni_rota@74 BITTI@118
+1,gercek,25008,s7,carlacola,,1,0,0,227.0,1238.6,6.34,0.24,0.05,0.11,0,BITTI,,62.6,yeni_rota@1 BITTI@226
+1,gercek,25009,s7,carlacola,arac,1,0,0,276.2,1385.3,6.96,0.19,0.07,0.16,1,BITTI,,62.7,yeni_rota@1 bak@100 kapali_bildirildi@103 geri@103 yeni_rota@121 BITTI@276
+1,gercek,25010,s7,carlacola,,1,0,0,124.5,680.5,5.07,0.16,0.06,0.12,0,BITTI,,58.7,yeni_rota@1 BITTI@124
+1,gercek,25011,s7,carlacola,varil ve kutu,1,0,0,343.5,1699.8,6.33,0.26,0.06,0.15,1,BITTI,,66.2,yeni_rota@1 bak@106 kapali_bildirildi@109 geri@109 yeni_rota@142 BITTI@343

@@ -1,0 +1,13 @@
+engel_no,engel_turu,uydu_bilgisi,bildirim_ve_yeni_rota,vardi,sure_sn,yol_m,carpti,yol_disi,en_cok_tasma_m,en_yakin_m,belirsiz_yol_m,kapali_yol_m,bitis,olaylar,carpanlar,kare_sn
+-,yok,var,açık,1,198.6,1144.5,0,0,0.16,24.55,1,0,BITTI,yeni_rota@0 BITTI@198,,74.2
+-,yok,yok,açık,1,450.8,1771.7,0,0,0.2,5.95,1,293,BITTI,yeni_rota@0 bak@37 kapali_bildirildi@40 geri@40 yeni_rota@144 bak@232 kapali_bildirildi@234 geri@234 yeni_rota@322 BITTI@450,,82.3
+1,varil ve kutu,var,açık,1,234.4,1291.0,0,0,0.42,7.07,2,1,BITTI,yeni_rota@0 bak@46 kapali_bildirildi@49 geri@49 yeni_rota@63 BITTI@234,,78.2
+1,varil ve kutu,var,kapalı,0,49.5,217.8,0,0,0.15,7.07,0,0,TAKILDI,yeni_rota@0 bak@46 kapali_bildirim_yok@49 TAKILDI@49,,73.5
+2,bariyer,var,açık,1,388.3,1804.5,0,0,0.47,7.23,209,0,BITTI,yeni_rota@0 bak@83 kapali_bildirildi@86 geri@86 yeni_rota@164 BITTI@388,,77.4
+2,bariyer,var,kapalı,0,85.9,419.1,0,0,0.16,7.46,0,0,TAKILDI,yeni_rota@0 bak@82 kapali_bildirim_yok@85 TAKILDI@85,,87.7
+3,konteyner,var,açık,1,254.2,1309.8,0,0,0.17,7.31,1,0,BITTI,yeni_rota@0 bak@100 kapali_bildirildi@103 geri@103 yeni_rota@119 BITTI@254,,68.4
+3,konteyner,var,kapalı,0,104.0,541.3,0,0,0.16,6.83,0,0,TAKILDI,yeni_rota@0 bak@100 kapali_bildirim_yok@103 TAKILDI@103,,70.9
+4,moloz yigini,var,açık,1,292.2,1385.5,0,0,0.24,7.08,128,0,BITTI,yeni_rota@0 bak@129 kapali_bildirildi@132 geri@132 yeni_rota@188 BITTI@292,,77.3
+4,moloz yigini,var,kapalı,0,132.9,742.2,0,0,0.16,6.98,0,0,TAKILDI,yeni_rota@0 bak@129 kapali_bildirim_yok@132 TAKILDI@132,,78.8
+5,arac,var,açık,1,328.8,1702.0,0,0,0.15,7.49,122,1,BITTI,yeni_rota@0 bak@160 kapali_bildirildi@163 geri@163 yeni_rota@188 BITTI@328,,77.0
+5,arac,var,kapalı,0,163.2,933.3,0,0,0.15,7.43,0,0,TAKILDI,yeni_rota@0 bak@160 kapali_bildirim_yok@163 TAKILDI@163,,90.2

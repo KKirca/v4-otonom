@@ -1,0 +1,16 @@
+sinav,ayar,asama,hata,hata_m,duzeltme,tohum,harita,vardi,carpti,yol_disi,en_cok_tasma_m,yan_hata_ort_m,yan_hata_p95_m,sure_sn,bitis,olaylar
+1,T4,S1,sabit,0.6,açık,63000,Town02_Opt,1,0,0,0.02,0.06,0.11,77.0,BITTI,yeni_rota@1 son_an_freni@14 BITTI@76
+1,T4,S1,sabit,0.6,açık,63002,Town02_Opt,1,0,0,0.08,0.09,0.14,77.3,BITTI,yeni_rota@1 gecis@13 son_an_freni@13 son_an_freni@58 BITTI@77
+1,T4,S1,sabit,0.6,açık,63004,Town02_Opt,1,0,0,-0.0,0.03,0.07,64.0,BITTI,yeni_rota@1 son_an_freni@57 BITTI@64
+1,T4,S1,sabit,0.6,açık,63001,Town01_Opt,1,0,0,0.07,0.06,0.13,91.8,BITTI,yeni_rota@1 BITTI@91
+1,T4,S1,sabit,0.6,açık,63003,Town01_Opt,1,0,0,0.01,0.06,0.19,124.7,BITTI,yeni_rota@1 son_an_freni@90 son_an_freni@107 BITTI@124
+1,T4,S2,sabit,0.6,açık,63000,Town02_Opt,1,0,0,-0.15,0.03,0.09,59.2,BITTI,yeni_rota@1 gecis@6 BITTI@59
+1,T4,S2,sabit,0.6,açık,63002,Town02_Opt,1,0,0,0.13,0.08,0.2,53.9,BITTI,yeni_rota@1 gecis@20 alcak_engel@27 alcak_engel@27 alcak_engel@27 alcak_engel@28 alcak_engel@28 alcak_engel@28 alcak_engel@28 son_an_freni@47 BITTI@53
+1,T4,S2,sabit,0.6,açık,63004,Town02_Opt,1,0,0,-0.03,0.02,0.06,58.7,BITTI,yeni_rota@1 gecis@26 alcak_engel@34 BITTI@58
+1,T4,S2,sabit,0.6,açık,63001,Town01_Opt,1,0,0,-0.0,0.07,0.13,76.9,BITTI,yeni_rota@1 gecis@12 alcak_engel@24 alcak_engel@24 son_an_freni@60 BITTI@76
+1,T4,S2,sabit,0.6,açık,63003,Town01_Opt,1,0,0,0.22,0.09,0.16,79.0,BITTI,yeni_rota@1 gecis@9 alcak_engel@13 BITTI@78
+1,T4,S3,sabit,0.6,açık,63000,Town02_Opt,1,0,0,0.08,0.07,0.16,158.2,BITTI,yeni_rota@1 alcak_engel@29 alcak_engel@29 bak@31 kapali_bildirildi@45 geri@45 alcak_engel@47 yeni_rota@68 son_an_freni@84 gecis@111 BITTI@158
+1,T4,S3,sabit,0.6,açık,63002,Town02_Opt,1,0,0,0.2,0.06,0.2,147.8,BITTI,yeni_rota@1 bak@59 alcak_engel@59 alcak_engel@59 alcak_engel@60 alcak_engel@71 kapali_bildirildi@73 geri@73 alcak_engel@74 alcak_engel@74 yeni_rota@100 son_an_freni@136 BITTI@147
+1,T4,S3,sabit,0.6,açık,63004,Town02_Opt,1,0,0,0.24,0.09,0.28,185.2,BITTI,yeni_rota@1 son_an_freni@20 alcak_engel@46 bak@48 kapali_bildirildi@62 geri@62 yeni_rota@122 BITTI@185
+1,T4,S3,sabit,0.6,açık,63001,Town01_Opt,1,0,0,0.17,0.07,0.14,265.8,BITTI,yeni_rota@1 bak@65 kapali_bildirildi@90 geri@90 yeni_rota@118 son_an_freni@141 BITTI@265
+1,T4,S3,sabit,0.6,açık,63003,Town01_Opt,1,0,0,0.28,0.06,0.15,184.2,BITTI,yeni_rota@1 bak@45 kapali_bildirildi@59 geri@59 yeni_rota@114 son_an_freni@167 BITTI@184

@@ -1,0 +1,41 @@
+sinav,tohum,harita,tur,tetik_m,vardi,carpti,durulamaz,yola_girince_m,yola_girince_hiz,yol_disi,en_yakin_m,sure_sn,yol_m,insan_yuzunden_kapali,kapali_bildirim,bekledi,bitis,carpanlar,kare_sn,olaylar
+1,27004,Town01_Opt,yaya,14.6,1,0,0,4.8,0.0,0,1.78,43.7,144.6,0,0,10.7,BITTI,,30.4,yeni_rota@0 insan@21 yol_bosaldi@31 BITTI@43
+1,27005,Town01_Opt,kalabalik,21.8,1,0,0,18.0,3.4,0,0.84,90.5,387.9,0,0,0.0,BITTI,,25.4,yeni_rota@0 BITTI@90
+1,27006,Town01_Opt,karsidan,54.8,1,0,0,99.0,0.0,0,1.69,91.2,391.4,0,0,0.0,BITTI,,18.3,yeni_rota@0 BITTI@91
+1,27007,Town01_Opt,geri_cikan,27.4,1,0,0,99.0,0.0,0,2.11,80.7,283.1,0,0,12.1,BITTI,,18.2,yeni_rota@0 arac@33 yol_bosaldi@45 BITTI@80
+1,27012,Town01_Opt,yaya,25.0,1,0,0,18.9,5.0,0,4.02,67.8,280.1,0,0,0.0,BITTI,,17.5,yeni_rota@0 son_an_freni@32 BITTI@67
+1,27013,Town01_Opt,kalabalik,29.5,1,0,0,25.4,3.1,0,1.24,89.7,332.1,0,0,0.0,BITTI,,24.0,yeni_rota@0 BITTI@89
+1,27014,Town01_Opt,karsidan,53.0,1,0,0,99.0,0.0,0,1.48,83.6,380.7,0,0,0.0,BITTI,,41.9,yeni_rota@0 BITTI@83
+1,27015,Town01_Opt,geri_cikan,30.9,1,0,0,99.0,0.0,0,3.09,126.8,414.6,0,0,5.5,BITTI,,17.6,yeni_rota@0 gecis@11 arac@17 yol_bosaldi@23 BITTI@126
+1,27000,Town02_Opt,yaya,14.9,1,0,0,10.1,3.1,0,2.6,116.2,289.1,0,0,3.1,BITTI,,16.4,yeni_rota@0 gecis@14 son_an_freni@38 son_an_freni@38 insan@95 yol_bosaldi@98 BITTI@116
+1,27001,Town02_Opt,kalabalik,20.7,1,0,0,15.4,3.3,0,0.85,41.2,137.9,0,0,0.0,BITTI,,14.8,yeni_rota@0 BITTI@41
+1,27002,Town02_Opt,karsidan,64.9,1,0,0,99.0,0.0,0,1.68,72.2,314.4,0,0,0.0,BITTI,,23.8,yeni_rota@0 BITTI@72
+1,27003,Town02_Opt,geri_cikan,31.1,1,0,0,99.0,0.0,0,1.85,53.7,157.7,0,0,8.5,BITTI,,26.7,yeni_rota@0 bak@1 gecis@4 arac@22 yol_bosaldi@31 BITTI@53
+1,27008,Town02_Opt,yaya,28.5,1,0,0,21.7,5.1,0,4.2,65.6,264.6,0,0,0.0,BITTI,,19.1,yeni_rota@0 BITTI@65
+1,27009,Town02_Opt,kalabalik,19.5,1,0,0,15.1,3.5,0,1.33,93.2,399.4,0,0,0.0,BITTI,,15.6,yeni_rota@0 BITTI@93
+1,27010,Town02_Opt,karsidan,55.6,1,0,0,99.0,0.0,0,1.55,59.4,249.7,0,0,0.0,BITTI,,14.8,yeni_rota@0 BITTI@59
+1,27011,Town02_Opt,geri_cikan,31.7,1,0,0,99.0,0.0,0,3.21,51.8,194.3,0,0,0.0,BITTI,,14.1,yeni_rota@0 bak@27 BITTI@51
+1,27016,Town02_Opt,yaya,23.4,1,0,0,16.0,5.1,0,3.47,67.2,249.5,0,0,0.0,BITTI,,15.0,yeni_rota@0 son_an_freni@53 son_an_freni@54 BITTI@67
+1,27017,Town02_Opt,kalabalik,22.1,1,0,0,6.0,2.9,0,0.49,53.8,182.7,0,0,6.9,BITTI,,11.5,yeni_rota@0 insan@18 yol_bosaldi@25 BITTI@53
+1,27018,Town02_Opt,karsidan,53.7,1,0,0,99.0,0.0,0,1.41,84.4,330.9,0,0,0.0,BITTI,,15.3,yeni_rota@0 son_an_freni@29 gecis@29 BITTI@84
+1,27019,Town02_Opt,geri_cikan,26.4,1,0,0,99.0,0.0,0,3.12,107.2,403.8,0,0,0.0,BITTI,,18.5,yeni_rota@0 gecis@17 bak@23 biraz_geri@26 yeni_rota@34 BITTI@107
+2,27100,Town01_Opt,yaya,19.4,1,0,0,13.1,2.3,0,1.72,100.1,411.1,0,0,3.7,BITTI,,18.6,yeni_rota@0 insan@77 yol_bosaldi@80 gecis@86 BITTI@100
+2,27101,Town01_Opt,kalabalik,25.6,1,0,0,19.5,2.9,0,1.65,89.7,393.0,0,0,0.0,BITTI,,22.0,yeni_rota@0 BITTI@89
+2,27102,Town01_Opt,karsidan,60.1,1,0,0,99.0,0.0,0,1.67,83.8,370.1,0,0,0.0,BITTI,,22.2,yeni_rota@0 son_an_freni@66 BITTI@83
+2,27103,Town01_Opt,geri_cikan,20.8,1,0,0,99.0,0.0,0,3.2,80.9,311.3,0,0,12.8,BITTI,,21.8,yeni_rota@0 arac@39 yol_bosaldi@51 BITTI@80
+2,27108,Town01_Opt,yaya,18.3,1,0,0,5.5,3.4,0,2.01,56.5,224.5,0,0,7.1,BITTI,,21.8,yeni_rota@0 insan@17 yol_bosaldi@24 son_an_freni@52 BITTI@56
+2,27109,Town01_Opt,kalabalik,20.6,1,0,0,16.2,5.1,0,1.48,52.8,210.3,0,0,0.0,BITTI,,21.1,yeni_rota@0 BITTI@52
+2,27110,Town01_Opt,karsidan,64.8,1,0,0,99.0,0.0,0,1.61,47.1,180.5,0,0,6.8,BITTI,,22.8,yeni_rota@0 insan@3 yol_bosaldi@10 BITTI@47
+2,27111,Town01_Opt,geri_cikan,20.9,1,0,0,99.0,0.0,0,3.79,74.0,268.7,0,0,9.1,BITTI,,22.6,yeni_rota@0 gecis@8 arac@12 yol_bosaldi@21 BITTI@74
+2,27116,Town01_Opt,yaya,14.6,1,0,0,1.3,0.0,0,1.03,73.4,306.3,0,0,5.6,BITTI,,22.6,yeni_rota@0 insan@51 yol_bosaldi@57 BITTI@73
+2,27117,Town01_Opt,kalabalik,25.8,1,0,0,19.4,5.1,0,1.71,82.2,307.3,0,0,0.0,BITTI,,22.3,yeni_rota@0 gecis@1 BITTI@82
+2,27118,Town01_Opt,karsidan,57.1,1,0,0,99.0,0.0,0,0.87,79.5,292.5,0,0,3.8,BITTI,,23.2,yeni_rota@0 arac@30 yol_bosaldi@34 BITTI@79
+2,27119,Town01_Opt,geri_cikan,28.5,1,0,0,99.0,0.0,0,3.26,107.4,401.0,0,0,6.1,BITTI,,22.0,yeni_rota@0 gecis@14 arac@20 yol_bosaldi@26 son_an_freni@89 BITTI@107
+2,27104,Town02_Opt,yaya,20.6,1,0,0,16.8,3.5,0,2.99,85.9,282.8,0,0,0.0,BITTI,,23.1,yeni_rota@0 gecis@10 BITTI@85
+2,27105,Town02_Opt,kalabalik,19.2,1,0,0,4.3,2.3,0,1.99,91.1,275.3,0,0,4.0,BITTI,,22.3,yeni_rota@0 gecis@2 arac@23 yol_bosaldi@27 BITTI@91
+2,27106,Town02_Opt,karsidan,60.7,1,0,0,99.0,0.0,0,1.67,32.4,132.4,0,0,0.0,BITTI,,20.9,yeni_rota@0 BITTI@32
+2,27107,Town02_Opt,geri_cikan,21.8,1,0,0,99.0,0.0,0,0.91,60.1,212.2,0,0,7.9,BITTI,,23.5,yeni_rota@0 arac@27 yol_bosaldi@35 BITTI@60
+2,27112,Town02_Opt,yaya,22.7,1,0,0,15.9,5.0,0,4.51,46.6,183.6,0,0,0.0,BITTI,,23.0,yeni_rota@0 BITTI@46
+2,27113,Town02_Opt,kalabalik,27.6,1,0,0,99.0,0.0,0,1.12,121.0,402.9,0,0,0.0,BITTI,,24.7,yeni_rota@0 gecis@75 BITTI@120
+2,27114,Town02_Opt,karsidan,63.0,1,0,0,99.0,0.0,0,1.61,109.1,288.0,0,0,0.0,BITTI,,26.8,yeni_rota@0 gecis@39 BITTI@109
+2,27115,Town02_Opt,geri_cikan,24.4,1,0,0,99.0,0.0,0,4.0,49.0,148.9,0,0,4.5,BITTI,,26.5,yeni_rota@0 gecis@9 arac@14 yol_bosaldi@18 BITTI@48

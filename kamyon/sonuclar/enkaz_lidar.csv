@@ -1,0 +1,11 @@
+tur,istenen_sol,aralik,parca,dunyadaki,lidar_nokta,en_buyuk_lidar_boslugu,kor_surus_carpti,carpan,carpma_aninda_kutu_uzakligi
+varil ve kutu,2.0,-1.90..2.00,11,11,20,0.52,1,static.prop.box03,0.0
+varil ve kutu,5.5,-1.90..5.50,20,20,41,0.49,1,static.prop.trashcan01,0.0
+bariyer,2.0,-1.90..2.00,4,4,24,0.28,1,static.prop.streetbarrier,0.02
+bariyer,5.5,-1.90..5.50,6,6,47,0.52,1,static.prop.streetbarrier,0.0
+konteyner,2.0,-1.90..2.00,3,3,26,0.24,1,static.prop.glasscontainer,0.02
+konteyner,5.5,-1.90..5.50,5,5,46,0.49,1,static.prop.glasscontainer,0.0
+moloz yigini,2.0,-1.90..2.00,10,10,16,1.39,1,static.prop.box02,0.0
+moloz yigini,5.5,-1.90..5.50,14,14,43,0.5,1,static.prop.doghouse,0.0
+arac,2.0,-1.90..1.97,1,1,24,0.32,1,vehicle.nissan.patrol,0.0
+arac,5.5,-1.90..5.50,6,6,43,0.48,1,vehicle.seat.leon,0.0

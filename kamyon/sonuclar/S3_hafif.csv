@@ -1,0 +1,6 @@
+sinav,tohum,harita,tur,bosluk_m,vardi,carpti,yol_disi,sure_sn,yol_m,en_yakin_m,en_cok_tasma_m,sapma_p95_m,bildirim,bitis,olaylar
+1,1000,izgara,konteyner,0.81,1,0,0,103.6,461.7,,0.29,0.13,1,BITTI,yeni_rota@0 bak@30 kapali_bildirildi@33 geri@33 yeni_rota@48 BITTI@103
+1,1001,turkoglu,konteyner,1.41,1,0,0,178.9,725.1,,0.36,0.13,1,BITTI,yeni_rota@0 bak@60 kapali_bildirildi@63 geri@63 yeni_rota@118 BITTI@178
+1,1002,izgara,beton bariyer,1.22,1,0,0,143.7,432.7,,0.31,0.12,1,BITTI,yeni_rota@0 bak@18 kapali_bildirildi@21 geri@21 yeni_rota@97 BITTI@143
+1,1003,turkoglu,tugla yigini,0.95,1,0,0,131.8,467.1,,0.33,0.13,1,BITTI,yeni_rota@0 bak@46 kapali_bildirildi@49 geri@49 yeni_rota@97 BITTI@131
+1,1004,izgara,moloz,1.41,1,0,0,210.3,801.6,,0.39,0.12,1,BITTI,yeni_rota@0 bak@68 kapali_bildirildi@71 geri@71 yeni_rota@153 BITTI@210

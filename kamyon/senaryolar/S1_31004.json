@@ -1,0 +1,27 @@
+{
+ "ad": "S1_31004",
+ "asama": "S1",
+ "aciklama": "engelsiz yolculuk",
+ "harita": "harita/izgara.xodr",
+ "A": [
+  14.4056,
+  -43.1903,
+  3.1416
+ ],
+ "B": [
+  -4.4047,
+  132.9213,
+  0.0
+ ],
+ "engeller": [],
+ "arac": {
+  "uzunluk": 8.0,
+  "genislik": 2.5,
+  "dingil": 4.5,
+  "arka": 2.0,
+  "direksiyon": 0.61087
+ },
+ "sure_siniri_sn": 600,
+ "varis_yaricapi_m": 6.0,
+ "yol_disi_siniri_m": 0.5
+}

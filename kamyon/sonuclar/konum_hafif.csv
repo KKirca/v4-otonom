@@ -1,0 +1,551 @@
+sinav,ayar,asama,hata,hata_m,duzeltme,tohum,harita,vardi,carpti,yol_disi,en_cok_tasma_m,yan_hata_ort_m,yan_hata_p95_m,sure_sn,bitis,olaylar
+1,TUR1,S1,sabit,0.6,açık,2000,izgara,1,0,0,0.48,0.06,0.11,64.4,BITTI,yeni_rota@1 BITTI@64
+1,TUR1,S1,sabit,0.6,kapalı,2000,izgara,0,0,1,0.54,0.3,0.45,9.3,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2001,turkoglu,1,0,0,0.14,0.05,0.1,54.3,BITTI,yeni_rota@1 BITTI@54
+1,TUR1,S1,sabit,0.6,kapalı,2001,turkoglu,1,0,0,-0.37,0.43,0.55,52.8,BITTI,yeni_rota@0 BITTI@52
+1,TUR1,S1,sabit,0.6,açık,2002,izgara,1,0,0,0.25,0.07,0.15,84.5,BITTI,yeni_rota@1 BITTI@84
+1,TUR1,S1,sabit,0.6,kapalı,2002,izgara,1,0,0,0.34,0.4,0.5,84.9,BITTI,yeni_rota@0 BITTI@84
+1,TUR1,S1,sabit,0.6,açık,2003,turkoglu,1,0,0,0.42,0.06,0.13,52.3,BITTI,yeni_rota@1 BITTI@52
+1,TUR1,S1,sabit,0.6,kapalı,2003,turkoglu,0,0,1,0.51,0.59,0.6,10.9,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2004,izgara,1,0,0,0.19,0.05,0.14,71.8,BITTI,yeni_rota@1 BITTI@71
+1,TUR1,S1,sabit,0.6,kapalı,2004,izgara,0,0,1,0.55,0.59,0.59,1.6,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2005,turkoglu,1,0,0,0.16,0.06,0.12,41.5,BITTI,yeni_rota@1 BITTI@41
+1,TUR1,S1,sabit,0.6,kapalı,2005,turkoglu,1,0,0,0.39,0.4,0.6,39.7,BITTI,yeni_rota@0 BITTI@39
+1,TUR1,S1,sabit,0.6,açık,2006,izgara,1,0,0,0.04,0.05,0.11,64.0,BITTI,yeni_rota@1 BITTI@64
+1,TUR1,S1,sabit,0.6,kapalı,2006,izgara,0,0,1,0.5,0.44,0.55,12.7,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2007,turkoglu,1,0,0,0.35,0.05,0.16,62.8,BITTI,yeni_rota@1 BITTI@62
+1,TUR1,S1,sabit,0.6,kapalı,2007,turkoglu,1,0,0,-0.21,0.53,0.6,62.2,BITTI,yeni_rota@0 BITTI@62
+1,TUR1,S1,sabit,0.6,açık,2008,izgara,1,0,0,0.36,0.07,0.2,53.4,BITTI,yeni_rota@1 BITTI@53
+1,TUR1,S1,sabit,0.6,kapalı,2008,izgara,1,0,0,0.41,0.41,0.57,51.8,BITTI,yeni_rota@0 BITTI@51
+1,TUR1,S1,sabit,0.6,açık,2009,turkoglu,1,0,0,0.29,0.08,0.18,73.0,BITTI,yeni_rota@1 BITTI@73
+1,TUR1,S1,sabit,0.6,kapalı,2009,turkoglu,0,0,1,0.52,0.52,0.6,56.1,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2010,izgara,1,0,0,0.49,0.05,0.15,67.5,BITTI,yeni_rota@1 BITTI@67
+1,TUR1,S1,sabit,0.6,kapalı,2010,izgara,0,0,0,-0.31,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S1,sabit,0.6,açık,2011,turkoglu,1,0,0,0.15,0.08,0.16,71.7,BITTI,yeni_rota@1 BITTI@71
+1,TUR1,S1,sabit,0.6,kapalı,2011,turkoglu,1,0,0,0.27,0.34,0.49,71.5,BITTI,yeni_rota@0 BITTI@71
+1,TUR1,S1,sabit,0.6,açık,2012,izgara,1,0,0,0.21,0.05,0.13,75.0,BITTI,yeni_rota@1 BITTI@75
+1,TUR1,S1,sabit,0.6,kapalı,2012,izgara,1,0,0,0.42,0.39,0.55,74.3,BITTI,yeni_rota@0 BITTI@74
+1,TUR1,S1,sabit,0.6,açık,2013,turkoglu,1,0,0,0.22,0.09,0.26,83.7,BITTI,yeni_rota@1 BITTI@83
+1,TUR1,S1,sabit,0.6,kapalı,2013,turkoglu,1,0,0,0.33,0.33,0.57,83.4,BITTI,yeni_rota@0 BITTI@83
+1,TUR1,S1,sabit,0.6,açık,2014,izgara,1,0,0,0.27,0.05,0.1,65.2,BITTI,yeni_rota@1 BITTI@65
+1,TUR1,S1,sabit,0.6,kapalı,2014,izgara,0,0,1,0.51,0.41,0.51,9.8,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2015,turkoglu,1,0,0,0.34,0.08,0.17,77.2,BITTI,yeni_rota@1 BITTI@77
+1,TUR1,S1,sabit,0.6,kapalı,2015,turkoglu,1,0,0,-0.29,0.35,0.59,76.8,BITTI,yeni_rota@0 BITTI@76
+1,TUR1,S1,sabit,0.6,açık,2016,izgara,1,0,0,0.25,0.07,0.19,50.5,BITTI,yeni_rota@1 BITTI@50
+1,TUR1,S1,sabit,0.6,kapalı,2016,izgara,0,0,1,0.53,0.59,0.59,1.7,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2017,turkoglu,1,0,0,0.29,0.09,0.19,49.6,BITTI,yeni_rota@1 BITTI@49
+1,TUR1,S1,sabit,0.6,kapalı,2017,turkoglu,0,0,1,0.52,0.2,0.6,20.5,yol disi,yeni_rota@0
+1,TUR1,S1,sabit,0.6,açık,2018,izgara,1,0,0,0.26,0.1,0.24,58.6,BITTI,yeni_rota@1 BITTI@58
+1,TUR1,S1,sabit,0.6,kapalı,2018,izgara,1,0,0,0.19,0.37,0.51,58.1,BITTI,yeni_rota@0 BITTI@58
+1,TUR1,S1,sabit,0.6,açık,2019,turkoglu,1,0,0,0.17,0.08,0.19,69.5,BITTI,yeni_rota@1 BITTI@69
+1,TUR1,S1,sabit,0.6,kapalı,2019,turkoglu,0,0,1,0.5,0.28,0.43,9.5,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,0.6,açık,2000,izgara,1,0,0,0.44,0.06,0.14,45.4,BITTI,yeni_rota@1 gecis@11 BITTI@45
+1,TUR1,S2,sabit,0.6,kapalı,2000,izgara,0,0,1,0.53,0.33,0.55,29.8,yol disi,yeni_rota@0 gecis@10
+1,TUR1,S2,sabit,0.6,açık,2001,turkoglu,1,0,0,0.23,0.09,0.26,55.4,BITTI,yeni_rota@1 gecis@24 BITTI@55
+1,TUR1,S2,sabit,0.6,kapalı,2001,turkoglu,1,0,0,-0.01,0.49,0.59,54.2,BITTI,yeni_rota@0 gecis@23 BITTI@54
+1,TUR1,S2,sabit,0.6,açık,2002,izgara,1,0,0,0.11,0.08,0.17,85.6,BITTI,yeni_rota@1 gecis@56 BITTI@85
+1,TUR1,S2,sabit,0.6,kapalı,2002,izgara,1,0,0,0.33,0.45,0.53,85.3,BITTI,yeni_rota@0 gecis@56 BITTI@85
+1,TUR1,S2,sabit,0.6,açık,2003,turkoglu,0,0,0,0.06,0.11,0.28,40.5,YOL_YOK,yeni_rota@1 gecis@28 bak@37 kapali_bildirildi@40 acik_yol_yok@40 YOL_YOK@40
+1,TUR1,S2,sabit,0.6,kapalı,2003,turkoglu,0,0,0,0.5,0.53,0.59,63.3,YOL_YOK,yeni_rota@0 gecis@27 bak@36 biraz_geri@39 yeni_rota@46 bak@46 biraz_geri@49 yeni_rota@55 bak@60 kapali_bildirildi@63 acik_yol_yok@63 YOL_YOK@63
+1,TUR1,S2,sabit,0.6,açık,2004,izgara,1,0,0,-0.02,0.05,0.11,91.8,BITTI,yeni_rota@1 gecis@69 BITTI@91
+1,TUR1,S2,sabit,0.6,kapalı,2004,izgara,0,0,1,0.5,0.35,0.58,71.8,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,0.6,açık,2005,turkoglu,1,0,0,0.03,0.07,0.14,50.8,BITTI,yeni_rota@1 gecis@18 BITTI@50
+1,TUR1,S2,sabit,0.6,kapalı,2005,turkoglu,0,0,1,0.56,0.56,0.58,7.4,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,0.6,açık,2006,izgara,1,0,0,0.14,0.07,0.2,62.7,BITTI,yeni_rota@1 gecis@24 BITTI@62
+1,TUR1,S2,sabit,0.6,kapalı,2006,izgara,0,0,1,0.51,0.49,0.59,45.6,yol disi,yeni_rota@0 gecis@23
+1,TUR1,S2,sabit,0.6,açık,2007,turkoglu,1,0,0,0.32,0.08,0.23,79.3,BITTI,yeni_rota@1 gecis@22 BITTI@79
+1,TUR1,S2,sabit,0.6,kapalı,2007,turkoglu,0,0,1,0.5,0.41,0.5,24.6,yol disi,yeni_rota@0 gecis@21
+1,TUR1,S2,sabit,0.6,açık,2008,izgara,1,0,0,0.21,0.06,0.17,71.8,BITTI,yeni_rota@1 gecis@50 BITTI@71
+1,TUR1,S2,sabit,0.6,kapalı,2008,izgara,0,0,1,0.5,0.44,0.59,52.5,yol disi,yeni_rota@0 gecis@49
+1,TUR1,S2,sabit,0.6,açık,2009,turkoglu,1,0,0,0.41,0.09,0.27,70.1,BITTI,yeni_rota@1 gecis@26 BITTI@70
+1,TUR1,S2,sabit,0.6,kapalı,2009,turkoglu,0,0,1,0.51,0.39,0.57,28.4,yol disi,yeni_rota@0 gecis@26
+1,TUR1,S2,sabit,0.6,açık,2010,izgara,1,0,0,0.13,0.04,0.11,47.1,BITTI,yeni_rota@1 gecis@16 BITTI@47
+1,TUR1,S2,sabit,0.6,kapalı,2010,izgara,1,0,0,0.49,0.36,0.6,46.4,BITTI,yeni_rota@0 gecis@15 BITTI@46
+1,TUR1,S2,sabit,0.6,açık,2011,turkoglu,1,0,0,0.37,0.12,0.25,70.1,BITTI,yeni_rota@1 gecis@42 BITTI@70
+1,TUR1,S2,sabit,0.6,kapalı,2011,turkoglu,0,0,1,0.54,0.39,0.5,14.4,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,0.6,açık,2012,izgara,1,0,0,0.32,0.08,0.3,77.8,BITTI,yeni_rota@1 gecis@48 BITTI@77
+1,TUR1,S2,sabit,0.6,kapalı,2012,izgara,0,0,0,-0.3,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,0.6,açık,2013,turkoglu,1,0,0,0.38,0.08,0.23,61.9,BITTI,yeni_rota@1 gecis@16 BITTI@61
+1,TUR1,S2,sabit,0.6,kapalı,2013,turkoglu,0,0,1,0.5,0.23,0.58,35.9,yol disi,yeni_rota@0 gecis@15
+1,TUR1,S2,sabit,0.6,açık,2014,izgara,0,0,1,0.5,0.06,0.15,62.6,yol disi,yeni_rota@1 gecis@47
+1,TUR1,S2,sabit,0.6,kapalı,2014,izgara,0,0,1,0.51,0.36,0.53,63.6,yol disi,yeni_rota@0 gecis@46
+1,TUR1,S2,sabit,0.6,açık,2015,turkoglu,1,0,0,0.12,0.08,0.17,65.8,BITTI,yeni_rota@1 gecis@24 BITTI@65
+1,TUR1,S2,sabit,0.6,kapalı,2015,turkoglu,0,0,1,0.51,0.43,0.51,10.2,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,0.6,açık,2016,izgara,1,0,0,0.31,0.08,0.18,72.4,BITTI,yeni_rota@1 gecis@34 BITTI@72
+1,TUR1,S2,sabit,0.6,kapalı,2016,izgara,1,0,0,-0.07,0.39,0.59,71.3,BITTI,yeni_rota@0 gecis@34 BITTI@71
+1,TUR1,S2,sabit,0.6,açık,2017,turkoglu,0,0,0,0.05,0.1,0.27,53.6,YOL_YOK,yeni_rota@1 gecis@42 bak@50 kapali_bildirildi@53 acik_yol_yok@53 YOL_YOK@53
+1,TUR1,S2,sabit,0.6,kapalı,2017,turkoglu,1,0,0,0.02,0.39,0.6,66.6,BITTI,yeni_rota@0 gecis@41 BITTI@66
+1,TUR1,S2,sabit,0.6,açık,2018,izgara,1,0,0,0.34,0.1,0.22,84.5,BITTI,yeni_rota@1 gecis@10 BITTI@84
+1,TUR1,S2,sabit,0.6,kapalı,2018,izgara,0,0,1,0.52,0.3,0.45,29.9,yol disi,yeni_rota@0 gecis@9
+1,TUR1,S2,sabit,0.6,açık,2019,turkoglu,1,0,0,0.13,0.07,0.18,64.2,BITTI,yeni_rota@1 gecis@19 BITTI@64
+1,TUR1,S2,sabit,0.6,kapalı,2019,turkoglu,0,0,1,0.51,0.3,0.57,12.0,yol disi,yeni_rota@0
+1,TUR1,S3,sabit,0.6,açık,2000,izgara,1,0,0,0.38,0.06,0.16,107.5,BITTI,yeni_rota@1 bak@36 kapali_bildirildi@39 geri@39 yeni_rota@66 BITTI@107
+1,TUR1,S3,sabit,0.6,kapalı,2000,izgara,0,0,1,0.52,0.31,0.53,69.7,yol disi,yeni_rota@0 bak@35 kapali_bildirildi@38 geri@38 yeni_rota@66
+1,TUR1,S3,sabit,0.6,açık,2001,turkoglu,1,0,0,0.18,0.08,0.21,252.6,BITTI,yeni_rota@1 bak@52 kapali_bildirildi@55 geri@55 yeni_rota@183 BITTI@252
+1,TUR1,S3,sabit,0.6,kapalı,2001,turkoglu,1,0,0,0.43,0.37,0.46,254.0,BITTI,yeni_rota@0 bak@50 kapali_bildirildi@53 geri@53 yeni_rota@184 BITTI@253
+1,TUR1,S3,sabit,0.6,açık,2002,izgara,1,0,0,0.46,0.07,0.13,136.0,BITTI,yeni_rota@1 bak@22 kapali_bildirildi@25 geri@25 yeni_rota@58 BITTI@136
+1,TUR1,S3,sabit,0.6,kapalı,2002,izgara,0,0,1,0.51,0.45,0.59,62.4,yol disi,yeni_rota@0 bak@21 kapali_bildirildi@24 geri@24 yeni_rota@58
+1,TUR1,S3,sabit,0.6,açık,2003,turkoglu,1,0,0,0.16,0.08,0.19,83.7,BITTI,yeni_rota@1 bak@15 kapali_bildirildi@18 geri@18 yeni_rota@30 BITTI@83
+1,TUR1,S3,sabit,0.6,kapalı,2003,turkoglu,1,0,0,0.14,0.43,0.6,82.4,BITTI,yeni_rota@0 bak@14 kapali_bildirildi@17 geri@17 yeni_rota@29 BITTI@82
+1,TUR1,S3,sabit,0.6,açık,2004,izgara,1,0,0,0.17,0.07,0.16,134.2,BITTI,yeni_rota@1 bak@18 kapali_bildirildi@21 geri@21 yeni_rota@45 BITTI@134
+1,TUR1,S3,sabit,0.6,kapalı,2004,izgara,0,0,1,0.5,0.29,0.58,10.6,yol disi,yeni_rota@0
+1,TUR1,S3,sabit,0.6,açık,2005,turkoglu,1,0,0,0.3,0.07,0.2,172.3,BITTI,yeni_rota@1 bak@33 kapali_bildirildi@36 geri@36 yeni_rota@107 BITTI@172
+1,TUR1,S3,sabit,0.6,kapalı,2005,turkoglu,1,0,0,-0.03,0.46,0.6,173.2,BITTI,yeni_rota@0 bak@31 kapali_bildirildi@34 geri@34 yeni_rota@107 BITTI@173
+1,TUR1,S3,sabit,0.6,açık,2006,izgara,1,0,0,0.36,0.05,0.15,118.8,BITTI,yeni_rota@1 bak@15 kapali_bildirildi@18 geri@18 yeni_rota@48 BITTI@118
+1,TUR1,S3,sabit,0.6,kapalı,2006,izgara,0,0,1,0.51,0.55,0.56,20.4,yol disi,yeni_rota@0 gecis@13
+1,TUR1,S3,sabit,0.6,açık,2007,turkoglu,1,0,0,0.11,0.06,0.17,137.6,BITTI,yeni_rota@1 bak@49 kapali_bildirildi@52 geri@52 yeni_rota@87 BITTI@137
+1,TUR1,S3,sabit,0.6,kapalı,2007,turkoglu,0,0,1,0.52,0.44,0.46,3.6,yol disi,yeni_rota@0
+1,TUR1,S3,sabit,0.6,açık,2008,izgara,1,0,0,0.38,0.04,0.09,132.0,BITTI,yeni_rota@1 bak@21 kapali_bildirildi@24 geri@24 yeni_rota@56 BITTI@132
+1,TUR1,S3,sabit,0.6,kapalı,2008,izgara,0,0,1,0.51,0.46,0.52,72.3,yol disi,yeni_rota@0 bak@20 kapali_bildirildi@23 geri@23 yeni_rota@54
+1,TUR1,S3,sabit,0.6,açık,2009,turkoglu,1,0,0,0.39,0.07,0.14,158.9,BITTI,yeni_rota@1 bak@51 kapali_bildirildi@54 geri@54 yeni_rota@73 BITTI@158
+1,TUR1,S3,sabit,0.6,kapalı,2009,turkoglu,1,0,0,0.48,0.43,0.6,160.0,BITTI,yeni_rota@0 bak@51 kapali_bildirildi@54 geri@54 yeni_rota@74 BITTI@160
+1,TUR1,S2,sabit,1.0,açık,2000,izgara,1,0,0,0.27,0.1,0.26,133.0,BITTI,yeni_rota@1 bak@18 kapali_bildirildi@20 geri@20 yeni_rota@104 BITTI@133
+1,TUR1,S2,sabit,1.0,kapalı,2000,izgara,0,0,0,-0.32,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,1.0,açık,2001,turkoglu,1,0,0,0.21,0.09,0.27,54.7,BITTI,yeni_rota@1 gecis@24 BITTI@54
+1,TUR1,S2,sabit,1.0,kapalı,2001,turkoglu,0,0,0,-0.32,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,1.0,açık,2002,izgara,1,0,0,0.01,0.07,0.16,86.0,BITTI,yeni_rota@1 gecis@56 BITTI@86
+1,TUR1,S2,sabit,1.0,kapalı,2002,izgara,0,0,1,0.5,0.77,0.78,15.0,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2003,turkoglu,0,0,0,0.13,0.11,0.32,40.9,YOL_YOK,yeni_rota@1 gecis@28 bak@37 kapali_bildirildi@40 acik_yol_yok@40 YOL_YOK@40
+1,TUR1,S2,sabit,1.0,kapalı,2003,turkoglu,0,0,0,-0.32,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,1.0,açık,2004,izgara,1,0,0,0.04,0.05,0.11,92.1,BITTI,yeni_rota@1 gecis@69 BITTI@92
+1,TUR1,S2,sabit,1.0,kapalı,2004,izgara,0,0,1,0.5,0.75,0.98,42.7,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2005,turkoglu,1,0,0,0.01,0.07,0.13,50.6,BITTI,yeni_rota@1 gecis@17 BITTI@50
+1,TUR1,S2,sabit,1.0,kapalı,2005,turkoglu,0,0,1,0.51,0.91,0.92,2.9,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2006,izgara,1,0,0,0.11,0.07,0.2,62.5,BITTI,yeni_rota@1 gecis@25 BITTI@62
+1,TUR1,S2,sabit,1.0,kapalı,2006,izgara,0,0,1,0.54,0.52,0.92,11.5,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2007,turkoglu,1,0,0,0.47,0.08,0.23,79.4,BITTI,yeni_rota@1 gecis@22 BITTI@79
+1,TUR1,S2,sabit,1.0,kapalı,2007,turkoglu,0,0,1,0.5,0.67,0.71,23.5,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2008,izgara,1,0,0,0.32,0.06,0.14,72.4,BITTI,yeni_rota@1 gecis@50 BITTI@72
+1,TUR1,S2,sabit,1.0,kapalı,2008,izgara,0,0,0,-0.33,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,1.0,açık,2009,turkoglu,1,0,0,0.29,0.08,0.26,70.9,BITTI,yeni_rota@1 gecis@26 BITTI@70
+1,TUR1,S2,sabit,1.0,kapalı,2009,turkoglu,0,0,1,0.52,0.62,0.91,60.8,yol disi,yeni_rota@0 gecis@25
+1,TUR1,S2,sabit,1.0,açık,2010,izgara,1,0,0,0.18,0.04,0.1,47.9,BITTI,yeni_rota@1 gecis@17 BITTI@47
+1,TUR1,S2,sabit,1.0,kapalı,2010,izgara,0,0,1,0.51,1.0,1.0,3.5,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2011,turkoglu,1,0,0,0.42,0.12,0.27,70.3,BITTI,yeni_rota@1 gecis@42 BITTI@70
+1,TUR1,S2,sabit,1.0,kapalı,2011,turkoglu,0,0,1,0.56,0.65,0.7,13.6,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2012,izgara,1,0,0,0.16,0.09,0.3,92.1,BITTI,yeni_rota@1 BITTI@92
+1,TUR1,S2,sabit,1.0,kapalı,2012,izgara,0,0,0,-0.3,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,1.0,açık,2013,turkoglu,1,0,0,0.16,0.08,0.24,61.6,BITTI,yeni_rota@1 gecis@16 BITTI@61
+1,TUR1,S2,sabit,1.0,kapalı,2013,turkoglu,0,0,1,0.51,0.97,0.98,3.4,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,1.0,açık,2014,izgara,0,0,1,0.51,0.07,0.17,63.6,yol disi,yeni_rota@1 gecis@46
+1,TUR1,S2,sabit,1.0,kapalı,2014,izgara,0,0,1,0.52,0.61,0.89,67.2,yol disi,yeni_rota@0 gecis@46
+1,TUR1,S2,sabit,1.0,açık,2015,turkoglu,1,0,0,0.19,0.07,0.17,64.9,BITTI,yeni_rota@1 gecis@23 BITTI@64
+1,TUR1,S2,sabit,1.0,kapalı,2015,turkoglu,0,0,0,-0.32,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,1.0,açık,2016,izgara,1,0,0,0.32,0.09,0.22,72.5,BITTI,yeni_rota@1 gecis@34 BITTI@72
+1,TUR1,S2,sabit,1.0,kapalı,2016,izgara,1,0,0,0.12,0.65,0.98,71.7,BITTI,yeni_rota@0 gecis@34 BITTI@71
+1,TUR1,S2,sabit,1.0,açık,2017,turkoglu,0,0,0,0.07,0.11,0.3,53.1,YOL_YOK,yeni_rota@1 gecis@42 bak@50 kapali_bildirildi@53 acik_yol_yok@53 YOL_YOK@53
+1,TUR1,S2,sabit,1.0,kapalı,2017,turkoglu,0,0,0,-3.66,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,sabit,1.0,açık,2018,izgara,1,0,0,0.34,0.1,0.23,83.3,BITTI,yeni_rota@1 gecis@10 BITTI@83
+1,TUR1,S2,sabit,1.0,kapalı,2018,izgara,0,0,1,0.54,0.48,0.67,29.7,yol disi,yeni_rota@0 gecis@9
+1,TUR1,S2,sabit,1.0,açık,2019,turkoglu,1,0,0,0.32,0.07,0.18,64.0,BITTI,yeni_rota@1 gecis@19 BITTI@64
+1,TUR1,S2,sabit,1.0,kapalı,2019,turkoglu,0,0,1,0.51,0.43,0.77,10.7,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2000,izgara,0,0,1,0.52,0.09,0.13,9.9,yol disi,yeni_rota@1
+1,TUR1,S2,gezen,0.6,kapalı,2000,izgara,0,0,1,0.54,0.86,1.33,7.2,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2001,turkoglu,1,0,0,0.05,0.09,0.28,56.0,BITTI,yeni_rota@1 gecis@24 BITTI@56
+1,TUR1,S2,gezen,0.6,kapalı,2001,turkoglu,1,0,0,0.27,0.48,0.95,55.7,BITTI,yeni_rota@0 gecis@23 BITTI@55
+1,TUR1,S2,gezen,0.6,açık,2002,izgara,1,0,0,0.13,0.08,0.18,86.1,BITTI,yeni_rota@1 gecis@56 BITTI@86
+1,TUR1,S2,gezen,0.6,kapalı,2002,izgara,0,0,0,-0.35,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,gezen,0.6,açık,2003,turkoglu,0,0,0,0.41,0.1,0.24,136.4,YOL_YOK,yeni_rota@1 gecis@124 bak@133 kapali_bildirildi@136 acik_yol_yok@136 YOL_YOK@136
+1,TUR1,S2,gezen,0.6,kapalı,2003,turkoglu,0,0,1,0.52,0.2,0.48,29.3,yol disi,yeni_rota@0 gecis@28
+1,TUR1,S2,gezen,0.6,açık,2004,izgara,1,0,0,-0.01,0.05,0.12,91.2,BITTI,yeni_rota@1 gecis@69 BITTI@91
+1,TUR1,S2,gezen,0.6,kapalı,2004,izgara,0,0,1,0.5,0.34,0.73,15.5,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2005,turkoglu,1,0,0,0.03,0.09,0.19,51.0,BITTI,yeni_rota@1 gecis@18 BITTI@51
+1,TUR1,S2,gezen,0.6,kapalı,2005,turkoglu,0,0,1,0.51,0.18,0.72,11.2,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2006,izgara,1,0,0,0.14,0.08,0.21,61.9,BITTI,yeni_rota@1 gecis@24 BITTI@61
+1,TUR1,S2,gezen,0.6,kapalı,2006,izgara,1,0,0,0.47,0.26,0.57,61.1,BITTI,yeni_rota@0 gecis@24 BITTI@61
+1,TUR1,S2,gezen,0.6,açık,2007,turkoglu,1,0,0,0.47,0.08,0.23,79.8,BITTI,yeni_rota@1 gecis@22 BITTI@79
+1,TUR1,S2,gezen,0.6,kapalı,2007,turkoglu,0,0,0,-0.02,0.47,1.11,37.6,YOL_YOK,yeni_rota@0 gecis@22 bak@33 biraz_geri@36 geride_engel@37 acik_yol_yok@37 YOL_YOK@37
+1,TUR1,S2,gezen,0.6,açık,2008,izgara,1,0,0,0.42,0.05,0.15,72.4,BITTI,yeni_rota@1 gecis@50 BITTI@72
+1,TUR1,S2,gezen,0.6,kapalı,2008,izgara,1,0,0,0.16,0.55,1.38,72.4,BITTI,yeni_rota@0 gecis@56 BITTI@72
+1,TUR1,S2,gezen,0.6,açık,2009,turkoglu,1,0,0,0.25,0.08,0.23,85.8,BITTI,yeni_rota@1 gecis@26 bak@40 biraz_geri@43 yeni_rota@50 gecis@50 BITTI@85
+1,TUR1,S2,gezen,0.6,kapalı,2009,turkoglu,0,0,1,0.5,0.31,0.7,9.3,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2010,izgara,1,0,0,0.29,0.03,0.13,48.9,BITTI,yeni_rota@1 gecis@17 BITTI@48
+1,TUR1,S2,gezen,0.6,kapalı,2010,izgara,0,0,0,-0.32,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,gezen,0.6,açık,2011,turkoglu,1,0,0,0.5,0.13,0.28,71.0,BITTI,yeni_rota@1 gecis@43 BITTI@70
+1,TUR1,S2,gezen,0.6,kapalı,2011,turkoglu,0,0,1,0.51,0.53,0.75,15.1,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2012,izgara,1,0,0,0.46,0.08,0.28,76.7,BITTI,yeni_rota@1 gecis@47 BITTI@76
+1,TUR1,S2,gezen,0.6,kapalı,2012,izgara,0,0,1,0.5,0.3,0.66,24.9,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2013,turkoglu,1,0,0,0.34,0.08,0.23,60.9,BITTI,yeni_rota@1 gecis@15 BITTI@60
+1,TUR1,S2,gezen,0.6,kapalı,2013,turkoglu,0,0,1,0.53,0.63,0.89,4.4,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2014,izgara,1,0,0,0.41,0.05,0.15,70.8,BITTI,yeni_rota@1 gecis@46 BITTI@70
+1,TUR1,S2,gezen,0.6,kapalı,2014,izgara,1,0,0,0.13,0.22,0.55,70.0,BITTI,yeni_rota@0 gecis@46 BITTI@70
+1,TUR1,S2,gezen,0.6,açık,2015,turkoglu,1,0,0,0.14,0.08,0.19,64.9,BITTI,yeni_rota@1 gecis@24 BITTI@64
+1,TUR1,S2,gezen,0.6,kapalı,2015,turkoglu,0,0,1,0.52,0.71,0.85,3.1,yol disi,yeni_rota@0
+1,TUR1,S2,gezen,0.6,açık,2016,izgara,0,0,1,0.51,0.07,0.2,28.2,yol disi,yeni_rota@1
+1,TUR1,S2,gezen,0.6,kapalı,2016,izgara,0,0,0,-0.31,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,gezen,0.6,açık,2017,turkoglu,0,0,0,0.11,0.1,0.2,52.9,YOL_YOK,yeni_rota@1 gecis@42 bak@49 kapali_bildirildi@52 acik_yol_yok@52 YOL_YOK@52
+1,TUR1,S2,gezen,0.6,kapalı,2017,turkoglu,0,0,0,-3.66,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+1,TUR1,S2,gezen,0.6,açık,2018,izgara,1,0,0,0.25,0.11,0.26,84.2,BITTI,yeni_rota@1 gecis@10 BITTI@84
+1,TUR1,S2,gezen,0.6,kapalı,2018,izgara,0,0,0,0.29,0.43,0.65,18.2,YOL_YOK,yeni_rota@0 bak@15 kapali_bildirildi@18 acik_yol_yok@18 YOL_YOK@18
+1,TUR1,S2,gezen,0.6,açık,2019,turkoglu,1,0,0,0.42,0.08,0.21,64.8,BITTI,yeni_rota@1 gecis@19 BITTI@64
+1,TUR1,S2,gezen,0.6,kapalı,2019,turkoglu,0,0,1,0.52,1.24,1.36,3.2,yol disi,yeni_rota@0
+1,TUR1,S2,sabit,0.0,açık,2000,izgara,1,0,0,0.49,0.1,0.25,130.4,BITTI,yeni_rota@1 bak@17 kapali_bildirildi@20 geri@20 yeni_rota@102 BITTI@130
+1,TUR1,S2,sabit,0.0,kapalı,2000,izgara,1,0,0,0.39,0.0,0.0,44.9,BITTI,yeni_rota@0 gecis@10 BITTI@44
+1,TUR1,S2,sabit,0.0,açık,2001,turkoglu,1,0,0,0.17,0.1,0.29,54.7,BITTI,yeni_rota@1 gecis@24 BITTI@54
+1,TUR1,S2,sabit,0.0,kapalı,2001,turkoglu,1,0,0,0.15,0.0,0.0,54.9,BITTI,yeni_rota@0 gecis@23 BITTI@54
+1,TUR1,S2,sabit,0.0,açık,2002,izgara,1,0,0,0.07,0.08,0.18,85.1,BITTI,yeni_rota@1 gecis@55 BITTI@85
+1,TUR1,S2,sabit,0.0,kapalı,2002,izgara,1,0,0,-0.04,0.0,0.0,85.1,BITTI,yeni_rota@0 gecis@55 BITTI@85
+1,TUR1,S2,sabit,0.0,açık,2003,turkoglu,0,0,0,0.32,0.12,0.29,45.3,YOL_YOK,yeni_rota@1 gecis@29 bak@42 kapali_bildirildi@45 acik_yol_yok@45 YOL_YOK@45
+1,TUR1,S2,sabit,0.0,kapalı,2003,turkoglu,0,0,0,0.34,0.0,0.0,49.6,YOL_YOK,yeni_rota@0 gecis@28 bak@37 biraz_geri@40 yeni_rota@46 bak@46 kapali_bildirildi@49 acik_yol_yok@49 YOL_YOK@49
+1,TUR1,S2,sabit,0.0,açık,2004,izgara,1,0,0,0.01,0.05,0.12,90.4,BITTI,yeni_rota@1 gecis@68 BITTI@90
+1,TUR1,S2,sabit,0.0,kapalı,2004,izgara,1,0,0,-0.0,0.0,0.0,90.0,BITTI,yeni_rota@0 gecis@68 BITTI@90
+1,TUR1,S2,sabit,0.0,açık,2005,turkoglu,1,0,0,-0.01,0.08,0.13,51.3,BITTI,yeni_rota@1 gecis@17 BITTI@51
+1,TUR1,S2,sabit,0.0,kapalı,2005,turkoglu,1,0,0,-0.02,0.0,0.0,50.1,BITTI,yeni_rota@0 gecis@17 BITTI@50
+1,TUR1,S2,sabit,0.0,açık,2006,izgara,1,0,0,0.32,0.08,0.19,61.8,BITTI,yeni_rota@1 gecis@24 BITTI@61
+1,TUR1,S2,sabit,0.0,kapalı,2006,izgara,1,0,0,0.15,0.0,0.0,61.4,BITTI,yeni_rota@0 gecis@23 BITTI@61
+1,TUR1,S2,sabit,0.0,açık,2007,turkoglu,1,0,0,0.17,0.07,0.19,78.1,BITTI,yeni_rota@1 gecis@22 BITTI@78
+1,TUR1,S2,sabit,0.0,kapalı,2007,turkoglu,1,0,0,0.29,0.0,0.0,77.3,BITTI,yeni_rota@0 gecis@21 BITTI@77
+1,TUR1,S2,sabit,0.0,açık,2008,izgara,1,0,0,0.19,0.07,0.16,71.9,BITTI,yeni_rota@1 gecis@50 BITTI@71
+1,TUR1,S2,sabit,0.0,kapalı,2008,izgara,1,0,0,0.1,0.0,0.0,71.4,BITTI,yeni_rota@0 gecis@49 BITTI@71
+1,TUR1,S2,sabit,0.0,açık,2009,turkoglu,1,0,0,0.29,0.09,0.26,74.0,BITTI,yeni_rota@1 gecis@27 BITTI@74
+1,TUR1,S2,sabit,0.0,kapalı,2009,turkoglu,1,0,0,0.06,0.0,0.0,72.8,BITTI,yeni_rota@0 gecis@26 BITTI@72
+1,TUR1,S2,sabit,0.0,açık,2010,izgara,1,0,0,0.08,0.04,0.12,47.8,BITTI,yeni_rota@1 gecis@17 BITTI@47
+1,TUR1,S2,sabit,0.0,kapalı,2010,izgara,1,0,0,0.17,0.0,0.0,48.1,BITTI,yeni_rota@0 gecis@16 BITTI@48
+1,TUR1,S2,sabit,0.0,açık,2011,turkoglu,1,0,0,0.39,0.12,0.27,70.5,BITTI,yeni_rota@1 gecis@42 BITTI@70
+1,TUR1,S2,sabit,0.0,kapalı,2011,turkoglu,1,0,0,0.37,0.0,0.0,70.1,BITTI,yeni_rota@0 gecis@42 BITTI@70
+1,TUR1,S2,sabit,0.0,açık,2012,izgara,1,0,0,0.31,0.09,0.27,76.7,BITTI,yeni_rota@1 gecis@47 BITTI@76
+1,TUR1,S2,sabit,0.0,kapalı,2012,izgara,1,0,0,0.39,0.0,0.0,75.3,BITTI,yeni_rota@0 gecis@46 BITTI@75
+1,TUR1,S2,sabit,0.0,açık,2013,turkoglu,1,0,0,0.19,0.08,0.25,61.3,BITTI,yeni_rota@1 gecis@16 BITTI@61
+1,TUR1,S2,sabit,0.0,kapalı,2013,turkoglu,1,0,0,0.38,0.0,0.0,60.3,BITTI,yeni_rota@0 gecis@15 BITTI@60
+1,TUR1,S2,sabit,0.0,açık,2014,izgara,0,0,1,0.54,0.07,0.15,62.1,yol disi,yeni_rota@1 gecis@46
+1,TUR1,S2,sabit,0.0,kapalı,2014,izgara,1,0,0,0.15,0.0,0.0,70.6,BITTI,yeni_rota@0 gecis@46 BITTI@70
+1,TUR1,S2,sabit,0.0,açık,2015,turkoglu,1,0,0,0.2,0.07,0.17,65.4,BITTI,yeni_rota@1 gecis@23 BITTI@65
+1,TUR1,S2,sabit,0.0,kapalı,2015,turkoglu,1,0,0,0.13,0.0,0.0,65.5,BITTI,yeni_rota@0 gecis@24 BITTI@65
+1,TUR1,S2,sabit,0.0,açık,2016,izgara,0,0,1,0.51,0.08,0.21,28.2,yol disi,yeni_rota@1
+1,TUR1,S2,sabit,0.0,kapalı,2016,izgara,1,0,0,0.48,0.0,0.0,71.8,BITTI,yeni_rota@0 gecis@34 BITTI@71
+1,TUR1,S2,sabit,0.0,açık,2017,turkoglu,0,0,0,0.21,0.1,0.26,53.2,YOL_YOK,yeni_rota@1 gecis@42 bak@50 kapali_bildirildi@53 acik_yol_yok@53 YOL_YOK@53
+1,TUR1,S2,sabit,0.0,kapalı,2017,turkoglu,1,0,0,0.16,0.0,0.0,64.9,BITTI,yeni_rota@0 gecis@41 BITTI@64
+1,TUR1,S2,sabit,0.0,açık,2018,izgara,1,0,0,0.32,0.1,0.25,83.4,BITTI,yeni_rota@1 gecis@10 BITTI@83
+1,TUR1,S2,sabit,0.0,kapalı,2018,izgara,1,0,0,0.14,0.0,0.0,82.7,BITTI,yeni_rota@0 gecis@9 BITTI@82
+1,TUR1,S2,sabit,0.0,açık,2019,turkoglu,1,0,0,0.14,0.07,0.17,64.1,BITTI,yeni_rota@1 gecis@19 BITTI@64
+1,TUR1,S2,sabit,0.0,kapalı,2019,turkoglu,1,0,0,0.13,0.0,0.0,63.5,BITTI,yeni_rota@0 gecis@18 BITTI@63
+2,TUR2,S1,sabit,0.6,açık,3000,izgara,1,0,0,0.23,0.06,0.17,87.3,BITTI,yeni_rota@1 BITTI@87
+2,TUR2,S1,sabit,0.6,açık,3001,turkoglu,1,0,0,0.06,0.07,0.18,79.7,BITTI,yeni_rota@1 BITTI@79
+2,TUR2,S1,sabit,0.6,açık,3002,izgara,1,0,0,0.1,0.05,0.12,47.7,BITTI,yeni_rota@1 BITTI@47
+2,TUR2,S1,sabit,0.6,açık,3003,turkoglu,1,0,0,0.14,0.05,0.09,43.8,BITTI,yeni_rota@1 BITTI@43
+2,TUR2,S1,sabit,0.6,açık,3004,izgara,1,0,0,0.16,0.05,0.14,65.0,BITTI,yeni_rota@1 BITTI@65
+2,TUR2,S1,sabit,0.6,açık,3005,turkoglu,1,0,0,0.14,0.07,0.22,76.8,BITTI,yeni_rota@1 BITTI@76
+2,TUR2,S1,sabit,0.6,açık,3006,izgara,1,0,0,0.22,0.06,0.17,69.3,BITTI,yeni_rota@1 BITTI@69
+2,TUR2,S1,sabit,0.6,açık,3007,turkoglu,1,0,0,0.31,0.1,0.25,63.9,BITTI,yeni_rota@1 BITTI@63
+2,TUR2,S1,sabit,0.6,açık,3008,izgara,1,0,0,0.16,0.05,0.17,60.6,BITTI,yeni_rota@1 BITTI@60
+2,TUR2,S1,sabit,0.6,açık,3009,turkoglu,1,0,0,0.13,0.08,0.2,69.0,BITTI,yeni_rota@1 BITTI@69
+2,TUR2,S1,sabit,0.6,açık,3010,izgara,1,0,0,0.12,0.06,0.14,56.9,BITTI,yeni_rota@1 BITTI@56
+2,TUR2,S1,sabit,0.6,açık,3011,turkoglu,1,0,0,0.12,0.05,0.13,81.4,BITTI,yeni_rota@1 BITTI@81
+2,TUR2,S1,sabit,0.6,açık,3012,izgara,1,0,0,-0.03,0.07,0.16,60.7,BITTI,yeni_rota@1 BITTI@60
+2,TUR2,S1,sabit,0.6,açık,3013,turkoglu,1,0,0,0.15,0.07,0.16,68.9,BITTI,yeni_rota@1 BITTI@68
+2,TUR2,S1,sabit,0.6,açık,3014,izgara,1,0,0,0.01,0.05,0.13,65.5,BITTI,yeni_rota@1 BITTI@65
+2,TUR2,S1,sabit,0.6,açık,3015,turkoglu,1,0,0,0.26,0.09,0.21,93.7,BITTI,yeni_rota@1 BITTI@93
+2,TUR2,S1,sabit,0.6,açık,3016,izgara,1,0,0,0.16,0.06,0.18,64.6,BITTI,yeni_rota@1 BITTI@64
+2,TUR2,S1,sabit,0.6,açık,3017,turkoglu,1,0,0,0.15,0.05,0.1,45.9,BITTI,yeni_rota@1 BITTI@45
+2,TUR2,S1,sabit,0.6,açık,3018,izgara,1,0,0,0.39,0.09,0.2,99.4,BITTI,yeni_rota@1 BITTI@99
+2,TUR2,S1,sabit,0.6,açık,3019,turkoglu,1,0,0,0.05,0.05,0.11,85.5,BITTI,yeni_rota@1 BITTI@85
+2,TUR2,S2,sabit,0.6,açık,3000,izgara,1,0,0,0.4,0.08,0.2,77.7,BITTI,yeni_rota@1 gecis@12 BITTI@77
+2,TUR2,S2,sabit,0.6,açık,3001,turkoglu,1,0,0,0.13,0.05,0.11,71.4,BITTI,yeni_rota@1 gecis@30 BITTI@71
+2,TUR2,S2,sabit,0.6,açık,3002,izgara,1,0,0,-0.0,0.04,0.11,67.9,BITTI,yeni_rota@1 gecis@17 bak@27 biraz_geri@30 yeni_rota@36 gecis@36 BITTI@67
+2,TUR2,S2,sabit,0.6,açık,3003,turkoglu,1,0,0,0.12,0.09,0.21,96.6,BITTI,yeni_rota@1 gecis@68 BITTI@96
+2,TUR2,S2,sabit,0.6,açık,3004,izgara,1,0,0,0.13,0.07,0.17,50.2,BITTI,yeni_rota@1 gecis@1 BITTI@50
+2,TUR2,S2,sabit,0.6,açık,3005,turkoglu,1,0,0,0.1,0.09,0.45,62.1,BITTI,yeni_rota@1 gecis@26 BITTI@62
+2,TUR2,S2,sabit,0.6,açık,3006,izgara,1,0,0,0.15,0.05,0.11,44.7,BITTI,yeni_rota@1 gecis@10 BITTI@44
+2,TUR2,S2,sabit,0.6,açık,3007,turkoglu,1,0,0,0.18,0.08,0.28,60.5,BITTI,yeni_rota@1 gecis@15 BITTI@60
+2,TUR2,S2,sabit,0.6,açık,3008,izgara,1,0,0,0.18,0.07,0.17,81.1,BITTI,yeni_rota@1 gecis@14 BITTI@81
+2,TUR2,S2,sabit,0.6,açık,3009,turkoglu,1,0,0,0.17,0.07,0.13,43.4,BITTI,yeni_rota@1 gecis@11 BITTI@43
+2,TUR2,S2,sabit,0.6,açık,3010,izgara,1,0,0,0.28,0.05,0.14,69.9,BITTI,yeni_rota@1 gecis@41 BITTI@69
+2,TUR2,S2,sabit,0.6,açık,3011,turkoglu,1,0,0,0.15,0.04,0.08,70.2,BITTI,yeni_rota@1 gecis@1 BITTI@70
+2,TUR2,S2,sabit,0.6,açık,3012,izgara,1,0,0,0.2,0.08,0.18,69.1,BITTI,yeni_rota@1 gecis@47 BITTI@69
+2,TUR2,S2,sabit,0.6,açık,3013,turkoglu,1,0,0,-0.02,0.09,0.19,87.9,BITTI,yeni_rota@1 gecis@1 BITTI@87
+2,TUR2,S2,sabit,0.6,açık,3014,izgara,1,0,0,-0.05,0.08,0.23,46.6,BITTI,yeni_rota@1 gecis@17 BITTI@46
+2,TUR2,S2,sabit,0.6,açık,3015,turkoglu,1,0,0,0.12,0.08,0.19,84.4,BITTI,yeni_rota@1 gecis@33 BITTI@84
+2,TUR2,S2,sabit,0.6,açık,3016,izgara,1,0,0,0.14,0.07,0.12,46.5,BITTI,yeni_rota@1 gecis@10 BITTI@46
+2,TUR2,S2,sabit,0.6,açık,3017,turkoglu,1,0,0,0.24,0.09,0.3,91.5,BITTI,yeni_rota@1 gecis@57 BITTI@91
+2,TUR2,S2,sabit,0.6,açık,3018,izgara,1,0,0,0.18,0.06,0.14,75.8,BITTI,yeni_rota@1 gecis@13 BITTI@75
+2,TUR2,S2,sabit,0.6,açık,3019,turkoglu,0,0,0,0.06,0.04,0.12,45.2,YOL_YOK,yeni_rota@1 gecis@8 bak@13 biraz_geri@16 yeni_rota@22 bak@28 biraz_geri@31 yeni_rota@37 bak@42 kapali_bildirildi@45 acik_yol_yok@45 YOL_YOK@45
+2,TUR2,S3,sabit,0.6,açık,3000,izgara,1,0,0,0.13,0.07,0.15,72.5,BITTI,yeni_rota@1 BITTI@72
+2,TUR2,S3,sabit,0.6,açık,3001,turkoglu,1,0,0,0.15,0.08,0.18,120.7,BITTI,yeni_rota@1 bak@27 kapali_bildirildi@30 geri@30 yeni_rota@53 BITTI@120
+2,TUR2,S3,sabit,0.6,açık,3002,izgara,1,0,0,0.4,0.07,0.18,144.8,BITTI,yeni_rota@1 bak@63 kapali_bildirildi@66 geri@66 yeni_rota@99 BITTI@144
+2,TUR2,S3,sabit,0.6,açık,3003,turkoglu,0,0,1,0.55,0.06,0.18,132.3,yol disi,yeni_rota@1 bak@62 kapali_bildirildi@65 geri@65 yeni_rota@128
+2,TUR2,S3,sabit,0.6,açık,3004,izgara,1,0,0,0.12,0.06,0.13,168.2,BITTI,yeni_rota@1 bak@67 kapali_bildirildi@70 geri@70 yeni_rota@109 BITTI@168
+2,TUR2,S3,sabit,0.6,açık,3005,turkoglu,1,0,0,0.3,0.07,0.18,215.2,BITTI,yeni_rota@1 bak@66 kapali_bildirildi@69 geri@69 yeni_rota@138 BITTI@215
+2,TUR2,S3,sabit,0.6,açık,3006,izgara,1,0,0,0.28,0.06,0.15,130.5,BITTI,yeni_rota@1 bak@52 kapali_bildirildi@56 geri@56 yeni_rota@85 BITTI@130
+2,TUR2,S3,sabit,0.6,açık,3007,turkoglu,1,0,0,0.28,0.07,0.16,110.1,BITTI,yeni_rota@1 bak@33 kapali_bildirildi@36 geri@36 yeni_rota@42 BITTI@110
+2,TUR2,S3,sabit,0.6,açık,3008,izgara,1,0,0,0.33,0.08,0.14,84.4,BITTI,yeni_rota@1 bak@23 kapali_bildirildi@26 geri@26 yeni_rota@41 BITTI@84
+2,TUR2,S3,sabit,0.6,açık,3009,turkoglu,1,0,0,0.35,0.07,0.17,107.1,BITTI,yeni_rota@1 bak@44 kapali_bildirildi@48 geri@48 yeni_rota@72 BITTI@107
+2,TUR2,S2,sabit,1.0,açık,3000,izgara,1,0,0,0.24,0.08,0.17,78.8,BITTI,yeni_rota@1 gecis@12 BITTI@78
+2,TUR2,S2,sabit,1.0,açık,3001,turkoglu,1,0,0,0.07,0.05,0.11,72.0,BITTI,yeni_rota@1 gecis@29 BITTI@72
+2,TUR2,S2,sabit,1.0,açık,3002,izgara,1,0,0,0.0,0.04,0.12,67.8,BITTI,yeni_rota@1 gecis@17 bak@27 biraz_geri@30 yeni_rota@36 gecis@36 BITTI@67
+2,TUR2,S2,sabit,1.0,açık,3003,turkoglu,1,0,0,0.13,0.09,0.2,96.8,BITTI,yeni_rota@1 gecis@68 BITTI@96
+2,TUR2,S2,sabit,1.0,açık,3004,izgara,1,0,0,0.09,0.06,0.14,86.6,BITTI,yeni_rota@1 bak@8 kapali_bildirildi@11 geri@11 yeni_rota@41 BITTI@86
+2,TUR2,S2,sabit,1.0,açık,3005,turkoglu,1,0,0,0.11,0.09,0.43,69.2,BITTI,yeni_rota@1 gecis@27 BITTI@69
+2,TUR2,S2,sabit,1.0,açık,3006,izgara,1,0,0,0.19,0.04,0.11,45.1,BITTI,yeni_rota@1 gecis@10 BITTI@45
+2,TUR2,S2,sabit,1.0,açık,3007,turkoglu,1,0,0,0.18,0.07,0.26,64.1,BITTI,yeni_rota@1 gecis@15 BITTI@64
+2,TUR2,S2,sabit,1.0,açık,3008,izgara,1,0,0,0.15,0.07,0.19,81.2,BITTI,yeni_rota@1 gecis@14 BITTI@81
+2,TUR2,S2,sabit,1.0,açık,3009,turkoglu,1,0,0,0.12,0.07,0.13,43.6,BITTI,yeni_rota@1 gecis@11 BITTI@43
+2,TUR2,S2,sabit,1.0,açık,3010,izgara,1,0,0,0.33,0.05,0.15,68.2,BITTI,yeni_rota@1 gecis@40 BITTI@68
+2,TUR2,S2,sabit,1.0,açık,3011,turkoglu,1,0,0,0.15,0.06,0.22,69.8,BITTI,yeni_rota@1 gecis@1 BITTI@69
+2,TUR2,S2,sabit,1.0,açık,3012,izgara,1,0,0,0.42,0.09,0.24,67.3,BITTI,yeni_rota@1 gecis@45 BITTI@67
+2,TUR2,S2,sabit,1.0,açık,3013,turkoglu,1,0,0,0.15,0.09,0.21,89.5,BITTI,yeni_rota@1 gecis@1 BITTI@89
+2,TUR2,S2,sabit,1.0,açık,3014,izgara,1,0,0,0.19,0.08,0.21,62.6,BITTI,yeni_rota@1 gecis@17 son_an_freni@28 bak@28 biraz_geri@32 yeni_rota@39 gecis@39 BITTI@62
+2,TUR2,S2,sabit,1.0,açık,3015,turkoglu,1,0,0,0.14,0.09,0.21,83.5,BITTI,yeni_rota@1 gecis@33 BITTI@83
+2,TUR2,S2,sabit,1.0,açık,3016,izgara,1,0,0,0.23,0.08,0.16,46.3,BITTI,yeni_rota@1 gecis@10 BITTI@46
+2,TUR2,S2,sabit,1.0,açık,3017,turkoglu,1,0,0,0.27,0.09,0.31,92.5,BITTI,yeni_rota@1 gecis@55 BITTI@92
+2,TUR2,S2,sabit,1.0,açık,3018,izgara,1,0,0,0.09,0.07,0.17,75.6,BITTI,yeni_rota@1 gecis@13 BITTI@75
+2,TUR2,S2,sabit,1.0,açık,3019,turkoglu,1,0,0,0.18,0.05,0.1,47.5,BITTI,yeni_rota@1 gecis@9 son_an_freni@14 son_an_freni@14 BITTI@47
+2,TUR2,S2,gezen,0.6,açık,3000,izgara,1,0,0,0.41,0.09,0.18,78.7,BITTI,yeni_rota@1 gecis@12 BITTI@78
+2,TUR2,S2,gezen,0.6,açık,3001,turkoglu,1,0,0,0.11,0.05,0.11,71.2,BITTI,yeni_rota@1 gecis@28 BITTI@71
+2,TUR2,S2,gezen,0.6,açık,3002,izgara,1,0,0,-0.05,0.04,0.12,68.7,BITTI,yeni_rota@1 gecis@18 bak@28 biraz_geri@30 yeni_rota@37 gecis@37 BITTI@68
+2,TUR2,S2,gezen,0.6,açık,3003,turkoglu,1,0,0,0.14,0.09,0.24,95.1,BITTI,yeni_rota@1 gecis@67 BITTI@95
+2,TUR2,S2,gezen,0.6,açık,3004,izgara,1,0,0,0.05,0.06,0.16,85.5,BITTI,yeni_rota@1 bak@8 kapali_bildirildi@11 geri@11 yeni_rota@40 BITTI@85
+2,TUR2,S2,gezen,0.6,açık,3005,turkoglu,1,0,0,0.03,0.1,0.47,65.3,BITTI,yeni_rota@1 gecis@28 BITTI@65
+2,TUR2,S2,gezen,0.6,açık,3006,izgara,1,0,0,0.21,0.05,0.11,43.7,BITTI,yeni_rota@1 gecis@10 BITTI@43
+2,TUR2,S2,gezen,0.6,açık,3007,turkoglu,0,0,0,0.09,0.07,0.14,26.1,YOL_YOK,yeni_rota@1 bak@23 kapali_bildirildi@26 acik_yol_yok@26 YOL_YOK@26
+2,TUR2,S2,gezen,0.6,açık,3008,izgara,1,0,0,0.15,0.07,0.18,78.4,BITTI,yeni_rota@1 gecis@14 BITTI@78
+2,TUR2,S2,gezen,0.6,açık,3009,turkoglu,1,0,0,0.16,0.08,0.15,45.5,BITTI,yeni_rota@1 gecis@11 BITTI@45
+2,TUR2,S2,gezen,0.6,açık,3010,izgara,1,0,0,0.12,0.06,0.16,68.0,BITTI,yeni_rota@1 gecis@40 BITTI@68
+2,TUR2,S2,gezen,0.6,açık,3011,turkoglu,1,0,0,0.13,0.05,0.11,72.5,BITTI,yeni_rota@1 gecis@1 BITTI@72
+2,TUR2,S2,gezen,0.6,açık,3012,izgara,1,0,0,0.3,0.08,0.13,67.5,BITTI,yeni_rota@1 gecis@45 BITTI@67
+2,TUR2,S2,gezen,0.6,açık,3013,turkoglu,1,0,0,0.16,0.09,0.16,87.1,BITTI,yeni_rota@1 gecis@1 BITTI@87
+2,TUR2,S2,gezen,0.6,açık,3014,izgara,1,0,0,-0.02,0.07,0.21,60.2,BITTI,yeni_rota@1 gecis@16 bak@25 biraz_geri@28 yeni_rota@34 gecis@34 BITTI@60
+2,TUR2,S2,gezen,0.6,açık,3015,turkoglu,1,0,0,0.17,0.09,0.21,84.0,BITTI,yeni_rota@1 gecis@33 BITTI@84
+2,TUR2,S2,gezen,0.6,açık,3016,izgara,1,0,0,0.2,0.09,0.23,44.3,BITTI,yeni_rota@1 gecis@10 BITTI@44
+2,TUR2,S2,gezen,0.6,açık,3017,turkoglu,0,0,1,0.51,0.08,0.23,83.9,yol disi,yeni_rota@1 gecis@56
+2,TUR2,S2,gezen,0.6,açık,3018,izgara,1,0,0,0.08,0.06,0.15,76.5,BITTI,yeni_rota@1 gecis@13 BITTI@76
+2,TUR2,S2,gezen,0.6,açık,3019,turkoglu,0,0,0,0.06,0.04,0.1,45.2,YOL_YOK,yeni_rota@1 gecis@9 bak@13 biraz_geri@16 yeni_rota@22 bak@28 biraz_geri@31 yeni_rota@37 bak@42 kapali_bildirildi@45 acik_yol_yok@45 YOL_YOK@45
+2,TUR2,S2,sabit,0.0,açık,3000,izgara,1,0,0,0.28,0.08,0.2,77.1,BITTI,yeni_rota@1 gecis@12 BITTI@77
+2,TUR2,S2,sabit,0.0,açık,3001,turkoglu,1,0,0,0.12,0.05,0.11,73.0,BITTI,yeni_rota@1 gecis@30 BITTI@73
+2,TUR2,S2,sabit,0.0,açık,3002,izgara,1,0,0,-0.08,0.05,0.13,59.7,BITTI,yeni_rota@1 gecis@19 bak@28 gecis@31 BITTI@59
+2,TUR2,S2,sabit,0.0,açık,3003,turkoglu,1,0,0,0.14,0.09,0.19,101.2,BITTI,yeni_rota@1 gecis@67 BITTI@101
+2,TUR2,S2,sabit,0.0,açık,3004,izgara,1,0,0,0.33,0.06,0.15,87.6,BITTI,yeni_rota@1 bak@8 kapali_bildirildi@11 geri@11 yeni_rota@41 BITTI@87
+2,TUR2,S2,sabit,0.0,açık,3005,turkoglu,1,0,0,0.02,0.1,0.5,63.1,BITTI,yeni_rota@1 gecis@27 BITTI@63
+2,TUR2,S2,sabit,0.0,açık,3006,izgara,1,0,0,0.06,0.05,0.13,45.5,BITTI,yeni_rota@1 gecis@10 BITTI@45
+2,TUR2,S2,sabit,0.0,açık,3007,turkoglu,1,0,0,0.26,0.08,0.27,71.0,BITTI,yeni_rota@1 gecis@16 BITTI@71
+2,TUR2,S2,sabit,0.0,açık,3008,izgara,1,0,0,0.21,0.07,0.19,79.5,BITTI,yeni_rota@1 gecis@14 BITTI@79
+2,TUR2,S2,sabit,0.0,açık,3009,turkoglu,1,0,0,0.1,0.07,0.13,44.1,BITTI,yeni_rota@1 gecis@11 BITTI@44
+2,TUR2,S2,sabit,0.0,açık,3010,izgara,1,0,0,0.16,0.06,0.13,68.8,BITTI,yeni_rota@1 gecis@41 BITTI@68
+2,TUR2,S2,sabit,0.0,açık,3011,turkoglu,1,0,0,0.15,0.04,0.08,70.8,BITTI,yeni_rota@1 gecis@1 BITTI@70
+2,TUR2,S2,sabit,0.0,açık,3012,izgara,1,0,0,0.38,0.08,0.21,69.7,BITTI,yeni_rota@1 gecis@45 BITTI@69
+2,TUR2,S2,sabit,0.0,açık,3013,turkoglu,1,0,0,-0.02,0.08,0.17,87.9,BITTI,yeni_rota@1 gecis@1 BITTI@87
+2,TUR2,S2,sabit,0.0,açık,3014,izgara,1,0,0,0.05,0.09,0.22,46.8,BITTI,yeni_rota@1 gecis@17 BITTI@46
+2,TUR2,S2,sabit,0.0,açık,3015,turkoglu,1,0,0,0.13,0.09,0.2,83.9,BITTI,yeni_rota@1 gecis@33 BITTI@83
+2,TUR2,S2,sabit,0.0,açık,3016,izgara,1,0,0,0.19,0.07,0.15,44.1,BITTI,yeni_rota@1 gecis@10 BITTI@44
+2,TUR2,S2,sabit,0.0,açık,3017,turkoglu,1,0,0,0.22,0.09,0.3,93.4,BITTI,yeni_rota@1 gecis@56 BITTI@93
+2,TUR2,S2,sabit,0.0,açık,3018,izgara,1,0,0,0.14,0.06,0.16,75.1,BITTI,yeni_rota@1 gecis@13 BITTI@75
+2,TUR2,S2,sabit,0.0,açık,3019,turkoglu,1,0,0,0.18,0.04,0.1,75.3,BITTI,yeni_rota@1 gecis@8 bak@13 biraz_geri@16 yeni_rota@22 bak@27 biraz_geri@30 yeni_rota@37 gecis@37 BITTI@75
+3,TUR2,S1,sabit,0.6,açık,4000,izgara,1,0,0,0.19,0.06,0.15,57.2,BITTI,yeni_rota@1 BITTI@57
+3,TUR2,S1,sabit,0.6,kapalı,4000,izgara,1,0,0,0.45,0.45,0.59,83.6,BITTI,yeni_rota@0 BITTI@83
+3,TUR2,S1,sabit,0.6,açık,4001,turkoglu,1,0,0,0.22,0.11,0.25,44.1,BITTI,yeni_rota@1 BITTI@44
+3,TUR2,S1,sabit,0.6,kapalı,4001,turkoglu,0,0,1,0.59,0.32,0.59,35.6,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4002,izgara,1,0,0,0.25,0.12,0.37,65.5,BITTI,yeni_rota@1 BITTI@65
+3,TUR2,S1,sabit,0.6,kapalı,4002,izgara,0,0,1,0.51,0.11,0.48,10.9,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4003,turkoglu,1,0,0,0.24,0.05,0.12,78.6,BITTI,yeni_rota@1 BITTI@78
+3,TUR2,S1,sabit,0.6,kapalı,4003,turkoglu,0,0,1,0.54,0.49,0.59,49.3,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4004,izgara,1,0,0,0.18,0.1,0.31,55.6,BITTI,yeni_rota@1 BITTI@55
+3,TUR2,S1,sabit,0.6,kapalı,4004,izgara,0,0,1,0.52,0.38,0.52,11.9,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4005,turkoglu,1,0,0,0.23,0.07,0.17,71.9,BITTI,yeni_rota@1 BITTI@71
+3,TUR2,S1,sabit,0.6,kapalı,4005,turkoglu,1,0,0,0.14,0.31,0.6,70.1,BITTI,yeni_rota@0 BITTI@70
+3,TUR2,S1,sabit,0.6,açık,4006,izgara,1,0,0,0.23,0.06,0.2,55.5,BITTI,yeni_rota@1 BITTI@55
+3,TUR2,S1,sabit,0.6,kapalı,4006,izgara,0,0,1,0.5,0.54,0.54,8.2,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4007,turkoglu,1,0,0,0.09,0.1,0.33,56.0,BITTI,yeni_rota@1 BITTI@56
+3,TUR2,S1,sabit,0.6,kapalı,4007,turkoglu,0,0,1,0.52,0.36,0.44,16.8,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4008,izgara,1,0,0,0.04,0.07,0.14,60.6,BITTI,yeni_rota@1 BITTI@60
+3,TUR2,S1,sabit,0.6,kapalı,4008,izgara,0,0,1,0.51,0.37,0.51,24.7,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4009,turkoglu,1,0,0,0.31,0.09,0.18,47.9,BITTI,yeni_rota@1 BITTI@47
+3,TUR2,S1,sabit,0.6,kapalı,4009,turkoglu,1,0,0,0.1,0.33,0.57,46.5,BITTI,yeni_rota@0 BITTI@46
+3,TUR2,S1,sabit,0.6,açık,4010,izgara,1,0,0,0.32,0.11,0.29,61.7,BITTI,yeni_rota@1 BITTI@61
+3,TUR2,S1,sabit,0.6,kapalı,4010,izgara,0,0,1,0.51,0.45,0.56,9.7,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4011,turkoglu,1,0,0,0.15,0.06,0.2,73.6,BITTI,yeni_rota@1 BITTI@73
+3,TUR2,S1,sabit,0.6,kapalı,4011,turkoglu,0,0,1,0.51,0.58,0.6,14.1,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4012,izgara,1,0,0,0.03,0.07,0.23,70.4,BITTI,yeni_rota@1 BITTI@70
+3,TUR2,S1,sabit,0.6,kapalı,4012,izgara,0,0,1,0.5,0.3,0.59,56.1,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4013,turkoglu,1,0,0,0.08,0.06,0.16,71.1,BITTI,yeni_rota@1 BITTI@71
+3,TUR2,S1,sabit,0.6,kapalı,4013,turkoglu,0,0,1,0.51,0.27,0.34,52.8,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4014,izgara,1,0,0,0.22,0.05,0.13,66.9,BITTI,yeni_rota@1 BITTI@66
+3,TUR2,S1,sabit,0.6,kapalı,4014,izgara,0,0,1,0.51,0.59,0.6,12.8,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4015,turkoglu,1,0,0,0.19,0.12,0.26,53.5,BITTI,yeni_rota@1 BITTI@53
+3,TUR2,S1,sabit,0.6,kapalı,4015,turkoglu,0,0,1,0.5,0.41,0.59,46.2,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4016,izgara,1,0,0,-0.05,0.05,0.14,48.6,BITTI,yeni_rota@1 BITTI@48
+3,TUR2,S1,sabit,0.6,kapalı,4016,izgara,0,0,1,0.52,0.31,0.6,33.4,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4017,turkoglu,1,0,0,0.12,0.07,0.19,54.7,BITTI,yeni_rota@1 BITTI@54
+3,TUR2,S1,sabit,0.6,kapalı,4017,turkoglu,1,0,0,-0.29,0.55,0.6,66.1,BITTI,yeni_rota@0 BITTI@66
+3,TUR2,S1,sabit,0.6,açık,4018,izgara,1,0,0,0.14,0.08,0.18,82.0,BITTI,yeni_rota@1 BITTI@82
+3,TUR2,S1,sabit,0.6,kapalı,4018,izgara,0,0,1,0.51,0.43,0.58,45.5,yol disi,yeni_rota@0
+3,TUR2,S1,sabit,0.6,açık,4019,turkoglu,1,0,0,-0.15,0.06,0.12,64.2,BITTI,yeni_rota@1 BITTI@64
+3,TUR2,S1,sabit,0.6,kapalı,4019,turkoglu,1,0,0,0.14,0.3,0.53,63.0,BITTI,yeni_rota@0 BITTI@62
+3,TUR2,S2,sabit,0.6,açık,4000,izgara,1,0,0,0.28,0.07,0.15,75.4,BITTI,yeni_rota@1 gecis@11 BITTI@75
+3,TUR2,S2,sabit,0.6,kapalı,4000,izgara,0,0,1,0.5,0.57,0.58,3.0,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,0.6,açık,4001,turkoglu,1,0,0,0.13,0.06,0.13,77.2,BITTI,yeni_rota@1 gecis@51 BITTI@77
+3,TUR2,S2,sabit,0.6,kapalı,4001,turkoglu,1,0,0,-0.02,0.23,0.6,79.7,BITTI,yeni_rota@0 gecis@56 BITTI@79
+3,TUR2,S2,sabit,0.6,açık,4002,izgara,1,0,0,0.5,0.08,0.27,72.0,BITTI,yeni_rota@1 gecis@11 BITTI@72
+3,TUR2,S2,sabit,0.6,kapalı,4002,izgara,0,0,1,0.51,0.18,0.55,10.8,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,0.6,açık,4003,turkoglu,1,0,0,0.13,0.06,0.16,97.0,BITTI,yeni_rota@1 bak@31 biraz_geri@34 yeni_rota@40 gecis@42 BITTI@97
+3,TUR2,S2,sabit,0.6,kapalı,4003,turkoglu,0,0,0,0.42,0.58,0.59,62.3,YOL_YOK,yeni_rota@0 bak@30 biraz_geri@33 yeni_rota@40 bak@45 biraz_geri@48 yeni_rota@54 bak@59 kapali_bildirildi@62 acik_yol_yok@62 YOL_YOK@62
+3,TUR2,S2,sabit,0.6,açık,4004,izgara,1,0,0,0.15,0.08,0.19,155.9,BITTI,yeni_rota@1 gecis@17 son_an_freni@28 bak@29 biraz_geri@32 geri@42 yeni_rota@44 bak@44 kapali_bildirildi@48 geri@48 yeni_rota@79 BITTI@155
+3,TUR2,S2,sabit,0.6,kapalı,4004,izgara,1,0,0,0.49,0.48,0.56,57.0,BITTI,yeni_rota@0 gecis@15 BITTI@57
+3,TUR2,S2,sabit,0.6,açık,4005,turkoglu,1,0,0,0.15,0.07,0.16,84.6,BITTI,yeni_rota@1 gecis@34 BITTI@84
+3,TUR2,S2,sabit,0.6,kapalı,4005,turkoglu,1,0,0,0.39,0.33,0.6,86.5,BITTI,yeni_rota@0 gecis@37 BITTI@86
+3,TUR2,S2,sabit,0.6,açık,4006,izgara,1,0,0,0.18,0.05,0.1,61.3,BITTI,yeni_rota@1 gecis@16 BITTI@61
+3,TUR2,S2,sabit,0.6,kapalı,4006,izgara,1,0,0,0.48,0.33,0.57,61.9,BITTI,yeni_rota@0 gecis@17 BITTI@61
+3,TUR2,S2,sabit,0.6,açık,4007,turkoglu,1,0,0,0.11,0.05,0.13,59.4,BITTI,yeni_rota@1 gecis@38 BITTI@59
+3,TUR2,S2,sabit,0.6,kapalı,4007,turkoglu,1,0,0,0.34,0.34,0.44,61.7,BITTI,yeni_rota@0 gecis@37 BITTI@61
+3,TUR2,S2,sabit,0.6,açık,4008,izgara,1,0,0,0.15,0.07,0.22,52.4,BITTI,yeni_rota@1 gecis@11 BITTI@52
+3,TUR2,S2,sabit,0.6,kapalı,4008,izgara,0,0,1,0.52,0.49,0.56,26.6,yol disi,yeni_rota@0 gecis@10
+3,TUR2,S2,sabit,0.6,açık,4009,turkoglu,1,0,0,0.12,0.09,0.24,53.9,BITTI,yeni_rota@1 gecis@1 BITTI@53
+3,TUR2,S2,sabit,0.6,kapalı,4009,turkoglu,1,0,0,-0.13,0.41,0.57,52.5,BITTI,yeni_rota@0 gecis@0 BITTI@52
+3,TUR2,S2,sabit,0.6,açık,4010,izgara,1,0,0,0.16,0.08,0.19,71.3,BITTI,yeni_rota@1 gecis@23 BITTI@71
+3,TUR2,S2,sabit,0.6,kapalı,4010,izgara,0,0,1,0.5,0.43,0.59,26.6,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,0.6,açık,4011,turkoglu,1,0,0,0.16,0.08,0.19,86.8,BITTI,yeni_rota@1 gecis@62 BITTI@86
+3,TUR2,S2,sabit,0.6,kapalı,4011,turkoglu,0,0,1,0.53,0.45,0.54,9.1,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,0.6,açık,4012,izgara,1,0,0,0.3,0.08,0.25,59.3,BITTI,yeni_rota@1 gecis@1 BITTI@59
+3,TUR2,S2,sabit,0.6,kapalı,4012,izgara,1,0,0,0.41,0.44,0.59,69.2,BITTI,yeni_rota@0 bak@8 kapali_bildirildi@11 geri@11 yeni_rota@44 BITTI@69
+3,TUR2,S2,sabit,0.6,açık,4013,turkoglu,1,0,0,0.15,0.08,0.17,55.8,BITTI,yeni_rota@1 gecis@26 BITTI@55
+3,TUR2,S2,sabit,0.6,kapalı,4013,turkoglu,0,0,0,0.28,0.4,0.59,34.6,YOL_YOK,yeni_rota@0 bak@31 kapali_bildirildi@34 acik_yol_yok@34 YOL_YOK@34
+3,TUR2,S2,sabit,0.6,açık,4014,izgara,1,0,0,0.06,0.08,0.24,53.9,BITTI,yeni_rota@1 gecis@11 BITTI@53
+3,TUR2,S2,sabit,0.6,kapalı,4014,izgara,1,0,0,0.36,0.35,0.6,49.4,BITTI,yeni_rota@0 gecis@10 BITTI@49
+3,TUR2,S2,sabit,0.6,açık,4015,turkoglu,1,0,0,-0.07,0.08,0.21,90.7,BITTI,yeni_rota@1 gecis@63 BITTI@90
+3,TUR2,S2,sabit,0.6,kapalı,4015,turkoglu,0,0,1,0.5,0.6,0.6,46.2,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,0.6,açık,4016,izgara,1,0,0,0.09,0.07,0.19,60.8,BITTI,yeni_rota@1 gecis@1 BITTI@60
+3,TUR2,S2,sabit,0.6,kapalı,4016,izgara,0,0,1,0.51,0.29,0.59,53.0,yol disi,yeni_rota@0 gecis@0
+3,TUR2,S2,sabit,0.6,açık,4017,turkoglu,1,0,0,0.13,0.05,0.12,63.0,BITTI,yeni_rota@1 gecis@25 BITTI@62
+3,TUR2,S2,sabit,0.6,kapalı,4017,turkoglu,0,0,1,0.52,0.53,0.57,11.1,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,0.6,açık,4018,izgara,1,0,0,0.22,0.05,0.11,51.8,BITTI,yeni_rota@1 gecis@28 BITTI@51
+3,TUR2,S2,sabit,0.6,kapalı,4018,izgara,1,0,0,0.05,0.48,0.58,51.1,BITTI,yeni_rota@0 gecis@27 BITTI@51
+3,TUR2,S2,sabit,0.6,açık,4019,turkoglu,1,0,0,0.06,0.09,0.25,47.7,BITTI,yeni_rota@1 gecis@8 BITTI@47
+3,TUR2,S2,sabit,0.6,kapalı,4019,turkoglu,1,0,0,0.18,0.47,0.59,52.2,BITTI,yeni_rota@0 gecis@7 BITTI@52
+3,TUR2,S3,sabit,0.6,açık,4000,izgara,1,0,0,0.14,0.05,0.13,114.6,BITTI,yeni_rota@1 bak@23 kapali_bildirildi@26 geri@26 yeni_rota@52 BITTI@114
+3,TUR2,S3,sabit,0.6,kapalı,4000,izgara,1,0,0,0.48,0.34,0.59,114.8,BITTI,yeni_rota@0 bak@22 kapali_bildirildi@25 geri@25 yeni_rota@53 BITTI@114
+3,TUR2,S3,sabit,0.6,açık,4001,turkoglu,1,0,0,0.24,0.07,0.16,172.1,BITTI,yeni_rota@1 bak@30 kapali_bildirildi@33 geri@33 yeni_rota@62 BITTI@172
+3,TUR2,S3,sabit,0.6,kapalı,4001,turkoglu,0,0,1,0.51,0.42,0.54,99.6,yol disi,yeni_rota@0 bak@29 kapali_bildirildi@32 geri@32 yeni_rota@61
+3,TUR2,S3,sabit,0.6,açık,4002,izgara,1,0,0,0.2,0.06,0.16,140.9,BITTI,yeni_rota@1 bak@36 kapali_bildirildi@39 geri@39 yeni_rota@65 BITTI@140
+3,TUR2,S3,sabit,0.6,kapalı,4002,izgara,0,0,1,0.51,0.36,0.6,81.1,yol disi,yeni_rota@0 bak@35 kapali_bildirildi@38 geri@38 yeni_rota@62
+3,TUR2,S3,sabit,0.6,açık,4003,turkoglu,1,0,0,0.1,0.06,0.13,166.9,BITTI,yeni_rota@1 bak@46 kapali_bildirildi@49 geri@49 yeni_rota@112 BITTI@166
+3,TUR2,S3,sabit,0.6,kapalı,4003,turkoglu,0,0,1,0.5,0.53,0.59,126.5,yol disi,yeni_rota@0 bak@44 kapali_bildirildi@48 geri@48 yeni_rota@109
+3,TUR2,S3,sabit,0.6,açık,4004,izgara,1,0,0,0.41,0.09,0.2,145.5,BITTI,yeni_rota@1 bak@20 kapali_bildirildi@22 geri@22 yeni_rota@45 BITTI@145
+3,TUR2,S3,sabit,0.6,kapalı,4004,izgara,0,0,1,0.5,0.47,0.6,54.6,yol disi,yeni_rota@0 bak@18 kapali_bildirildi@21 geri@21 yeni_rota@43
+3,TUR2,S3,sabit,0.6,açık,4005,turkoglu,1,0,0,0.06,0.07,0.21,200.9,BITTI,yeni_rota@1 bak@46 kapali_bildirildi@49 geri@49 yeni_rota@145 BITTI@200
+3,TUR2,S3,sabit,0.6,kapalı,4005,turkoglu,1,0,0,0.35,0.34,0.44,199.6,BITTI,yeni_rota@0 bak@44 kapali_bildirildi@47 geri@47 yeni_rota@143 BITTI@199
+3,TUR2,S3,sabit,0.6,açık,4006,izgara,1,0,0,0.14,0.05,0.1,100.1,BITTI,yeni_rota@1 bak@12 kapali_bildirildi@15 geri@15 yeni_rota@25 BITTI@100
+3,TUR2,S3,sabit,0.6,kapalı,4006,izgara,0,0,1,0.5,0.34,0.6,81.8,yol disi,yeni_rota@0 bak@11 kapali_bildirildi@14 geri@14 yeni_rota@76
+3,TUR2,S3,sabit,0.6,açık,4007,turkoglu,1,0,0,0.2,0.06,0.15,154.9,BITTI,yeni_rota@1 bak@64 kapali_bildirildi@67 geri@67 yeni_rota@82 BITTI@154
+3,TUR2,S3,sabit,0.6,kapalı,4007,turkoglu,0,0,1,0.52,0.36,0.6,128.7,yol disi,yeni_rota@0 bak@63 kapali_bildirildi@66 geri@66 yeni_rota@81
+3,TUR2,S3,sabit,0.6,açık,4008,izgara,1,0,0,0.1,0.07,0.15,101.0,BITTI,yeni_rota@1 bak@47 kapali_bildirildi@50 geri@50 yeni_rota@60 BITTI@100
+3,TUR2,S3,sabit,0.6,kapalı,4008,izgara,0,0,1,0.51,0.4,0.53,26.7,yol disi,yeni_rota@0
+3,TUR2,S3,sabit,0.6,açık,4009,turkoglu,1,0,0,0.04,0.07,0.19,142.6,BITTI,yeni_rota@1 bak@13 kapali_bildirildi@16 geri@16 yeni_rota@25 BITTI@142
+3,TUR2,S3,sabit,0.6,kapalı,4009,turkoglu,0,0,1,0.51,0.25,0.41,61.3,yol disi,yeni_rota@0 bak@12 kapali_bildirildi@15 geri@15 yeni_rota@24
+3,TUR2,S2,sabit,1.0,açık,4000,izgara,1,0,0,0.34,0.07,0.15,74.5,BITTI,yeni_rota@1 gecis@14 BITTI@74
+3,TUR2,S2,sabit,1.0,kapalı,4000,izgara,0,0,1,0.51,0.96,0.97,4.0,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4001,turkoglu,1,0,0,0.24,0.06,0.13,74.9,BITTI,yeni_rota@1 gecis@51 BITTI@74
+3,TUR2,S2,sabit,1.0,kapalı,4001,turkoglu,0,0,0,-0.32,0.0,0.0,0.5,YOL_YOK,YOL_YOK@0
+3,TUR2,S2,sabit,1.0,açık,4002,izgara,1,0,0,0.44,0.1,0.31,71.8,BITTI,yeni_rota@1 gecis@11 BITTI@71
+3,TUR2,S2,sabit,1.0,kapalı,4002,izgara,0,0,1,0.56,0.15,0.72,10.0,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4003,turkoglu,1,0,0,0.12,0.07,0.15,80.2,BITTI,yeni_rota@1 gecis@26 BITTI@80
+3,TUR2,S2,sabit,1.0,kapalı,4003,turkoglu,0,0,1,0.5,0.95,0.96,5.6,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4004,izgara,1,0,0,0.04,0.09,0.2,75.4,BITTI,yeni_rota@1 bak@21 biraz_geri@24 yeni_rota@31 gecis@31 BITTI@75
+3,TUR2,S2,sabit,1.0,kapalı,4004,izgara,0,0,1,0.57,0.82,0.9,47.7,yol disi,yeni_rota@0 gecis@15
+3,TUR2,S2,sabit,1.0,açık,4005,turkoglu,1,0,0,0.18,0.06,0.17,84.4,BITTI,yeni_rota@1 gecis@34 BITTI@84
+3,TUR2,S2,sabit,1.0,kapalı,4005,turkoglu,0,0,1,0.5,0.59,1.0,72.7,yol disi,yeni_rota@0 gecis@33
+3,TUR2,S2,sabit,1.0,açık,4006,izgara,1,0,0,0.14,0.05,0.13,65.5,BITTI,yeni_rota@1 gecis@16 BITTI@65
+3,TUR2,S2,sabit,1.0,kapalı,4006,izgara,0,0,1,0.52,0.51,0.91,88.8,yol disi,yeni_rota@0 bak@21 kapali_bildirildi@24 geri@24 yeni_rota@53
+3,TUR2,S2,sabit,1.0,açık,4007,turkoglu,1,0,0,0.13,0.05,0.15,59.7,BITTI,yeni_rota@1 gecis@39 BITTI@59
+3,TUR2,S2,sabit,1.0,kapalı,4007,turkoglu,0,0,1,0.53,0.61,0.72,20.9,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4008,izgara,1,0,0,0.18,0.07,0.24,54.0,BITTI,yeni_rota@1 gecis@11 BITTI@54
+3,TUR2,S2,sabit,1.0,kapalı,4008,izgara,0,0,1,0.51,0.85,0.86,3.9,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4009,turkoglu,1,0,0,0.12,0.09,0.24,54.0,BITTI,yeni_rota@1 gecis@1 BITTI@54
+3,TUR2,S2,sabit,1.0,kapalı,4009,turkoglu,1,0,0,0.1,0.68,0.95,52.5,BITTI,yeni_rota@0 gecis@1 BITTI@52
+3,TUR2,S2,sabit,1.0,açık,4010,izgara,1,0,0,0.03,0.08,0.17,67.4,BITTI,yeni_rota@1 gecis@22 BITTI@67
+3,TUR2,S2,sabit,1.0,kapalı,4010,izgara,0,0,1,0.51,0.67,0.96,36.6,yol disi,yeni_rota@0 gecis@22
+3,TUR2,S2,sabit,1.0,açık,4011,turkoglu,1,0,0,0.24,0.08,0.23,86.4,BITTI,yeni_rota@1 gecis@61 BITTI@86
+3,TUR2,S2,sabit,1.0,kapalı,4011,turkoglu,0,0,1,0.53,0.75,0.87,8.9,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4012,izgara,1,0,0,0.22,0.1,0.33,64.8,BITTI,yeni_rota@1 gecis@1 BITTI@64
+3,TUR2,S2,sabit,1.0,kapalı,4012,izgara,0,0,1,0.5,0.98,0.98,3.6,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4013,turkoglu,1,0,0,0.16,0.08,0.18,52.2,BITTI,yeni_rota@1 gecis@26 BITTI@52
+3,TUR2,S2,sabit,1.0,kapalı,4013,turkoglu,0,0,1,0.52,0.6,0.82,28.0,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4014,izgara,1,0,0,0.24,0.08,0.16,51.0,BITTI,yeni_rota@1 gecis@10 BITTI@51
+3,TUR2,S2,sabit,1.0,kapalı,4014,izgara,1,0,0,-0.15,0.57,1.0,49.2,BITTI,yeni_rota@0 gecis@10 BITTI@49
+3,TUR2,S2,sabit,1.0,açık,4015,turkoglu,1,0,0,0.21,0.07,0.2,88.8,BITTI,yeni_rota@1 gecis@64 BITTI@88
+3,TUR2,S2,sabit,1.0,kapalı,4015,turkoglu,0,0,1,0.56,0.97,0.98,2.8,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4016,izgara,1,0,0,0.15,0.07,0.23,72.2,BITTI,yeni_rota@1 gecis@1 BITTI@72
+3,TUR2,S2,sabit,1.0,kapalı,4016,izgara,0,0,1,0.53,0.26,0.55,18.7,yol disi,yeni_rota@0 gecis@0
+3,TUR2,S2,sabit,1.0,açık,4017,turkoglu,1,0,0,0.14,0.05,0.11,63.9,BITTI,yeni_rota@1 gecis@25 BITTI@63
+3,TUR2,S2,sabit,1.0,kapalı,4017,turkoglu,0,0,1,0.52,0.93,0.94,3.9,yol disi,yeni_rota@0
+3,TUR2,S2,sabit,1.0,açık,4018,izgara,1,0,0,0.19,0.05,0.12,52.1,BITTI,yeni_rota@1 gecis@28 BITTI@52
+3,TUR2,S2,sabit,1.0,kapalı,4018,izgara,1,0,0,0.1,0.8,0.97,51.0,BITTI,yeni_rota@0 gecis@27 BITTI@51
+3,TUR2,S2,sabit,1.0,açık,4019,turkoglu,1,0,0,0.06,0.09,0.26,48.1,BITTI,yeni_rota@1 gecis@8 BITTI@48
+3,TUR2,S2,sabit,1.0,kapalı,4019,turkoglu,1,0,0,0.25,0.76,0.98,66.1,BITTI,yeni_rota@0 gecis@8 BITTI@66
+3,TUR2,S2,gezen,0.6,açık,4000,izgara,1,0,0,0.18,0.06,0.13,77.5,BITTI,yeni_rota@1 gecis@13 BITTI@77
+3,TUR2,S2,gezen,0.6,kapalı,4000,izgara,1,0,0,0.35,0.36,0.81,78.2,BITTI,yeni_rota@0 gecis@11 BITTI@78
+3,TUR2,S2,gezen,0.6,açık,4001,turkoglu,1,0,0,0.15,0.06,0.13,81.3,BITTI,yeni_rota@1 gecis@50 BITTI@81
+3,TUR2,S2,gezen,0.6,kapalı,4001,turkoglu,1,0,0,0.27,0.39,0.78,75.8,BITTI,yeni_rota@0 gecis@52 BITTI@75
+3,TUR2,S2,gezen,0.6,açık,4002,izgara,1,0,0,0.26,0.1,0.29,75.1,BITTI,yeni_rota@1 gecis@13 BITTI@75
+3,TUR2,S2,gezen,0.6,kapalı,4002,izgara,0,0,1,0.51,0.91,0.98,4.0,yol disi,yeni_rota@0
+3,TUR2,S2,gezen,0.6,açık,4003,turkoglu,1,0,0,0.18,0.05,0.16,97.9,BITTI,yeni_rota@1 bak@31 biraz_geri@34 yeni_rota@40 gecis@42 BITTI@97
+3,TUR2,S2,gezen,0.6,kapalı,4003,turkoglu,0,0,0,0.16,0.28,0.64,38.5,YOL_YOK,yeni_rota@0 gecis@24 bak@35 son_an_freni@35 kapali_bildirildi@38 acik_yol_yok@38 YOL_YOK@38
+3,TUR2,S2,gezen,0.6,açık,4004,izgara,1,0,0,0.17,0.1,0.19,58.6,BITTI,yeni_rota@1 gecis@15 BITTI@58
+3,TUR2,S2,gezen,0.6,kapalı,4004,izgara,0,0,0,-0.3,0.86,1.43,35.4,YOL_YOK,yeni_rota@0 gecis@15 son_an_freni@25 bak@25 son_an_freni@26 son_an_freni@27 biraz_geri@28 geride_engel@28 yeni_rota@28 bak@29 biraz_geri@32 geride_engel@32 yeni_rota@32 bak@32 biraz_geri@35 geride_engel@35 kapali_bildirildi@35 acik_yol_yok@35 YOL_YOK@35
+3,TUR2,S2,gezen,0.6,açık,4005,turkoglu,1,0,0,0.17,0.08,0.23,83.5,BITTI,yeni_rota@1 gecis@34 BITTI@83
+3,TUR2,S2,gezen,0.6,kapalı,4005,turkoglu,1,0,0,0.39,0.31,0.77,83.6,BITTI,yeni_rota@0 gecis@34 BITTI@83
+3,TUR2,S2,gezen,0.6,açık,4006,izgara,1,0,0,0.06,0.05,0.13,72.4,BITTI,yeni_rota@1 gecis@16 BITTI@72
+3,TUR2,S2,gezen,0.6,kapalı,4006,izgara,0,0,1,0.5,0.81,0.9,2.2,yol disi,yeni_rota@0
+3,TUR2,S2,gezen,0.6,açık,4007,turkoglu,1,0,0,0.16,0.06,0.16,59.3,BITTI,yeni_rota@1 gecis@38 BITTI@59
+3,TUR2,S2,gezen,0.6,kapalı,4007,turkoglu,1,0,0,0.08,0.19,0.49,59.0,BITTI,yeni_rota@0 gecis@37 BITTI@58
+3,TUR2,S2,gezen,0.6,açık,4008,izgara,1,0,0,0.1,0.08,0.19,53.1,BITTI,yeni_rota@1 gecis@11 BITTI@53
+3,TUR2,S2,gezen,0.6,kapalı,4008,izgara,0,0,0,-0.26,0.67,1.1,22.7,YOL_YOK,yeni_rota@0 gecis@10 son_an_freni@18 bak@19 son_an_freni@20 kapali_bildirildi@22 acik_yol_yok@22 YOL_YOK@22
+3,TUR2,S2,gezen,0.6,açık,4009,turkoglu,1,0,0,0.11,0.1,0.24,55.2,BITTI,yeni_rota@1 gecis@1 BITTI@55
+3,TUR2,S2,gezen,0.6,kapalı,4009,turkoglu,0,0,1,0.56,0.44,0.99,23.2,yol disi,yeni_rota@0 gecis@0
+3,TUR2,S2,gezen,0.6,açık,4010,izgara,1,0,0,0.19,0.08,0.18,71.8,BITTI,yeni_rota@1 gecis@23 BITTI@71
+3,TUR2,S2,gezen,0.6,kapalı,4010,izgara,0,0,1,0.52,0.27,0.68,46.5,yol disi,yeni_rota@0 gecis@22
+3,TUR2,S2,gezen,0.6,açık,4011,turkoglu,1,0,0,0.29,0.09,0.22,87.9,BITTI,yeni_rota@1 gecis@62 BITTI@87
+3,TUR2,S2,gezen,0.6,kapalı,4011,turkoglu,0,0,1,0.51,0.29,0.61,69.9,yol disi,yeni_rota@0 gecis@62
+3,TUR2,S2,gezen,0.6,açık,4012,izgara,1,0,0,0.24,0.07,0.21,58.4,BITTI,yeni_rota@1 gecis@1 BITTI@58
+3,TUR2,S2,gezen,0.6,kapalı,4012,izgara,1,0,0,0.2,0.25,0.57,61.3,BITTI,yeni_rota@0 gecis@1 son_an_freni@9 BITTI@61
+3,TUR2,S2,gezen,0.6,açık,4013,turkoglu,1,0,0,0.19,0.09,0.2,58.3,BITTI,yeni_rota@1 gecis@26 BITTI@58
+3,TUR2,S2,gezen,0.6,kapalı,4013,turkoglu,0,0,0,-0.02,0.39,0.95,38.3,YOL_YOK,yeni_rota@0 gecis@26 son_an_freni@34 bak@35 son_an_freni@36 kapali_bildirildi@38 acik_yol_yok@38 YOL_YOK@38
+3,TUR2,S2,gezen,0.6,açık,4014,izgara,1,0,0,0.13,0.06,0.13,47.2,BITTI,yeni_rota@1 gecis@11 BITTI@47
+3,TUR2,S2,gezen,0.6,kapalı,4014,izgara,0,0,1,0.52,0.42,0.98,11.7,yol disi,yeni_rota@0
+3,TUR2,S2,gezen,0.6,açık,4015,turkoglu,1,0,0,-0.1,0.08,0.19,88.9,BITTI,yeni_rota@1 gecis@63 BITTI@88
+3,TUR2,S2,gezen,0.6,kapalı,4015,turkoglu,1,0,0,0.27,0.54,1.23,89.3,BITTI,yeni_rota@0 gecis@61 BITTI@89
+3,TUR2,S2,gezen,0.6,açık,4016,izgara,1,0,0,0.13,0.07,0.17,60.9,BITTI,yeni_rota@1 gecis@1 BITTI@60
+3,TUR2,S2,gezen,0.6,kapalı,4016,izgara,0,0,1,0.51,0.26,0.66,51.7,yol disi,yeni_rota@0 gecis@0
+3,TUR2,S2,gezen,0.6,açık,4017,turkoglu,1,0,0,0.18,0.06,0.13,62.8,BITTI,yeni_rota@1 gecis@25 BITTI@62
+3,TUR2,S2,gezen,0.6,kapalı,4017,turkoglu,1,0,0,0.35,0.32,0.66,72.2,BITTI,yeni_rota@0 gecis@24 bak@35 biraz_geri@38 geride_engel@39 yeni_rota@39 bak@39 biraz_geri@42 geride_engel@42 yeni_rota@42 son_an_freni@42 son_an_freni@43 son_an_freni@44 son_an_freni@44 BITTI@72
+3,TUR2,S2,gezen,0.6,açık,4018,izgara,1,0,0,0.28,0.06,0.13,52.8,BITTI,yeni_rota@1 gecis@28 BITTI@52
+3,TUR2,S2,gezen,0.6,kapalı,4018,izgara,0,0,1,0.5,0.35,0.67,47.8,yol disi,yeni_rota@0 gecis@27
+3,TUR2,S2,gezen,0.6,açık,4019,turkoglu,1,0,0,0.08,0.09,0.21,50.1,BITTI,yeni_rota@1 gecis@8 BITTI@50
+3,TUR2,S2,gezen,0.6,kapalı,4019,turkoglu,1,0,0,0.32,0.32,0.61,53.9,BITTI,yeni_rota@0 gecis@13 BITTI@53
+3,TUR2,S2,sabit,0.0,açık,4000,izgara,1,0,0,0.3,0.07,0.14,74.6,BITTI,yeni_rota@1 gecis@12 BITTI@74
+3,TUR2,S2,sabit,0.0,kapalı,4000,izgara,1,0,0,0.19,0.0,0.0,72.9,BITTI,yeni_rota@0 gecis@10 BITTI@72
+3,TUR2,S2,sabit,0.0,açık,4001,turkoglu,1,0,0,0.14,0.06,0.13,73.4,BITTI,yeni_rota@1 gecis@50 BITTI@73
+3,TUR2,S2,sabit,0.0,kapalı,4001,turkoglu,1,0,0,-0.03,0.0,0.0,72.4,BITTI,yeni_rota@0 gecis@49 BITTI@72
+3,TUR2,S2,sabit,0.0,açık,4002,izgara,1,0,0,0.32,0.09,0.3,73.0,BITTI,yeni_rota@1 gecis@13 BITTI@73
+3,TUR2,S2,sabit,0.0,kapalı,4002,izgara,1,0,0,-0.04,0.0,0.0,71.9,BITTI,yeni_rota@0 gecis@12 BITTI@71
+3,TUR2,S2,sabit,0.0,açık,4003,turkoglu,1,0,0,0.13,0.06,0.14,95.6,BITTI,yeni_rota@1 bak@31 biraz_geri@34 yeni_rota@40 gecis@42 BITTI@95
+3,TUR2,S2,sabit,0.0,kapalı,4003,turkoglu,1,0,0,-0.02,0.0,0.0,106.7,BITTI,yeni_rota@0 bak@30 biraz_geri@33 yeni_rota@39 bak@44 biraz_geri@47 yeni_rota@54 gecis@54 BITTI@106
+3,TUR2,S2,sabit,0.0,açık,4004,izgara,1,0,0,0.04,0.09,0.21,58.7,BITTI,yeni_rota@1 gecis@16 BITTI@58
+3,TUR2,S2,sabit,0.0,kapalı,4004,izgara,1,0,0,0.05,0.0,0.0,57.1,BITTI,yeni_rota@0 gecis@15 BITTI@57
+3,TUR2,S2,sabit,0.0,açık,4005,turkoglu,1,0,0,0.22,0.06,0.17,90.3,BITTI,yeni_rota@1 gecis@34 BITTI@90
+3,TUR2,S2,sabit,0.0,kapalı,4005,turkoglu,1,0,0,0.1,0.0,0.0,85.9,BITTI,yeni_rota@0 gecis@34 BITTI@85
+3,TUR2,S2,sabit,0.0,açık,4006,izgara,1,0,0,0.15,0.04,0.09,60.9,BITTI,yeni_rota@1 gecis@16 BITTI@60
+3,TUR2,S2,sabit,0.0,kapalı,4006,izgara,1,0,0,0.03,0.0,0.0,60.3,BITTI,yeni_rota@0 gecis@15 BITTI@60
+3,TUR2,S2,sabit,0.0,açık,4007,turkoglu,1,0,0,0.2,0.05,0.14,60.9,BITTI,yeni_rota@1 gecis@38 BITTI@60
+3,TUR2,S2,sabit,0.0,kapalı,4007,turkoglu,1,0,0,-0.0,0.0,0.0,58.5,BITTI,yeni_rota@0 gecis@37 BITTI@58
+3,TUR2,S2,sabit,0.0,açık,4008,izgara,1,0,0,0.15,0.08,0.24,56.9,BITTI,yeni_rota@1 gecis@11 BITTI@56
+3,TUR2,S2,sabit,0.0,kapalı,4008,izgara,1,0,0,0.15,0.0,0.0,52.0,BITTI,yeni_rota@0 gecis@10 BITTI@52
+3,TUR2,S2,sabit,0.0,açık,4009,turkoglu,1,0,0,0.08,0.09,0.23,54.6,BITTI,yeni_rota@1 gecis@1 BITTI@54
+3,TUR2,S2,sabit,0.0,kapalı,4009,turkoglu,1,0,0,-0.02,0.0,0.0,53.6,BITTI,yeni_rota@0 gecis@0 BITTI@53
+3,TUR2,S2,sabit,0.0,açık,4010,izgara,1,0,0,0.06,0.08,0.19,66.7,BITTI,yeni_rota@1 gecis@23 BITTI@66
+3,TUR2,S2,sabit,0.0,kapalı,4010,izgara,1,0,0,0.04,0.0,0.0,65.9,BITTI,yeni_rota@0 gecis@22 BITTI@65
+3,TUR2,S2,sabit,0.0,açık,4011,turkoglu,1,0,0,0.06,0.08,0.2,86.4,BITTI,yeni_rota@1 gecis@61 BITTI@86
+3,TUR2,S2,sabit,0.0,kapalı,4011,turkoglu,1,0,0,0.16,0.0,0.0,85.5,BITTI,yeni_rota@0 gecis@60 BITTI@85
+3,TUR2,S2,sabit,0.0,açık,4012,izgara,1,0,0,0.11,0.08,0.25,58.9,BITTI,yeni_rota@1 gecis@1 BITTI@58
+3,TUR2,S2,sabit,0.0,kapalı,4012,izgara,1,0,0,0.13,0.0,0.0,63.8,BITTI,yeni_rota@0 gecis@0 BITTI@63
+3,TUR2,S2,sabit,0.0,açık,4013,turkoglu,1,0,0,0.14,0.09,0.18,57.1,BITTI,yeni_rota@1 gecis@26 BITTI@57
+3,TUR2,S2,sabit,0.0,kapalı,4013,turkoglu,1,0,0,0.06,0.0,0.0,54.6,BITTI,yeni_rota@0 gecis@25 BITTI@54
+3,TUR2,S2,sabit,0.0,açık,4014,izgara,1,0,0,0.08,0.07,0.18,47.8,BITTI,yeni_rota@1 gecis@10 BITTI@47
+3,TUR2,S2,sabit,0.0,kapalı,4014,izgara,1,0,0,0.06,0.0,0.0,46.8,BITTI,yeni_rota@0 gecis@10 BITTI@46
+3,TUR2,S2,sabit,0.0,açık,4015,turkoglu,1,0,0,0.2,0.08,0.2,90.2,BITTI,yeni_rota@1 gecis@63 BITTI@90
+3,TUR2,S2,sabit,0.0,kapalı,4015,turkoglu,1,0,0,0.14,0.0,0.0,88.7,BITTI,yeni_rota@0 gecis@63 BITTI@88
+3,TUR2,S2,sabit,0.0,açık,4016,izgara,1,0,0,0.09,0.06,0.17,59.9,BITTI,yeni_rota@1 gecis@1 BITTI@59
+3,TUR2,S2,sabit,0.0,kapalı,4016,izgara,1,0,0,0.15,0.0,0.0,59.5,BITTI,yeni_rota@0 gecis@0 BITTI@59
+3,TUR2,S2,sabit,0.0,açık,4017,turkoglu,1,0,0,0.18,0.05,0.12,62.2,BITTI,yeni_rota@1 gecis@25 BITTI@62
+3,TUR2,S2,sabit,0.0,kapalı,4017,turkoglu,1,0,0,0.05,0.0,0.0,61.9,BITTI,yeni_rota@0 gecis@24 BITTI@61
+3,TUR2,S2,sabit,0.0,açık,4018,izgara,1,0,0,0.2,0.05,0.12,51.8,BITTI,yeni_rota@1 gecis@28 BITTI@51
+3,TUR2,S2,sabit,0.0,kapalı,4018,izgara,1,0,0,0.01,0.0,0.0,54.1,BITTI,yeni_rota@0 gecis@30 BITTI@54
+3,TUR2,S2,sabit,0.0,açık,4019,turkoglu,1,0,0,0.08,0.1,0.24,48.1,BITTI,yeni_rota@1 gecis@8 BITTI@48
+3,TUR2,S2,sabit,0.0,kapalı,4019,turkoglu,1,0,0,0.01,0.0,0.0,50.1,BITTI,yeni_rota@0 gecis@7 BITTI@50
