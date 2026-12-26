@@ -84,3 +84,64 @@ Komut: `python -m sim.carla_kosu --sinav`. Kod: `42331ba`. Town02_Opt, itfaiye k
 | kapali | 9 / 10 | ≥ 8 | 1 | 3,71 | 1,12 | 0,50 |
 
 Kalan kapali1003: kamyon yolu doğru bildirdi; geri çıkarken yaptığı ara manevrada yolun 1,12 m dışına taştı ve kaldırımdaki sabit bir nesneye 0,06 m/s ile değdi. Sonradan düzeltildi (`TASARIM.md`). "En az boşluk" yalnız konan molozu sayar.
+
+## 5. Kahramanmaraş, son kod (2026-12-26, bir kez, çift 2000–2019, enkaz tohumu 2)
+Komut: `python -m sim.maras --sinav --ilk 2000`. Kod: `c9b994b`. Ölçüt ve eşik birinci ölçümle aynı.
+
+| Kip | Geçen | Eşik | Vardı | Çarpışma | Yanlış kapalı bildirilen koşu | Bildirilen kapalı yol | |
+|---|---|---|---|---|---|---|---|
+| bilgisiz (Aşama 6) | 15 / 20 | ≥ 17 | 15 | 0 | 2 | 71 | **KALDI** |
+| zincir (Aşama 7) | 20 / 20 | ≥ 16 | 20 | 0 | 0 | 20 | **GEÇTİ** |
+
+- Bilgisiz kipte kalan 5 koşunun hepsinde 1500 s süre doldu: kamyon 8–11 kapalı yolu tek tek kendisi keşfetti. İkisinde (2000, 2009) ayrıca geçilebilir bir yol kapalı sanıldı.
+- Aynı 20 çiftte modelin işaretleriyle yola çıkan kamyon 71 yerine 20 kapalı yola rastladı ve hepsinde vardı. Fark 5 çift; bu sayıyla kesin sonuç sayılmaz (iki yönlü işaret sınaması p ≈ 0,06). Enkazın yayılması varsayımdır.
+- İki kipte de varılan 15 çiftte ortalama: bilgisiz 347 s ve 1205 m, zincir 386 s ve 1522 m. Yani zincir kolay çiftlerde biraz daha uzun yoldan gider.
+- **Son çare kuralı:** 20 zincir koşusunun 6'sında (2003, 2005, 2010, 2011, 2013, 2016) işaretlere göre açık rota kalmadı; kamyon modelin kapattığı yolları cezayla deneyerek vardı. Bu kural olmasa zincir en çok 14 / 20 olurdu. Yani modelin kapattığı bazı yollar bu dünyada geçilebilirdi.
+- 40 koşuda en dar boşluk 0,24 m, teker yol dışı en çok 0,01 m.
+- Örnek kayıt (2005, zincir): 20 kavşaklık rota → 154. saniyede engel → 168. saniyede "yol kapalı" (en geniş boşluk 1,6 m) → 80 m geri → 6 kavşaklık yeni rota → 281. saniyede varış, 1178 m. Resim ve video: `outputs/sim/maras_2005_zincir.*` (git dışı).
+
+## 6. Basit ortam, son kod (2026-12-26, bir kez, tohum 3000+)
+Komut: `python -m sim.sinav --sinav --ilk 3000`. Kod: `c9b994b`.
+
+| Aile | Tür | Geçen / toplam | Çarpışma | Yanlış kapalı | En az boşluk (m) | Yol dışı en çok (m) | Ort. süre (s) |
+|---|---|---|---|---|---|---|---|
+| enkaz | cok | 10 / 10 | 0 | 0 | 0,31 | 0,01 | 123 |
+| enkaz | insan | 10 / 10 | 0 | 0 | 0,74 | 0,00 | 92 |
+| enkaz | gecici | 10 / 10 | 0 | 0 | 0,97 | 0,09 | 97 |
+| enkaz | tek | 10 / 10 | 0 | 0 | 0,40 | 0,00 | 90 |
+| enkaz | cift | 10 / 10 | 0 | 0 | 0,33 | 0,03 | 96 |
+| enkaz | kose | 10 / 10 | 0 | 0 | 0,39 | 0,00 | 94 |
+| enkaz | park | 10 / 10 | 0 | 0 | 0,53 | 0,00 | 94 |
+| kapali | tek | 10 / 10 | 0 | 0 | 0,94 | 0,00 | 148 |
+| kapali | dar | 10 / 10 | 0 | 0 | 1,00 | 0,00 | 152 |
+| kapali | iki | 10 / 10 | 0 | 0 | 0,82 | 0,00 | 237 |
+| kapali | ilk | 10 / 10 | 0 | 0 | 0,65 | 0,08 | 166 |
+| kapali | cikmaz | 10 / 10 | 0 | 0 | 0,86 | 0,00 | 203 |
+| surus | surus | 30 / 30 | 0 | 0 | 0,74 | 0,00 | 89 |
+
+Sürüş 30 / 30 (en kötü koşuda ortalama sapma 0,20 m), enkaz 70 / 70, kapalı yol 50 / 50: üçü de **GEÇTİ**.
+
+## 7. CARLA 0.9.16, son kod (2026-12-26, bir kez, tohum 2000–2009)
+Komut: `python -m sim.carla_kosu --sinav --ilk 2000`. Kod: `c9b994b`.
+
+| Tür | Geçen | Eşik | Çarpışma | En az boşluk (m) | Yol dışı en çok (m) | En kötü koşuda ort. sapma (m) | |
+|---|---|---|---|---|---|---|---|
+| surus | 10 / 10 | ≥ 8 | 0 | engel yok | 0,00 | 0,30 | **GEÇTİ** |
+| enkaz | 10 / 10 | ≥ 8 | 0 | 0,39 | 0,02 | 0,46 | **GEÇTİ** |
+| kapali | 9 / 10 | ≥ 8 | 0 | 3,75 | 0,00 | 0,50 | **GEÇTİ** |
+
+Kalan kapali2006: kamyon yolu doğru bildirdi, kavşakta dönüş manevrasını tamamlayamadı ve güvenle durdu.
+
+## Özet (son kod, `c9b994b`)
+| Aşama | Ölçüm | Sonuç | Eşik | |
+|---|---|---|---|---|
+| 2 | sürüş | 30 / 30 | 30 | GEÇTİ |
+| 3 | enkaz | 70 / 70 | 67 | GEÇTİ |
+| 4 | kapalı yol | 50 / 50 | 45 | GEÇTİ |
+| 5 | CARLA (sürüş, enkaz, kapalı) | 10, 10, 9 / 10 | 8'er | GEÇTİ |
+| 6 | Kahramanmaraş, bilgisiz | 15 / 20 | 17 | **KALDI** |
+| 7 | Kahramanmaraş, bütün zincir | 20 / 20 | 16 | GEÇTİ |
+
+Son kodla yapılan 220 koşuda çarpışma yok.
+
+**Ölçümden sonra görülen hata:** video için son kodla bir kez daha koşulan CARLA geliştirme senaryosu enkaz 3 kaldı: kamyon geçilebilir yolu kapalı bildirdi ve güvenle durdu (çarpışma yok). Aynı senaryo önceki sürümde geçmişti. Yani CARLA'daki 10 / 10, yanlış "kapalı" bildirimi hiç olmaz demek değildir. Sürücü, `OLCUTLER.md`'deki söz gereği bundan sonra değiştirilmedi. Bu koşu yukarıdaki 220'ye dahil değildir.

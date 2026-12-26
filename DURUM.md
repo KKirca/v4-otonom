@@ -1,9 +1,15 @@
 # DURUM
 
-**Aktif adım: otonom kamyon simülasyonu, Aşama C (`otonom-kamyon` dalı, `sim/DURUM_SIM.md`)** — `iyilestirme-analiz` `v4`'e birleşti (PR #3) — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
+**Aktif adım: otonom kamyon simülasyonu, Aşama C — bitti, inceleme ve birleştirme kararı bekliyor (`otonom-kamyon` dalı, `sim/DURUM_SIM.md`)** — `iyilestirme-analiz` `v4`'e birleşti (PR #3) — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
 Son güncelleme: 2026-12-26
 
-**Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `276 passed`; AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
+**Bugün geçerli olan:** varsayılan model `temiz_seed1` + Microsoft süzgeci (K-18); model binalarında kural S7 (K-19), EMSR blokları 25 m; testler `299 passed` (`otonom-kamyon`); AOI17 4270 m / R=25 4522 m. Aşağıdaki tarihli kayıtlar o günün hâlidir ("varsayılan `post_best.pth`", "birleştirilmedi" gibi ifadeler eskidir).
+
+## 2026-12-26 — Otonom kamyon simülasyonu (dal `otonom-kamyon`)
+- Son kod: basit ortam sürüş 30 / 30, enkaz 70 / 70, kapalı yol 50 / 50; CARLA 10, 10, 9 / 10; Kahramanmaraş işaretsiz 15 / 20 (eşik 17, **kaldı**), bütün zincir 20 / 20. 220 koşuda çarpışma yok. Önceki ölçümler ve kalanlar: `sim/SONUCLAR.md`.
+- Sade anlatım `docs/ACIKLAMA_KAMYON.md`, tasarım `sim/TASARIM.md`, çalıştırma `sim/README.md`. `dr/` ve `web/` değişmedi.
+- Testler: `299 passed`. AOI17: 4270 m / R=25 4522 m (değişmedi). Tez v4 git dışı: `outputs/tez/tez_metni_v4.md`.
+- **Kuzey'den beklenen:** `PLAN_KUZEY.md` bulunamadı, plan mesajdan yazıldı; son çare kuralı ve birleştirme kararı.
 
 ## 2026-12-26 — README düzeltmesi (dal `readme-duzeltme`)
 - Kurulum komutu artık `v4` dalını indiriyor (birleştirme yapıldı); dosya listesine bugünkü model, süzgeç ve S7 dosyaları eklendi. Testler `277 passed`.
