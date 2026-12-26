@@ -12,7 +12,7 @@ DT = 0.05
 
 
 def kos(G, dunya, bas, hedef, poz, tohum=0, sure=600.0, olcu=KAMYON, lidar=LIDAR, gnss=0.3, kayit=False, alan=None, **surucu_ayar):
-    """-> sonuc sozlugu. kayit=True ise her taramada durum saklanir (cizim ve video icin)."""
+    """-> sonuc sozlugu. kayit=True ise her taramada durum saklanir (cizim ve video icin); kayit="az": lidar noktalari haric (uzun kosu; noktalar dakikada ~450 MB tutar)."""
     rng = np.random.default_rng(tohum + 77)
     arac, L = Arac(*poz, olcu=olcu), Lidar(lidar, tohum)
     alan = alan or Alan(dunya.yol)
@@ -45,7 +45,7 @@ def kos(G, dunya, bas, hedef, poz, tohum=0, sure=600.0, olcu=KAMYON, lidar=LIDAR
         if kayit and n % 2 == 1:
             izler.append({"t": t, "x": arac.x, "y": arac.y, "yon": arac.yon, "v": arac.v, "d": arac.direksiyon, "durum": s.durum,
                           "plan": None if s.plan is None or s.durum != "SUR" else np.column_stack([s.plan.x, s.plan.y]), "rota": len(s.rotalar), "bildirim": len(s.bildirimler),
-                          "nokta": nokta})
+                          "nokta": nokta if kayit is True else None})
         if s.durum in ("VARDI", "CARESIZ") and abs(arac.v) < 0.02:
             break
     h = G.nodes[hedef]

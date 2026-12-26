@@ -11,6 +11,7 @@ from sim.arac import KAMYON, aci
 
 PAY = 0.10            # govde ile engel arasinda istenen en az bosluk (izgara payina ek)
 YOL_PAY = 0.15        # teker ile yol kenari
+TASMA = 0.10          # dar kosede tekerin yol kenarini en cok asmasi (planda)
 UFUK = 34.0
 ADIM = 0.5
 
@@ -63,13 +64,12 @@ def kafes(ref, s0, d0, th0, k0, harita, alan, onceki=None, olcu=KAMYON, ufuk=UFU
     rx, ry, ryon, rk = ref.oku(s)
     e1 = np.clip((1 - rk[0] * d0) * np.tan(np.clip(th0, -0.7, 0.7)), -0.8, 0.8)
     e2 = np.clip(k0 - rk[0], -0.12, 0.12)
-    hedef = np.unique(np.r_[np.arange(-3.0, 3.01, 0.3), 0.0])
+    hedef, hedef2 = _yanal_hedefler(ref, s, alan, olcu)
     L1 = np.array([7.0, 10.0, 14.0, 20.0])
     A, B = np.meshgrid(L1, hedef, indexing="ij")
     A, B = A.ravel(), B.ravel()
     ilk = _besinci(d0, e1, e2, B, A, u)                                     # (m, n)
     # ikinci kademe: birinci bitince L2 boyunca ikinci hedefe
-    hedef2 = np.arange(-2.4, 2.41, 0.8)
     L2 = np.array([11.0])
     P, Q, T = np.meshgrid(np.arange(len(A)), L2, hedef2, indexing="ij")
     P, Q, T = P.ravel(), Q.ravel(), T.ravel()
@@ -115,6 +115,16 @@ def kafes(ref, s0, d0, th0, k0, harita, alan, onceki=None, olcu=KAMYON, ufuk=UFU
     return p, float(serbest[j]), u[-1]
 
 
+def _yanal_hedefler(ref, s, alan, olcu):
+    """Denenen yanal kaymalar. Dar yolda +-3 m; genis yolda yolun izin verdigi yere kadar (en cok 9 m), daha seyrek."""
+    a, b = np.r_[np.arange(-3.0, 3.01, 0.3), 0.0], np.arange(-2.4, 2.41, 0.8)
+    x, y, yon, _ = ref.oku(s[::4])
+    d = np.r_[np.arange(-9.0, -3.5, 0.6), np.arange(3.6, 9.01, 0.6)]
+    yer = alan.oku(x - np.sin(yon) * d[:, None], y + np.cos(yon) * d[:, None]) > olcu.iz / 2 + YOL_PAY
+    d = d[yer.mean(1) > 0.3]
+    return np.unique(np.r_[a, d]), np.unique(np.r_[b, d[::2]])
+
+
 def _en_az_pay(pe, simdi):
     """Govde daireleri ve izgara, gercek boslugu 0,1-0,2 m eksik gosterir. Kamyon simdiden payin icindeyse uzaklasabilir ama daha cok yaklasamaz."""
     return pe if pe >= 0 else max(min(simdi - 0.01, 0.0), -0.12)
@@ -123,12 +133,12 @@ def _en_az_pay(pe, simdi):
 def _ref_kenar(ref, s):
     """Referansin kendisi yol kenarina taskinsa (dar kose) o noktada ayni taskinliga izin verilir."""
     k = getattr(ref, "kenar", None)
-    return 9.0 if k is None else np.interp(s, ref.s, k) - 0.03
+    return 9.0 if k is None else np.maximum(np.interp(s, ref.s, k) - 0.03, -TASMA)
 
 
 # --- Hibrit A* -------------------------------------------------------------------------------------------------------
 
-def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sinir=60000, pay=PAY, yol_pay=0.0,
+def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sinir=60000, pay=PAY, yol_pay=0.10,
            yanal_tol=0.6, yon_tol=np.radians(12), geri_ceza=2.0, degis_ceza=4.0, bolge=30.0, ileri_bitir=True):
     """bas: (x, y, yon). hedef: (x, y, yon) listesi; herhangi birine toleransla varmak yeter.
 
@@ -155,7 +165,7 @@ def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sin
     yonler = np.r_[np.ones(5), -np.ones(5)]
     ara = np.array([0.5, 1.0]) * adim
     e0, k0 = uygunluk(np.array([bas[0]]), np.array([bas[1]]), np.array([bas[2]]), harita, alan, olcu)
-    pe, pk = _en_az_pay(min(pay, float(e0[0]) - 0.03), float(e0[0])), min(yol_pay, float(k0[0]) - 0.03)
+    pe, pk = _en_az_pay(min(pay, float(e0[0]) - 0.03), float(e0[0])), min(yol_pay, max(float(k0[0]) - 0.03, min(float(k0[0]), -TASMA)))    # zaten tasmissa daha cok tasamaz
 
     def anahtar(x, y, t, d):
         return (int((x - x0) / h), int((y - y0) / h), int(round(t / (2 * np.pi) * aci_n)) % aci_n, d)
@@ -198,6 +208,15 @@ def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sin
                 en_iyi[b] = gc
                 dugum.append((xc, yc, tc, dc, n, K[c], gc))
                 heapq.heappush(acikl, (gc + 1.05 * H[i, j], len(dugum) - 1))
+    return None
+
+
+def manevra(bas, hedef, harita, alan, olcu=KAMYON, sinir=15000, **ayar):
+    """Once genis (0,25 m), olmazsa dar (PAY) payla hibrit arama: dar yerde izleme hatasina yer kalsin."""
+    for pay in (0.25, PAY):
+        p = hibrit(bas, hedef, harita, alan, olcu, sinir=sinir, pay=pay, **ayar)
+        if p:
+            return p
     return None
 
 

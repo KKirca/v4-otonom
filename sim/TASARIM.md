@@ -102,6 +102,17 @@ Hepsi Kahramanmaraş ve CARLA geliştirme koşularında görülen hatalardan ç�
 
 **Hız:** lidar benzetiminde her kenar için yalnız onun gördüğü açıdaki ışınlar hesaplanır. Eskisiyle 6 sahnede nokta nokta aynı çıktı; büyük haritada yaklaşık 2 kat hızlı. Kenar araması da 60 noktada eskisiyle aynı.
 
+**Kahramanmaraş'ın birinci ölçümünden (kaldı) sonra:**
+
+| Sorun | Nerede görüldü | Çözüm |
+|---|---|---|
+| 15 m'lik yolda yer varken "kapalı" | Maraş 1003 | Yanal kaçış yolun izin verdiği yere kadar (en çok 9 m); dar yolda yine ±3 m |
+| Yüzlerce metre geri geri gitme | Maraş 1010 | Geri çıkış ile kavşakta dönüp düz sürme tek maliyet sırasında karşılaştırılır |
+| Manevrada teker yol dışında, enkaza 1–2 cm | Maraş 1011, 1016 | Manevra önce 0,25 m payla aranır; yol kenarı da sürüş sırasında denetlenir |
+| Son parçaya 0,75 m yandan başlayıp dışarı süzülme (CARLA'da çarpma) | CARLA kapali1003 | Ara manevra 0,25 m / 6° içinde bitmeli; 0,5 m kayınca durup yeniden planlama; o anki direksiyon açısıyla 1,8 m ilerisi denetlenir |
+| Geri çıkış yarıda kalınca pes etme | Maraş M16 | Bulunduğu yerden yeni çıkış seçer (en çok 2 kez) |
+| Zincirde hiç rota kalmaması | Maraş 1001, 1004 | Son çare: yalnız modelin kapattığı yollar 500 m cezayla denenir. Kamyonun gördüğü kapalı yol açılmaz. `dr`'nin kuralı değişmez; bu yalnız sürücünün kararıdır |
+
 ## CARLA bağlantısı
 - Aynı `Surucu` sınıfı; yalnız kamyon ölçüleri ve lidar yerleri farklı. `agents` ve Traffic Manager yok.
 - **Yol ağı:** CARLA'nın şerit noktalarından; düğüm, yolların uzantılarının kesiştiği yer (en küçük kareler). Uçların ortalaması T kavşakta düz yolu yana kırardı.

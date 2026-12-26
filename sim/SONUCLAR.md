@@ -73,3 +73,14 @@ Kalan 17 koşuda çarpışma yok. Nedenler (bir koşuda birden çok olabilir):
 - Zincirde kamyonun bildirdikleri ile modelin işaretleri birleşince hiç rota kalmadı (1001, 1004, 1011, 1016).
 - Süre sınırı (1500 s) çok sayıda kapalı yol denenirken doldu.
 - Dar köşede ya da manevrada teker yolun 0,32–0,39 m dışına çıktı (sınır 0,30 m).
+
+## 4. CARLA 0.9.16, birinci ölçüm (2026-12-26, bir kez, tohum 1000–1009): GEÇTİ
+Komut: `python -m sim.carla_kosu --sinav`. Kod: `42331ba`. Town02_Opt, itfaiye kamyonu, etiketsiz lidar.
+
+| Tür | Geçen | Eşik | Çarpışma | En az boşluk (m) | Yol dışı en çok (m) | En kötü koşuda ort. sapma (m) |
+|---|---|---|---|---|---|---|
+| surus | 10 / 10 | ≥ 8 | 0 | engel yok | 0,00 | 0,26 |
+| enkaz | 10 / 10 | ≥ 8 | 0 | 0,32 | 0,00 | 0,44 |
+| kapali | 9 / 10 | ≥ 8 | 1 | 3,71 | 1,12 | 0,50 |
+
+Kalan kapali1003: kamyon yolu doğru bildirdi; geri çıkarken yaptığı ara manevrada yolun 1,12 m dışına taştı ve kaldırımdaki sabit bir nesneye 0,06 m/s ile değdi. Sonradan düzeltildi (`TASARIM.md`). "En az boşluk" yalnız konan molozu sayar.

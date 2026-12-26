@@ -221,7 +221,7 @@ def kos(dunya, G, alan, S, tohum=0, sure=400.0, video=None, gnss=0.3):
                 r["yol_disi"] = max(r["yol_disi"], D.yoldan_cikma(x, y, yon, ITFAIYE)); r["en_az_bosluk"] = min(r["en_az_bosluk"], D.acik_bosluk(x, y, yon, ITFAIYE))
                 if s.durum == "SUR" and s.plan is not None:
                     r["izleme"].append(abs(s.ref.izdusum(x, y, s.s)[1]))
-                iz.append((round(n * DT, 2), x, y, yon, v, float(np.degrees(d)), a, s.durum))
+                iz.append((round(n * DT, 2), x, y, yon, v, float(np.degrees(d)), a, s.durum + (" p{} i{} ps={:.1f}/{:.1f} serbest={:.1f} yanal={:.2f}".format(len(s.parcalar), s.parcalar[0].isaret, s.ps, s.parcalar[0].boy, s.parca_serbest, s.parcalar[0].izdusum(x, y, s.ps)[1]) if s.durum == "PARCA" and s.parcalar else "")))
             onemli = [q for q in list(carpma) if q[1] not in ONEMSIZ]
             if onemli:
                 r["carpisma"] = {"tur": onemli[0][1], "t": round(n * DT, 1), "v": round(v, 2)}
@@ -259,9 +259,9 @@ SINAV = [("Town02_Opt", t, s) for t in ("surus", "enkaz", "kapali") for s in ran
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--tur", default="surus"); p.add_argument("--tohum", type=int, nargs="+", default=[0]); p.add_argument("--harita", default="Town02_Opt")
-    p.add_argument("--sinav", action="store_true"); p.add_argument("--video", action="store_true"); p.add_argument("--port", type=int, default=2000); p.add_argument("--ayrinti", action="store_true")
+    p.add_argument("--sinav", action="store_true"); p.add_argument("--ilk", type=int, default=1000, help="sınavın ilk tohumu"); p.add_argument("--video", action="store_true"); p.add_argument("--port", type=int, default=2000); p.add_argument("--ayrinti", action="store_true")
     a = p.parse_args()
-    isler = SINAV if a.sinav else [(a.harita, t, s) for t in a.tur.split(",") for s in a.tohum]
+    isler = [(h, t, s - 1000 + a.ilk) for h, t, s in SINAV] if a.sinav else [(a.harita, t, s) for t in a.tur.split(",") for s in a.tohum]
     if not a.sinav and max(a.tohum) >= 1000 and not a.video:
         raise SystemExit("1000 ve üstü tohumlar sınava ayrılmıştır.")
     c = carla.Client("localhost", a.port); c.set_timeout(60)
@@ -290,7 +290,7 @@ def main():
         Q = [r for r in out if r["tur"] == t]
         print("| {} | {} / {} | {} | {} | {:.2f} | {:.2f} | {:.2f} |".format(t, sum(r["gecti"] for r in Q), len(Q), sum(r["vardi"] for r in Q), sum(bool(r["carpisma"]) for r in Q), min(r["en_az_bosluk"] for r in Q), max(r["yol_disi"] for r in Q), max(r["izleme_ort"] for r in Q)))
     if a.sinav:
-        json.dump(out, open("logs/sim_carla.json", "w"), default=str, ensure_ascii=False)
+        json.dump(out, open(f"logs/sim_carla_{a.ilk}.json", "w"), default=str, ensure_ascii=False)
 
 
 if __name__ == "__main__":

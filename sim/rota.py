@@ -99,6 +99,15 @@ def rota_cizgisi(G, yol):
     return np.array(xy)[:, :2], kenar
 
 
+def isaretleri_ac(G, gecikme=500.0):
+    """Yalniz modelin kapattigi (sahada gorulmemis) yollari `gecikme` m cezayla acar; kamyonun ya da haritanin kapattiklarina dokunmaz. -> kenar sayisi"""
+    n = 0
+    for *_, d in G.edges(data=True):
+        if d.get("closed") and d.get("neden") == "model":
+            d["closed"], d["delay"], n = False, d.get("delay", 0.0) + gecikme, n + 1
+    return n
+
+
 def yolu_kapat(G, u, v, k, neden="kamyon", **bilgi):
     """Kamyonun bildirdigi yolu iki yonde kapatir (ayni yolun karsi kenari: uzunlugu esit olan). -> kapanan kenar sayisi"""
     L, n = G[u][v][k]["length"], 0

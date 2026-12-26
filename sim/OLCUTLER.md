@@ -63,3 +63,16 @@ Geçmezse sonuç olduğu gibi yazılır. Kod düzeltilip yeniden denenirse **yen
 - 3 tür × 10 senaryo (tohum 1000–1009): surus (engelsiz); enkaz (bir yandan moloz, 4,0–4,8 m boşluk); kapali (yol tamamen kapalı, başka yol var).
 - Geçme: çarpışma algılayıcısı yol ve kaldırım dışında hiçbir şeye değme yazmaz; teker yol dışı ≤ 0,30 m; hedefe 9,5 m içinde varış (süre sınırı 400 s); geçilebilir yol kapalı diye bildirilmez; kapalı yol bildirilir.
 - Eşik: her türde ≥ 8 / 10.
+
+---
+
+# Son kodun ölçümü (26 Aralık 2026; ölçümden önce yazıldı ve gönderildi)
+
+Kahramanmaraş'ın birinci ölçümü eşiğin altında kaldı (11 / 20 ve 12 / 20, `SONUCLAR.md`). Sürücü düzeltildi: geniş yolda ±9 m'ye kadar kaçış; geri çıkış ile kavşakta dönüş tek maliyet sırasında; manevrada önce 0,25 m pay; yol kenarı manevrada da denetlenir; başka yol kalmayınca yalnız **modelin** kapattığı yollar cezayla (500 m) denenir. Düzeltirken birinci ölçümün çiftleri incelendi, bu yüzden bir daha ölçüm için kullanılmaz.
+
+Ölçüt ve eşikler **aynıdır**; yalnız tohumlar yenidir. Her biri bir kez:
+- `python -m sim.maras --sinav --ilk 2000`: çift 2000–2019, enkaz tohumu 2.
+- `python -m sim.sinav --sinav --ilk 3000`: tohum 3000–3029, 3000–3069, 3000–3049.
+- `python -m sim.carla_kosu --sinav --ilk 2000`: 3 tür × tohum 2000–2009.
+
+Bu ölçümlerden sonra sürücü bir daha değiştirilmez; sonuç neyse odur.

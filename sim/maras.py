@@ -176,6 +176,8 @@ def _bir(tohum, kip):
     a, b, poz, ilk = cift_sec(tohum)
     G = copy.deepcopy(D["bilgisiz"]) if kip == "bilgisiz" else guvenli_graf(D["modelli"], 3.0)
     yol = rota.kamyon_rotasi(G, ilk, b, gelen=a)[0]      # kamyon ilk sokagin icinde, yonu belli
+    if yol is None and rota.isaretleri_ac(G):            # surucunun son caresi (Surucu._isaretleri_yok_say)
+        yol = rota.kamyon_rotasi(G, ilk, b, gelen=a)[0]
     yol = yol and [a] + yol
     for d in [*G[a][ilk].values(), *(G[ilk][a].values() if G.has_edge(ilk, a) else ())]:
         d["closed"] = False     # kamyon bu sokagin icinde duruyor
@@ -205,12 +207,13 @@ def satir(r):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--tohum", type=int, nargs=2, default=(0, 8)); p.add_argument("--sinav", action="store_true"); p.add_argument("--surec", type=int, default=12)
+    p.add_argument("--ilk", type=int, default=1000, help="sınavın ilk çifti (ikinci ölçüm: 2000)")
     p.add_argument("--kip", default="bilgisiz,zincir")
     a = p.parse_args()
-    tohum = range(1000, 1020) if a.sinav else range(*a.tohum)
+    tohum = range(a.ilk, a.ilk + 20) if a.sinav else range(*a.tohum)
     if not a.sinav and a.tohum[1] > 1000:
         raise SystemExit("1000 ve üstü tohumlar sınava ayrılmıştır.")
-    t = time.time(); D.update(yukle(enkaz_tohum=1 if a.sinav else 0))
+    t = time.time(); D.update(yukle(enkaz_tohum=a.ilk // 1000 if a.sinav else 0))
     print("dünya {:.0f} sn: {} kavşak, {} engel, {} yıkık bina, kapalı yol {} (3,0 m) / {} (3,5 m), modelin kapattığı {}".format(
         time.time() - t, len(D["bilgisiz"]), len(D["dunya"].engeller), len(D["yikik"]), len(D["kapali_kesin"]), len(D["kapali_belki"]),
         len({frozenset((u, v)) for u, v, d in D["modelli"].edges(data=True) if d.get("closed")})), flush=True)

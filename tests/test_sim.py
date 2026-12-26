@@ -162,3 +162,41 @@ def test_surus_kodu_hazir_surucu_kullanmaz():
     for p in pathlib.Path(__file__).parent.parent.joinpath("sim").glob("*.py"):
         t = p.read_text()
         assert not re.search(r"^\s*(from|import)\s+(agents|autoware|nav2|rclpy)|set_autopilot|get_trafficmanager|semantic_segmentation|ray_cast_semantic", t, re.M), p
+
+
+# --- Kahramanmaras ve CARLA'dan sonra eklenen davranislar ------------------------------------------------------------
+def test_son_care_yalniz_model_isaretini_acar():
+    import networkx as nx
+
+    from sim import rota
+    G = nx.MultiDiGraph()
+    for i, n in enumerate(("model", "kamyon", "fay")):
+        G.add_edge(i, i + 1, length=10.0, closed=True, neden=n)
+    assert rota.isaretleri_ac(G, 500.0) == 1
+    assert G[0][1][0]["closed"] is False and G[0][1][0]["delay"] == 500.0
+    assert G[1][2][0]["closed"] and G[2][3][0]["closed"]
+    assert rota.isaretleri_ac(G) == 0
+
+
+def test_genis_yolda_daha_uzaga_kacis_denenir():
+    from shapely.geometry import box
+
+    from sim import planla
+    from sim.arac import KAMYON
+    from sim.referans import Alan, yumusat
+    cizgi = np.array([[0.0, 0.0], [60.0, 0.0]])
+    for yari, en_cok in ((3.5, 3.0), (9.0, 6.0)):
+        alan = Alan(box(-5, -yari, 65, yari))
+        ref, _ = yumusat(cizgi, alan)
+        h, _ = planla._yanal_hedefler(ref, np.arange(0, 30, 0.5), alan, KAMYON)
+        assert abs(h).max() >= en_cok - 0.01 and (yari > 4 or abs(h).max() <= 3.0 + 1e-6)
+
+
+def test_iki_lidar_noktasi_kaynagiyla_verilebilir():
+    from sim.algi import EngelHaritasi
+    p = np.column_stack([np.full(40, 12.0), np.linspace(-1, 1, 40), np.linspace(0.5, 1.5, 40)])
+    zemin = np.column_stack([np.linspace(7, 11, 40), np.zeros(40), np.zeros(40)])
+    n = np.vstack([p, zemin])
+    a, b = EngelHaritasi(), EngelHaritasi()
+    a.guncelle(n, 0, 0, 0); b.guncelle((n, np.tile([a.li, 0.0], (len(n), 1))), 0, 0, 0)
+    assert np.array_equal(a.L, b.L) and (a.L > 0).any()

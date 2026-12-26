@@ -38,6 +38,8 @@ class Surucu:
         self.plan, self.sinir = None, None
         self.durum = "SUR"
         yol = yol or rota.kamyon_rotasi(G, bas, hedef, gelen_yon=poz[2])[0] or rota.kamyon_rotasi(G, bas, hedef)[0]
+        if yol is None and self._isaretleri_yok_say():
+            yol = rota.kamyon_rotasi(G, bas, hedef, gelen_yon=poz[2])[0]
         if yol is None:
             self._caresiz("başlangıçta açık rota yok")
         else:
@@ -198,11 +200,11 @@ class Surucu:
         if not len(q):
             return None
         x, y, yon, _ = self.ref.oku(q)
-        H = [(a - np.sin(c) * d, b + np.cos(c) * d, c) for a, b, c in zip(x, y, yon) for d in (0.0, -1.0, 1.0, -1.8, 1.8)]
+        H = [(a - np.sin(c) * d, b + np.cos(c) * d, c) for a, b, c in zip(x, y, yon) for d in (0.0, -1.0, 1.0, -1.8, 1.8, -3.0, 3.0, -4.5, 4.5, -6.0, 6.0)]
         H = np.array(H)
         e, k = planla.uygunluk(H[:, 0], H[:, 1], H[:, 2], self.harita, self.alan, self.o)
         H = H[(e > planla.PAY) & (k > 0)]
-        return planla.hibrit(tuple(self.konum.z), H, self.harita, self.alan, self.o, sinir=15000) if len(H) else None
+        return planla.manevra(tuple(self.konum.z), H, self.harita, self.alan, self.o, sinir=15000) if len(H) else None
 
     # --- parca parca surus: manevra ve geri cikis -------------------------------------------------------------------
     def _parca_baslat(self, parcalar, hiz, sonra):
@@ -217,12 +219,25 @@ class Surucu:
         # Izleme hatasi: parca, kamyonun simdiki yanal kaymasi kadar oteye alinip bir daha denetlenir (planin degil gidisin denetimi).
         x, y, yon = self.konum.z
         kay = float(p.izdusum(x, y, self.ps)[1]) * np.exp(-np.maximum(p.s[i] - self.ps, 0) / 4.0)
-        ek, _ = planla.uygunluk(p.x[i] - np.sin(p.yon[i]) * kay, p.y[i] + np.cos(p.yon[i]) * kay, p.yon[i], self.harita, self.alan, self.o)
-        simdi = float(planla.uygunluk(np.array([x]), np.array([y]), np.array([yon]), self.harita, self.alan, self.o)[0][0])
+        ek, kk = planla.uygunluk(p.x[i] - np.sin(p.yon[i]) * kay, p.y[i] + np.cos(p.yon[i]) * kay, p.yon[i], self.harita, self.alan, self.o)
+        simdi, simdi_k = (float(q[0]) for q in planla.uygunluk(np.array([x]), np.array([y]), np.array([yon]), self.harita, self.alan, self.o))
+        kotu |= kk < min(-planla.TASMA - 0.05, simdi_k - 0.01)                             # teker yol kenarini daha cok asmaz
         kotu |= ek < (min(-0.02, max(simdi - 0.02, -0.10)) if simdi > -0.10 else simdi)    # mutlak sinir: adim adim yaklasma olmaz
         self.parca_serbest = float(p.s[i[int(kotu.argmax())]] - self.ps) if kotu.any() else np.inf
         self.parca_bosluk = float(e.min())
-        if kotu.any() and abs(self.v) < 0.1 and self.parca_serbest < 1.5:
+        # Direksiyon simdiki acisinda kalirsa onumuzdeki 1,8 m: cizgi temiz olsa da kamyon oraya donemiyorsa durulur.
+        w = np.arange(0.3, 1.81, 0.3)
+        kv = np.tan(self.teker) / self.o.dingil
+        ya = yon + p.isaret * w * kv
+        yo = yon + p.isaret * w * kv / 2
+        ea, ka = planla.uygunluk(x + p.isaret * w * np.cos(yo), y + p.isaret * w * np.sin(yo), ya, self.harita, self.alan, self.o)
+        ark = (ea < min(0.0, simdi - 0.05)) | (ka < min(-planla.TASMA - 0.05, simdi_k - 0.05))
+        if ark.any():
+            self.parca_serbest = min(self.parca_serbest, float(w[int(ark.argmax())]))
+        kaydi = abs(float(p.izdusum(x, y, self.ps)[1])) > 0.5     # cizgi kacti: surdurmek yerine yeniden planlanir
+        if kaydi:
+            self.parca_serbest = 0.0
+        if (kotu.any() or ark.any() or kaydi) and abs(self.v) < 0.1 and self.parca_serbest < 1.5:
             self.parca_engel = self.parca_engel or self.t
             if self.t - self.parca_engel > 8.0:                   # yol artik acik degil: bastan planla
                 if self.sonra and self._parca_onar():
@@ -230,9 +245,23 @@ class Surucu:
                 self._olay("parca_birakildi")
                 self.durum, self.takildi, self.plan = "SUR", None, None
                 if self.sonra:
-                    self._caresiz("geri çıkış yolu kapandı")
+                    self._yeniden_cik()
         else:
             self.parca_engel = None
+
+    def _yeniden_cik(self):
+        """Geri cikis yarida kaldi: iz simdiki yere kadar kirpilir, buradan yeni cikis secilir (kapanma basina en cok 2 kez)."""
+        self.yeniden = getattr(self, "yeniden", 0) + 1
+        self.sonra, self.onarim = None, 0
+        if self.yeniden > 2:
+            return self._caresiz("geri çıkış yolu kapandı")
+        x, y, yon = self.konum.z
+        a = np.array([p[:3] for p in self.iz])
+        q = int(np.argmin(np.hypot(a[:, 0] - x, a[:, 1] - y) + 3.0 * np.abs(aci(a[:, 2] - yon))))
+        self.iz = self.iz[: q + 1]
+        self.isaretler = [m for m in self.isaretler if m[2] <= q] or [self.isaretler[0]]
+        self.gecilen = len(self.yol) - 1         # onde kalan kavsak secenegi yok
+        self._yeni_rota(self.gecilen - 1)
 
     def _parca_onar(self):
         """Geri cikista tikaninca: izin 2-24 m ilerisindeki bir noktaya ara manevra planlar, oradan ize devam eder. En cok 3 kez."""
@@ -248,7 +277,7 @@ class Surucu:
         A = np.array(aday)
         e, k = planla.uygunluk(A[:, 0], A[:, 1], A[:, 2], self.harita, self.alan, self.o)
         A = A[(e > planla.PAY) & (k > -0.1)]
-        yeni = planla.hibrit(tuple(self.konum.z), A[:, :3], self.harita, self.alan, self.o, sinir=15000, ileri_bitir=False) if len(A) else None
+        yeni = planla.manevra(tuple(self.konum.z), A[:, :3], self.harita, self.alan, self.o, sinir=15000, ileri_bitir=False, yanal_tol=0.25, yon_tol=np.radians(6)) if len(A) else None
         if not yeni:
             return False
         u = yeni[-1]
@@ -293,6 +322,7 @@ class Surucu:
         u, v = self.yol[i], self.yol[i + 1]
         k, _ = rota.secilen(self.G, u, v)
         x, y, *_ = self.ref.oku(self.kapanma_s)
+        self.onarim = self.yeniden = 0
         b = planla.en_genis_bosluk(self.ref, self.kapanma_s, self.harita, self.alan)
         if b >= self.o.en + 2 * planla.PAY + 0.45 and self._geri_al():
             return                               # yer var, kamyon kotu durumda: yol kapali sayilmaz, once geri cekilip yeniden denenir
@@ -332,19 +362,35 @@ class Surucu:
             n, gelen, q = self.isaretler[m]
             q = min(q, len(iz) - 1)
             aday.append((n, gelen, boy[-1] - boy[q] + GERI_PAY, 0.0, ("arka", m)))
+        # Secenekler: (a) geri cikip donus (sigmazsa 6 ve 12 m daha geriden), (b) kavsakta ileri-geri manevrayla donus; (b) geldigi yola da donebilir.
         secenek = []
+
+        def ekle(geri, ek_maliyet, n, gelen, tur, yol, kavsakta):
+            secenek.append((2.5 * min(geri, boy[-1]) + ek_maliyet, len(secenek), n, gelen, geri, tur, yol, kavsakta))
         for n, gelen, geri, ileri, tur in aday:
             yol, m = rota.kamyon_rotasi(self.G, n, self.hedef, gelen)
             if yol is not None and len(yol) > 1:
-                secenek.append((2.5 * min(geri, boy[-1]) + ileri + m + (60 if gelen is None else 0), len(secenek), n, gelen, geri, tur, yol))
-        for ek in (0.0, 6.0, 12.0):                              # donus sigmazsa daha geriden denenir
-            for _, _, n, gelen, geri, tur, yol in sorted(secenek):
-                if (ek == 0 or (gelen is not None and geri + ek <= boy[-1])) and self._cikis_dene(n, gelen, geri + ek, tur, yol, iz, boy):
-                    return
-        for _, _, n, gelen, geri, tur, yol in sorted(secenek):   # son care: kavsakta ileri-geri manevra
-            if gelen is not None and self._cikis_dene(n, None, geri, tur, yol, iz, boy, kavsakta=gelen):
+                ekle(geri, ileri + m + (60 if gelen is None else 0), n, gelen, tur, yol, None)
+                for ek in ((6.0, 12.0) if gelen is not None else ()):
+                    if geri + ek <= boy[-1]:
+                        ekle(geri + ek, ileri + m + 20, n, gelen, tur, yol, None)
+            if gelen is not None and tur[0] == "arka":
+                yol, m = rota.kamyon_rotasi(self.G, n, self.hedef)
+                if yol is not None and len(yol) > 1:
+                    ekle(geri, m + 150, n, None, tur, yol, gelen)
+        for _, _, n, gelen, geri, tur, yol, kavsakta in sorted(secenek, key=lambda q: q[:2])[:24]:
+            if self._cikis_dene(n, gelen, geri, tur, yol, iz, boy, kavsakta):
                 return
+        if self._isaretleri_yok_say():
+            return self._yeni_rota(i)
         self._caresiz("açık rota kalmadı")
+
+    def _isaretleri_yok_say(self):
+        """Son care: hic yol kalmadiysa yalniz MODELIN kapattigi (kimsenin gormedigi) yollar pahali ama denenebilir olur. Kamyonun gordugu kapali yollar acilmaz."""
+        n = rota.isaretleri_ac(self.G)
+        if n:
+            self._olay("isaret_yok_sayildi", kenar=n)
+        return n > 0
 
     def _cikis_dene(self, n, gelen, geri, tur, yol, iz, boy, kavsakta=None):
         geri = min(geri, boy[-1])
@@ -359,19 +405,16 @@ class Surucu:
             H = np.column_stack([x, y, yon])
             e, k = planla.uygunluk(*H.T, self.harita, self.alan, self.o)
             H = H[(e > planla.PAY) & (k > 0)]
-            p = planla.hibrit(poz, H, self.harita, self.alan, self.o, sinir=25000, bolge=34.0) if len(H) else None
+            p = planla.manevra(poz, H, self.harita, self.alan, self.o, sinir=25000, bolge=34.0) if len(H) else None
             if not p:
                 return False
             son = (p[-1].x[-1], p[-1].y[-1], p[-1].yon[-1])
             parca = parca + p
 
             def sonra():
-                if kavsakta is None:
-                    self.iz, self.isaretler = [(*self.konum.z, 1)], [(n, None, 0)]
-                else:                            # gecilen kavsaklar ve iz korunur
-                    self.iz, self.isaretler = self.iz[: q + 1], [m for m in self.isaretler if m[2] < q] or [(kavsakta, None, 0)]
+                self.iz, self.isaretler = [(*self.konum.z, 1)], [(n, None, 0)]
                 self._rota_kur(yol, None, tuple(self.konum.z))
-            self._olay("yerinde_don", n=n, parca=len(p))
+            self._olay("yerinde_don", n=n, parca=len(p), geri=round(float(boy[-1] - boy[q]), 1))
             self._parca_baslat(parca, MANEVRA_HIZ, sonra)
             return True
         if tur[0] == "on":
@@ -383,7 +426,7 @@ class Surucu:
         on_ek = np.vstack([on_ek[:-3] if len(on_ek) > 6 else on_ek[:1], [p0["x"], p0["y"]]])
         hazir = yumusat(self._cizgi(yol, on_ek, poz)[0], self.alan, bas=poz, olcu=self.o)
         ilk = hazir[0].s < 40
-        if np.abs(hazir[0].k[ilk]).max() > 0.98 * self.o.maks_egrilik or hazir[1]["kenar_dizi"][ilk[: len(hazir[1]["kenar_dizi"])]].min() < -0.35:
+        if np.abs(hazir[0].k[ilk]).max() > 0.98 * self.o.maks_egrilik or hazir[1]["kenar_dizi"][ilk[: len(hazir[1]["kenar_dizi"])]].min() < -planla.TASMA:
             self._olay("cikis_uygun_degil", n=n, k=round(float(np.abs(hazir[0].k[ilk]).max()), 3))
             return False
         tut = [m for m in self.isaretler if m[2] < q] or [(gelen, None, 0)]
