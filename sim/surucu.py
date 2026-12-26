@@ -1,0 +1,357 @@
+"""Surucu: algila, planla, sur, takilirsan manevra ara, gecilemiyorsa yolu kapali bildir, geri cik ve yeni rota al.
+
+Girdi: uydu konumu, teker hizi, donme hizi, lidar noktalari, yol haritasi (graf + yol alani). Engeller hakkinda baska bilgi almaz.
+Cikti: ivme ve direksiyon komutu, `bildirimler`. Simulator bilmez; basit ortam ve CARLA ayni sinifi kullanir."""
+import numpy as np
+
+from sim import kontrol, planla, rota
+from sim.algi import EngelHaritasi
+from sim.arac import KAMYON, aci
+from sim.konum import KonumSuzgeci
+from sim.planla import YolParcasi
+from sim.referans import yumusat
+
+HIZ = 30 / 3.6                # m/s, afet bolgesinde sokak hizi
+YANAL_IVME = 1.4
+DUR_PAY = 4.0                 # engelin onunde manevra icin birakilan yer
+BEKLE_MANEVRA, BEKLE_KAPALI = 2.0, 9.0   # s; gecici engel (insan, arac) bu surede cekilebilir
+GERI_PAY = 13.0               # yeni yola donebilmek icin kavsagin bu kadar gerisine cikilir
+GERI_HIZ, MANEVRA_HIZ = 2.0, 1.2
+
+
+class Surucu:
+    def __init__(self, G, bas, hedef, alan, poz, olcu=KAMYON, yol=None, izleyici=kontrol.uzamsal, hiz=HIZ, lidar_ileri=4.4, lidar_yukseklik=3.0,
+                 gnss=0.3):
+        """G: surucunun kendi yol agi kopyasi. poz: (x, y, yon) baslangic. yol: hazir kavsak listesi (yoksa kamyon_rotasi)."""
+        self.G, self.hedef, self.alan, self.o, self.izleyici, self.hiz = G, hedef, alan, olcu, izleyici, hiz
+        self.konum = KonumSuzgeci(*poz, gnss=gnss)
+        self.harita = EngelHaritasi(lidar_ileri=lidar_ileri, lidar_yukseklik=lidar_yukseklik, olcu=olcu)
+        self.v = self.direksiyon = 0.0
+        self.teker = 0.0                         # on tekerin kestirilen gercek acisi (komut gecikmeli uygulanir)
+        self.t = 0.0
+        self.iz = [(*poz, 1)]                    # gidilen konumlar: geri cikis bunun uzerinden yapilir
+        self.isaretler = [(bas, None, 0)]        # gecilen kavsaklar: (kavsak, nereden gelindi, iz sirasi)
+        self.bildirimler, self.olaylar, self.rotalar = [], [], []
+        self.parcalar, self.sonra = [], None
+        self.takildi = None                      # takilma ani
+        self.manevra_denendi = 0
+        self.plan, self.sinir = None, None
+        self.durum = "SUR"
+        yol = yol or rota.kamyon_rotasi(G, bas, hedef, gelen_yon=poz[2])[0] or rota.kamyon_rotasi(G, bas, hedef)[0]
+        if yol is None:
+            self._caresiz("başlangıçta açık rota yok")
+        else:
+            self._rota_kur(yol, None, poz)
+
+    # --- rota -------------------------------------------------------------------------------------------------------
+    def _olay(self, ad, **b):
+        self.olaylar.append({"t": round(self.t, 2), "olay": ad, "x": round(float(self.konum.z[0]), 2), "y": round(float(self.konum.z[1]), 2), **b})
+
+    def _cizgi(self, yol, on_ek, poz):
+        xy, kenar = rota.rota_cizgisi(self.G, yol)
+        if on_ek is not None and len(on_ek) > 1:
+            xy = np.vstack([on_ek, xy[1:]])
+        else:
+            i = int(np.argmin(np.hypot(*(xy - poz[:2]).T)))   # baslangic ilk kenarin biraz ilerisindeyse
+            from shapely.geometry import LineString, Point
+            c = LineString(xy); s = c.project(Point(poz[:2]))
+            if s > 0.5:
+                from shapely.ops import substring
+                xy = np.asarray(substring(c, s, c.length).coords)
+        return xy, kenar
+
+    def _rota_kur(self, yol, on_ek, poz, hazir=None):
+        ref, bilgi = hazir or yumusat(self._cizgi(yol, on_ek, poz)[0], self.alan, bas=poz, olcu=self.o)
+        ref.kenar = bilgi["kenar_dizi"]
+        self.ref, self.yol, self.s = ref, list(yol), 0.0
+        self.kavsak_s, s0 = [], 0.0              # her kavsagin referans uzerindeki yeri
+        for n in yol:
+            p = self.G.nodes[n]
+            u = np.hypot(ref.x - p["x"], ref.y - p["y"]) + np.where(ref.s < s0 - 1e-9, 1e6, 0) + 0.02 * np.maximum(ref.s - s0, 0)
+            s0 = float(ref.s[int(np.argmin(u))]); self.kavsak_s.append(s0)
+        self.kavsak_s[0] = min(self.kavsak_s[0], self.kavsak_s[1] if len(yol) > 1 else 0.0)
+        self.kavsak_s[-1] = ref.boy
+        self.gecilen = 0
+        self.plan, self.sinir, self.takildi, self.manevra_denendi = None, None, None, 0
+        self.durum = "SUR"
+        self.rotalar.append({"t": self.t, "yol": list(yol), "ref": np.column_stack([ref.x, ref.y])})
+        self._olay("rota", kavsak=len(yol), boy=round(ref.boy, 1), egrilik=round(bilgi["egrilik"], 3), kenar=round(bilgi["kenar"], 2))
+
+    def _caresiz(self, neden):
+        self.durum = "CARESIZ"
+        self._olay("caresiz", neden=neden)
+
+    # --- dongu ------------------------------------------------------------------------------------------------------
+    def adim(self, dt, v, donme, gnss=None, noktalar=None):
+        """Bir denetim adimi. noktalar: yeni lidar taramasi varsa (N, 3), arac ekseninde. -> (ivme, direksiyon)"""
+        self.t += dt
+        self.v = v
+        o = self.o
+        self.teker += np.clip((self.direksiyon - self.teker) * (1 - np.exp(-dt / o.tau_direksiyon)), -o.direksiyon_hizi * dt, o.direksiyon_hizi * dt)
+        self.konum.ilerle(dt, v, donme)
+        if gnss is not None:
+            self.konum.duzelt(*gnss)
+        x, y, yon = self.konum.z
+        if noktalar is not None:
+            self.harita.guncelle(noktalar, x, y, yon)
+            self.tarama = getattr(self, "tarama", 0) + 1
+            if self.durum == "SUR" and (self.tarama % 2 or self._plan_bozuldu()):
+                self._planla()
+            elif self.durum == "PARCA":
+                self._parca_denetle()
+        if self.durum == "SUR":
+            self._iz_yaz(1)
+            return self._sur()
+        if self.durum == "PARCA":
+            return self._parca_sur()
+        return -np.sign(v) * 2.5 if abs(v) > 0.02 else 0.0, self.direksiyon
+
+    def _plan_bozuldu(self):
+        """Ara taramada yalniz eldeki plan denetlenir; engel girdiyse hemen yeniden planlanir."""
+        p = self.plan
+        return p is None or bool((planla.uygunluk(p.x, p.y, p.yon, self.harita, self.alan, self.o)[0] < min(planla.PAY, float(p.bosluk.min())) - 0.05).any())
+
+    def _iz_yaz(self, isaret):
+        x, y, yon = self.konum.z
+        a = self.iz[-1]
+        if np.hypot(x - a[0], y - a[1]) > 0.4:
+            self.iz.append((x, y, yon, isaret))
+        if self.durum == "SUR":
+            while self.gecilen + 1 < len(self.yol) and self.s >= self.kavsak_s[self.gecilen + 1]:
+                self.gecilen += 1
+                self.isaretler.append((self.yol[self.gecilen], self.yol[self.gecilen - 1], len(self.iz) - 1))
+
+    def _planla(self):
+        x, y, yon = self.konum.z
+        s, d = self.ref.izdusum(x, y, self.s)
+        self.s = s
+        if s >= self.ref.boy - 5.0:
+            if abs(self.v) < 0.1:
+                self.durum = "VARDI"; self._olay("vardi")
+            self.sinir = (np.array([max(self.ref.boy - 5.0 - s, 0.0)]), np.array([0.0]))
+            if self.plan is not None:
+                return
+        ryon, k = self.ref.oku(s)[2:]
+        th, k0 = float(aci(yon - ryon)), np.tan(self.teker) / self.o.dingil
+        onceki = getattr(self.plan, "sd", None)
+        if self.plan is not None:                # izleme hatasi kucukse plan, onceki planin uzerinden surdurulur (titremez)
+            ps, pe = self.plan.izdusum(x, y)
+            px, py, pyon, pk = self.plan.oku(ps)
+            if abs(pe) < 0.35 and abs(aci(yon - pyon)) < 0.2 and ps < self.plan.boy - 1:
+                s, d = self.ref.izdusum(px, py, s)
+                ryon = self.ref.oku(s)[2]
+                th, k0 = float(aci(pyon - ryon)), float(pk)
+        self.plan, serbest, tam = planla.kafes(self.ref, s, d, th, k0, self.harita, self.alan, onceki, self.o)
+        p = self.plan
+        ks = np.abs(p.k)
+        v = np.minimum(self.hiz, np.sqrt(YANAL_IVME / np.maximum(ks, 1e-3)))
+        v = np.minimum(v, 0.8 * self.o.direksiyon_hizi / np.maximum(np.abs(np.gradient(np.arctan(p.k * self.o.dingil), p.s)) if len(ks) > 2 else 1e-3, 1e-3))
+        v = np.minimum(v, 1.2 + 4.0 * np.maximum(p.bosluk - planla.PAY, 0))
+        engelli = serbest < tam - 0.5 * planla.ADIM
+        son = serbest - DUR_PAY if engelli else np.inf
+        son = min(son, self.ref.boy - 5.0 - s)
+        us = np.append(p.s, max(son, 0.0))
+        self.sinir = (us, np.append(np.maximum(np.where(p.s <= max(son, 0), v, 0.0), 0.0), 0.0 if np.isfinite(son) else v[-1]))
+        self.kapanma_s = s + serbest + self.o.on
+        self._takilma(engelli and son < 0.8, s, serbest)
+
+    def _sur(self):
+        if self.plan is None or self.sinir is None:
+            return (-2.0 if self.v > 0.05 else 0.0), self.direksiyon
+        p = self.plan
+        ps, _ = p.izdusum(*self.konum.z[:2])
+        d, _ = self.izleyici((*self.konum.z, self.v), p, ps, self.teker, 1, self.o)
+        self.direksiyon = float(np.clip(d, -self.o.maks_direksiyon, self.o.maks_direksiyon))
+        us, v = self.sinir
+        i = us >= ps - 0.3
+        if not i.any():
+            return -2.0, self.direksiyon
+        a = kontrol.hiz_komutu(self.v, np.maximum(us[i] - ps, 0), v[i])
+        return a if self.v > 0.02 or a > 0 else 0.0, self.direksiyon
+
+    def _takilma(self, engelli, s, serbest):
+        if not engelli:
+            self.takildi = None
+            return
+        if abs(self.v) > 0.15:
+            return
+        if self.takildi is None:
+            self.takildi = self.t
+            self.manevra_denendi = 0
+            self._olay("takildi", serbest=round(serbest, 1))
+        gecen = self.t - self.takildi
+        if gecen > BEKLE_MANEVRA + 3.0 * self.manevra_denendi and self.manevra_denendi < 2:
+            self.manevra_denendi += 1
+            p = self._manevra(s, serbest)
+            if p:
+                self._olay("manevra", parca=len(p), boy=round(sum(q.boy for q in p), 1))
+                self.manevra_sayisi = getattr(self, "manevra_sayisi", 0) + 1
+                self._parca_baslat(p, MANEVRA_HIZ, None)
+        elif gecen > BEKLE_KAPALI:
+            self._kapali(s)
+
+    def _manevra(self, s, serbest):
+        q = np.arange(s + max(serbest + 2.0, 7.0), min(s + serbest + 24.0, self.ref.boy), 1.0)
+        if not len(q):
+            return None
+        x, y, yon, _ = self.ref.oku(q)
+        H = [(a - np.sin(c) * d, b + np.cos(c) * d, c) for a, b, c in zip(x, y, yon) for d in (0.0, -1.0, 1.0, -1.8, 1.8)]
+        H = np.array(H)
+        e, k = planla.uygunluk(H[:, 0], H[:, 1], H[:, 2], self.harita, self.alan, self.o)
+        H = H[(e > planla.PAY) & (k > 0)]
+        return planla.hibrit(tuple(self.konum.z), H, self.harita, self.alan, self.o, sinir=15000) if len(H) else None
+
+    # --- parca parca surus: manevra ve geri cikis -------------------------------------------------------------------
+    def _parca_baslat(self, parcalar, hiz, sonra):
+        self.parcalar, self.parca_hiz, self.sonra, self.durum = list(parcalar), hiz, sonra, "PARCA"
+        self.ps, self.parca_engel, self.parca_serbest = 0.0, None, np.inf
+
+    def _parca_denetle(self):
+        p = self.parcalar[0]
+        i = np.nonzero((p.s >= self.ps - 0.1) & (p.s <= self.ps + 9.0))[0]
+        e, _ = planla.uygunluk(p.x[i], p.y[i], p.yon[i], self.harita, self.alan, self.o)
+        kotu = e < min(0.02, float(e[0]) - 0.03)
+        self.parca_serbest = float(p.s[i[int(kotu.argmax())]] - self.ps) if kotu.any() else np.inf
+        self.parca_bosluk = float(e.min())
+        if kotu.any() and abs(self.v) < 0.1 and self.parca_serbest < 1.5:
+            self.parca_engel = self.parca_engel or self.t
+            if self.t - self.parca_engel > 8.0:                   # yol artik acik degil: bastan planla
+                self._olay("parca_birakildi")
+                self.durum, self.takildi, self.plan = "SUR", None, None
+                if self.sonra:
+                    self._caresiz("geri çıkış yolu kapandı")
+        else:
+            self.parca_engel = None
+
+    def _parca_sur(self):
+        p = self.parcalar[0]
+        d, self.ps = self.izleyici((*self.konum.z, self.v), p, self.ps, self.teker, p.isaret, self.o)
+        kalan = p.boy - p.izdusum(*self.konum.z[:2], self.ps)[0]
+        son = min(kalan, self.parca_serbest - 0.8)
+        if kalan < 0.25 and abs(self.v) < 0.08 or kalan <= 0.02 and abs(self.v) < 0.3:
+            self.parcalar.pop(0); self.ps = 0.0
+            if not self.parcalar:
+                self.durum, self.plan, self.takildi = "SUR", None, None
+                if self.sonra:
+                    f, self.sonra = self.sonra, None
+                    f()
+                else:
+                    self.s, _ = self.ref.izdusum(*self.konum.z[:2], self.s + 8, 25)
+            return 0.0, self.direksiyon
+        if self.sonra is None:
+            self._iz_yaz(p.isaret)
+        self.direksiyon = float(np.clip(d, -self.o.maks_direksiyon, self.o.maks_direksiyon))
+        hedef_k = abs(np.arctan(p.oku(self.ps)[3] * self.o.dingil) - self.teker)
+        us = np.array([0.0, max(son - 0.05, 0.0)])
+        a = kontrol.hiz_komutu(abs(self.v), us, np.array([self.parca_hiz if hedef_k < 0.6 else 0.5, 0.0 if son > 0.1 else 0.0]), rahat=0.6)
+        if kalan > 0.25 and abs(self.v) < 0.05 and son > 0.3:
+            a = max(a, 0.3)
+        return p.isaret * a, self.direksiyon
+
+    # --- kapali yol -------------------------------------------------------------------------------------------------
+    def _kapali(self, s):
+        i = int(np.searchsorted(self.kavsak_s, self.kapanma_s, side="right")) - 1
+        i = int(np.clip(i, self.gecilen, len(self.yol) - 2))
+        u, v = self.yol[i], self.yol[i + 1]
+        k, _ = rota.secilen(self.G, u, v)
+        x, y, *_ = self.ref.oku(self.kapanma_s)
+        b = planla.en_genis_bosluk(self.ref, self.kapanma_s, self.harita, self.alan)
+        rota.yolu_kapat(self.G, u, v, k)
+        self.bildirimler.append({"t": round(self.t, 1), "u": u, "v": v, "k": k, "x": round(float(x), 2), "y": round(float(y), 2), "en_genis_bosluk_m": round(b, 1),
+                                 "gereken_m": round(self.o.en + 2 * planla.PAY + 0.45, 2), "metin": "Yol kapalı: kamyon sığmıyor"})
+        self._olay("kapali", u=u, v=v, bosluk=round(b, 1))
+        self._yeni_rota(i)
+
+    def _yeni_rota(self, i):
+        """Gecilen (ve onde kalan, kapali yoldan onceki) kavsaklardan en ucuz yeni rotayi secer; gerekiyorsa once geri cikar."""
+        iz = np.array([p[:3] for p in self.iz])
+        boy = np.r_[0, np.cumsum(np.hypot(*np.diff(iz[:, :2], axis=0).T))]
+        aday = []
+        for j in range(self.gecilen + 1, i + 1):                  # henuz varilmamis kavsak: gerekirse biraz geri
+            kalan = self.kavsak_s[j] - self.s
+            aday.append((self.yol[j], self.yol[j - 1], max(0.0, GERI_PAY - kalan), kalan, ("on", j)))
+        for m in range(len(self.isaretler) - 1, -1, -1):
+            n, gelen, q = self.isaretler[m]
+            q = min(q, len(iz) - 1)
+            aday.append((n, gelen, boy[-1] - boy[q] + GERI_PAY, 0.0, ("arka", m)))
+        secenek = []
+        for n, gelen, geri, ileri, tur in aday:
+            yol, m = rota.kamyon_rotasi(self.G, n, self.hedef, gelen)
+            if yol is not None and len(yol) > 1:
+                secenek.append((2.5 * min(geri, boy[-1]) + ileri + m + (60 if gelen is None else 0), len(secenek), n, gelen, geri, tur, yol))
+        for _, _, n, gelen, geri, tur, yol in sorted(secenek):
+            if self._cikis_dene(n, gelen, geri, tur, yol, iz, boy):
+                return
+        self._caresiz("açık rota kalmadı")
+
+    def _cikis_dene(self, n, gelen, geri, tur, yol, iz, boy):
+        geri = min(geri, boy[-1])
+        q = int(np.searchsorted(boy, boy[-1] - geri))
+        poz = tuple(iz[q]) if geri > 0.3 else tuple(self.konum.z)
+        parca = self._geri_parcalar(q) if geri > 0.3 else []
+        if gelen is None:                        # baslangic kavsagi: geride yol yok, yerinde donulmeli
+            hazir = yumusat(rota.rota_cizgisi(self.G, yol)[0], self.alan, olcu=self.o)
+            r = hazir[0]
+            w = np.arange(4.0, min(24.0, r.boy), 1.0)
+            x, y, yon, _ = r.oku(w)
+            H = np.column_stack([x, y, yon])
+            e, k = planla.uygunluk(*H.T, self.harita, self.alan, self.o)
+            H = H[(e > planla.PAY) & (k > 0)]
+            p = planla.hibrit(poz, H, self.harita, self.alan, self.o, sinir=25000, bolge=34.0) if len(H) else None
+            if not p:
+                return False
+            son = (p[-1].x[-1], p[-1].y[-1], p[-1].yon[-1])
+            parca = parca + p
+
+            def sonra():
+                self.iz, self.isaretler = [(*self.konum.z, 1)], [(n, None, 0)]
+                self._rota_kur(yol, None, tuple(self.konum.z))
+            self._olay("yerinde_don", n=n, parca=len(p))
+            self._parca_baslat(parca, MANEVRA_HIZ, sonra)
+            return True
+        if tur[0] == "on":
+            c = np.column_stack([self.ref.x, self.ref.y])[(self.ref.s > self.s) & (self.ref.s < self.kavsak_s[tur[1]])]
+            on_ek = np.vstack([iz[q:, :2], c]) if len(c) else iz[q:, :2]
+        else:
+            on_ek = iz[q: self.isaretler[tur[1]][2] + 1, :2]
+        p0 = self.G.nodes[n]
+        on_ek = np.vstack([on_ek[:-3] if len(on_ek) > 6 else on_ek[:1], [p0["x"], p0["y"]]])
+        hazir = yumusat(self._cizgi(yol, on_ek, poz)[0], self.alan, bas=poz, olcu=self.o)
+        ilk = hazir[0].s < 40
+        if np.abs(hazir[0].k[ilk]).max() > 0.98 * self.o.maks_egrilik or hazir[1]["kenar_dizi"][ilk[: len(hazir[1]["kenar_dizi"])]].min() < -0.35:
+            self._olay("cikis_uygun_degil", n=n, k=round(float(np.abs(hazir[0].k[ilk]).max()), 3))
+            return False
+        tut = [m for m in self.isaretler if m[2] < q] or [(gelen, None, 0)]
+
+        def sonra():
+            self.iz, self.isaretler = self.iz[: q + 1], tut
+            self._rota_kur([gelen] + yol, None, tuple(self.konum.z), hazir if not parca else yumusat(self._cizgi(yol, on_ek, tuple(self.konum.z))[0], self.alan, bas=tuple(self.konum.z), olcu=self.o))
+        if parca:
+            self._olay("geri_cik", n=n, metre=round(geri, 1))
+            self._parca_baslat(parca, GERI_HIZ, sonra)
+        else:
+            sonra()
+        return True
+
+    def _geri_parcalar(self, q):
+        """iz[q:] ters yonde: ileri gidilen yer geri, geri gidilen yer ileri gidilir."""
+        a = self.iz[q:] + [(*self.konum.z, self.iz[-1][3])]
+        a = a[::-1]
+        out, i = [], 0
+        while i < len(a) - 1:
+            j, isr = i + 1, a[i][3]
+            while j < len(a) - 1 and a[j][3] == isr:
+                j += 1
+            b = np.array([p[:3] for p in a[i:j + 1]])
+            i = j
+            if len(b) < 3:
+                continue
+            yon = np.unwrap(b[:, 2])
+            w = np.hypot(*np.diff(b[:, :2], axis=0).T)
+            s = np.r_[0, np.cumsum(w)]
+            from scipy.ndimage import gaussian_filter1d
+            t = np.arange(0, s[-1] + 0.25, 0.5)
+            x, y, yy = (gaussian_filter1d(np.interp(t, s, c), 1.5, mode="nearest") for c in (b[:, 0], b[:, 1], yon))
+            k = -isr * np.gradient(yy, 0.5)      # iz ters okunuyor
+            out.append(YolParcasi(x, y, yy, k, -isr))
+        return out
