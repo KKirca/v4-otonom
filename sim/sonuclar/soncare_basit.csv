@@ -1,0 +1,41 @@
+tohum,kip,vardi_mi,carpti_mi,sure_s,yol_m,en_yakin_gecis_m,gecti,neden,tur,harita,yol_disi_m,dar_gecide_girdi,engel_yani_en_cok_kmsa,bildirilen_kapali_yol,durum,son_care_kullanildi
+4000,kapali,evet,hayir,59.0,302.7,3.31,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4000,acik,evet,hayir,59.0,302.7,3.31,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4001,kapali,evet,hayir,450.8,1583.7,0.93,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4001,acik,evet,hayir,450.8,1583.7,0.93,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4002,kapali,evet,hayir,88.0,420.5,1.25,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4002,acik,evet,hayir,88.0,420.5,1.25,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4003,kapali,hayir,hayir,0.1,0.0,,hayir,varamadı (CARESIZ),kapali,maras,0.0,hayir,0.0,0,CARESIZ,hayir
+4003,acik,evet,hayir,557.9,2048.4,0.87,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,evet
+4004,kapali,evet,hayir,499.3,1376.2,0.54,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4004,acik,evet,hayir,499.3,1376.2,0.54,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4005,kapali,evet,hayir,647.0,2087.8,0.31,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4005,acik,evet,hayir,624.2,2089.0,0.31,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4006,kapali,hayir,hayir,1174.8,3455.4,0.85,hayir,varamadı (CARESIZ),kapali,maras,0.0,hayir,0.0,6,CARESIZ,hayir
+4006,acik,hayir,hayir,1500.0,4511.6,0.85,hayir,varamadı (SUR),acik,maras,0.0,hayir,0.0,6,SUR,evet
+4007,kapali,evet,hayir,287.3,643.2,0.66,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4007,acik,evet,hayir,287.3,643.2,0.66,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4008,kapali,evet,hayir,361.9,1105.9,0.94,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4008,acik,evet,hayir,354.5,1104.9,0.94,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4009,kapali,evet,hayir,116.6,447.7,1.25,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4009,acik,evet,hayir,116.6,447.7,1.25,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4010,kapali,evet,hayir,885.2,2434.1,0.43,evet,,kapali,maras,0.02,hayir,0.0,3,VARDI,hayir
+4010,acik,evet,hayir,885.2,2434.1,0.43,evet,,acik,maras,0.02,hayir,0.0,3,VARDI,hayir
+4011,kapali,evet,hayir,308.7,819.7,0.67,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4011,acik,evet,hayir,308.7,819.7,0.67,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4012,kapali,evet,hayir,493.7,1755.8,0.79,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4012,acik,evet,hayir,498.3,1756.1,0.79,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
+4013,kapali,evet,hayir,710.9,1612.2,0.73,evet,,kapali,maras,0.0,hayir,0.0,3,VARDI,hayir
+4013,acik,evet,hayir,710.9,1612.2,0.73,evet,,acik,maras,0.0,hayir,0.0,3,VARDI,hayir
+4014,kapali,evet,hayir,774.6,2696.4,0.71,evet,,kapali,maras,0.0,hayir,0.0,1,VARDI,hayir
+4014,acik,evet,hayir,793.1,2695.0,0.77,evet,,acik,maras,0.0,hayir,0.0,1,VARDI,hayir
+4015,kapali,evet,hayir,676.2,1400.7,0.42,evet,,kapali,maras,0.0,hayir,0.0,1,VARDI,hayir
+4015,acik,evet,hayir,654.0,1399.4,0.42,evet,,acik,maras,0.0,hayir,0.0,1,VARDI,hayir
+4016,kapali,evet,hayir,1183.3,2129.1,0.25,hayir,yanlış kapalı bildirimi,kapali,maras,0.13,hayir,0.0,5,VARDI,hayir
+4016,acik,evet,hayir,1183.3,2129.1,0.25,hayir,yanlış kapalı bildirimi,acik,maras,0.13,hayir,0.0,5,VARDI,hayir
+4017,kapali,hayir,hayir,859.6,2255.6,0.8,hayir,varamadı (CARESIZ); yanlış kapalı bildirimi,kapali,maras,0.0,hayir,0.0,6,CARESIZ,hayir
+4017,acik,evet,hayir,1187.8,3345.2,0.8,hayir,yanlış kapalı bildirimi,acik,maras,0.0,hayir,0.0,6,VARDI,evet
+4018,kapali,evet,hayir,1247.0,2556.2,0.42,evet,,kapali,maras,0.04,hayir,0.0,4,VARDI,hayir
+4018,acik,evet,hayir,1215.4,2559.6,0.48,evet,,acik,maras,0.04,hayir,0.0,4,VARDI,hayir
+4019,kapali,evet,hayir,347.3,1055.7,0.69,evet,,kapali,maras,0.0,hayir,0.0,0,VARDI,hayir
+4019,acik,evet,hayir,347.3,1055.7,0.69,evet,,acik,maras,0.0,hayir,0.0,0,VARDI,hayir
