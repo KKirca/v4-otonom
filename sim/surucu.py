@@ -17,15 +17,22 @@ DUR_PAY = 4.0                 # engelin onunde manevra icin birakilan yer
 BEKLE_MANEVRA, BEKLE_KAPALI = 4.0, 14.0   # s; gecici engel (insan, arac) bu surede cekilebilir
 GERI_PAY = 13.0               # yeni yola donebilmek icin kavsagin bu kadar gerisine cikilir
 GERI_HIZ, MANEVRA_HIZ = 2.0, 1.2
+BEKLE_EN_COK = 90.0           # s; bu kadar kipirdamadan kalan kamyon pes eder ve bildirir
+YAN_UZAKLIK = 2.0             # m; yoldaki engele bundan yakinken yavas_hiz gecerli
 
 
 class Surucu:
     def __init__(self, G, bas, hedef, alan, poz, olcu=KAMYON, yol=None, izleyici=kontrol.uzamsal, hiz=HIZ, lidar_ileri=4.4, lidar_yukseklik=3.0,
-                 gnss=0.3):
-        """G: surucunun kendi yol agi kopyasi. poz: (x, y, yon) baslangic. yol: hazir kavsak listesi (yoksa kamyon_rotasi)."""
+                 gnss=0.3, yavas_hiz=None, son_care=False, yeni_rota=True, bildir=None):
+        """G: surucunun kendi yol agi kopyasi. poz: (x, y, yon) baslangic. yol: hazir kavsak listesi (yoksa kamyon_rotasi).
+        yavas_hiz: yoldaki engelin yanindan gecerken hiz siniri (m/s). son_care: hic yol kalmayinca MODELIN kapattigi yollari dene (varsayilan KAPALI).
+        yeni_rota=False: kapali yolu bildirir ve durur (karsilastirma kosusu). bildir: her kapali yol bildiriminde cagrilan islev (sim/bildirim.py)."""
+        self.yavas_hiz, self.son_care, self.yeni_rota_al, self.bildir = yavas_hiz, son_care, yeni_rota, bildir
+        self.komutlar, self.durgun = [], 0.0
         self.G, self.hedef, self.alan, self.o, self.izleyici, self.hiz = G, hedef, alan, olcu, izleyici, hiz
         self.konum = KonumSuzgeci(*poz, gnss=gnss)
         self.harita = EngelHaritasi(lidar_ileri=lidar_ileri, lidar_yukseklik=lidar_yukseklik, olcu=olcu)
+        self.harita.alan = alan
         self.v = self.direksiyon = 0.0
         self.teker = 0.0                         # on tekerin kestirilen gercek acisi (komut gecikmeli uygulanir)
         self.t = 0.0
@@ -41,7 +48,7 @@ class Surucu:
         if yol is None and self._isaretleri_yok_say():
             yol = rota.kamyon_rotasi(G, bas, hedef, gelen_yon=poz[2])[0]
         if yol is None:
-            self._caresiz("başlangıçta açık rota yok")
+            self._caresiz("açık yol yok")
         else:
             self._rota_kur(yol, None, poz)
 
@@ -86,10 +93,39 @@ class Surucu:
     # --- dongu ------------------------------------------------------------------------------------------------------
     def adim(self, dt, v, donme, gnss=None, noktalar=None):
         """Bir denetim adimi. noktalar: yeni lidar taramasi varsa (N, 3), arac ekseninde. -> (ivme, direksiyon)"""
+        self.dt = dt
+        a, d = self._adim(dt, v, donme, gnss, noktalar)
+        if self.o.gecikme:
+            self.komutlar = (self.komutlar + [d])[-int(round(self.o.gecikme / dt)) - 1:]
+        self.durgun = 0.0 if abs(v) > 0.05 or self.durum in ("VARDI", "CARESIZ") else self.durgun + dt
+        if self.durgun > BEKLE_EN_COK:            # hicbir durumda sonsuza kadar beklenmez
+            self._caresiz("ilerleyemiyor")
+        return a, d
+
+    def _etkin_komut(self):
+        """Bu adimda araca ulasmis olan direksiyon komutu."""
+        n = int(round(self.o.gecikme / self.dt))
+        return self.direksiyon if not n else self.komutlar[0] if len(self.komutlar) > n else 0.0
+
+    def _izle(self, p, ps, isaret):
+        """Izleyiciyi cagirir. Saf gecikme varsa: yoldaki komutlar islendikten sonraki konum ve teker acisiyla."""
+        o = self.o
+        if not o.gecikme:
+            return self.izleyici((*self.konum.z, self.v), p, ps, self.teker, isaret, o)
+        x, y, yon = self.konum.z
+        t = self.teker
+        for d in self.komutlar[-int(round(o.gecikme / self.dt)):]:
+            t += np.clip((d - t) * (1 - np.exp(-self.dt / o.tau_direksiyon)), -o.direksiyon_hizi * self.dt, o.direksiyon_hizi * self.dt)
+            w = self.v * np.tan(t) / (o.dingil + o.egim_kayma * self.v ** 2) * self.dt
+            x, y, yon = x + self.v * self.dt * np.cos(yon + w / 2), y + self.v * self.dt * np.sin(yon + w / 2), yon + w
+        d, _ = self.izleyici((x, y, yon, self.v), p, ps, t, isaret, o, gecikme=min(o.tau_direksiyon, 0.25))
+        return d, p.izdusum(*self.konum.z[:2], ps)[0]
+
+    def _adim(self, dt, v, donme, gnss, noktalar):
         self.t += dt
         self.v = v
         o = self.o
-        self.teker += np.clip((self.direksiyon - self.teker) * (1 - np.exp(-dt / o.tau_direksiyon)), -o.direksiyon_hizi * dt, o.direksiyon_hizi * dt)
+        self.teker += np.clip((self._etkin_komut() - self.teker) * (1 - np.exp(-dt / o.tau_direksiyon)), -o.direksiyon_hizi * dt, o.direksiyon_hizi * dt)
         self.konum.ilerle(dt, v, donme)
         if gnss is not None:
             self.konum.duzelt(*gnss)
@@ -111,7 +147,7 @@ class Surucu:
     def _plan_bozuldu(self):
         """Ara taramada yalniz eldeki plan denetlenir; engel girdiyse hemen yeniden planlanir."""
         p = self.plan
-        return p is None or bool((planla.uygunluk(p.x, p.y, p.yon, self.harita, self.alan, self.o)[0] < min(planla.PAY, float(p.bosluk.min())) - 0.05).any())
+        return p is None or bool((planla.uygunluk(p.x, p.y, p.yon, self.harita, self.alan, self.o)[0] < min(self.o.pay, float(p.bosluk.min())) - 0.05).any())
 
     def _iz_yaz(self, isaret):
         x, y, yon = self.konum.z
@@ -148,7 +184,11 @@ class Surucu:
         ks = np.abs(p.k)
         v = np.minimum(self.hiz, np.sqrt(YANAL_IVME / np.maximum(ks, 1e-3)))
         v = np.minimum(v, 0.8 * self.o.direksiyon_hizi / np.maximum(np.abs(np.gradient(np.arctan(p.k * self.o.dingil), p.s)) if len(ks) > 2 else 1e-3, 1e-3))
-        v = np.minimum(v, 1.2 + 4.0 * np.maximum(p.bosluk - planla.PAY, 0))
+        v = np.minimum(v, 1.2 + 4.0 * np.maximum(p.bosluk - self.o.pay, 0))
+        if self.yavas_hiz:
+            L, r = self.o.daireler()
+            yan = self.harita.yoldaki_engel(p.x[:, None] + np.cos(p.yon)[:, None] * L, p.y[:, None] + np.sin(p.yon)[:, None] * L).min(1) - r
+            v = np.where(yan < YAN_UZAKLIK, np.minimum(v, 0.94 * self.yavas_hiz), v)
         # Durulacak yerden otesi onemsiz: hedefte yolun sonundaki bina "engel" sayilmaz.
         engelli = serbest < min(tam - 0.5 * planla.ADIM, self.ref.boy - 5.0 - s)
         son = serbest - DUR_PAY if engelli else np.inf
@@ -165,13 +205,13 @@ class Surucu:
             return (-2.0 if self.v > 0.05 else 0.0), self.direksiyon
         p = self.plan
         ps, _ = p.izdusum(*self.konum.z[:2])
-        d, _ = self.izleyici((*self.konum.z, self.v), p, ps, self.teker, 1, self.o)
+        d, _ = self._izle(p, ps, 1)
         self.direksiyon = float(np.clip(d, -self.o.maks_direksiyon, self.o.maks_direksiyon))
         us, v = self.sinir
         i = us >= ps - 0.3
         if not i.any():
             return -2.0, self.direksiyon
-        a = kontrol.hiz_komutu(self.v, np.maximum(us[i] - ps, 0), v[i])
+        a = kontrol.hiz_komutu(self.v, np.maximum(us[i] - ps, 0), v[i], tepki=0.25 + self.o.gecikme)
         return a if self.v > 0.02 or a > 0 else 0.0, self.direksiyon
 
     def _takilma(self, engelli, s, serbest):
@@ -203,7 +243,7 @@ class Surucu:
         H = [(a - np.sin(c) * d, b + np.cos(c) * d, c) for a, b, c in zip(x, y, yon) for d in (0.0, -1.0, 1.0, -1.8, 1.8, -3.0, 3.0, -4.5, 4.5, -6.0, 6.0)]
         H = np.array(H)
         e, k = planla.uygunluk(H[:, 0], H[:, 1], H[:, 2], self.harita, self.alan, self.o)
-        H = H[(e > planla.PAY) & (k > 0)]
+        H = H[(e > self.o.pay) & (k > 0)]
         return planla.manevra(tuple(self.konum.z), H, self.harita, self.alan, self.o, sinir=15000) if len(H) else None
 
     # --- parca parca surus: manevra ve geri cikis -------------------------------------------------------------------
@@ -276,7 +316,7 @@ class Surucu:
             return False
         A = np.array(aday)
         e, k = planla.uygunluk(A[:, 0], A[:, 1], A[:, 2], self.harita, self.alan, self.o)
-        A = A[(e > planla.PAY) & (k > -0.1)]
+        A = A[(e > self.o.pay) & (k > -0.1)]
         yeni = planla.manevra(tuple(self.konum.z), A[:, :3], self.harita, self.alan, self.o, sinir=15000, ileri_bitir=False, yanal_tol=0.25, yon_tol=np.radians(6)) if len(A) else None
         if not yeni:
             return False
@@ -290,7 +330,7 @@ class Surucu:
 
     def _parca_sur(self):
         p = self.parcalar[0]
-        d, self.ps = self.izleyici((*self.konum.z, self.v), p, self.ps, self.teker, p.isaret, self.o)
+        d, self.ps = self._izle(p, self.ps, p.isaret)
         kalan = p.boy - p.izdusum(*self.konum.z[:2], self.ps)[0]
         son = min(kalan, self.parca_serbest - 0.8)
         if self.v * p.isaret < -0.02:
@@ -310,7 +350,7 @@ class Surucu:
         self.direksiyon = float(np.clip(d, -self.o.maks_direksiyon, self.o.maks_direksiyon))
         hedef_k = abs(np.arctan(p.oku(self.ps)[3] * self.o.dingil) - self.teker)
         us = np.array([0.0, max(son - 0.05, 0.0)])
-        a = kontrol.hiz_komutu(abs(self.v), us, np.array([self.parca_hiz if hedef_k < 0.12 else 0.5 if hedef_k < 0.3 else 0.12, 0.0]), rahat=0.6)
+        a = kontrol.hiz_komutu(abs(self.v), us, np.array([self.parca_hiz if hedef_k < 0.12 else 0.5 if hedef_k < 0.3 else 0.12, 0.0]), rahat=0.6, tepki=0.25 + self.o.gecikme)
         if kalan > 0.25 and abs(self.v) < 0.05 and son > 0.3 and hedef_k < 0.3:
             a = max(a, 0.3)
         return p.isaret * a, self.direksiyon
@@ -324,12 +364,17 @@ class Surucu:
         x, y, *_ = self.ref.oku(self.kapanma_s)
         self.onarim = self.yeniden = 0
         b = planla.en_genis_bosluk(self.ref, self.kapanma_s, self.harita, self.alan)
-        if b >= self.o.en + 2 * planla.PAY + 0.45 and self._geri_al():
+        if b >= self.o.gereken and self._geri_al():
             return                               # yer var, kamyon kotu durumda: yol kapali sayilmaz, once geri cekilip yeniden denenir
         rota.yolu_kapat(self.G, u, v, k)
         self.bildirimler.append({"t": round(self.t, 1), "u": u, "v": v, "k": k, "x": round(float(x), 2), "y": round(float(y), 2), "en_genis_bosluk_m": round(b, 1),
-                                 "gereken_m": round(self.o.en + 2 * planla.PAY + 0.45, 2), "metin": "Yol kapalı: kamyon sığmıyor"})
+                                 "gereken_m": round(self.o.gereken, 2), "metin": "Yol kapalı: kamyon sığmıyor"})
+        if self.bildir:
+            r = np.hypot(*(np.stack(np.nonzero(self.harita.dolu)) * self.harita.h + 0.5 * self.harita.h + np.array([[self.harita.i0], [self.harita.j0]]) * self.harita.h - [[x], [y]]))
+            self.bildir({**self.bildirimler[-1], "bekleme_s": round(self.t - (self.takildi if self.takildi is not None else self.t), 1), "manevra_denemesi": self.manevra_denendi, "engel_hucresi_8m": int((r < 8).sum())})
         self._olay("kapali", u=u, v=v, bosluk=round(b, 1))
+        if not self.yeni_rota_al:
+            return self._caresiz("yeni rota istenmedi (karşılaştırma koşusu)")
         self._yeni_rota(i)
 
     def _geri_al(self, m=8.0):
@@ -383,10 +428,12 @@ class Surucu:
                 return
         if self._isaretleri_yok_say():
             return self._yeni_rota(i)
-        self._caresiz("açık rota kalmadı")
+        self._caresiz("açık yol yok")
 
     def _isaretleri_yok_say(self):
-        """Son care: hic yol kalmadiysa yalniz MODELIN kapattigi (kimsenin gormedigi) yollar pahali ama denenebilir olur. Kamyonun gordugu kapali yollar acilmaz."""
+        """Ayar `son_care` acikken son care: hic yol kalmadiysa yalniz MODELIN kapattigi (kimsenin gormedigi) yollar pahali ama denenebilir olur. Kamyonun gordugu kapali yollar acilmaz."""
+        if not self.son_care:
+            return False
         n = rota.isaretleri_ac(self.G)
         if n:
             self._olay("isaret_yok_sayildi", kenar=n)
@@ -404,7 +451,7 @@ class Surucu:
             x, y, yon, _ = r.oku(w)
             H = np.column_stack([x, y, yon])
             e, k = planla.uygunluk(*H.T, self.harita, self.alan, self.o)
-            H = H[(e > planla.PAY) & (k > 0)]
+            H = H[(e > self.o.pay) & (k > 0)]
             p = planla.manevra(poz, H, self.harita, self.alan, self.o, sinir=25000, bolge=34.0) if len(H) else None
             if not p:
                 return False

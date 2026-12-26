@@ -7,6 +7,9 @@ from sim.arac import KAMYON
 ACI_N, HALKA_M, MENZIL = 360, 0.5, 50.0
 TAHMIN_S, IZ_YARI = 3.0, 0.55               # hareketlinin onumuzdeki 3 s'de gececegi serit de dolu sayilir
 HAREKET_TARAMA = 10
+DAR_DUZELTME = -0.05            # m; gecit esigini kaydirir (gelistirme tohumlarindaki gecit egrisiyle ayarlanir)
+
+IKI_HUCRE = (np.add.outer(np.arange(-2, 3) ** 2, np.arange(-2, 3) ** 2) <= 4).astype(np.uint8)
 
 
 def uzaklik_donusumu(dolu, h):
@@ -61,7 +64,8 @@ class EngelHaritasi:
         self.li, self.ly = lidar_ileri, lidar_yukseklik
         self.hareket = np.zeros((self.n, self.n), np.int8)   # kac tarama daha hareketli sayilacak
         self.izler = []                # hareketliler: {"p": konum, "v": hiz, "n": kac kez goruldu, "yas": son gorulmeden beri tarama}
-        self._uzak = None
+        self._uzak = self._yolici = None
+        self.alan, self.poz = None, None   # olcu.gecit > 0 ise surucu yol alanini verir (haritadan bilinir)
 
     def _kaydir(self, x, y):
         i, j = int(np.floor(x / self.h)) - self.n // 2, int(np.floor(y / self.h)) - self.n // 2
@@ -84,37 +88,40 @@ class EngelHaritasi:
     def _isaret(self, xy):
         i, j = self.hucre(xy[:, 0], xy[:, 1])
         m = (i >= 0) & (j >= 0) & (i < self.n) & (j < self.n)
-        return np.bincount(i[m] * self.n + j[m], minlength=self.n * self.n).reshape(self.n, self.n)
+        d = np.zeros((self.n, self.n), bool)
+        d[i[m], j[m]] = True
+        return d
 
     def guncelle(self, p, x, y, yon):
         """p: arac eksenindeki lidar noktalari; (x, y, yon): kestirilen konum. Birden cok lidarda p = (noktalar, her noktanin lidarinin (x, y) yeri)."""
         p, kaynak = p if isinstance(p, tuple) else (p, np.broadcast_to([self.li, 0.0], (len(p), 2)))
         self._kaydir(x, y)
+        self.poz = (x, y, yon)
         o = self.o
         m = ~((p[:, 0] > -o.arka - 0.3) & (p[:, 0] < o.on + 0.3) & (np.abs(p[:, 1]) < o.en / 2 + 0.3))   # kendi govdesi
         p, kaynak = p[m], kaynak[m]
         engel, zemin = zemin_ayir(p)
         c, s = np.cos(yon), np.sin(yon)
         R = np.array([[c, s], [-s, c]])
-        dolu = self._isaret(p[engel, :2] @ R + [x, y]) > 0
+        dolu = self._isaret(p[engel, :2] @ R + [x, y])
         # Zemine degen isin, yere inmeden hemen onceki 0-25 cm yukseklikte bostan gecmistir: oradaki hucreler temizlenir.
         g = p[zemin]
         kaynak = kaynak[zemin]
         oran = np.clip((1 - np.array([0.0, 0.08, 0.16, 0.25]) / self.ly), 0, 1)
         bos = np.vstack([kaynak + (g[:, :2] - kaynak) * q for q in oran]) if len(g) else np.zeros((0, 2))
-        bos = self._isaret(bos @ R + [x, y]) > 0
+        bos = self._isaret(bos @ R + [x, y])
         # Bos oldugu bilinen yerde beliren engel hareketlidir: izlenir, onune tahmin seridi konur.
         yeni = dolu & (self.L <= -0.7)
         if yeni.any():
             duran = (self.L > 1.0) & (self.hareket == 0)      # hareketlinin kendi izi duran engel sayilmaz
             if duran.any():
-                yeni &= uzaklik_donusumu(duran, self.h) > 0.4
+                yeni &= cv2.dilate(duran.astype(np.uint8), IKI_HUCRE) == 0      # iki hucreden yakin duran engel yok
         self.hareket = np.where(yeni, HAREKET_TARAMA, np.maximum(self.hareket - 1, 0)).astype(np.int8)
         self._izle(dolu)
         self.L[dolu] += 0.8
         self.L[bos & ~dolu] -= 0.35
         np.clip(self.L, -1.5, 4.0, out=self.L)
-        self._uzak = None
+        self._uzak = self._yolici = None
 
     def _izle(self, dolu, dt=0.1):
         """Bos yerde beliren hucre kumelerini taramadan taramaya esler, hizlarini kestirir (sabit hiz)."""
@@ -125,8 +132,10 @@ class EngelHaritasi:
         if not m.any():
             return
         n, no = cv2.connectedComponents(cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)))
+        I, J = np.nonzero(m)
+        etiket = no[I, J]
         for q in range(1, n):
-            i, j = np.nonzero((no == q) & m)
+            i, j = I[etiket == q], J[etiket == q]
             p = np.array([(i.mean() + self.i0 + 0.5) * self.h, (j.mean() + self.j0 + 0.5) * self.h])
             en = min((z for z in self.izler if z["yas"] > 0), key=lambda z: np.hypot(*(z["p"] + z["v"] * dt * z["yas"] - p)), default=None)
             if en is not None and np.hypot(*(en["p"] + en["v"] * dt * en["yas"] - p)) < 0.8:
@@ -161,12 +170,46 @@ class EngelHaritasi:
         """Her hucrenin en yakin engele uzakligi (m, hucre kenarina gore)."""
         if self._uzak is None:
             d = self.dolu
+            if self.o.gecit and self.alan is not None:
+                d = d | self._dar_yerler(d)
             u = uzaklik_donusumu(d, self.h) - self.h / 2
             m = self._tahmin_maskesi()
             if m.any():
                 u = np.minimum(u, uzaklik_donusumu(m, self.h) - self.h / 2)
             self._uzak = u.astype(np.float32)
         return self._uzak
+
+    def _yolda(self):
+        """Hucre merkezlerinin yol kenarina uzakligi (iceride +)."""
+        k = np.arange(self.n) + 0.5
+        return self.alan.oku(*np.meshgrid((k + self.i0) * self.h, (k + self.j0) * self.h, indexing="ij"))
+
+    def _dar_yerler(self, dolu):
+        """`gecit` capinda bir dairenin sigmadigi yol parcasi (engel-engel ya da engel-yol kenari arasi) dolu sayilir.
+
+        Bos alanin morfolojik acilimi: daire sigan yerlerin birlesimi. Yalniz yoldaki engelin yakini; kamyonun simdi durdugu yer haric."""
+        yol = self._yolda()
+        engel = dolu & (yol > 0.1)
+        bos = np.zeros_like(dolu)
+        if not engel.any():
+            return bos
+        r = self.o.gecit / 2 - DAR_DUZELTME
+        merkez = uzaklik_donusumu(dolu | (yol < 0), self.h) - self.h / 2 >= r
+        sigan = uzaklik_donusumu(merkez, self.h) <= r + 0.5 * self.h if merkez.any() else bos
+        dar = ~dolu & (yol > 0) & ~sigan & (uzaklik_donusumu(engel, self.h) < self.o.gecit)
+        x, y, yon = self.poz
+        i, j = np.nonzero(dar)
+        dx, dy = (i + self.i0 + 0.5) * self.h - x, (j + self.j0 + 0.5) * self.h - y
+        a, b = np.cos(yon) * dx + np.sin(yon) * dy, -np.sin(yon) * dx + np.cos(yon) * dy
+        kendi = (a > -self.o.arka - 1.0) & (a < self.o.on + 1.0) & (np.abs(b) < self.o.en / 2 + 0.6)
+        dar[i[kendi], j[kendi]] = False
+        return dar
+
+    def yoldaki_engel(self, x, y):
+        """Yol alaninin icindeki en yakin engele uzaklik (yavaslama karari; yol disindaki bina sayilmaz)."""
+        if self._yolici is None:
+            self._yolici = (uzaklik_donusumu(self.dolu & (self._yolda() > 0.1), self.h) - self.h / 2).astype(np.float32)
+        return ara_deger(self._yolici, np.asarray(x) / self.h - self.i0 - 0.5, np.asarray(y) / self.h - self.j0 - 0.5)
 
     def uzaklik_oku(self, x, y):
         return ara_deger(self.uzaklik(), np.asarray(x) / self.h - self.i0 - 0.5, np.asarray(y) / self.h - self.j0 - 0.5)

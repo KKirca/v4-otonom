@@ -1,0 +1,7 @@
+logs/
+*.log
+*.pid
+*.mp4
+*.png
+*.jsonl
+*.pkl

@@ -9,7 +9,6 @@ from scipy.sparse.csgraph import dijkstra
 
 from sim.arac import KAMYON, aci
 
-PAY = 0.10            # govde ile engel arasinda istenen en az bosluk (izgara payina ek)
 YOL_PAY = 0.15        # teker ile yol kenari
 TASMA = 0.10          # dar kosede tekerin yol kenarini en cok asmasi (planda)
 UFUK = 34.0
@@ -38,7 +37,7 @@ class YolParcasi:
 
 
 def uygunluk(x, y, yon, harita, alan, olcu=KAMYON):
-    """Her konum icin (engele bosluk, yol kenarina bosluk). Bosluk < PAY ya da < YOL_PAY olan konum kullanilmaz."""
+    """Her konum icin (engele bosluk, yol kenarina bosluk). Bosluk < olcu.pay ya da < YOL_PAY olan konum kullanilmaz."""
     L, r = olcu.daireler()
     c, s = np.cos(yon)[..., None], np.sin(yon)[..., None]
     engel = (harita.uzaklik_oku(x[..., None] + c * L, y[..., None] + s * L)).min(-1) - r
@@ -92,9 +91,9 @@ def kafes(ref, s0, d0, th0, k0, harita, alan, onceki=None, olcu=KAMYON, ufuk=UFU
     d, x, y, yon, k = d[i], x[i], y[i], yon[i], k[i]
     engel, kenar = uygunluk(x, y, yon, harita, alan, olcu)
     # Kamyon zaten payin icindeyse (izleme hatasi) o kadarina izin ver, yoksa hic kipirdayamaz.
-    pe, pk = min(PAY, engel[:, 0].min() - 0.03), min(YOL_PAY, kenar[:, 0].min() - 0.03)
+    pe, pk = min(olcu.pay, engel[:, 0].min() - 0.03), min(YOL_PAY, kenar[:, 0].min() - 0.03)
     yakin = u < 5.0
-    kotu = (engel < np.where(yakin, _en_az_pay(pe, engel[:, 0].min()), PAY)) | (kenar < np.where(yakin, pk, np.minimum(YOL_PAY, _ref_kenar(ref, s))))
+    kotu = (engel < np.where(yakin, _en_az_pay(pe, engel[:, 0].min()), olcu.pay)) | (kenar < np.where(yakin, pk, np.minimum(YOL_PAY, _ref_kenar(ref, s))))
     ilk_kotu = np.where(kotu.any(1), kotu.argmax(1), len(u))
     serbest = np.where(ilk_kotu >= len(u), u[-1], np.maximum(u[np.minimum(ilk_kotu, len(u) - 1)] - ADIM, 0))
     m = np.arange(len(u)) < ilk_kotu[:, None]
@@ -138,11 +137,12 @@ def _ref_kenar(ref, s):
 
 # --- Hibrit A* -------------------------------------------------------------------------------------------------------
 
-def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sinir=60000, pay=PAY, yol_pay=0.10,
+def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sinir=60000, pay=None, yol_pay=0.10,
            yanal_tol=0.6, yon_tol=np.radians(12), geri_ceza=2.0, degis_ceza=4.0, bolge=30.0, ileri_bitir=True):
     """bas: (x, y, yon). hedef: (x, y, yon) listesi; herhangi birine toleransla varmak yeter.
 
     -> [YolParcasi, ...] (yon degistikce yeni parca) ya da None (bolgede yol yok). Bilgi: hibrit.sayac"""
+    pay = olcu.pay if pay is None else pay
     hedef = np.atleast_2d(np.asarray(hedef, float))
     m = int(2 * bolge / h)
     x0, y0 = bas[0] - bolge, bas[1] - bolge
@@ -212,8 +212,8 @@ def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sin
 
 
 def manevra(bas, hedef, harita, alan, olcu=KAMYON, sinir=15000, **ayar):
-    """Once genis (0,25 m), olmazsa dar (PAY) payla hibrit arama: dar yerde izleme hatasina yer kalsin."""
-    for pay in (0.25, PAY):
+    """Once genis (0,25 m), olmazsa dar (olcu.pay) payla hibrit arama: dar yerde izleme hatasina yer kalsin."""
+    for pay in (max(0.25, olcu.pay + 0.1), olcu.pay):
         p = hibrit(bas, hedef, harita, alan, olcu, sinir=sinir, pay=pay, **ayar)
         if p:
             return p

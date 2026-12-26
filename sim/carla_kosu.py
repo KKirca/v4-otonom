@@ -156,7 +156,11 @@ def poz_oku(v):
     return T.location.x - ARKA_DINGIL * np.cos(a), -T.location.y - ARKA_DINGIL * np.sin(a), float((a + np.pi) % (2 * np.pi) - np.pi)
 
 
-def kos(dunya, G, alan, S, tohum=0, sure=400.0, video=None, gnss=0.3):
+def kos(dunya, G, alan, S, tohum=0, sure=400.0, video=None, gnss=0.3, olcu=ITFAIYE, menzil=60, gurultu=0.02, hiz_sayaci=None, **surucu_ayar):
+    """olcu.gecikme > 0 ise pedal ve direksiyon komutu araca o kadar gec verilir. hiz_sayaci: her adimda duvar saatinin eklendigi liste."""
+    from collections import deque
+
+    from sim.arac import kose
     b, aktor, rng = dunya.get_blueprint_library(), [], np.random.default_rng(tohum + 77)
     kare, carpma = [], []
     try:
@@ -178,8 +182,8 @@ def kos(dunya, G, alan, S, tohum=0, sure=400.0, video=None, gnss=0.3):
         kuyruk = []
         for i, h in LIDARLAR:
             L = b.find("sensor.lidar.ray_cast")
-            for k, q in dict(channels=64, range=60, points_per_second=64 * 720 * 20, rotation_frequency=20, upper_fov=2, lower_fov=-80, horizontal_fov=360, dropoff_general_rate=0.03,
-                             noise_stddev=0.02, dropoff_intensity_limit=0, dropoff_zero_intensity=0).items():
+            for k, q in dict(channels=64, range=menzil, points_per_second=64 * 720 * 20, rotation_frequency=20, upper_fov=2, lower_fov=-80, horizontal_fov=360, dropoff_general_rate=0.03,
+                             noise_stddev=gurultu, dropoff_intensity_limit=0, dropoff_zero_intensity=0).items():
                 L.set_attribute(k, str(q))
             a = dunya.spawn_actor(L, carla.Transform(carla.Location(x=i, z=h)), attach_to=arac); aktor.append(a)
             kuyruk.append(queue.Queue()); a.listen(kuyruk[-1].put)
@@ -196,9 +200,10 @@ def kos(dunya, G, alan, S, tohum=0, sure=400.0, video=None, gnss=0.3):
             while not k.empty():
                 k.get()
         carpma.clear()
-        s = Surucu(G.copy(), S["bas"], S["hedef"], Alan(alan), poz_oku(arac), olcu=ITFAIYE, yol=S["yol"], lidar_ileri=LIDARLAR[0][0] + ARKA_DINGIL, lidar_yukseklik=LIDARLAR[0][1], gnss=gnss)
-        P = Pedal(ITFAIYE, np.radians(70))
-        r = {"carpisma": None, "yol_disi": 0.0, "en_az_bosluk": 9.0, "izleme": [], "mesafe": 0.0, "konum_hatasi": 0.0}
+        s = Surucu(G.copy(), S["bas"], S["hedef"], Alan(alan), poz_oku(arac), olcu=olcu, yol=S["yol"], lidar_ileri=LIDARLAR[0][0] + ARKA_DINGIL, lidar_yukseklik=LIDARLAR[0][1], gnss=gnss, **surucu_ayar)
+        P = Pedal(olcu, np.radians(70)); bekleyen = deque([carla.VehicleControl(brake=0.8)] * int(round(olcu.gecikme / DT)))
+        kesitler, izlenen = [LineString(q) for q in S.get("kesit", ())], shapely.STRtree([e.sekil for e in E]) if E else None
+        r = {"carpisma": None, "yol_disi": 0.0, "en_az_bosluk": 9.0, "izleme": [], "mesafe": 0.0, "konum_hatasi": 0.0, "dar_denendi": False, "engel_yani_hiz": 0.0}
         onceki, iz, n = poz_oku(arac), [], 0
         for n in range(int(sure / DT)):
             x, y, yon = poz_oku(arac)
@@ -214,11 +219,16 @@ def kos(dunya, G, alan, S, tohum=0, sure=400.0, video=None, gnss=0.3):
                 nokta = np.vstack(p), np.vstack(kay)
                 g = (x + rng.normal(0, gnss), y + rng.normal(0, gnss))
             a, d = s.adim(DT, v * (1 + rng.normal(0, 0.01)) if abs(v) > 0.02 else 0.0, donme + rng.normal(0, np.radians(0.15)) if abs(v) > 0.02 else 0.0, g, nokta)
-            arac.apply_control(P.komut(a, d, v))
+            bekleyen.append(P.komut(a, d, v)); arac.apply_control(bekleyen.popleft())
             r["mesafe"] += float(np.hypot(x - onceki[0], y - onceki[1])); onceki = (x, y, yon)
             r["konum_hatasi"] = max(r["konum_hatasi"], float(np.hypot(x - s.konum.z[0], y - s.konum.z[1])))
             if n % 4 == 0:
-                r["yol_disi"] = max(r["yol_disi"], D.yoldan_cikma(x, y, yon, ITFAIYE)); r["en_az_bosluk"] = min(r["en_az_bosluk"], D.acik_bosluk(x, y, yon, ITFAIYE))
+                r["yol_disi"] = max(r["yol_disi"], D.yoldan_cikma(x, y, yon, olcu)); r["en_az_bosluk"] = min(r["en_az_bosluk"], D.acik_bosluk(x, y, yon, olcu))
+                if izlenen is not None:
+                    govde = Polygon(kose(x, y, yon, olcu))
+                    r["dar_denendi"] |= any(govde.intersects(q) for q in kesitler)
+                    if len(izlenen.query(govde, predicate="dwithin", distance=1.0)):
+                        r["engel_yani_hiz"] = max(r["engel_yani_hiz"], abs(v))
                 if s.durum == "SUR" and s.plan is not None:
                     r["izleme"].append(abs(s.ref.izdusum(x, y, s.s)[1]))
                 iz.append((round(n * DT, 2), x, y, yon, v, float(np.degrees(d)), a, s.durum + (" p{} i{} ps={:.1f}/{:.1f} serbest={:.1f} yanal={:.2f}".format(len(s.parcalar), s.parcalar[0].isaret, s.ps, s.parcalar[0].boy, s.parca_serbest, s.parcalar[0].izdusum(x, y, s.ps)[1]) if s.durum == "PARCA" and s.parcalar else "")))
@@ -229,6 +239,8 @@ def kos(dunya, G, alan, S, tohum=0, sure=400.0, video=None, gnss=0.3):
             if s.durum in ("VARDI", "CARESIZ") and abs(v) < 0.05:
                 break
             dunya.tick()
+            if hiz_sayaci is not None:
+                hiz_sayaci.append(time.time())
         h = G.nodes[S["hedef"]]; z = np.array(r.pop("izleme") or [0.0])
         r.update(durum=s.durum, sure=round(n * DT, 1), hedefe=round(float(np.hypot(x - h["x"], y - h["y"])), 1), bildirimler=s.bildirimler, olaylar=s.olaylar, izleme_ort=float(z.mean()), izleme_maks=float(z.max()),
                  degme=sorted({q[1] for q in carpma}), moloz=len(E))

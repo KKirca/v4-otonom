@@ -76,10 +76,11 @@ class Referans:
         return tuple(np.interp(s, self.s, v) for v in (self.x, self.y, self.yon, self.k))
 
 
-def yumusat(cizgi, alan, bas=None, kmaks=0.155, olcu=KAMYON, sag=0.9, tur=3, ds=1.0):
+def yumusat(cizgi, alan, bas=None, kmaks=None, olcu=KAMYON, sag=0.9, tur=3, ds=1.0):
     """Elastik serit: cizgiye yakin, yumusak, egriligi <= kmaks ve dort tekeri yolda olan arka dingil izi.
 
     cizgi: yol ortasi; bas: (x, y, yon) verilirse cizgi oradan ve o yonde baslar. -> (Referans, bilgi)"""
+    kmaks = kmaks or min(0.155, 0.93 * olcu.maks_egrilik)
     orta = ornekle(cizgi, 0.5)
     # Sagdan gidis payi yolun genisligine gore: dar yolda ortadan.
     yer = alan.oku(orta[:, 0], orta[:, 1])
