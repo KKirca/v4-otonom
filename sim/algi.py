@@ -87,17 +87,19 @@ class EngelHaritasi:
         return np.bincount(i[m] * self.n + j[m], minlength=self.n * self.n).reshape(self.n, self.n)
 
     def guncelle(self, p, x, y, yon):
-        """p: arac eksenindeki lidar noktalari; (x, y, yon): kestirilen konum."""
+        """p: arac eksenindeki lidar noktalari; (x, y, yon): kestirilen konum. Birden cok lidarda p = (noktalar, her noktanin lidarinin (x, y) yeri)."""
+        p, kaynak = p if isinstance(p, tuple) else (p, np.broadcast_to([self.li, 0.0], (len(p), 2)))
         self._kaydir(x, y)
         o = self.o
-        p = p[~((p[:, 0] > -o.arka - 0.3) & (p[:, 0] < o.on + 0.3) & (np.abs(p[:, 1]) < o.en / 2 + 0.3))]   # kendi govdesi
+        m = ~((p[:, 0] > -o.arka - 0.3) & (p[:, 0] < o.on + 0.3) & (np.abs(p[:, 1]) < o.en / 2 + 0.3))   # kendi govdesi
+        p, kaynak = p[m], kaynak[m]
         engel, zemin = zemin_ayir(p)
         c, s = np.cos(yon), np.sin(yon)
         R = np.array([[c, s], [-s, c]])
         dolu = self._isaret(p[engel, :2] @ R + [x, y]) > 0
         # Zemine degen isin, yere inmeden hemen onceki 0-25 cm yukseklikte bostan gecmistir: oradaki hucreler temizlenir.
         g = p[zemin]
-        kaynak = np.array([self.li, 0.0])
+        kaynak = kaynak[zemin]
         oran = np.clip((1 - np.array([0.0, 0.08, 0.16, 0.25]) / self.ly), 0, 1)
         bos = np.vstack([kaynak + (g[:, :2] - kaynak) * q for q in oran]) if len(g) else np.zeros((0, 2))
         bos = self._isaret(bos @ R + [x, y]) > 0

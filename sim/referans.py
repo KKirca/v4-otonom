@@ -2,7 +2,6 @@
 import cv2
 import numpy as np
 from scipy.interpolate import CubicSpline
-from scipy.ndimage import distance_transform_edt
 from scipy.optimize import minimize
 
 from sim.algi import ara_deger
@@ -20,7 +19,7 @@ class Alan:
         for p in getattr(sekil, "geoms", [sekil]):
             hal = [np.round((np.asarray(r.coords)[:, :2] - [self.x0, self.y0]) / h * 16).astype(np.int32) for r in [p.exterior, *p.interiors]]
             cv2.fillPoly(m, hal, 1, shift=4)
-        self.s = (distance_transform_edt(m) - distance_transform_edt(1 - m)).astype(np.float32) * h
+        self.s = (cv2.distanceTransform(m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) - cv2.distanceTransform(1 - m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)) * h
 
     def oku(self, x, y, turev=False):
         if not turev:

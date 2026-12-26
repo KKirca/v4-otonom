@@ -94,7 +94,7 @@ def kafes(ref, s0, d0, th0, k0, harita, alan, onceki=None, olcu=KAMYON, ufuk=UFU
     # Kamyon zaten payin icindeyse (izleme hatasi) o kadarina izin ver, yoksa hic kipirdayamaz.
     pe, pk = min(PAY, engel[:, 0].min() - 0.03), min(YOL_PAY, kenar[:, 0].min() - 0.03)
     yakin = u < 5.0
-    kotu = (engel < np.where(yakin, max(pe, 0.0), PAY)) | (kenar < np.where(yakin, pk, np.minimum(YOL_PAY, _ref_kenar(ref, s))))
+    kotu = (engel < np.where(yakin, _en_az_pay(pe, engel[:, 0].min()), PAY)) | (kenar < np.where(yakin, pk, np.minimum(YOL_PAY, _ref_kenar(ref, s))))
     ilk_kotu = np.where(kotu.any(1), kotu.argmax(1), len(u))
     serbest = np.where(ilk_kotu >= len(u), u[-1], np.maximum(u[np.minimum(ilk_kotu, len(u) - 1)] - ADIM, 0))
     m = np.arange(len(u)) < ilk_kotu[:, None]
@@ -115,6 +115,11 @@ def kafes(ref, s0, d0, th0, k0, harita, alan, onceki=None, olcu=KAMYON, ufuk=UFU
     return p, float(serbest[j]), u[-1]
 
 
+def _en_az_pay(pe, simdi):
+    """Govde daireleri ve izgara, gercek boslugu 0,1-0,2 m eksik gosterir. Kamyon simdiden payin icindeyse uzaklasabilir ama daha cok yaklasamaz."""
+    return pe if pe >= 0 else max(min(simdi - 0.01, 0.0), -0.12)
+
+
 def _ref_kenar(ref, s):
     """Referansin kendisi yol kenarina taskinsa (dar kose) o noktada ayni taskinliga izin verilir."""
     k = getattr(ref, "kenar", None)
@@ -124,7 +129,7 @@ def _ref_kenar(ref, s):
 # --- Hibrit A* -------------------------------------------------------------------------------------------------------
 
 def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sinir=60000, pay=PAY, yol_pay=0.0,
-           yanal_tol=0.6, yon_tol=np.radians(12), geri_ceza=2.0, degis_ceza=4.0, bolge=30.0):
+           yanal_tol=0.6, yon_tol=np.radians(12), geri_ceza=2.0, degis_ceza=4.0, bolge=30.0, ileri_bitir=True):
     """bas: (x, y, yon). hedef: (x, y, yon) listesi; herhangi birine toleransla varmak yeter.
 
     -> [YolParcasi, ...] (yon degistikce yeni parca) ya da None (bolgede yol yok). Bilgi: hibrit.sayac"""
@@ -150,7 +155,7 @@ def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sin
     yonler = np.r_[np.ones(5), -np.ones(5)]
     ara = np.array([0.5, 1.0]) * adim
     e0, k0 = uygunluk(np.array([bas[0]]), np.array([bas[1]]), np.array([bas[2]]), harita, alan, olcu)
-    pe, pk = max(min(pay, float(e0[0]) - 0.03), 0.0), min(yol_pay, float(k0[0]) - 0.03)
+    pe, pk = _en_az_pay(min(pay, float(e0[0]) - 0.03), float(e0[0])), min(yol_pay, float(k0[0]) - 0.03)
 
     def anahtar(x, y, t, d):
         return (int((x - x0) / h), int((y - y0) / h), int(round(t / (2 * np.pi) * aci_n)) % aci_n, d)
@@ -170,7 +175,7 @@ def hibrit(bas, hedef, harita, alan, olcu=KAMYON, h=0.5, aci_n=72, adim=1.0, sin
         dx, dy = hedef[:, 0] - x, hedef[:, 1] - y
         yanal = np.abs(-np.sin(hedef[:, 2]) * dx + np.cos(hedef[:, 2]) * dy)
         boyuna = np.abs(np.cos(hedef[:, 2]) * dx + np.sin(hedef[:, 2]) * dy)
-        if n and d >= 0 and ((yanal < yanal_tol) & (boyuna < 0.8) & (np.abs(aci(t - hedef[:, 2])) < yon_tol)).any():
+        if n and (d >= 0 or not ileri_bitir) and ((yanal < yanal_tol) & (boyuna < 0.8) & (np.abs(aci(t - hedef[:, 2])) < yon_tol)).any():
             return _geri_topla(dugum, n, adim, kler)
         # on cocuk birden: yay boyunca iki ara konum denetlenir
         ds = yonler[:, None] * ara

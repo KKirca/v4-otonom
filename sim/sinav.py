@@ -55,6 +55,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("aile", nargs="?"); p.add_argument("bas", type=int, nargs="?"); p.add_argument("son", type=int, nargs="?")
     p.add_argument("--sinav", action="store_true"); p.add_argument("--surec", type=int, default=14)
+    p.add_argument("--ilk", type=int, default=1000, help="sınavın ilk tohumu (ikinci sınav: 2000)")
     p.add_argument("--egri", action="store_true", help="dar geçit eğrisi (yalnız rapor)")
     a = p.parse_args()
     if a.egri:
@@ -67,7 +68,7 @@ def main():
         return
     if not a.sinav and a.son > 1000:
         raise SystemExit("1000 ve üstü tohumlar sınava ayrılmıştır (--sinav).")
-    isler = [(k, t) for k, v in SINAV.items() for t in v] if a.sinav else [(a.aile, t) for t in range(a.bas, a.son)]
+    isler = [(k, t - 1000 + a.ilk) for k, v in SINAV.items() for t in v] if a.sinav else [(a.aile, t) for t in range(a.bas, a.son)]
     t = time.time(); out = kos(isler, a.surec)
     print(tablo(out)); print("süre {:.0f} sn".format(time.time() - t))
     if a.sinav:

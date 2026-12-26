@@ -36,3 +36,30 @@ Geçmezse sonuç olduğu gibi yazılır. Kod düzeltilip yeniden denenirse **yen
 - Dar geçit eğrisi: boşluk 2,7–3,6 m, her değerde 12 şehir (`python -m sim.sinav --egri`): kaçında yanından geçti, kaçında kapalı deyip başka yoldan vardı.
 - Kahramanmaraş (Aşama 6) ve bütün zincir (Aşama 7) için ölçüt aşağıya, o ölçümden önce eklenir.
 - CARLA (Aşama 5): aynı.
+
+---
+
+# Ek ölçütler (26 Aralık 2026; aşağıdaki ölçümlerin hepsinden önce yazıldı ve gönderildi)
+
+## Neden ikinci sınav
+İlk sınavdan (tohum 1000+, kod `bed9b1b`) sonra sürücü değişti. Değişiklikler Kahramanmaraş ve CARLA **geliştirme** koşularında görülen hatalardan çıktı: hedefteki bina engel sayılıyordu; dönüş sığmazsa daha geriden ya da kavşakta manevrayla deneniyor; engelin dibinde kilitlenme; yer varken "kapalı" demeden önce geri çekilme; dar manevrada direksiyonu bekleme ve gerçek gidişin denetimi; geri çıkışı onarma. İlk sınavın sonucu eski koda aittir ve öyle yazılır.
+
+## İkinci sınav (yeni kod)
+`python -m sim.sinav --sinav --ilk 2000`: aynı aileler, aynı sayılar, aynı geçme şartları ve aynı eşikler; tohumlar 2000–2029, 2000–2069, 2000–2049. Bir kez.
+
+## Kahramanmaraş (Aşama 6) ve bütün zincir (Aşama 7)
+`python -m sim.maras --sinav`, bir kez. 20 başlangıç-hedef çifti (tohum 1000–1019), iki kip, aynı dünya.
+- Yol ağı: OpenStreetMap, 5 Şubat 2023. Bina: Microsoft haritası. Yıkık bina: BRIGHT etiketi; yalnız dünyayı kurar, sürücüye verilmez.
+- **Enkazın yola yayılması bilinmiyor, varsayımdır:** her yıkık bina için 1,0–9,4 m arasında rastgele. Sınavda geliştirmeden farklı enkaz (enkaz tohumu 1) kullanılır.
+- Çift: saha içinde, 300–900 m arayla; gerçekte 3,5 m'lik geçitlerle gidilebilir bir yol var.
+- **bilgisiz (6):** kamyon hasarı bilmez, en kisa yoldan başlar. **zincir (7):** modelin hazır işaretleri → S7 kuralı → en güvenli rota → sürüş → kapalı bildirimi → yeni rota.
+- Bir yolun "3,5 m'lik geçidi var" sayılması için geçit, yolun iki ucundaki kavşak noktasının 2 m yakınına kadar sürmeli (geliştirmede 4 m idi; geliştirme çifti M13'te kavşağı enkaz dolu bir yol "açık" sayılıyordu, sınavdan önce düzeltildi).
+- Geçme: çarpışma yok; teker yol dışı ≤ 0,30 m; 3,5 m'lik geçidi olan yol kapalı diye bildirilmez; hedefe 9 m içinde varış (süre sınırı 1500 s).
+- Eşik: bilgisiz ≥ 17 / 20; zincir ≥ 16 / 20. Modelin işaretleri yüzünden hiç rota çıkmazsa koşu geçmemiş sayılır ve ayrıca yazılır.
+- Yalnız rapor: iki kipin süre, yol ve bildirim sayısı farkı.
+
+## CARLA (Aşama 5)
+`python -m sim.carla_kosu --sinav`, bir kez. CARLA 0.9.16, Town02_Opt, itfaiye kamyonu (8,46 × 2,9 m), önde ve arkada birer etiketsiz `ray_cast` lidar. Trafik ve yaya yok. Konum: CARLA'nın gerçek konumu + 0,3 m gürültü (uydu benzetimi); hız ve dönme hızı da gürültülüdür.
+- 3 tür × 10 senaryo (tohum 1000–1009): surus (engelsiz); enkaz (bir yandan moloz, 4,0–4,8 m boşluk); kapali (yol tamamen kapalı, başka yol var).
+- Geçme: çarpışma algılayıcısı yol ve kaldırım dışında hiçbir şeye değme yazmaz; teker yol dışı ≤ 0,30 m; hedefe 9,5 m içinde varış (süre sınırı 400 s); geçilebilir yol kapalı diye bildirilmez; kapalı yol bildirilir.
+- Eşik: her türde ≥ 8 / 10.

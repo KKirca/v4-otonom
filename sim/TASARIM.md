@@ -88,3 +88,28 @@ Lidarın boş gördüğü yerde beliren küme izlenir, hızı kestirilir, önün
 - Karşıdan gelen trafik yok. Yaya sabit hızla yürür ve duran kamyona çarpmaz.
 - Yol genişliği doğru biliniyor sayılır. Uydu konumunun hatası beyaz gürültüdür; şehirde görülen uzun süreli kayma benzetilmedi.
 - 0,25 m'den alçak engel zemin sayılır.
+
+## İlk sınavdan sonraki değişiklikler (26 Aralık 2026)
+Hepsi Kahramanmaraş ve CARLA geliştirme koşularında görülen hatalardan çıktı.
+
+| Sorun | Nerede görüldü | Çözüm | Bakılan öbür yol |
+|---|---|---|---|
+| Hedefteki binanın önünde "takıldı" | Maraş M3 | Durulacak yerden ötesi engel sayılmaz | Hedefi geri çekmek: hedef kavşak değişirdi |
+| Geri çıkıştan sonra dönüş sığmıyor, kamyon duruyor | Maraş | 6 ve 12 m daha geriden denenir; olmazsa kavşakta Hybrid A* manevrası | Yalnız daha geriden denemek: kısa sokakta yetmez |
+| Enkazın dibinde hiçbir hareket kabul edilmiyor, açık yol "kapalı" sanılıyor | CARLA enkaz3 | Kamyon yaklaşmadan uzaklaşabilir (daireler ve ızgara boşluğu 0,1–0,2 m eksik gösterir). Kesitte yer varsa "kapalı" demeden önce bir kez 8 m geri çekilir | Payı küçültmek: her yerde daha yakın geçilirdi |
+| Dar manevrada çizgiden 0,25 m kayıp enkaza değme | Maraş M2 | Direksiyon hedef açıya gelmeden ilerlemez; güvenlik denetimi kayma kadar ötelenmiş yola bakar | Payı büyütmek: dar yerde manevra bulunamazdı |
+| Geri çıkış tıkanınca pes etme | Maraş M2 | İzin 2–24 m ilerisine ara manevra (en çok 3 kez) | Beklemek: engel sabitse işe yaramaz |
+
+**Hız:** lidar benzetiminde her kenar için yalnız onun gördüğü açıdaki ışınlar hesaplanır. Eskisiyle 6 sahnede nokta nokta aynı çıktı; büyük haritada yaklaşık 2 kat hızlı. Kenar araması da 60 noktada eskisiyle aynı.
+
+## CARLA bağlantısı
+- Aynı `Surucu` sınıfı; yalnız kamyon ölçüleri ve lidar yerleri farklı. `agents` ve Traffic Manager yok.
+- **Yol ağı:** CARLA'nın şerit noktalarından; düğüm, yolların uzantılarının kesiştiği yer (en küçük kareler). Uçların ortalaması T kavşakta düz yolu yana kırardı.
+- **Lidar:** kabin üstünde tek lidar denendi; 33 bin noktanın 24 bini kendi gövdesine çarptı ve arka görünmedi. Önde ve arkada birer lidar seçildi.
+- **Gaz ve fren:** hız hedefi + PI (`Pedal`). CARLA'nın hazır Ackermann denetleyicisi kullanılmadı.
+
+## Bilinen sınırlar
+- Basit ortamda lidar kamyonun kendi gövdesinden etkilenmez; CARLA'da etkilenir.
+- Hareketlinin hızı sabit sayılır. Kamyon karşıdan gelen trafikle sınanmadı.
+- Yol yüzeyi düz sayılır; çukur, çöken yol ve havada sarkan kablo yok.
+- Gürültü modelleri varsayımdır, gerçek kamyonda ölçülmedi.

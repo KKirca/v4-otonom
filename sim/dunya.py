@@ -80,10 +80,14 @@ class Dunya:
         self._k = np.vstack(k) if k else np.zeros((0, 6))
         self._orta = (self._k[:, :2] + self._k[:, 2:4]) / 2
         self._yari = np.hypot(*(self._k[:, 2:4] - self._k[:, :2]).T) / 2
+        self._sira = np.argsort(self._orta[:, 0], kind="stable")
+        self._sx, self._enuzun = self._orta[self._sira, 0], float(self._yari.max(initial=0.0))
         shapely.prepare(self.yol)
 
     def yakin_kenarlar(self, x, y, menzil, t):
-        m = np.hypot(self._orta[:, 0] - x, self._orta[:, 1] - y) < menzil + self._yari
+        r = menzil + self._enuzun                          # once x seridi, sonra tam uzaklik
+        q = np.sort(self._sira[slice(*np.searchsorted(self._sx, [x - r, x + r]))])
+        m = q[np.hypot(self._orta[q, 0] - x, self._orta[q, 1] - y) < menzil + self._yari[q]]
         k = [self._k[m]] + [kenarlar(h.sekil(t), h.yukseklik, len(self.engeller) + i) for i, h in enumerate(self.hareketli)]
         return np.vstack(k)
 

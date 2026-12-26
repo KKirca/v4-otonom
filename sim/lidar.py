@@ -29,6 +29,17 @@ class Lidar:
         self.rng = np.random.default_rng(tohum)
         self.tan = np.tan(np.radians(np.linspace(ayar.alt, ayar.ust, ayar.kanal)))
 
+    def _ciftler(self, k, ox, oy, yon):
+        """Her kenar icin yalniz onun gordugu acidaki isinlar: (isin sirasi, kenar sirasi)."""
+        n, adim = self.a.yatay, 2 * np.pi / self.a.yatay
+        a = np.arctan2(k[:, 1] - oy, k[:, 0] - ox) - yon
+        f = (np.arctan2(k[:, 3] - oy, k[:, 2] - ox) - yon - a + np.pi) % (2 * np.pi) - np.pi
+        bas = np.ceil((np.minimum(a, a + f)) / adim - 1e-6).astype(int)
+        say = np.maximum(np.floor((np.maximum(a, a + f)) / adim + 1e-6).astype(int) - bas + 1, 0)
+        j = np.repeat(np.arange(len(k)), say)
+        ic = np.arange(len(j)) - np.repeat(np.cumsum(say) - say, say)
+        return (bas[j] + ic) % n, j
+
     def tara(self, dunya, x, y, yon, t=0.0):
         """-> (N, 3) nokta; arac ekseninde (x ileri, y sol, z yukari; baslangic arka dingilin yerdeki izdusumu)."""
         a, rng = self.a, self.rng
@@ -40,14 +51,20 @@ class Lidar:
         r = np.broadcast_to(np.where(r <= a.menzil, r, np.inf), (a.yatay, a.kanal)).copy()
         k = dunya.yakin_kenarlar(ox, oy, a.menzil, t)
         if len(k):
-            px, py = k[:, 0] - ox, k[:, 1] - oy
-            dx, dy = k[:, 2] - k[:, 0], k[:, 3] - k[:, 1]
-            payda = ex[:, None] * dy - ey[:, None] * dx            # > 0: isin disari cikiyor (ccw), < 0: giriyor
+            i, j = self._ciftler(k, ox, oy, yon)
+            px, py, dx, dy = k[j, 0] - ox, k[j, 1] - oy, k[j, 2] - k[j, 0], k[j, 3] - k[j, 1]
+            payda = ex[i] * dy - ey[i] * dx                        # > 0: isin disari cikiyor (ccw), < 0: giriyor
             with np.errstate(divide="ignore", invalid="ignore"):
-                tt = (px * dy - py * dx) / payda
-                uu = (px * ey[:, None] - py * ex[:, None]) / payda
-            i, j = np.nonzero((tt > 0.05) & (tt < a.menzil) & (uu >= 0) & (uu <= 1))
-            m, H, cikis = tt[i, j], k[j, 4], payda[i, j] > 0
+                m, uu = (px * dy - py * dx) / payda, (px * ey[i] - py * ex[i]) / payda
+            s = (m > 0.05) & (m < a.menzil) & (uu >= 0) & (uu <= 1)
+            i, j, m, cikis = i[s], j[s], m[s], payda[s] > 0
+            # Hicbir isinin ustunden gecemeyecegi kadar yuksek engelin arkasi gorunmez: hesaba katilmaz.
+            perde = np.full(a.yatay, np.inf)
+            yuksek = k[j, 4] >= a.yukseklik + a.menzil * max(self.tan[-1], 0)
+            np.minimum.at(perde, i[yuksek], m[yuksek])
+            s = m <= perde[i] + 1e-9
+            i, j, m, cikis = i[s], j[s], m[s], cikis[s]
+            H = k[j, 4]
             z = a.yukseklik + m[:, None] * self.tan                # (carpma, kanal)
             # Cikis kenari: isin engelin ustunden girip (giriste z > H) icerde tepenin altina indiyse ust yuze carpar.
             no = i * 1_000_000 + k[j, 5].astype(int)
