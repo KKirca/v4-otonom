@@ -149,7 +149,21 @@ def kapali(tohum, tur=None):
     return Senaryo(f"K{tohum}-{tur}", tur, G, Dunya(alan, sehir.binalar(rng, G, alan) + E), b, h, bas_poz(G, yol), yol, {frozenset(k) for k in kap}, tur != "cikmaz", bilgi)
 
 
-AILE = {"surus": surus, "enkaz": enkaz, "kapali": kapali}
+def gecit(kod):
+    """Dar gecit egrisi (yalniz rapor): kod = tohum * 100 + bosluk (desimetre). Boslugun gecilir sayilip sayilmayacagi onceden soylenmez."""
+    tohum, bosluk = kod // 100, (kod % 100) / 10
+    rng = np.random.default_rng([5, tohum])
+    while True:
+        G, b, h, yol = _sehir(rng, eksik=0.0)
+        K = _uzun_kenarlar(G, yol, 55.0)
+        if K:
+            break
+    i = int(rng.choice(K)); c, w = _kenar(G, yol[i], yol[i + 1]); alan = sehir.yol_alani(G)
+    E = sehir.yandan_enkaz(rng, c, c.length / 2, w, bosluk, int(rng.choice([-1, 1])), 6)
+    return Senaryo(f"G{tohum}-{bosluk}", str(bosluk), G, Dunya(alan, sehir.binalar(rng, G, alan) + E), b, h, bas_poz(G, yol), yol, {frozenset(yol[i:i + 2])}, True, {})
+
+
+AILE = {"surus": surus, "enkaz": enkaz, "kapali": kapali, "gecit": gecit}
 
 
 def degerlendir(sen, r):

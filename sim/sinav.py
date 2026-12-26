@@ -55,10 +55,19 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("aile", nargs="?"); p.add_argument("bas", type=int, nargs="?"); p.add_argument("son", type=int, nargs="?")
     p.add_argument("--sinav", action="store_true"); p.add_argument("--surec", type=int, default=14)
+    p.add_argument("--egri", action="store_true", help="dar geçit eğrisi (yalnız rapor)")
     a = p.parse_args()
-    isler = [(k, t) for k, v in SINAV.items() for t in v] if a.sinav else [(a.aile, t) for t in range(a.bas, a.son)]
+    if a.egri:
+        R = kos([("gecit", t * 100 + b) for b in range(27, 37) for t in range(1000, 1012)], a.surec, False)
+        print("| Boşluk (m) | Yanından geçti | Kapalı dedi, başka yoldan vardı | Çarpışma | Varamadı |\n|---|---|---|---|---|")
+        for b in range(27, 37):
+            Q = [r for r in R if r["tohum"] % 100 == b]
+            print("| {:.1f} | {} | {} | {} | {} |".format(b / 10, sum(r["vardi"] and not r["bildirimler"] for r in Q), sum(r["vardi"] and bool(r["bildirimler"]) for r in Q),
+                                                       sum(bool(r["carpisma"]) for r in Q), sum(not r["vardi"] and not r["carpisma"] for r in Q)))
+        return
     if not a.sinav and a.son > 1000:
         raise SystemExit("1000 ve üstü tohumlar sınava ayrılmıştır (--sinav).")
+    isler = [(k, t) for k, v in SINAV.items() for t in v] if a.sinav else [(a.aile, t) for t in range(a.bas, a.son)]
     t = time.time(); out = kos(isler, a.surec)
     print(tablo(out)); print("süre {:.0f} sn".format(time.time() - t))
     if a.sinav:
