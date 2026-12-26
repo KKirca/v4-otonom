@@ -23,13 +23,39 @@ from sim_carla.sinav import KASABA
 
 YER = os.path.join(KOK, "logs", "yaya")
 FINAL = 70000
-ALAN = ["ne", "tohum", "harita", "kisi", "tepe_cm", "carpti", "durulamaz", "olay_oldu", "en_yakin_m", "hiz_basta", "carpma_hizi", "ilk_engel_m", "alcak_algi_m", "insan_olayi_m", "bitis", "sure_sn", "kare_sn", "olaylar"]
+ALAN = ["ne", "tohum", "harita", "kisi", "tepe_cm", "olculen_cm", "carpti", "durulamaz", "olay_oldu", "en_yakin_m", "hiz_basta", "carpma_hizi", "ilk_engel_m", "alcak_algi_m", "insan_olayi_m", "bitis", "sure_sn", "kare_sn", "olaylar"]
 YETISKIN, COCUK = "walker.pedestrian.0001", "walker.pedestrian.0014"      # ayakta olculen boy: 1,82 m ve 1,24 m
 YATIS = {25: ("pitch", 0.10), 30: ("pitch", 0.15), 45: ("roll", 0.15)}      # sirtustu ya da yan yatis + yukseklik (lidarla olculup ayarlandi)
 
 
 class Bitti(Exception):
     pass
+
+
+def _boy_olc(w, v, z0):
+    """Gecici bir lidarla yatan yayanin yerden yuksekligi (cm). Kosudan once denetim; surucuye verilmez."""
+    import queue
+    lb = w.get_blueprint_library().find("sensor.lidar.ray_cast")
+    for k, d in dict(channels=64, range=12, rotation_frequency=20, points_per_second=64 * 1440 * 20, upper_fov=0, lower_fov=-60, noise_stddev=0.0, dropoff_general_rate=0.0, dropoff_intensity_limit=1.0, dropoff_zero_intensity=0.0).items():
+        lb.set_attribute(k, str(d))
+    l, q, Z = v.get_location(), queue.Queue(), []
+    for dx, dy in ((3, 0), (-3, 0), (0, 3), (0, -3)):
+        s = w.spawn_actor(lb, carla.Transform(carla.Location(l.x + dx, l.y + dy, z0 + 2.0)))
+        s.listen(q.put)
+        for _ in range(3):
+            f = w.tick()
+        m = None
+        while m is None or m.frame < f:
+            m = q.get(timeout=5)
+        s.stop()
+        s.destroy()
+        w.tick()
+        P, M = np.frombuffer(m.raw_data, dtype=np.float32).reshape(-1, 4)[:, :3].astype(float), np.array(m.transform.get_matrix())
+        D = P @ M[:3, :3].T + M[:3, 3] - [l.x, l.y, z0]
+        Z += list(D[(np.hypot(D[:, 0], D[:, 1]) < 1.2) & (D[:, 2] < 2.2), 2])
+        while not q.empty():
+            q.get()
+    return round(100 * max(Z, default=0.0))
 
 
 def tek(w, h, arac, ne, tohum, izle=None):
@@ -51,7 +77,7 @@ def tek(w, h, arac, ne, tohum, izle=None):
     sag, sol = yol_araligi(h, x, y, a)
     sim = S.CarlaSim(w, *A, kamyon=S.BUYUK, kaldirim=True, zemin_isin=True)
     b = Beyin(h, arac, B, ayar=AY.T4, kayma=S.KAYMA[S.BUYUK])
-    bl, tepe = w.get_blueprint_library(), 0
+    bl, tepe, olculen = w.get_blueprint_library(), 0, ""
     g_ = w.ground_projection(carla.Location(float(x), float(-y), 3.0), 10.0)
     z0 = g_.location.z if g_ else sim._zemin(x, y)
     if ne == "yatan":
@@ -59,8 +85,17 @@ def tek(w, h, arac, ne, tohum, izle=None):
         p = p + n * float(rng.uniform(-0.3, 0.3))
         f, (nasil, dz) = float(rng.uniform(0, 2 * math.pi)), YATIS[tepe]
         v = w.spawn_actor(bl.find(kisi), carla.Transform(carla.Location(float(p[0]), float(-p[1]), z0 + 2.0)))
+        w.tick()                                                                # konan yaya bir kare gecmeden yatirilamiyor (olculdu: ayakta kaliyordu)
         v.set_simulate_physics(False)
-        v.set_transform(carla.Transform(carla.Location(float(p[0]), float(-p[1]), z0 + dz), carla.Rotation(yaw=-math.degrees(f), **{nasil: 90})))
+        w.tick()
+        for _ in range(3):
+            v.set_transform(carla.Transform(carla.Location(float(p[0]), float(-p[1]), z0 + dz), carla.Rotation(yaw=-math.degrees(f), **{nasil: 90})))
+            w.tick()
+        olculen = _boy_olc(w, v, z0)
+        if not tepe - 6 <= olculen <= tepe + 6:
+            v.destroy()
+            sim.kapat()
+            raise RuntimeError("yatan insanin boyu yanlis: %s yerine %s cm" % (tepe, olculen))
         e = f if nasil == "pitch" else f + math.pi / 2                         # govdenin uzun ekseni
         i, j = np.array([math.cos(e), math.sin(e)]), np.array([-math.sin(e), math.cos(e)])
         sekil = Polygon([p + i * q * 0.85 + j * r * 0.25 for q, r in ((1, 1), (-1, 1), (-1, -1), (1, -1))])
@@ -137,7 +172,7 @@ def tek(w, h, arac, ne, tohum, izle=None):
         except RuntimeError:
             pass
     al = [q for q in b.olay if q["olay"] == "alcak_engel" and math.dist(q["yer"], p) < 1.8]
-    return {"ne": ne, "tohum": tohum, "harita": h.ad, "kisi": kisi[-4:], "tepe_cm": tepe or "", "carpti": int(o["carpti"] is not None), "durulamaz": o["durulamaz"], "olay_oldu": int(o["son"] < 20 if ne == "yatan" else o["basladi"] is not None), "en_yakin_m": round(o["en"], 2),
+    return {"ne": ne, "tohum": tohum, "harita": h.ad, "kisi": kisi[-4:], "tepe_cm": tepe or "", "olculen_cm": olculen, "carpti": int(o["carpti"] is not None), "durulamaz": o["durulamaz"], "olay_oldu": int(o["son"] < 20 if ne == "yatan" else o["basladi"] is not None), "en_yakin_m": round(o["en"], 2),
             "hiz_basta": round(o["hiz"], 1), "carpma_hizi": o["carpti"] if o["carpti"] is not None else "", "ilk_engel_m": o["ilk"], "alcak_algi_m": al[0]["uzaklik"] if al else "", "insan_olayi_m": o["ins"] if ne == "kosan" else "", "bitis": bitis, "sure_sn": round(sim.adim_no * S.DT, 1),
             "kare_sn": round(sim.adim_no / (time.time() - t), 1), "olaylar": " ".join("%s@%.0f" % (q["olay"], q["t"]) for q in b.olay)[-250:]}
 
