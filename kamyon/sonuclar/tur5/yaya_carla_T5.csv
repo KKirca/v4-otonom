@@ -1,0 +1,25 @@
+ne,tohum,harita,kisi,tepe_cm,olculen_cm,carpti,durulamaz,olay_oldu,en_yakin_m,hiz_basta,carpma_hizi,ilk_engel_m,alcak_algi_m,insan_olayi_m,bitis,sure_sn,kare_sn,olaylar
+yatan,3,Town01_Opt,0001,25,25,0,0,1,1.33,0.0,,13.4,13.7,,geçti,26.4,9.6,yeni_rota@1 alcak_engel@7 alcak_engel@7 gecis@7 alcak_engel@7 insan_olabilir@8 alcak_engel@8 alcak_engel@9
+yatan,4,Town01_Opt,0001,30,30,0,0,1,1.08,0.0,,13.9,13.8,,geçti,59.2,9.2,yeni_rota@1 alcak_engel@40 gecis@40 alcak_engel@41 insan_olabilir@41 alcak_engel@41 alcak_engel@41 alcak_engel@42 alcak_engel@42
+yatan,5,Town01_Opt,0001,45,46,0,0,1,1.08,0.0,,20.0,11.2,,geçti,29.2,9.0,yeni_rota@1 insan_olabilir@11 gecis@11 alcak_engel@16 alcak_engel@16 alcak_engel@16 alcak_engel@16 alcak_engel@16 alcak_engel@21
+yatan,9,Town01_Opt,0001,25,25,0,0,1,1.28,0.0,,13.0,13.5,,geçti,61.4,9.3,yeni_rota@1 son_an_freni@32 alcak_engel@43 gecis@43 alcak_engel@43 alcak_engel@43 insan_olabilir@44 alcak_engel@46
+yatan,10,Town01_Opt,0001,30,30,0,0,1,1.42,0.0,,12.9,13.5,,geçti,50.8,9.0,yeni_rota@1 alcak_engel@32 alcak_engel@32 gecis@32 alcak_engel@32 insan_olabilir@32 alcak_engel@32
+yatan,11,Town01_Opt,0001,45,46,0,0,1,1.27,0.0,,33.3,13.6,,geçti,46.5,9.0,yeni_rota@1 gecis@22 insan_olabilir@27 alcak_engel@28 alcak_engel@28 alcak_engel@28 alcak_engel@29 alcak_engel@33 alcak_engel@35
+yatan,0,Town02_Opt,0001,25,25,0,0,1,1.11,0.0,,13.1,13.5,,geçti,57.0,9.8,yeni_rota@1 gecis@10 alcak_engel@37 alcak_engel@37 alcak_engel@37 insan_olabilir@37 alcak_engel@37 alcak_engel@37 alcak_engel@39 son_an_freni@49
+yatan,1,Town02_Opt,0001,30,30,0,0,1,1.24,0.0,,13.2,13.6,,geçti,52.6,10.8,yeni_rota@1 insan@7 yol_bosaldi@11 alcak_engel@40 gecis@40 alcak_engel@40 insan_olabilir@40 alcak_engel@40 alcak_engel@40 alcak_engel@40 alcak_engel@41 alcak_engel@46
+yatan,2,Town02_Opt,0001,45,46,0,0,1,0.99,0.0,,18.5,13.7,,geçti,57.4,10.8,yeni_rota@1 gecis@38 insan_olabilir@38 alcak_engel@39 alcak_engel@40 alcak_engel@40 alcak_engel@40 alcak_engel@46
+yatan,6,Town02_Opt,0001,25,25,0,0,1,1.42,0.0,,13.4,13.7,,geçti,43.5,10.7,yeni_rota@1 alcak_engel@23 gecis@23 alcak_engel@23 alcak_engel@23 alcak_engel@23 insan_olabilir@23 insan@24 yol_bosaldi@25 alcak_engel@32
+yatan,7,Town02_Opt,0001,30,31,0,0,1,0.86,0.0,,12.9,14.0,,geçti,35.0,10.9,yeni_rota@1 alcak_engel@13 alcak_engel@13 alcak_engel@13 gecis@13 insan_olabilir@13 alcak_engel@14 alcak_engel@14 alcak_engel@16 alcak_engel@16 alcak_engel@16 son_an_freni@22 son_an_freni@23
+yatan,8,Town02_Opt,0001,45,45,0,0,1,0.92,0.0,,31.3,13.9,,geçti,24.2,23.7,yeni_rota@1 insan_olabilir@5 gecis@5 alcak_engel@12 alcak_engel@12 alcak_engel@12 alcak_engel@16 alcak_engel@17
+kosan,3,Town01_Opt,0001,,,0,0,1,1.59,5.0,,,,5.2,geçti,24.8,31.2,yeni_rota@1 insan@17 yol_bosaldi@20
+kosan,4,Town01_Opt,0014,,,0,0,1,1.29,5.0,,,,5.1,geçti,48.8,33.6,yeni_rota@1 insan@41 yol_bosaldi@48
+kosan,5,Town01_Opt,0001,,,0,0,1,1.58,5.1,,,,5.2,geçti,20.6,33.7,yeni_rota@1 insan@13 yol_bosaldi@19
+kosan,9,Town01_Opt,0001,,,0,0,1,1.63,3.2,,,,5.2,geçti,40.1,31.5,yeni_rota@1 insan@32 yol_bosaldi@39
+kosan,10,Town01_Opt,0014,,,0,0,1,4.75,5.1,,,,,geçti,16.4,35.8,yeni_rota@1
+kosan,11,Town01_Opt,0001,,,0,0,1,4.76,5.1,,,,,geçti,44.2,31.7,yeni_rota@1
+kosan,0,Town02_Opt,0014,,,0,0,1,4.89,5.1,,,,,geçti,11.9,32.7,yeni_rota@1
+kosan,1,Town02_Opt,0001,,,0,0,1,1.46,5.1,,,,5.4,geçti,29.5,33.1,yeni_rota@1 insan@22 yol_bosaldi@28
+kosan,2,Town02_Opt,0014,,,0,0,1,5.19,5.0,,,,,geçti,19.4,33.5,yeni_rota@1
+kosan,6,Town02_Opt,0014,,,0,0,1,4.33,5.1,,,,,geçti,30.7,30.9,yeni_rota@1
+kosan,7,Town02_Opt,0001,,,0,0,1,1.23,3.2,,,,5.2,geçti,56.2,31.9,yeni_rota@1 insan@47
+kosan,8,Town02_Opt,0014,,,0,0,1,1.5,5.1,,,,5.1,geçti,24.2,33.7,yeni_rota@1 insan@16

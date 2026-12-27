@@ -15,6 +15,9 @@
 
 Hiçbir kulüp dosyası doğrudan kopyalanmadı ya da satır satır uyarlanmadı.
 
+## Beşinci tur
+`yaya_sinavi/` klasörü Kuzey'indir (`github.com/Meyusun/disaster-routing`, dal `yaya-sinavi`, `7ca708e`); aynen kopyalandı, değiştirilmedi. Düzeltmelerin nedenleri onun `yaya_sinavi/RAPOR.md` dosyasından; kod bizim. `ortak/yaya_ek.py` ve `sim_carla/yaya.py` onun koşucusunu dışarıdan çağırır.
+
 ## Dördüncü tur
 `beyin/manevra.py` `_dar` (3,1 m sınırı) ve `beyin/karar.py` 90 sn kuralı: fikir Kuzey'in `kamyon-ortak` dalından (`e5172b6`, `sim/algi.py`, `sim/surucu.py`); kod bizim yapıya göre yazıldı. `tests/test_tur4.py` onun `tests/test_sim_ortak.py` dosyasındaki durumlardan uyarlandı.
 

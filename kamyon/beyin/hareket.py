@@ -19,11 +19,12 @@ DURGUN_SINIR = 30.0
 
 
 class Iz:
-    __slots__ = ("no", "gec", "nokta", "xy", "v", "boy", "yuk", "kare", "kayip", "tur", "durgun_t", "t0", "oynadi", "tepe", "har", "xy0")
+    __slots__ = ("no", "gec", "nokta", "xy", "v", "boy", "yuk", "kare", "kayip", "tur", "durgun_t", "t0", "oynadi", "tepe", "har", "xy0", "yler")
 
     def __init__(self, no, t, P, yuk):
         self.no, self.gec, self.kare, self.kayip, self.tur, self.v, self.t0 = no, deque(maxlen=14), 0, 0, None, np.zeros(2), t
         self.durgun_t, self.oynadi, self.tepe, self.har = t, False, yuk or 0.0, 0
+        self.yler = deque(maxlen=4)                                     # son dort taramanin yuksekligi (tur 5)
         self.koy(t, P, yuk)
         self.xy0 = self.xy.copy()
 
@@ -31,13 +32,15 @@ class Iz:
         self.nokta, self.xy = P, (P.min(0) + P.max(0)) / 2
         self.boy, self.yuk = float(np.hypot(*np.ptp(P, axis=0))), yuk
         self.tepe = max(getattr(self, "tepe", 0.0), yuk or 0.0)
+        self.yler.append(yuk or 0.0)
         self.gec.append((t, self.xy.copy(), self.boy, P))
         self.kare += 1
         self.kayip = 0
 
 
 class Takip:
-    def __init__(self, harita, arac):
+    def __init__(self, harita, arac, hizli=False):
+        self.hizli = hizli               # tur 5, 4: kosan insani 0,4 sn'de tani
         self.h, self.arac, self.izler, self.no, self.son = harita, arac, [], 0, None
 
     def _kume(self, D):
@@ -87,7 +90,33 @@ class Takip:
         self.izler = [z for z in self.izler if z.kayip <= (12 if z.tur else 4)]
         return maske
 
+    def _kayan(self, ilk, son):
+        """Tur 5: yol kenarindaki korkulukta lidar halkalarinin izi kamyonla birlikte kayar ve kosan insana benzer. Yolun disinda, kenara paralel giden sey yola girmiyor: hareketli sayma."""
+        d = self.h.disari(np.array([ilk, son]))
+        return bool(d[1] > -0.3 and abs(d[1] - d[0]) < 0.25 * float(np.hypot(*(np.asarray(son) - ilk))))
+
+    def _kosuyor(self, z, t):
+        """Kucuk bir sey son 0,45 sn'de hep ayni yone, 1,6 m/s'den hizli gittiyse kosan insandir; 1,25 sn'lik pencere beklenmez."""
+        q = [u for u in z.gec if t - u[0] <= 0.45]
+        tepe = max(z.yler)                                              # "tepe" omur boyu en buyuk deger: duvar dibinde duran insan duvarla birlesince insandan uzun gorunuyordu
+        if len(q) < 4 or z.boy > 1.35 or z.yuk is not None and not 0.6 < tepe <= 2.1:
+            return False
+        X = np.array([u[1] for u in q])
+        d, dt = X[-1] - X[0], t - q[0][0]
+        m = float(np.hypot(*d))
+        if m < 0.55 or not 1.6 <= m / dt <= 5.5 or self._kayan(X[0], X[-1]):
+            return False
+        a = np.diff(X, axis=0)
+        u = d / m
+        if (a @ u < 0.04).any() or np.abs(a @ np.array([-u[1], u[0]])).max() > 0.2:
+            return False
+        z.v, z.har, z.oynadi, z.tur, z.durgun_t = d / dt, max(z.har, 3), True, "insan", t
+        z.tepe = tepe
+        return True
+
     def _siniflandir(self, z, t):
+        if self.hizli and self._kosuyor(z, t):
+            return
         g = [q for q in z.gec if t - q[0] <= 1.25]
         if len(g) >= 6 and t - g[0][0] > 0.55:
             dt = t - g[0][0]
@@ -100,6 +129,7 @@ class Takip:
             v1, v2 = (ara[1] - g[0][1]) / max(ara[0] - g[0][0], 1e-3), (z.xy - ara[1]) / max(t - ara[0], 1e-3)
             tutarli = np.hypot(*(v1 - v2)) < 0.6 * np.hypot(*v) + 0.25
             hareket = yol > (0.6 if z.boy < 1.3 else 0.9) and np.hypot(*v) > 0.55 and sabit and tutarli and z.boy < 6.5
+            hareket = hareket and not (self.hizli and self._kayan(g[0][1], z.xy))
             z.har = min(z.har + 1, 8) if hareket else max(z.har - 1, 0)
             hareket = hareket and z.har >= 3                            # bir anlik titreme hareket sayilmaz
             z.v = 0.5 * z.v + 0.5 * v if hareket else 0.6 * z.v

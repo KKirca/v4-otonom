@@ -28,7 +28,7 @@ S7'nin yolculukların yarısını "yol yok" diye bitirmesinde küçük kare ve k
 Hafif simülatörde yolun üçte birinde kaldırımı hiç göstermedik, yine çalıştı. Bütün sokakta kaldırım ya da asfalt kenarı yoksa kamyon GPS'e ve tekerlek ölçümüne kalır; orada güvenilir değildir.
 
 **10. İnsanı enkaz sanırsa?**
-CARLA'da 40 insan ve araç senaryosunda çarpma olmadı, insan yüzünden "yol kapalı" denmedi. **Ama dördüncü turda, hafif benzetimde bir yayaya iki kez çarptı:** "dur" denince fren zayıf kalıyordu. Düzelttik (tam fren), sonraki 240 koşuda çarpma olmadı. En dar durumda yayadan 0,8 m önce durdu; bu pay hâlâ küçük. (Geliştirirken bir kez dendi: ayakları alçak enkaz sanmıştı. Düzeltip yeniden sınadık.) Ama ayrım yalnız lidarla, boy ve hareketle yapılıyor. Yerde yatan ya da hiç kımıldamayan bir insan "engel" sayılır: kamyon ona çarpmaz, ama insan olduğunu da bilmez. Bu ciddi bir sınırdır.
+CARLA'da 40 insan ve araç senaryosunda çarpma olmadı, insan yüzünden "yol kapalı" denmedi. **Ama dördüncü turda, hafif benzetimde bir yayaya iki kez çarptı:** "dur" denince fren zayıf kalıyordu. Düzelttik (tam fren), sonraki 240 koşuda çarpma olmadı. En dar durumda yayadan 0,8 m önce durdu; bu pay hâlâ küçük. (Geliştirirken bir kez dendi: ayakları alçak enkaz sanmıştı. Düzeltip yeniden sınadık.) Ama ayrım yalnız lidarla, boy ve hareketle yapılıyor. **Yatan insan için daha önce "çarpmaz" demiştik; yanlıştı.** Kuzey ayrı bir yaya sınavı yazdı ve kamyon yatan insana çarptı: hafif simülatörün bağlantısı alçak noktaları beyne hiç vermiyordu, eski sınavlarda da yatan insan yoktu. Son turda düzelttik; sonuçlar [RAPOR5.md](RAPOR5.md) içinde. Kamyon hâlâ cismin insan olduğunu **bilmiyor**; yerde insan boyunda alçak bir şey görünce "insan olabilir" deyip uzağından ve yavaş geçiyor ya da duruyor.
 
 **11. Neden yapay zekâ ile sürmüyor?**
 Bilerek. Kurallarla sürüş, neden durduğunu açıklayabilir; panelde bunu tek cümleyle söylüyor. Yapay zekâ yalnız uydu fotoğrafında hasar bulurken var.
@@ -48,10 +48,10 @@ Gerçek dünya. Hasar dünyaları benzetim, zemin düz, yol genişlikleri varsay
 ## Üçüncü turdan sonra eklenen sorular
 
 **16. İki ayrı sistem yazdınız. Hangisi daha iyi?**
-İkisini aynı hakemle, aynı kamyonla, birbirimizin senaryolarında yarıştırdık. Konum hatası küçükken başa başlar. Konum yarım metreden fazla kaydığında Yusuf'un sistemi daha iyi, çünkü yerini kaldırımdan düzeltiyor. İlk sokak kapalıyken ve yokuşta Kuzey'in yöntemi daha iyi. Bu yüzden iki sistemin iyi parçalarını birleştirdik ([BIRLESIM.md](BIRLESIM.md)).
+İkisini aynı hakemle, aynı kamyonla, birbirimizin senaryolarında yarıştırdık. Konum hatası küçükken başa başlar. Konum yarım metreden fazla kaydığında Yusuf'un sistemi yolun içinde daha iyi kalıyor, çünkü yerini kaldırımdan düzeltiyor. Bu bilgiyi (kaldırım noktalarını) yalnız onun beyni aldı; yani algılayıcılar tam aynı değildi. Hedefe varma sayıları yakın: son sınavda 239 ve 236 (240'ta). İlk sokak kapalıyken ve yokuşta Kuzey'in yöntemi daha iyi. Bu yüzden iki sistemin iyi parçalarını birleştirdik ([BIRLESIM.md](BIRLESIM.md)).
 
 **17. Hakemi de siz yazdınız. Tarafsız mı?**
-Kamyonun hareket modeli iki projedekinin tam ortası. Lidar benzetimi Kuzey'in, kaldırım benzetimi Yusuf'un kodundan. Ölçütleri koşmadan önce yazıp kaydettik. Yine de üçüncü bir kişinin yazdığı hakem daha iyi olurdu.
+Kamyonun hareket modeli iki projedekinin tam ortası. Lidar benzetimi Kuzey'in, kaldırım benzetimi Yusuf'un kodundan. Kaldırım noktaları yalnız Yusuf'un beynine verildi; bunu ilk raporda yanlış yazmıştık, düzelttik. Ölçütleri koşmadan önce yazıp kaydettik. Yine de üçüncü bir kişinin yazdığı hakem daha iyi olurdu.
 
 **18. Büyük yardım kamyonu Kahramanmaraş'ın sokaklarına girebilir mi?**
 Tek hamlede dönmek zorundaysa 7,9 metrelik kamyon yolların yalnız %6'sına girip çıkabiliyor. İleri-geri manevrayla bu %32'ye çıkıyor. Bu yalnız geometridir: park etmiş araç ve enkaz hesaba katılmadı. Yani merkezde yine küçük araç gerekir.

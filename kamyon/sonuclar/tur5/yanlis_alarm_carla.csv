@@ -1,0 +1,16 @@
+ayar,tohum,harita,vardi,yol_m,sure_sn,durma,bekleme_sn,insan_olabilir,alcak_engel,son_an_freni,insan,bitis,yerler,olaylar
+T5,14,Town02_Opt,1,300.5,82.7,0,0.0,0,0,1,1,BITTI,,yeni_rota@1 gecis@4 insan@24 yol_bosaldi@25 son_an_freni@62 BITTI@82
+T5,12,Town02_Opt,1,322.9,84.6,0,0.1,0,0,0,0,BITTI,,yeni_rota@1 gecis@4 BITTI@84
+T5,4,Town02_Opt,1,384.1,89.5,0,0.0,0,0,2,0,BITTI,,yeni_rota@1 gecis@34 son_an_freni@80 son_an_freni@81 BITTI@89
+T5,6,Town01_Opt,1,425.7,98.6,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@98
+T5,11,Town02_Opt,1,296.1,74.4,0,0.0,0,0,1,0,BITTI,,yeni_rota@1 son_an_freni@16 gecis@17 BITTI@74
+T5,0,Town02_Opt,1,315.2,74.8,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@74
+T5,1,Town02_Opt,1,202.6,52.7,0,0.0,0,0,1,0,BITTI,,yeni_rota@1 gecis@9 son_an_freni@31 BITTI@52
+T5,2,Town02_Opt,1,308.7,73.4,0,0.2,0,0,0,0,BITTI,,yeni_rota@1 BITTI@73
+T5,3,Town02_Opt,1,220.6,53.2,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@53
+T5,5,Town01_Opt,1,436.2,101.7,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@101
+T5,7,Town01_Opt,1,347.2,78.4,0,0.0,0,0,1,0,BITTI,,yeni_rota@1 son_an_freni@20 BITTI@78
+T5,8,Town01_Opt,1,472.3,119.6,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@119
+T5,9,Town01_Opt,1,448.8,116.3,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@116
+T5,10,Town02_Opt,1,453.3,103.2,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@103
+T5,13,Town02_Opt,1,344.8,78.8,0,0.1,0,0,0,0,BITTI,,yeni_rota@1 BITTI@78

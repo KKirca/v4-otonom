@@ -84,7 +84,7 @@ def test_geri_giderken_yeniden_planlanan_yol_ileri_gitmez(harita):
 
 
 # ---- c: 0,2 sn komut gecikmesi (beyin/surus.py). Kod degismedi; yalniz test (OLCUTLER4.md, 2c)
-def _gecikmeli_surus(gecikme, k0, lam, v, kayma=0.0):
+def _gecikmeli_surus(gecikme, k0, lam, v, kayma=0.0, tek=False):
     """Komutu 0,2 sn sonra uygulanan kamyon, sinus virajda. -> (yana sapma rms, en cok, karsi tarafa asma)"""
     from collections import deque
     from beyin import yol as Y
@@ -94,7 +94,7 @@ def _gecikmeli_surus(gecikme, k0, lam, v, kayma=0.0):
     k = k0 * np.sin(2 * math.pi * s / lam)
     a = np.r_[0, np.cumsum(k[:-1] * 0.25)]
     xy = np.c_[np.r_[0, np.cumsum(np.cos(a[:-1]) * 0.25)], np.r_[0, np.cumsum(np.sin(a[:-1]) * 0.25)]]
-    S, Q = Surucu(OLCU, gecikme=gecikme, ileri_bak=2.6, ileri_kat=0.6), deque([0.0] * 4)
+    S, Q = Surucu(OLCU, gecikme=gecikme, ileri_bak=2.6, ileri_kat=0.6, gecikme_tek=tek), deque([0.0] * 4)
     S.yol_ver(Y.Yol(xy, a, k, s), np.full(len(s), v))
     x, y, t, d, e = 0.0, kayma, 0.0, 0.0, []
     for i in range(int(90 / v / 0.05)):
@@ -118,9 +118,9 @@ def test_gecikmeyle_bir_metre_yandan_salinmadan_cizgiye_doner(v):
     assert _gecikmeli_surus(0.2, 0.0, 30, v, kayma=1.0)[2] < 0.08
 
 
-@pytest.mark.xfail(strict=True, reason="BILINEN KUSUR: 0,2 sn ongoru + egriligin 0,15 sn ileriden okunmasi ayni gecikmeyi iki kez sayiyor; virajda sapma ongorusuz halden buyuk")
 def test_gecikme_ongorusu_virajda_sapmayi_kucultur():
-    assert _gecikmeli_surus(0.2, 0.09, 26, 4.0)[0] < _gecikmeli_surus(0.0, 0.09, 26, 4.0)[0]
+    """Tur 4'te bilinen kusurdu (ongoru + egriligin 0,15 sn ileriden okunmasi: ayni gecikme iki kez); Tur 5'te duzeltildi (ayar gecikme_tek)."""
+    assert _gecikmeli_surus(0.2, 0.09, 26, 4.0, tek=True)[0] < _gecikmeli_surus(0.0, 0.09, 26, 4.0)[0]
 
 
 # ---- d: 90 sn kipirdamayan kamyon durur ve bildirir
