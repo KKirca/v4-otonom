@@ -1,5 +1,10 @@
 # DURUM
 
+## 2026-12-28 — Yaya final sınavı bitti: ölçüt tuttu (dal `yaya-sinavi`, `kamyon/yaya_sinavi/YUSUF_ICIN_FINAL.md`)
+- T5 (`b7430ca`), durulabilir koşularda çarpma: hafif simülatör **0 / 379**, CARLA **0 / 24**; cisme çarpma ve kod hatası 0. Bir kez koşuldu, kesinti yok. Yalnız simülasyon.
+- Ölçüt ölçümden önce gönderildi (`2803728`); ayrıntı `kamyon/yaya_sinavi/FINAL.md`, ham sonuç `kamyon/yaya_sinavi/sonuc/`. Finaldeki tohumlar bir daha koşulmaz.
+- **Beklenen:** Yusuf ve Kuzey `v4`'e PR'ı birlikte açacak.
+
 **Aktif adım: otonom kamyon simülasyonu, Aşama C — bitti, inceleme ve birleştirme kararı bekliyor (`otonom-kamyon` dalı, `sim/DURUM_SIM.md`)** — `iyilestirme-analiz` `v4`'e birleşti (PR #3) — Adım 6 bitti (K-17); model rotaya ve web'e bağlandı (K-18, `docs/ACIKLAMA_ADIM_7_MODEL.md`); yol kapatma kuralı S7 oldu (K-19); PR metni `docs/PR_ADIM6.md`
 Son güncelleme: 2026-12-26
 
