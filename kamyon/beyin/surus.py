@@ -8,11 +8,13 @@ from beyin.arayuz import Komut
 
 
 class Surucu:
-    def __init__(self, arac, ileri_bak=4.0, ileri_kat=0.4, gecikme=0.2, kp=0.9, ki=0.25, fren_kat=0.35, once_dir=False, uzamsal=False, acil_fren=False):
+    def __init__(self, arac, ileri_bak=4.0, ileri_kat=0.4, gecikme=0.2, kp=0.9, ki=0.25, fren_kat=0.35, once_dir=False, uzamsal=False, acil_fren=False, gecikme_tek=False):
         self.arac, self.lb, self.lk, self.gecikme = arac, ileri_bak, ileri_kat, gecikme
         self.kp, self.ki, self.fren_kat = kp, ki, fren_kat
         self.topla, self.son_dir, self.i, self.yol = 0.0, 0.0, 0, None
         self.uzamsal, self.teker, self.acil_fren = uzamsal, 0.0, acil_fren      # acil_fren: insan/arac icin 'dur' denince tam fren (tur 4)
+        self.v_ust = None                # tur 5: tedbir hizi (dogrulanmamis nokta, yatan insan, kapali gorus)
+        self.on_oku = 0.0 if gecikme_tek else 0.15      # tur 5, 6: ongoru zaten 0,2 sn ileriye bakiyor; egriligi ayrica ileriden okumak gecikmeyi iki kez sayar
         self.v_ek = None                 # hareketli nesne icin hiz siniri (Asama 16)
         self.once_dir, self.dir_t, self.dir_k = once_dir, None, 0.0      # once_dir: dururken direksiyon donene kadar kalkma
 
@@ -70,7 +72,7 @@ class Surucu:
         kap = self._kavis(x, y, a, j, ld)
         # saf takip virajda iceri keser: yolun tam ustunde olsaydik ayni formul ne verirdi, farki yolun kendi egriligine ekle
         ref = self._kavis(Y.xy[j, 0], Y.xy[j, 1], Y.aci[j], j, ld)
-        q = min(len(Y.xy) - 1, int(np.searchsorted(Y.s, Y.s[j] + abs(g.hiz) * 0.15)))
+        q = min(len(Y.xy) - 1, int(np.searchsorted(Y.s, Y.s[j] + abs(g.hiz) * self.on_oku)))
         kap = float(Y.kappa[q]) + (kap - ref)
         if self.uzamsal:
             kap = self._uzamsal(g, yon)
@@ -86,6 +88,8 @@ class Surucu:
             v_h = min(v_h, v_sinir)
         if self.v_ek is not None:
             v_h = min(v_h, self.v_ek)
+        if self.v_ust is not None and not self.geri:
+            v_h = min(v_h, self.v_ust)
         v = yon * g.hiz
         e = v_h - v
         if v_h <= 0.05:

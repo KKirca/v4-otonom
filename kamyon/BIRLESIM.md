@@ -6,7 +6,7 @@ Tarih: 26 Aralık 2026. Kuzey'in kodu: `github.com/Meyusun/disaster-routing`, da
 
 | Konu | Güçlü olan | Kanıt |
 |---|---|---|
-| Konum hatası büyükken yolda kalmak | bizim | 0,6 m gezen hatada temiz varış: biz 111/120, Kuzey 84/120. Bizimki konumu kaldırımdan düzeltiyor, onunki yalnız uydu + teker kullanıyor |
+| Konum hatası büyükken yolda kalmak | bizim | 0,6 m gezen hatada temiz varış: biz 111/120, Kuzey 84/120. Bizimki konumu kaldırımdan düzeltiyor; bu sınavda kaldırım noktaları yalnız bizim beyne verildi. Onunki yalnız uydu + teker kullanıyor |
 | İlk sokak kapalıyken dönebilmek | Kuzey | "ilk" türünde, 0,3 m hatada: Kuzey 4/4, biz 0/4 |
 | Geçici engeli "kapalı" sanmamak | Kuzey | "geçici" türünde, iki hatada toplam: Kuzey 0 yanlış, biz 4 yanlış |
 | Yokuşta yolu engel sanmamak | Kuzey | %6'ya varan yokuşta, geliştirmede: onun yöntemiyle 10/10, bizim eski eşikle 0/10 |
@@ -81,6 +81,20 @@ CARLA'da büyük kamyonla S1, S2, S3: 5/5, 5/5, 5/5, çarpma 0.
 | 3,1 m'den dar yere manevrayla da girilmez | Kuzey, `kamyon-ortak` (`gecit`, `_dar`) | İki yanda en az 0,3 m pay |
 | Geri giderken eski iz noktası silinir | bizim hata, bizim düzeltme | Kamyon çizgiden kopup enkaza çarpıyordu |
 | İnsan için tam fren | bizim hata, bizim düzeltme | İlk son sınavda yayaya çarptı |
+
+## 5c. Beşinci turda eklenenler (`T5`)
+Hepsi Kuzey'in yaya denemesinin bulgularına dayanır; kod bizim. Ayrıntı ve sonuçlar: [RAPOR5.md](RAPOR5.md).
+
+| Parça (anahtar) | Neden |
+|---|---|
+| Hafif bağlantı alçak noktaları da verir (`alcak_hafif`) | Yatan insan hafif simülatörde görünmüyordu |
+| Son 8 taramanın 5'i (`say8`) | Tek kaçırma sayacı siliyordu, engel geç doğrulanıyordu |
+| "Yatan insan olabilir" (`yatan`) | Yanından gerçekte en az 0,8 m ve en çok 1,5 m/s |
+| Son güvenlik yayayı ve aracı görür (`guvenli_yaya`) | Yakından koşana geç fren yapıyordu |
+| Görüşü kapatan enkazın yanından yavaş (`kapali_gorus`) | Arkasından insan çıkabilir |
+| Gecikme virajda bir kez sayılır (`gecikme_tek`) | Virajda sapmayı büyütüyordu |
+
+**Kuzey'den bilerek alınmayan:** durup dönen yayaya çarpan davranış.
 
 ## 6. Sınırlar
 - Manevra araması uzun sürebiliyor (bulamazsa 10–20 sn, birkaç deneme arka arkaya). Benzetim saati bunu saymıyor; kamyon o sırada duruyor. Gerçek araçta hızlandırmak gerekir.

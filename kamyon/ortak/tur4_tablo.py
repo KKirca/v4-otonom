@@ -7,13 +7,14 @@ from araclar.istatistik import oran, ortalama_ga
 from ortak.cekirdek import KOK
 from ortak.kos import YER
 
-AD = {"T4": "**Yeni sürüm (T4)**", "SAKIN": "Eski birleşik (SAKIN)", "kuzey": "Kuzey (041598a)"}
+AD = {"T5": "**Yaya güvenliği (T5)**", "T4": "**Yeni sürüm (T4)**", "SAKIN": "Eski birleşik (SAKIN)", "kuzey": "Kuzey (041598a)"}
 
 
 def main():
     F = sys.argv[1].split(",") if len(sys.argv) > 1 else [next(p for p in (os.path.join(YER, "sonuc", f), os.path.join(KOK, "sonuclar", "tur4", f)) if os.path.exists(p)) for f in ("tur4_bizimkiler.csv", "tur4_kuzeyinki.csv")]
     R = [r for f in F for r in csv.DictReader(open(f, encoding="utf-8"))]
     B = [b for b in AD if any(r["beyin"] == b for r in R)]
+    k0 = B[0]                                                   # karsilastirma tabani: T5 varsa T5, yoksa T4
     f = lambda r, k: float(r[k] or 0)
     ok = lambda r: f(r, "vardi") and not f(r, "carpti") and not f(r, "yanlis_kapali")
     print("| Beyin | Koşu | Vardı | Çarptı | Yanlış \"kapalı\" | 3,1 m'den dar yere giren | Temiz, teker ≤ 0,30 m (%95) | Temiz, gövde ≤ 0,50 m |\n|---|---|---|---|---|---|---|---|")
@@ -30,9 +31,9 @@ def main():
     for r in R:
         T.setdefault((r["senaryo"], r["hata"]), {})[r["beyin"]] = r
     for b in B[1:]:
-        o = [q for q in T.values() if b in q and "T4" in q and f(q[b], "vardi") and f(q["T4"], "vardi")]
-        print("\nSüre farkı, ikisi de varınca, %s − T4: %+.1f (%+.1f … %+.1f) sn, n=%d" % (AD[b], *ortalama_ga(np.array([f(q[b], "sure_sn") - f(q["T4"], "sure_sn") for q in o])), len(o)))
-    print("\nTemiz varamayan koşular (T4 ve SAKIN):")
+        o = [q for q in T.values() if b in q and k0 in q and f(q[b], "vardi") and f(q[k0], "vardi")]
+        print("\nSüre farkı, ikisi de varınca, %s − %s: %+.1f (%+.1f … %+.1f) sn, n=%d" % (AD[b], k0, *ortalama_ga(np.array([f(q[b], "sure_sn") - f(q[k0], "sure_sn") for q in o])), len(o)))
+    print("\nTemiz varamayan koşular (%s):" % " ve ".join(b for b in B if b != "kuzey"))
     for r in R:
         if r["beyin"] != "kuzey" and not (ok(r) and f(r, "teker_disi") <= 0.3):
             print("- %s %s %s: %s, teker %s, çarptı %s, yanlış kapalı %s" % (r["beyin"], r["senaryo"], r["hata"], r["neden"], r["teker_disi"], r["carpti"], r["yanlis_kapali"]))

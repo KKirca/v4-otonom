@@ -64,4 +64,4 @@ Geliştirme tohumları 0–99'dur. 1000 ve üstü sınavdır; `--sinav` ister.
 | CARLA, alçak enkaz | `bash sim_carla/nobetci.sh -m sim_carla.alcak engel 0 8` |
 | CARLA'yı kapatmak | `kill $(cat logs/carla.pid)` |
 
-Özelliklerin anahtarları `beyin/ayar.py` içinde: `TUR1` (ilk tur, hepsi kapalı), `TUR2` (sağlamlık), `TUR3` (+ insan ve araç), `TUR4` (+ alçak enkaz), `BIRLESIK` (tur 3: Kuzey'den alınan parçalarla), `SAKIN` (birleşik, manevra yalnız gerekince; bkz. BIRLESIM.md), `T4` = `VARSAYILAN` (tur 4: Kuzey'in düzeltmeleri; bkz. RAPOR4.md).
+Özelliklerin anahtarları `beyin/ayar.py` içinde: `TUR1` (ilk tur, hepsi kapalı), `TUR2` (sağlamlık), `TUR3` (+ insan ve araç), `TUR4` (+ alçak enkaz), `BIRLESIK` (tur 3: Kuzey'den alınan parçalarla), `SAKIN` (birleşik, manevra yalnız gerekince; bkz. BIRLESIM.md), `T4` (tur 4: Kuzey'in düzeltmeleri; bkz. RAPOR4.md), `T5` = `VARSAYILAN` (tur 5: yaya güvenliği; bkz. RAPOR5.md).

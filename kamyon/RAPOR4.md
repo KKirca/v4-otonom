@@ -2,11 +2,13 @@
 
 26 Aralık 2026. Hepsi **simülasyondadır**; gerçek araçta denenmedi. Ölçütler ölçümden önce yazıldı: [OLCUTLER4.md](OLCUTLER4.md). Bu turda yeni özellik eklenmedi.
 
+> **Düzeltme (27 Aralık 2026, tur 5).** Bu sınavlarda iki sürücünün algılayıcıları **aynı değildi**: lidar, hız, dönme hızı, yön ve konum ikisine de verildi, ama **kaldırım noktalarını yalnız bizim beyin aldı** (`ortak/bizim.py`). Kuzey'in sürücüsüne verilmedi. 0,6 m konum hatasındaki fark bu yüzden yalnız "sürücü farkı" değildir. Ayrıca hafif simülatörün bağlantısı bizim beyne **alçak noktaları vermiyordu**: 30 cm'den alçak cisim, yani **yatan insan, bu sınavlarda beynimize görünmüyordu**. Sınavlarda yatan insan da yoktu; "çarpma 0" sonucu yatan insan için bir şey söylemez. Ayrıntı: [RAPOR5.md](RAPOR5.md).
+
 ## 1. Kısaca
 1. **Gerçek yıkık binalarla uydu kazancı görülmedi.** Kahramanmaraş'ın gerçek yıkıkları ve modelin gerçek işaretleriyle 1000 yolculukta yeni rota yöntemi uydusuz sürüşten kesin olarak iyi çıkmadı; oran %30 iken kesin olarak yavaştı.
 2. **Kuzey'in beş düzeltmesi:** ikisi bizde zaten doğruydu (test eklendi), ikisi eklendi (90 saniye kuralı, 3,1 m sınırı), birinde kusur bulundu ama kod istek gereği değişmedi (gecikme).
 3. **İki güvenlik hatası bulundu ve düzeltildi:** yaya için zayıf fren (iki çarpma) ve geri giderken çizgiden kopma.
-4. **Son sınav:** yeni sürüm 239/240, eski birleşik 239/240, Kuzey 203/240 temiz varış; çarpma yok. Fark yalnız büyük konum hatasından geliyor.
+4. **Son sınav:** yeni sürüm 239/240, eski birleşik 239/240, Kuzey 203/240 temiz varış; çarpma yok. **Hedefe varma sayısı birbirine yakın: 239, 239 ve 236.** Fark yolun ne kadar içinde kalındığında ve yalnız büyük konum hatasında; o hatada kaldırım noktalarını yalnız bizim beyin alıyor.
 5. **Kuzey'in 25 senaryosu, onun hakemiyle:** 10/10, 8/10, 5/5; üç eşik de tuttu.
 
 ## 2. Gerçek yıkık binalarla uydu yarışı
@@ -37,10 +39,12 @@ Kaynak: dal `kamyon-ortak`, `e5172b6`, `tests/test_sim_ortak.py`. Testler: `test
 ## 4. Son sınav
 İki kez koşuldu; ikisi de önceden yazılan ölçütle, ayrı yeni tohumlarla. Her sınav 120 senaryo × 2 konum hatası × 3 beyin.
 
-| Sınav | Yeni sürüm (T4) | Eski birleşik (SAKIN) | Kuzey (041598a) | Karar |
-|---|---|---|---|---|
-| 1 (60000+) temiz varış | 234/240 | 234/240 | 204/240 | **Kabul edilmedi:** T4 ve SAKIN aynı yayaya ikişer kez çarptı, Kuzey hiç çarpmadı |
-| **2 (61000+)**, fren düzeltilmiş | **239/240** | 239/240 | 203/240 | **Kabul edildi:** çarpma üçünde de 0 |
+| Sınav | Ölçü | Yeni sürüm (T4) | Eski birleşik (SAKIN) | Kuzey (041598a) | Karar |
+|---|---|---|---|---|---|
+| 1 (60000+) | vardı | 237/240 | 237/240 | 239/240 | |
+| 1 (60000+) | temiz varış | 234/240 | 234/240 | 204/240 | **Kabul edilmedi:** T4 ve SAKIN aynı yayaya ikişer kez çarptı, Kuzey hiç çarpmadı |
+| **2 (61000+)**, fren düzeltilmiş | vardı | **239/240** | 239/240 | **236/240** | |
+| **2 (61000+)**, fren düzeltilmiş | temiz varış | **239/240** | 239/240 | 203/240 | **Kabul edildi:** çarpma üçünde de 0 |
 
 "Temiz" = vardı, çarpmadı, teker yol dışına 0,30 m'den çok çıkmadı, geçilebilir yola "kapalı" demedi.
 
@@ -69,7 +73,7 @@ Yeni sürümün tek kalan koşusu S3_61004 (gezen hata): kamyon dar kavşakta ar
 
 **Nasıl okumalı?**
 - Yeni sürüm SAKIN'den daha çok yolculuk bitirmiyor; eklenenler güvenlik kuralları. Kazancı, yaya ve çizgiden kopma hatalarının giderilmesi.
-- Kuzey'in sistemiyle fark yalnız 0,6 m konum hatasında: 0,3 m hatada ikisi de 120/120. Onun sistemi kaldırımdan konum düzeltmiyor ve bu hata için tasarlanmamıştı. Gövde ölçüsü de ona göre değil; onun sürücüsü gövdenin kaldırımın üstünden geçmesine bilerek izin veriyor.
+- Kuzey'in sistemi de hedefe hemen hemen aynı sıklıkta varıyor (236, bizimki 239). Fark yalnız 0,6 m konum hatasındaki temiz varışta: 0,3 m hatada ikisi de 120/120. Bu karşılaştırmada kaldırım noktalarını yalnız bizim beyin aldı. Onun sistemi kaldırımdan konum düzeltmiyor ve bu hata için tasarlanmamıştı. Gövde ölçüsü de ona göre değil; onun sürücüsü gövdenin kaldırımın üstünden geçmesine bilerek izin veriyor.
 - Birinci sınavda bulunan çarpma, "240 koşuda 0 çarpma" gibi sonuçların "hiç çarpmaz" demek olmadığını gösteriyor. Üçüncü turda yazdığımız sıfırlar da böyle okunmalı.
 
 ### Kuzey'in 25 basit senaryosu, Kuzey'in hakemiyle

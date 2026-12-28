@@ -2,6 +2,8 @@
 
 26 Aralık 2026. Hepsi **simülasyondadır**; gerçek araçta ve gerçek hasar haritasında denenmedi. Ölçütler ölçümden önce yazıldı: [OLCUTLER3.md](OLCUTLER3.md).
 
+> **Düzeltme (27 Aralık 2026, tur 5).** Bu sınavlarda iki sürücünün algılayıcıları **aynı değildi**: lidar, hız, dönme hızı, yön ve konum ikisine de verildi, ama **kaldırım noktalarını yalnız bizim beyin aldı** (`ortak/bizim.py`). Kuzey'in sürücüsüne verilmedi. 0,6 m konum hatasındaki fark bu yüzden yalnız "sürücü farkı" değildir. Ayrıca hafif simülatörün bağlantısı bizim beyne **alçak noktaları vermiyordu**: 30 cm'den alçak cisim, yani **yatan insan, bu sınavlarda beynimize görünmüyordu**. Sınavlarda yatan insan da yoktu; "çarpma 0" sonucu yatan insan için bir şey söylemez. Ayrıntı: [RAPOR5.md](RAPOR5.md).
+
 ## 1. Kısaca
 
 1. **Uydu kazancı küçüldü.** İkinci turda 34 saniye demiştik. Doğru hesapta uydusuz sürüşe göre 8–39 saniye ve çoğu durumda kesin değil. Rastgele üretilen dünyalarda S7 kuralına göre 13–46 saniye iyiydi. **Gerçek yıkık binalarla (dördüncü tur) bu kazanç görülmedi:** ne uydusuz sürüşe ne S7'ye göre kesin kazanç var, oran %30 iken kesin kayıp var.
@@ -100,7 +102,7 @@ Sonuca bakıp hiçbir ayar değiştirilmedi. Kayıt: `sonuclar/gercek_yaris.csv`
 
 ## 3. Ortak sınav: iki sistem, aynı hakem
 
-Bizim 60 ve Kuzey'in yeni 60 senaryosu, aynı kamyon (8,0 × 2,5 m, dingil 4,5 m), aynı algılayıcılar, aynı hakem. "Temiz" = vardı, çarpmadı, teker sınırı aşmadı, geçilebilir yola "kapalı" demedi.
+Bizim 60 ve Kuzey'in yeni 60 senaryosu, aynı kamyon (8,0 × 2,5 m, dingil 4,5 m), aynı hakem. Lidar, hız, yön ve konum aynı; **kaldırım noktalarını yalnız bizim beyin alıyor** (27 Aralık'ta düzeltildi). "Temiz" = vardı, çarpmadı, teker sınırı aşmadı, geçilebilir yola "kapalı" demedi.
 
 | Senaryolar | Konum hatası | Beyin | Vardı | Çarptı | Teker >0,30 | Teker >0,50 | Yanlış "kapalı" | **Temiz ≤0,30** | Temiz ≤0,50 | Çeviri yüzünden kalan | Ortak süre (sn) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -124,7 +126,7 @@ Hepsinin vardığı yolculuklarda süre farkı (sn, %95 aralık):
 **Nasıl okumalı?**
 - Herkes kendi senaryolarında biraz daha iyi. İki takımı birlikte vermemizin nedeni bu.
 - Küçük konum hatasında (0,3 m) iki sistem **başa baş**: biz 113/120, Kuzey 117/120.
-- Büyük, gezen hatada (0,6 m) biz 111/120, Kuzey 84/120. Bizim beyin konumunu kaldırımdan düzeltiyor. Kaldırım noktaları iki beyne de verildi, Kuzey'inki kullanmıyor. Onun sistemi bu hata için tasarlanmamıştı (`TASARIM.md` bunu sınır olarak yazıyor).
+- Büyük, gezen hatada (0,6 m) biz 111/120, Kuzey 84/120. Bizim beyin konumunu kaldırımdan düzeltiyor. Kaldırım noktalarını yalnız bizim beyin aldı; Kuzey'in sürücüsüne verilmedi (burada önce "iki beyne de verildi" yazıyordu, yanlıştı). Onun sistemi bu hata için tasarlanmamıştı (`TASARIM.md` bunu sınır olarak yazıyor).
 - Bizim kaldığımız yerler: ilk sokak kapalıyken dönememek (8 koşu), geçici engele erken "kapalı" demek (4 koşu), tekerin köşede taşması (2 koşu; birinde 1,02 m).
 - **Çeviri yüzünden kalan** 6 koşu üç senaryodan geliyor. Haritanın çevirisi doğruydu. S1_31017'de ortak kamyonun kuyruğu bizim eski kamyondan 10 cm uzun, dönüş sığmadı. S2_31007 ve S3_31013'te rota 144°'lik bir dönüş istiyor, Kuzey'in sürücüsü 118°'den keskin dönüşü almıyor.
 

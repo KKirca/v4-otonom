@@ -1,0 +1,13 @@
+ayar,tohum,harita,vardi,yol_m,sure_sn,durma,bekleme_sn,insan_olabilir,alcak_engel,son_an_freni,insan,bitis,yerler,olaylar
+T5,15,Town01_Opt,1,421.4,96.2,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@96
+T5,16,Town01_Opt,1,270.2,67.2,0,0.0,0,0,1,0,BITTI,,yeni_rota@1 son_an_freni@38 BITTI@67
+T5,17,Town01_Opt,1,487.2,119.2,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@119
+T5,20,Town02_Opt,1,324.8,79.0,0,0.1,0,0,0,0,BITTI,,yeni_rota@1 BITTI@78
+T5,21,Town02_Opt,1,279.9,66.0,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@66
+T5,22,Town02_Opt,1,200.9,45.2,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 BITTI@45
+T5,23,Town02_Opt,1,296.5,77.5,1,0.8,0,0,0,1,BITTI,"(71, 190, -253) | t72 GEC v_ek 3.0 v_ust None hiz 5.7 fren_t None suphe 0 bekle insan catisma None gaz 1.00 fren 0.00 engel 2.7 iz [('insan', [196.2, -239.3, 0.0, 0.0], 0.1, 1.3), ('insan', [196.0, -256.5, 0.0, 0.0], 0.5, 1.3), ('insan', [187.0, -248.3, 0.0, 0.0], 2.2, 1.0), ('insan', [186.8, -247.6, 0.0, 0.0], 0.7, 1.0), ('insan', [182.9, -243.7, 0.0, 0.0], 0.4, 1.0), ('insan', [187.2, -249.9, 0.0, 0.0], 0.1, 1.0), ('insan', [183.9, -244.1, 0.0, 0.0], 0.5, 1.0)]",yeni_rota@1 gecis@8 insan@70 yol_bosaldi@73 BITTI@77
+T5,24,Town02_Opt,1,450.0,105.5,0,0.0,0,0,1,0,BITTI,,yeni_rota@1 son_an_freni@98 BITTI@105
+T5,18,Town01_Opt,1,211.1,49.0,0,0.0,0,0,0,1,BITTI,,yeni_rota@1 insan@16 yol_bosaldi@17 BITTI@48
+T5,19,Town01_Opt,1,292.2,78.0,1,2.0,0,0,0,1,BITTI,"(64, 147, -59) | t64 GEC v_ek 0.0 v_ust None hiz 2.8 fren_t None suphe 0 bekle insan catisma None gaz 0.00 fren 0.80 engel 2.3 iz [('insan', [140.9, -51.3, 0.0, 0.0], 1.0, 1.5), ('insan', [148.8, -51.3, 0.0, 0.0], 0.7, 1.3), ('insan', [150.2, -49.7, 1.4, -1.5], 0.4, 0.9)]",yeni_rota@1 gecis@56 insan@63 yol_bosaldi@65 BITTI@77
+T5,25,Town01_Opt,1,413.7,96.1,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 gecis@30 BITTI@96
+T5,26,Town01_Opt,1,364.3,85.8,0,0.0,0,0,0,0,BITTI,,yeni_rota@1 gecis@17 BITTI@85

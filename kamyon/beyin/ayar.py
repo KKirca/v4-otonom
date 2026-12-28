@@ -28,6 +28,12 @@ class Ayar:
     zemin_isin: bool = False          # Tur 3 C3: yokusta zemini isin boyunca yuruyerek ayir (3 boyutlu lidar on islemesi; kaynak: Kuzey)
     don_hesap: bool = False           # Tur 3 C4: kapali yoldan geri geri cikmak mi, kavsakta manevrayla donmek mi: ucuz olani sec
     hareketsiz: float = 0.0           # Tur 4 d: bu kadar sn kipirdamayan kamyon durur ve "ilerleyemiyor" diye bildirir (Kuzey: 90)
+    alcak_hafif: bool = False         # Tur 5, 1: hafif baglanti (ortak/bizim.py) alcak noktalari da versin; CARLA baglantisi zaten veriyordu
+    say8: bool = False                # Tur 5, 2: engel = son 8 taramanin 5'inde gorulen (eskiden art arda 5; tek kacirma sifirliyordu). Dogrulanmamis nokta yoldaysa onceden yavasla
+    yatan: bool = False               # Tur 5, 3: insan boyunda alcak cisim "yatan insan olabilir": gercekte en az 0,8 m aralikla ve en cok 1,5 m/s ile gec, sigmazsa bildir
+    guvenli_yaya: bool = False        # Tur 5, 4: son guvenlik izlenen yaya ve araclari da gorur; kosan erken taninir
+    kapali_gorus: bool = False        # Tur 5, 5: gorusu kapatan yuksek enkazin yanindan yavas gec
+    gecikme_tek: bool = False         # Tur 5, 6: virajda 0,2 sn gecikme bir kez sayilir
     acil_fren: bool = False           # Tur 4: insan ya da hareketli arac icin durulurken tam fren (eskiden 2 m/s2 ile sinirliydi; son sinavda E60016 carpmasi)
     iz_duzelt: bool = False           # Tur 4 b: geri giderken gecilen SON iz noktasi da silinir; yoksa yeniden planlanan geri yolu once ileri gider
     gecit: float = 0.0                # Tur 4 e: manevrada bundan (m) dar gecide girilmez (Kuzey: 3,1); tek hamlede 3,3 m zaten istenir
@@ -49,7 +55,8 @@ C6 = replace(TUR4, dar_kavsak=True)
 BIRLESIK = replace(TUR4, manevra=True, zemin_isin=True, don_hesap=True, kapali_bekle=14.0, dar_kavsak=True)      # Tur 3: gelistirmede kazandiran parcalar (BIRLESIM.md)
 SAKIN = replace(BIRLESIK, don_hesap=False)    # birlesik, ama manevra YALNIZ geri cikilamayinca: govde kaldirima daha az sarkar (RAPOR3.md, 4)
 T4 = replace(SAKIN, hareketsiz=90.0, gecit=3.1, iz_duzelt=True, acil_fren=True)      # Tur 4: Kuzey'in duzeltmeleri (OLCUTLER4.md, 2)
-VARSAYILAN = T4                               # tur 4 ikinci son sinav (OLCUTLER4.md, RAPOR4.md)
+T5 = replace(T4, alcak_hafif=True, say8=True, yatan=True, guvenli_yaya=True, kapali_gorus=True, gecikme_tek=True)      # Tur 5: yaya guvenligi (OLCUTLER5.md)
+VARSAYILAN = T5                               # tur 5: yaya guvenligi kabulu tuttu (OLCUTLER5.md, RAPOR5.md)
 D1 = replace(TUR2, kose_pay=0.15)             # Asama 19 denemeleri
 D2 = replace(TUR2, kose_yeniden=True)
 D3 = replace(TUR2, kose_yeniden=True, kose_ogren=True)

@@ -14,6 +14,8 @@ from beyin.hareket import Takip
 from beyin.konum import Konum
 from beyin.rota import RotaServisi
 from beyin.surus import Surucu
+from beyin.yatan import GECIS_HIZI, YANI, dikdortgen
+from scipy.spatial import cKDTree
 
 V_MAX = 25 / 3.6
 V_GEC = 10 / 3.6
@@ -69,14 +71,15 @@ class Beyin:
     def __init__(self, harita, arac, hedef, bildirim=True, bildirim_yolu=None, servis=None, surucu=None, v_max=V_MAX, algi=None, konum_duzelt=True, kayma=(0.0, 0.0), ayar=TUR1):
         self.ayar, self.lidar_t, self.kor, self.fren_t, self.takili = ayar, None, False, None, []
         self.kose_t, self.kipir_t = -9.0, 0.0
-        self.takip, self.bekle, self.bekle_neden, self.bos_t = Takip(harita, arac) if ayar.hareketli else None, None, None, 0.0
+        self.takip, self.bekle, self.bekle_neden, self.bos_t = Takip(harita, arac, hizli=ayar.guvenli_yaya) if ayar.hareketli else None, None, None, 0.0
         self.h, self.arac, self.hedef = harita, arac, hedef
         self.konum = Konum(harita, kayma=kayma, kose_ogren=ayar.kose_ogren) if konum_duzelt else None
         self.servis = servis or RotaServisi(harita, bildirim_yolu, donus_yasaklari(harita, arac))
         self.hedefler = self.servis.hedefler(*hedef)
         self.bildirim, self.v_max = bildirim, v_max
-        self.algi = algi or Algi(harita, arac)
-        self.surucu = surucu or Surucu(arac, once_dir=ayar.direksiyon_hizi, uzamsal=ayar.uzamsal, acil_fren=ayar.acil_fren, **(dict(ileri_bak=2.6, ileri_kat=0.6) if ayar.siki_takip else {}))
+        self.algi = algi or Algi(harita, arac, say8=ayar.say8, yatan=ayar.yatan, perde=ayar.kapali_gorus)
+        self.yaya_uz = None                # tur 5: izlenen insan/arac ile kesisme uzakligi
+        self.surucu = surucu or Surucu(arac, once_dir=ayar.direksiyon_hizi, uzamsal=ayar.uzamsal, acil_fren=ayar.acil_fren, gecikme_tek=ayar.gecikme_tek, **(dict(ileri_bak=2.6, ileri_kat=0.6) if ayar.siki_takip else {}))
         self.durum, self.olay = "BASLA", []
         self.man, self.man_hedef, self.man_t, self.man_say, self.man_hesap = [], None, None, [], 0.0
         self.kip_son = None                # tur 4 d: son kipirdama ani
@@ -279,6 +282,7 @@ class Beyin:
         ic = self.h.disari(R[:, None] + e[None, :, None] * n[:, None]) < 0.0
         E = self.algi.engel
         orta = len(e) // 2
+        yat = cKDTree(self.algi.yatan.halka) if self.ayar.yatan and len(self.algi.yatan.halka) else None
         kes = []
         for i in range(len(R)):
             v = E - R[i]
@@ -299,6 +303,8 @@ class Beyin:
             while r < len(e) - 1 and ic[i, r + 1]:
                 r += 1
             sg, sl = self._kenar(R[i], n[i], e[l], -1), self._kenar(R[i], n[i], e[r], 1)
+            if yat is not None and yat.query(R[i])[0] < 7.0 and (np.abs((yat.data - R[i]) @ t[i]) < 0.45).any():      # tur 5: yatan insanin yaninda payi insandan yana kullan, kaldirima 5 cm yaklas
+                sg, sl = sg - 0.35, sl + 0.35
             ustu = np.sort(y[(y > sg - 0.3) & (y < sl + 0.3)])
             if not len(ustu):
                 kes.append(None)
@@ -552,7 +558,7 @@ class Beyin:
             if r is not None:
                 aday.append((r["uz"] + 3.0 * d, i, d, r))
         aday.sort(key=lambda q: q[0])
-        arka = self.algi.engel
+        arka = self._arka_engel()
         en, deneme = None, 0
         for tahmin, i, d, r in aday:
             if en is not None and tahmin >= en[0] or deneme >= 30:
@@ -851,7 +857,7 @@ class Beyin:
 
     def _geri_sinir(self, g, m):
         """Geri yolda engele en az uzaklik. Zaten engelin dibindeysek, simdikinden daha fazla yaklasmayan yol da olur."""
-        E = self.algi.engel
+        E = self._arka_engel()
         if not self.ayar.dongu_kir or not len(E):
             return m
         c, s = math.cos(g.aci), math.sin(g.aci)
@@ -876,10 +882,90 @@ class Beyin:
     def bitti(self):
         return self.durum in ("BITTI", "YOL_YOK", "TAKILDI")
 
+    # ------------------------------------------------------------------ tur 5: yaya icin tedbirler
+    def _arka_engel(self):
+        """Geri giderken 'insan olabilir' halkasi sayilmaz: ondan uzaklasabilmeli (noktalarin kendisi sayilir)."""
+        return self.algi.engel_ham if self.ayar.yatan else self.algi.engel
+
+    def _yatan_not(self, g):
+        for p in self.algi.yatan.nokta:
+            m = p.mean(0)
+            if all(math.dist(m, q) > 2.0 for q in self.algi.yatan.goruldu):
+                self.algi.yatan.goruldu.append(tuple(m))
+                self._not(g.t, "insan_olabilir", yer=[round(float(m[0]), 1), round(float(m[1]), 1)], boy=[round(q, 2) for q in dikdortgen(p)], uzaklik=round(float(np.hypot(*(m - (g.x, g.y)))) - self.arac.on, 1))
+
+    def _yanindan(self, P, pay, menzil=22.0):
+        """Surulen yolda govdenin P noktalarina pay'dan cok yaklastigi ilk yere kalan yol (m) ya da None."""
+        yl, i = self.yol, self.surucu.i
+        j = min(len(yl.s) - 1, int(np.searchsorted(yl.s, yl.s[i] + menzil)))
+        ix = np.arange(i, j + 1, 2)
+        P = P[np.hypot(*(P - yl.xy[i]).T) < menzil + 9]
+        if not len(P) or not len(ix):
+            return None
+        c, s = np.cos(yl.aci[ix])[:, None], np.sin(yl.aci[ix])[:, None]
+        dx, dy = P[:, 0] - yl.xy[ix, 0][:, None], P[:, 1] - yl.xy[ix, 1][:, None]
+        k = np.nonzero(Y.dikdortgen_uzaklik(dx * c + dy * s, -dx * s + dy * c, self.arac)[0].min(1) < pay)[0]
+        return float(yl.s[ix[k[0]]] - yl.s[i]) if len(k) else None
+
+    def _supheli_hiz(self, g):
+        """2: yolda dogrulanmamis nokta: ona varmadan rahatca durabilecek hiz."""
+        S = self.algi.supheli() if self.ayar.say8 else ()
+        u = self._yanindan(S, 0.5) if len(S) else None
+        return None if u is None else max(2.0, math.sqrt(2 * 2.5 * max(u - 2.5, 0.0)))
+
+    def _yatan_hiz(self, g):
+        """3: insan olabilecek alcak cismin yanindan en cok 1,5 m/s."""
+        Q = self.algi.yatan.nokta if self.ayar.yatan else ()
+        u = self._yanindan(np.vstack(Q), YANI) if len(Q) else None
+        return None if u is None else math.sqrt(GECIS_HIZI ** 2 + 2 * 1.0 * max(u - 1.0 - 0.6 * abs(g.hiz), 0.0))      # yavaslama 2 m kala bitmis olsun
+
+    def _gorus_hiz(self, g):
+        """5: gorusu kapatan yuksek enkazin yanindan yavas."""
+        P = self.algi.perde() if self.ayar.kapali_gorus else ()
+        v = None
+        for pay, hiz in ((3.2, V_GEC), (5.5, 4.0)):                 # yakin enkazdan cikan insana daha az zaman kalir
+            u = self._yanindan(P, pay) if len(P) else None
+            if u is not None:
+                q = math.sqrt(hiz ** 2 + 2 * 1.2 * max(u - 0.5, 0.0))
+                v = q if v is None else min(v, q)
+        return v
+
+    def _tedbir(self, g):
+        return min((v for v in (self._supheli_hiz(g), self._yatan_hiz(g), self._gorus_hiz(g)) if v is not None), default=None)
+
+    def _yaya_freni(self, g, k, p):
+        """4: izlenen insan ya da arac durma yolumuza girecekse (ya da rahat duramayacak kadar yakinsa) tam fren."""
+        v = g.hiz
+        if abs(v) < 0.3:
+            return False
+        if self.yaya_uz is not None and v > 0 and v * v / (2 * max(self.yaya_uz - 1.0, 0.2)) > 2.0:
+            return True
+        L = [z for z in self.takip.izler if z.tur and np.hypot(*z.v) > 0.25 and np.hypot(*(z.xy - p[:2])) < 24]      # duran insan icin Takip.sinir 4 m once durur; burada yalniz hareketliler
+        if not L:
+            return False
+        S = abs(v) * 0.35 + v * v / (2 * 4.0) + 0.3
+        s = np.linspace(0, S, 10)
+        kap, yon = math.tan(k.direksiyon) / self.arac.dingil, 1 if v > 0 else -1
+        a = p[2] + kap * s * yon
+        x = p[0] + yon * np.cumsum(np.r_[0, np.diff(s) * np.cos((a[1:] + a[:-1]) / 2)])
+        y = p[1] + yon * np.cumsum(np.r_[0, np.diff(s) * np.sin((a[1:] + a[:-1]) / 2)])
+        c, q = np.cos(a)[:, None], np.sin(a)[:, None]
+        for z in L:
+            N, h = z.nokta[:: max(1, len(z.nokta) // 16)], z.v
+            for kat in (1.0, 1.7):             # sabit hizla ve frenle variş zamani
+                T = (s / abs(v) * kat)[:, None]
+                dx, dy = N[:, 0] + h[0] * T - x[:, None], N[:, 1] + h[1] * T - y[:, None]
+                d = Y.dikdortgen_uzaklik(dx * c + dy * q, -dx * q + dy * c, self.arac)[0].min(1)
+                if d.min() < 0.35 and d.min() < d[0] - 0.05:
+                    return True
+        return False
+
     def _guvenli(self, g, k):
         """Son denetim: secilen direksiyonla durana kadar gidilecek yol engele degiyorsa fren. Planlayicidan bagimsizdir."""
         p = self.konum.poz if self.konum is not None and self.konum.kare and self.konum.poz else (g.x, g.y, g.aci)
-        E = self._cisimler() if self.durum == "MANEVRA" else self.algi.engel
+        if self.ayar.guvenli_yaya and self.takip is not None and not self.bitti and self._yaya_freni(g, k, p):
+            return Komut(k.direksiyon, 0.0, 1.0, k.geri)
+        E = self._cisimler() if self.durum == "MANEVRA" else self._arka_engel() if k.geri else self.algi.engel
         if not len(E) or self.bitti:
             return k
         E = E[np.hypot(*(E - p[:2]).T) < self.arac.uzunluk + 8]
@@ -962,12 +1048,15 @@ class Beyin:
             if self.takip is not None:
                 m = self.takip.guncelle(g.t, g.x, g.y, g.aci, P, g.yukseklik)
                 P = P[~m]
-            self.algi.guncelle(g.x, g.y, g.aci, P)
+            self.algi.guncelle(g.x, g.y, g.aci, P, None if g.yukseklik is None else g.yukseklik[~m] if self.takip is not None else g.yukseklik)
             if self.takip is not None:
                 self._hareketliler(g, m)
             if self.ayar.alcak and g.alcak is not None:
                 for x_, y_, h_, u_ in self.algi.alcak_guncelle(g.x, g.y, g.aci, self._alcak_suz(g)):
                     self._not(g.t, "alcak_engel", yer=[round(float(x_), 1), round(float(y_), 1)], yukseklik=round(float(h_), 2), uzaklik=round(float(u_), 1))
+            if self.ayar.yatan:
+                self._yatan_not(g)
+            self.surucu.v_ust = self._tedbir(g) if self.durum in ("SUR", "GEC", "BAK") and self.yol is not None else None
             S = self.algi.suphe                                 # yakinda hareketli bir sey varken "kapali" denmez
             if len(S) and (np.hypot(*(S - (g.x, g.y)).T) < 30).any():
                 self.hareket_t = g.t
@@ -1100,7 +1189,8 @@ class Beyin:
         A = g.alcak
         if len(A) and len(g.lidar):
             from scipy.spatial import cKDTree
-            A = A[cKDTree(g.lidar).query(A[:, :2])[0] > 0.7]
+            Q = g.lidar if not self.ayar.yatan or g.yukseklik is None else g.lidar[g.yukseklik > 0.75]      # tur 5: 30-45 cm'lik cismin kendi noktalari onu elemesin
+            A = A[cKDTree(Q).query(A[:, :2])[0] > 0.7] if len(Q) else A
         L = [z.nokta for z in self.takip.izler if z.tur] if self.takip is not None else []
         if L and self.algi.alcak:
             from scipy.spatial import cKDTree
@@ -1125,16 +1215,18 @@ class Beyin:
                 if sil:
                     for k in sil:
                         del self.algi.H[k]
+                        self.algi.bit.pop(k, None)              # tur 5: gorulme gecmisi de silinir
                     E = [(h[2], h[3]) for h in self.algi.H.values() if h[0] >= self.algi.esik]
                     self.algi._engel = np.array(E) if E else np.zeros((0, 2))
             Oy = [z.nokta for z in L if z.oynadi]
             yol = np.vstack(Oy) if Oy else np.zeros((0, 2))
-            yol = yol[self.h.disari(yol) < 0.4] if len(yol) else yol
+            yol = yol[self.h.disari(yol) < (-0.1 if self.ayar.say8 else 0.4)] if len(yol) else yol      # tur 5: yolun disindaki iz karsidan gelen arac degil
             if len(yol):                                            # karsi seritten gelen: gecis icin 'suphe' olarak kalir
                 self.algi.suphe = np.vstack([self.algi.suphe, yol]) if len(self.algi.suphe) else yol
         v, ne = None, None
         if self.yol is not None and self.surucu.yol is self.yol:
             v, ne, uz = self.takip.sinir(self.yol, self.surucu.i, g.hiz, g.t)
+            self.yaya_uz = uz if ne else None
             if v is None and self.bekle and g.t - self.bos_t < 1.0:  # yol yeni bosaldi: 1 sn daha bekle
                 v = 0.0 if abs(g.hiz) < 0.3 else None
             elif ne:
@@ -1215,7 +1307,7 @@ class Beyin:
             self.kisa_geri = kisa
             return Komut(0.0, 0.0, 1.0)
         # arkada engel
-        E = self.algi.engel
+        E = self._arka_engel()
         v = None
         if len(E):
             i = self.surucu.i
