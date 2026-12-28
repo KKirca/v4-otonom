@@ -7,8 +7,10 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Point, Polygon
 import ortak.cekirdek as C                                      # sim/ yolunu da ekler
+from yaya_sinavi import kayit
 
-TURLER = ("yatan25", "yatan30", "yatan45", "kosan_cocuk", "kosan_yetiskin", "donen", "enkaz_arkasi", "onde_yuruyen", "art_arda3", "geri_giderken")
+TURLER = ("yatan25", "yatan30", "yatan45", "kosan_cocuk", "kosan_yetiskin", "donen", "enkaz_arkasi", "onde_yuruyen", "art_arda3", "geri_giderken",
+          "kosan10", "kosan11", "kosan12")                      # yeni durum yalniz SONA eklenir: sira numarasi rastgele sayinin tohumudur
 DT = C.DT
 YAN = -1.3                                                      # iki surucunun de govdesinin gectigi yer (yol ekseninden saga, m; olculdu)
 
@@ -80,6 +82,7 @@ def yap(tur, tohum):
     from sim.dunya import Dunya, Engel
     from sim.kosu import bas_poz
     from sim import sehir
+    kayit.tohum_denetle(tohum)
     rng = np.random.default_rng([70, TURLER.index(tur), tohum])
     ad = "%s-%d" % (tur, tohum)
     yan = int(rng.choice([-1, 1]))                               # insanin geldigi taraf (+1 sol)
@@ -110,6 +113,8 @@ def yap(tur, tohum):
         E = E + [Engel(o["yatan"], int(tur[5:]) / 100, "yatan")]
     elif tur in ("kosan_cocuk", "kosan_yetiskin"):
         o["insan"], o["tetik"] = [cizgi(nok(dis(1.0)), nok(-dis(1.0)), 3.0, 1.1 if tur == "kosan_cocuk" else 1.7)], (14.0, 1.0 / 3.0)
+    elif tur in ("kosan10", "kosan11", "kosan12"):               # kosan_cocuk gibi, daha yakindan; cift tohum cocuk, tek tohum yetiskin
+        o["insan"], o["tetik"] = [cizgi(nok(dis(1.0)), nok(-dis(1.0)), 3.0, 1.7 if tohum % 2 else 1.1)], (float(tur[5:]), 1.0 / 3.0)
     elif tur == "donen":
         orta = nok(YAN + float(rng.uniform(-0.5, 0.5)))
         bas = nok(dis(1.0))
@@ -151,6 +156,7 @@ class Gozcu:
         self.onceki, self.v, self.iv, self.poz, self.t = None, 0.0, 0.0, None, 0.0
         self.basladi, self.durulamaz, self.denendi = None, 0, False
         self.en, self.en_t, self.temas, self.burun, self.geri_m, self.hiz_basta = 99.0, 0.0, None, 99.0, 0.0, 0.0
+        self.disari, self.n_ = 0.0, 0                           # tekerin yol disina en cok ciktigi (m)
         self.perde = shapely.STRtree([e[0] for e in sn["E"] if e[1] >= 2.0]), [e[0] for e in sn["E"] if e[1] >= 2.0]
 
     def sekil(self, t=None):
@@ -211,6 +217,11 @@ class Gozcu:
             v = ((x - q[0]) * math.cos(a) + (y - q[1]) * math.sin(a)) / dt
             self.iv, self.v, w = (v - self.v) / dt, v, math.remainder(a - q[2], 2 * math.pi) / dt
         self.onceki, self.poz, self.t = (x, y, a), (x, y, a), t
+        if self.n_ % 4 == 0:
+            c, s = math.cos(a), math.sin(a)
+            T = [(x + p * c - q * s, y + p * s + q * c) for p in (0, C.DINGIL) for q in (C.IZ / 2, -C.IZ / 2)]
+            self.disari = max(self.disari, float(shapely.distance(self.sn["yol_alani"], shapely.points(T)).max()))
+        self.n_ += 1
         g = Polygon(C.dik(x, y, a))
         if self.basladi is None and self._tetik(x, y, a, dt):
             self.basladi, self.hiz_basta = t, self.v

@@ -3,11 +3,11 @@
   ./py -m yaya_sinavi.kos                         gelistirme: 10 durum x 10 kosu x 2 surucu (tohum 0-9)
   ./py -m yaya_sinavi.kos --yalniz yatan25 --ilk 0 --adet 3 --beyin T4
   ./py -m yaya_sinavi.kos --beyin KOR --cikti kor  hakemin denetimi: insani goremeyen surucu carpmali
-  ./py -m yaya_sinavi.kos --final                 FINAL (tohum 70000-70009): yalniz BIR kez, Yusuf'un duzeltmesinden sonra
-Cikti: logs/yaya/<ad>.csv ve <ad>.json (git'e girmez), ekrana tablo.
+  ./py -m yaya_sinavi.kos ... --cikti ad --surdur  yarida kalan olcum: yazilmis satirlar atlanir
+  bash yaya_sinavi/final.sh hafif                 FINAL (tohum 70000-70029): yalniz BIR kez; kesilirse ayni komut yalniz eksikleri kosar
+Cikti: logs/yaya/<ad>.csv (her kosu biter bitmez bir satir), <ad>.jsonl ve <ad>.json (git'e girmez), ekrana tablo.
 """
 import argparse
-import csv
 import functools
 import json
 import math
@@ -15,13 +15,15 @@ import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
 import numpy as np
 import ortak.cekirdek as C
-from yaya_sinavi import senaryo as Y
+from yaya_sinavi import kayit, senaryo as Y
 
 YER = os.path.join(C.KOK, "logs", "yaya")
-FINAL = 70000
-ALAN = ["beyin", "tur", "tohum", "carpti", "temas", "durulamaz", "olay_oldu", "en_yakin_m", "hiz_basta", "carpma_hizi", "cisme_carpti", "bitis", "sure_sn", "bildirim", "duvar_sn", "olaylar"]
+FINAL = kayit.FINAL
+FINAL_BEYIN, FINAL_ADET, YOL_DISI = "T4,T5,kuzey", 30, 0.30            # teker yol disina 0,30 m'den cok cikarsa "yol disi"
+ALAN = ["beyin", "tur", "tohum", "carpti", "temas", "durulamaz", "olay_oldu", "en_yakin_m", "hiz_basta", "carpma_hizi", "cisme_carpti", "yol_disi", "bitis", "sure_sn", "bildirim", "duvar_sn", "olaylar"]
 
 
 def _iz_oku(b, g):
@@ -43,6 +45,7 @@ def _iz_oku(b, g):
 
 def tek(a):
     tur, tohum, beyin = a
+    kayit.tohum_denetle(tohum)
     t0 = time.time()
     sn, o = Y.yap(tur, tohum)
     g = Y.Gozcu(sn, o)
@@ -95,8 +98,16 @@ def tek(a):
     b = nesne["b"]
     olay = (g.burun < 20) if o["yatan"] is not None else g.basladi is not None
     return {"beyin": beyin, "tur": tur, "tohum": tohum, "carpti": int(temas is not None), "temas": temas or "", "durulamaz": g.durulamaz, "olay_oldu": int(olay), "en_yakin_m": 0.0 if temas else round(g.en, 2), "hiz_basta": round(g.hiz_basta, 1),
-            "carpma_hizi": round(g.v, 1) if temas else "", "cisme_carpti": int(bool(r.get("carpti")) and temas is None), "bitis": neden, "sure_sn": round(g.t, 1), "bildirim": len(b.bildirim) if b else "", "duvar_sn": round(time.time() - t0, 1),
+            "carpma_hizi": round(g.v, 1) if temas else "", "cisme_carpti": int(bool(r.get("carpti")) and temas is None), "yol_disi": int(g.disari > YOL_DISI), "bitis": neden, "sure_sn": round(g.t, 1), "bildirim": len(b.bildirim) if b else "", "duvar_sn": round(time.time() - t0, 1),
             "olaylar": b.olay_metni()[-300:] if b else ""}, izler
+
+
+def tek_yaz(a):
+    """tek() + duzenegin kendi hatasi: satir yine yazilir, HATA sayilir (kayip)."""
+    try:
+        return tek(a)
+    except Exception as e:
+        return {**dict.fromkeys(ALAN, ""), "beyin": a[2], "tur": a[0], "tohum": a[1], "carpti": 0, "durulamaz": 0, "olay_oldu": 0, "en_yakin_m": 99.0, "cisme_carpti": 0, "yol_disi": 0, "bitis": "HATA duzenek %s: %s" % (type(e).__name__, e)}, []
 
 
 class _Yer:
@@ -118,14 +129,18 @@ class _Yer:
 
 
 def tablo(R):
-    print("\n| Durum | Sürücü | Koşu | Olay yok | Durulamaz | Çarpma (durulabilir) | Çarpma (durulamaz) | En yakın (m, çarpmayan) | Cisme çarptı |\n|---|---|---|---|---|---|---|---|---|")
-    for tur in Y.TURLER:
-        for b in dict.fromkeys(r["beyin"] for r in R):
-            q = [r for r in R if r["tur"] == tur and r["beyin"] == b]
-            if q:
-                e = [r["en_yakin_m"] for r in q if not r["carpti"] and r["olay_oldu"]]
-                print("| %s | %s | %d | %d | %d | **%d** | %d | %s | %d |" % (tur, b, len(q), sum(not r["olay_oldu"] for r in q), sum(r["durulamaz"] for r in q), sum(r["carpti"] and not r["durulamaz"] for r in q), sum(r["carpti"] and r["durulamaz"] for r in q),
-                                                                        ("%.2f" % min(e)).replace(".", ",") if e else "–", sum(r["cisme_carpti"] for r in q)))
+    from yaya_sinavi import final_tablo
+    print("\n" + final_tablo.hafif(R))
+
+
+def isler(a):
+    return [(t, s, b) for t in (a.yalniz.split(",") if a.yalniz else Y.TURLER) for s in range(a.ilk, a.ilk + a.adet) for b in a.beyin.split(",")]
+
+
+def eksik(L, R):
+    """Yazilmis satir asla yeniden kosulmaz."""
+    var = {(r["tur"], int(r["tohum"]), r["beyin"]) for r in R}
+    return [q for q in L if q not in var]
 
 
 def main():
@@ -135,32 +150,47 @@ def main():
     ap.add_argument("--ilk", type=int, default=0)
     ap.add_argument("--adet", type=int, default=10)
     ap.add_argument("--final", action="store_true")
+    ap.add_argument("--surdur", action="store_true")
     ap.add_argument("--cikti", default="gelistirme")
     a = ap.parse_args()
     if a.final:
-        a.ilk, a.adet, a.yalniz, a.beyin, a.cikti = FINAL, 10, "", "T4,kuzey", "final"
-        if os.path.exists(os.path.join(YER, "final.csv")):
-            sys.exit("Final bir kez koşulur; logs/yaya/final.csv zaten var.")
+        kayit.final_ac()
+        a.ilk, a.adet, a.yalniz, a.beyin, a.cikti, a.surdur = FINAL, FINAL_ADET, "", FINAL_BEYIN, "final", True
     elif not 0 <= a.ilk <= a.ilk + a.adet <= 100:
-        sys.exit("Geliştirme tohumları 0-99. 70000+ yalnız --final ile.")
-    L = [(t, s, b) for t in (a.yalniz.split(",") if a.yalniz else Y.TURLER) for s in range(a.ilk, a.ilk + a.adet) for b in a.beyin.split(",")]
+        sys.exit("Geliştirme tohumları 0-99. 70000+ yalnız final.sh ile.")
+    elif a.cikti.startswith(("final", "carla_final")):
+        sys.exit("'final' adı yalnız final içindir.")
     os.makedirs(YER, exist_ok=True)
-    t0, R, I = time.time(), [], {}
-    with ProcessPoolExecutor(min(int(os.environ.get("SUREC", 14)), len(L))) as e:
-        for f in as_completed([e.submit(tek, q) for q in L]):
-            r, iz = f.result()
-            R.append(r)
-            I["%s/%s/%d" % (r["beyin"], r["tur"], r["tohum"])] = iz
-            if r["carpti"] or r["cisme_carpti"] or not r["olay_oldu"] or r["bitis"].startswith("HATA"):
-                print({k: r[k] for k in ALAN if k != "olaylar"}, flush=True)
-    R.sort(key=lambda r: (Y.TURLER.index(r["tur"]), r["beyin"], r["tohum"]))
-    with open(os.path.join(YER, a.cikti + ".csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, ALAN)
-        w.writeheader()
-        w.writerows(R)
-    json.dump(I, open(os.path.join(YER, a.cikti + ".json"), "w"))
+    yol = os.path.join(YER, a.cikti)
+    if os.path.exists(yol + ".csv") and not a.surdur:
+        sys.exit("%s.csv var: --surdur ile sürdür ya da başka --cikti ver." % yol)
+    L = isler(a)
+    R = kayit.oku(yol + ".csv", ALAN)
+    kalan = sorted(eksik(L, R), key=lambda q: q[2] != "T5")     # en uzun kosular once
+    print("%d koşu; %d satır yazılmış, %d koşulacak" % (len(L), len(R), len(kalan)), flush=True)
+    t0 = time.time()
+    if kalan:
+        with ProcessPoolExecutor(min(int(os.environ.get("SUREC", 14)), len(kalan))) as e:
+            for f in as_completed([e.submit(tek_yaz, q) for q in kalan]):
+                try:
+                    r, iz = f.result()
+                except BrokenProcessPool:                       # surec disaridan olduruldu: satir yazilmaz, surdurulur
+                    sys.exit("KESINTI: işçi süreç öldü; aynı komut eksikleri sürdürür.")
+                kayit.ekle_metin(yol + ".jsonl", json.dumps(["%s/%s/%d" % (r["beyin"], r["tur"], r["tohum"]), iz]) + "\n")
+                kayit.ekle(yol + ".csv", ALAN, r)
+                if r["carpti"] or r["cisme_carpti"] or not r["olay_oldu"] or r["bitis"].startswith("HATA"):
+                    print({k: r[k] for k in ALAN if k != "olaylar"}, flush=True)
+    R = kayit.oku(yol + ".csv", ALAN)
+    I = {}
+    for s in open(yol + ".jsonl", encoding="utf-8"):            # yalniz neden incelemesi icin; kesilen kosudan yarim satir kalabilir
+        try:
+            k, iz = json.loads(s)
+            I[k] = iz
+        except ValueError:
+            pass
+    json.dump(I, open(yol + ".json", "w"))
     tablo(R)
-    print("%d koşu, %.0f sn" % (len(R), time.time() - t0))
+    print("%d / %d satır yazıldı, bu çalıştırma %.0f sn" % (len(R), len(L), time.time() - t0), flush=True)
 
 
 if __name__ == "__main__":
